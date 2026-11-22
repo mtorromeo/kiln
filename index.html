@@ -56,7 +56,7 @@ html{scroll-behavior:smooth}
 </a>
 <nav class="navlinks" aria-label="Main" style="font-size: 15px">
 <a href="#features" style="color: #c6c6cc; text-decoration: none">Features</a>
-<a href="#platforms" style="color: #c6c6cc; text-decoration: none">Consoles</a>
+<a href="#platforms" style="color: #c6c6cc; text-decoration: none">Devices</a>
 <a href="#gallery" style="color: #c6c6cc; text-decoration: none">Gallery</a>
 <a href="#install" style="color: #c6c6cc; text-decoration: none">Install</a>
 <a href="docs/" style="color: #c6c6cc; text-decoration: none">Docs</a>
@@ -69,8 +69,8 @@ html{scroll-behavior:smooth}
 <div class="hero">
 <div style="display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #f0915a">Miyoo Mini Flip · Miyoo Mini Plus · Anbernic RG35XXSP</p>
-<h1 class="h1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; letter-spacing: -0.025em; font-weight: 700">The games on your card, and the games you can download.</h1>
-<p style="margin: 0; font-size: 19px; color: #b4b4bc; max-width: 34em">Kiln is a frontend that replaces the main menu of your handheld. Each system folder has a tab with the games on the card and a tab with the games you can download. The console itself downloads the games, their hacks and translations, their box art and their descriptions.</p>
+<h1 class="h1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; letter-spacing: -0.025em; font-weight: 700">A modern frontend for retro gaming handhelds</h1>
+<p style="margin: 0; font-size: 19px; color: #b4b4bc; max-width: 34em">Kiln replaces the main menu of your handheld. Each system folder has a tab with the games on the card and a tab with the games you can download. The console itself downloads the games, their hacks and translations, their box art and their descriptions.</p>
 <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px">
 <a href="https://github.com/mtorromeo/kiln/releases/latest" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #e07a3f; color: #141416; font-weight: 600; text-decoration: none">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
@@ -89,26 +89,27 @@ Download the latest release</a>
 <section id="platforms" style="border-top: 1px solid #24242a; border-bottom: 1px solid #24242a; background: #18181b">
 <div class="wrap" style="padding-top: 56px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.015em">Three consoles, each with its own firmware</h2>
-<p style="margin: 0; color: #a3a3ab; font-size: 15px; max-width: 30em">Kiln needs no custom firmware. It installs as files on the SD card, and the console opens its own menu again when Kiln exits with an error.</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.015em">Supported devices</h2>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px; max-width: 32em">On the Miyoo consoles Kiln runs on the stock Miyoo firmware and on Onion OS. On the RG35XXSP it runs on the stock Anbernic firmware only. Kiln installs as files on the SD card, and the console opens its own menu again when Kiln exits with an error.</p>
 </div>
 <div class="plat">
-<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Miyoo Mini Flip</h3>
-<p style="margin: 0; color: #f0915a; font-size: 14px; font-weight: 600">Onion OS · stock Miyoo firmware</p>
-<p style="margin: 0; color: #b4b4bc; font-size: 15px">Kiln replaces MainUI at 752×560. The GameSwitcher, keymon, Tweaks and the network services of Onion keep working.</p>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #8f8f98; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600">Firmware</span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid #5a3a28; background: #2a1d16; color: #f0915a; font-size: 13px; font-weight: 600">Stock</span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid #5a3a28; background: #2a1d16; color: #f0915a; font-size: 13px; font-weight: 600">Onion OS</span></div>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">Kiln replaces MainUI at 752×560. On Onion OS the GameSwitcher, keymon, Tweaks and the network services keep working.</p>
 </div>
-<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Miyoo Mini Plus</h3>
-<p style="margin: 0; color: #f0915a; font-size: 14px; font-weight: 600">Stock Miyoo firmware · Onion OS</p>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #8f8f98; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600">Firmware</span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid #5a3a28; background: #2a1d16; color: #f0915a; font-size: 13px; font-weight: 600">Stock</span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid #5a3a28; background: #2a1d16; color: #f0915a; font-size: 13px; font-weight: 600">Onion OS</span></div>
 <p style="margin: 0; color: #b4b4bc; font-size: 15px">The same release zip as the Flip. Kiln detects the firmware at start, and sets volume, brightness and Wi-Fi the way that firmware expects.</p>
 </div>
-<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Anbernic RG35XXSP</h3>
-<p style="margin: 0; color: #f0915a; font-size: 14px; font-weight: 600">Stock Anbernic firmware</p>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="color: #8f8f98; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600">Firmware</span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid #5a3a28; background: #2a1d16; color: #f0915a; font-size: 13px; font-weight: 600">Stock</span></div>
 <p style="margin: 0; color: #b4b4bc; font-size: 15px">Kiln replaces the stock frontend through a file that the firmware runs at boot. It lists the games of both SD cards, and starts RetroArch and the native emulators.</p>
 </div>
 </div>
+<p style="margin: 0; color: #8f8f98; font-size: 15px">Support for more devices may come in future releases.</p>
 </div>
 </section>
 
