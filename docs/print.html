@@ -1,0 +1,2013 @@
+<!DOCTYPE HTML>
+<html lang="en" class="coal sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Kiln user guide</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/kiln-04f0a4e9.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "coal";
+            const default_dark_theme = "coal";
+            window.path_to_searchindex_js = "searchindex-9ddc6015.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-18700e6c.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('coal')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Kiln user guide</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/mtorromeo/kiln" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="kiln"><a class="header" href="#kiln">Kiln</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/home.png" alt="Kiln’s home screen"><span class="img-wrapper"><img src="img/home.png" alt="Kiln’s home screen"></span></label></p>
+<p>Kiln is a frontend for handheld consoles. It lists your systems and
+games and starts them in place of the console’s main menu. The emulators,
+the saves, Onion’s GameSwitcher and the firmware’s own keys keep working
+as before.</p>
+<p>Kiln adds these features to a plain game list:</p>
+<ul>
+<li>A “To download” tab in every system folder, with the games of the
+sources that a small file in that folder lists. Kiln has no sources of
+its own.</li>
+<li>Hacks and translations from romhacking.net’s archive, patched on the
+console.</li>
+<li>Box art, screenshots and title screens for every game you install.</li>
+<li>A panel with the year, developer, genre, players, rating and
+description of each game, in your language when ScreenScraper has it.</li>
+<li>A list of every Wi-Fi network you join. The console joins any of them
+that is in range.</li>
+<li>Updates from Kiln’s GitHub releases, installed from Settings.</li>
+</ul>
+<h2 id="consoles"><a class="header" href="#consoles">Consoles</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Console</th><th>Firmware</th><th>How Kiln runs</th></tr>
+</thead>
+<tbody>
+<tr><td>Miyoo Mini Flip</td><td>Onion OS or the stock Miyoo firmware</td><td>As an app in the Apps menu, or in place of MainUI</td></tr>
+<tr><td>Miyoo Mini Plus</td><td>the stock Miyoo firmware or Onion OS</td><td>The same, with the same release zip as the Flip</td></tr>
+<tr><td>Anbernic RG35XXSP</td><td>the stock Anbernic firmware</td><td>In place of the stock frontend, with the games of both SD cards</td></tr>
+</tbody>
+</table>
+</div>
+<p>On the Miyoo consoles Kiln detects the firmware at start, and sets volume,
+brightness and Wi-Fi the way that firmware expects. Some settings exist
+only on one console or firmware, and this guide names them.</p>
+<p>Kiln changes none of the firmware’s files. Hold SELECT while the console
+boots to open the console’s own menu instead of Kiln. The console’s own
+menu also opens by itself when Kiln exits with an error.</p>
+<h2 id="parts-of-this-guide"><a class="header" href="#parts-of-this-guide">Parts of this guide</a></h2>
+<ul>
+<li><a href="#install">Getting started</a> installs Kiln and explains what to do
+when it does not start.</li>
+<li><a href="#buttons">Using Kiln</a> describes the pages and the buttons.</li>
+<li><a href="#how-downloads-work">Downloads</a> explains the games to download, the
+queue, and hacks and translations.</li>
+<li><a href="#your-first-source-file">Writing .kiln.toml</a> explains how to add your own
+download sources, such as a server at home, a NAS, a website or a
+torrent.</li>
+</ul>
+<p>Kiln is free software under the GNU GPL, version 3 or later. The source
+code is at <a href="https://github.com/mtorromeo/kiln">github.com/mtorromeo/kiln</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="install"><a class="header" href="#install">Install</a></h1>
+<h2 id="download-the-release"><a class="header" href="#download-the-release">Download the release</a></h2>
+<p>Download the zip for your console from the
+<a href="https://github.com/mtorromeo/kiln/releases/latest">releases page</a>:</p>
+<ul>
+<li><code>kiln-miyoo-&lt;version&gt;.zip</code> for the Miyoo Mini Flip and the Miyoo Mini
+Plus, with Onion OS or with the stock firmware.</li>
+<li><code>kiln-rg35xxsp-&lt;version&gt;.zip</code> for the Anbernic RG35XXSP with its
+stock firmware.</li>
+</ul>
+<h2 id="extract-the-zip-on-the-sd-card"><a class="header" href="#extract-the-zip-on-the-sd-card">Extract the zip on the SD card</a></h2>
+<ol>
+<li>Turn the console off and put its SD card in your computer.</li>
+<li>Extract the zip at the root of the card. The zip has the folders of
+the card, so its files must not end up in a new folder named after the
+zip. Some “Extract all” commands create that folder, so check that the
+result matches the steps below.</li>
+<li>The zip replaces the files of an earlier version of Kiln. Your games
+and saves are not in the zip, and it does not change them.</li>
+</ol>
+<h3 id="miyoo-mini-flip-and-miyoo-mini-plus"><a class="header" href="#miyoo-mini-flip-and-miyoo-mini-plus">Miyoo Mini Flip and Miyoo Mini Plus</a></h3>
+<p>The zip creates the folder <code>App/Kiln</code>. Put the card back and turn the
+console on. Kiln is in the firmware’s Apps menu.</p>
+<p>Kiln works as an app from there. To open Kiln at boot and after every
+game, open it and turn on Settings, Interface, “Kiln as main interface”.
+See <a href="#kiln-as-the-main-interface">Kiln as the main interface</a>.</p>
+<h3 id="anbernic-rg35xxsp"><a class="header" href="#anbernic-rg35xxsp">Anbernic RG35XXSP</a></h3>
+<p>Use the card in the first slot, the one with the <code>Roms</code> folder that the
+stock frontend reads. The zip creates the folder <code>Kiln</code> and the file
+<code>dmenu.bin</code> at the root of the card. The firmware runs that <code>dmenu.bin</code>
+in place of its own frontend, so Kiln opens at the next boot.</p>
+<h2 id="next-steps"><a class="header" href="#next-steps">Next steps</a></h2>
+<ul>
+<li>Turn on Wi-Fi in Settings, Network, Wi-Fi. Kiln needs it for downloads,
+images, game information and updates.</li>
+<li>To download games, add a <code>.kiln.toml</code> file to each folder you want to
+download into. <a href="#your-first-source-file">Your first source file</a> shows how.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="updates"><a class="header" href="#updates">Updates</a></h1>
+<p>Kiln updates itself from its releases on GitHub.</p>
+<ul>
+<li>Settings, System, “Check for updates” asks GitHub for the newest
+release and offers to install it. Kiln downloads the zip for its
+console, writes the new files to its folder and starts again.</li>
+<li>With “Check for updates automatically” on, Kiln checks once a day at
+most, while Wi-Fi is connected. When it finds a new version, it shows a
+message, an “Update” badge on the Settings tile of Home, and the new
+version on the update row.</li>
+<li>An update needs free space on the SD card of eight times the size of
+the zip, plus 16 MB.</li>
+</ul>
+<p>Kiln ignores the buttons while it downloads and installs an update, so a
+game cannot start in the middle of it. Do not turn the console off during
+that time.</p>
+<h2 id="manual-update"><a class="header" href="#manual-update">Manual update</a></h2>
+<p>Extract the zip of the new version at the root of the card, as in
+<a href="#install">Install</a>. Kiln keeps your settings and your download queue.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="uninstall"><a class="header" href="#uninstall">Uninstall</a></h1>
+<h2 id="miyoo-mini-flip-and-miyoo-mini-plus-1"><a class="header" href="#miyoo-mini-flip-and-miyoo-mini-plus-1">Miyoo Mini Flip and Miyoo Mini Plus</a></h2>
+<ol>
+<li>If Kiln is the main interface, turn off Settings, Interface, “Kiln as
+main interface”. MainUI then opens at boot again.</li>
+<li>Delete <code>App/Kiln</code> from the card. That folder has Kiln’s settings,
+download queue and caches.</li>
+</ol>
+<p>Deleting <code>App/Kiln</code> does not delete the games, images, saves and
+<code>.kiln.toml</code> files on the card. MainUI ignores the <code>.kiln.toml</code> files,
+because their names start with a dot.</p>
+<h2 id="anbernic-rg35xxsp-1"><a class="header" href="#anbernic-rg35xxsp-1">Anbernic RG35XXSP</a></h2>
+<ul>
+<li>Delete <code>dmenu.bin</code> from the root of the card. The stock frontend then
+opens at boot again.</li>
+<li>Delete the <code>Kiln</code> folder to remove Kiln and its settings.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="if-kiln-does-not-start"><a class="header" href="#if-kiln-does-not-start">If Kiln does not start</a></h1>
+<h2 id="opening-the-consoles-own-menu"><a class="header" href="#opening-the-consoles-own-menu">Opening the console’s own menu</a></h2>
+<ul>
+<li><strong>Hold SELECT while the console boots.</strong> The firmware’s own menu opens
+in place of Kiln until the next boot. That menu is MainUI on the Miyoo
+and the stock frontend on the RG35XXSP.</li>
+<li><strong>Kiln exits with an error.</strong> The console’s own menu then opens by
+itself until the next boot, so a Kiln that fails at start does not lock
+you out of the console.</li>
+</ul>
+<h2 id="turning-kiln-off-from-a-computer"><a class="header" href="#turning-kiln-off-from-a-computer">Turning Kiln off from a computer</a></h2>
+<ul>
+<li>Miyoo with Onion: delete <code>.tmp_update/startup/kiln-home.sh</code> from the SD
+card. MainUI then opens at every boot.</li>
+<li>Miyoo with the stock firmware: open <code>miyoo285/app/</code> on the Flip’s card,
+or <code>miyoo354/app/</code> on the Mini Plus’s card. If the folder has
+<code>MainUI.stock</code>, delete <code>MainUI</code> and rename <code>MainUI.stock</code> to <code>MainUI</code>.
+If it does not, delete <code>MainUI</code>, and the console then starts the MainUI
+in its internal memory.</li>
+<li>RG35XXSP: delete <code>dmenu.bin</code> from the root of the first card.</li>
+</ul>
+<p>Then <a href="#install">install</a> Kiln again, or <a href="#uninstall">uninstall</a> it.</p>
+<h2 id="log-files"><a class="header" href="#log-files">Log files</a></h2>
+<p>Kiln writes a log to <code>kiln.log</code> in its folder, which is <code>App/Kiln/</code> on
+the Miyoo and <code>Kiln/</code> on the RG35XXSP. At each start, Kiln renames the
+previous log to <code>kiln.log.old</code>. After a failed start, read <code>kiln.log</code>
+before you start Kiln again. When you report a problem on
+<a href="https://github.com/mtorromeo/kiln/issues">GitHub</a>, attach both files.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="buttons"><a class="header" href="#buttons">Buttons</a></h1>
+<p>The bar at the bottom of the screen shows the action of the main buttons
+on the selected row. These buttons work the same on every page:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Button</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td>D-pad</td><td>Moves the selection. On a setting, LEFT and RIGHT change its value.</td></tr>
+<tr><td>A</td><td>Opens the row, plays the game, turns a setting on or off, or picks the option.</td></tr>
+<tr><td>B</td><td>Returns to the previous page. In a search, B first clears the search.</td></tr>
+<tr><td>L1, R1</td><td>Switch to the previous or next tab on a page with tabs, such as Settings or a system’s folder. On other lists they move the selection by one screen.</td></tr>
+<tr><td>L2, R2</td><td>Move the selection to the previous or next first letter in a list of games.</td></tr>
+<tr><td>X</td><td>Shows the games that your filters hide, dimmed. X again hides them.</td></tr>
+<tr><td>Y</td><td>Searches the page. On Games it searches every system.</td></tr>
+<tr><td>SELECT</td><td>Opens the menu of the selected game or system.</td></tr>
+<tr><td>START</td><td>Opens or closes the <a href="#game-information">information panel</a> of the selected game.</td></tr>
+<tr><td>MENU</td><td>On Home, opens the GameSwitcher when Kiln is the main interface on Onion, and exits Kiln when it runs as an app.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="grids-and-lists"><a class="header" href="#grids-and-lists">Grids and lists</a></h2>
+<p>Home and Games are grids of two columns. UP and DOWN move the selection
+by one row of two tiles, and LEFT and RIGHT move it by one tile. Every
+other page is a list. UP on the first row selects the last row, and DOWN
+on the last row selects the first.</p>
+<h2 id="on-screen-keyboard"><a class="header" href="#on-screen-keyboard">On-screen keyboard</a></h2>
+<p>A search, a Wi-Fi password and a ScreenScraper login open a keyboard on
+the screen:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Button</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td>A</td><td>Types the selected key</td></tr>
+<tr><td>B</td><td>Deletes the last character</td></tr>
+<tr><td>X</td><td>Types a space</td></tr>
+<tr><td>Y</td><td>Shift</td></tr>
+<tr><td>L1</td><td>Symbols</td></tr>
+<tr><td>START</td><td>Done</td></tr>
+<tr><td>MENU</td><td>Cancel</td></tr>
+</tbody>
+</table>
+</div>
+<p>A search filters the list while you type.</p>
+<h2 id="dialogs"><a class="header" href="#dialogs">Dialogs</a></h2>
+<p>Kiln shows a dialog before an action that you cannot undo, or that pauses
+the downloads. UP and DOWN, or LEFT and RIGHT, select an option, A
+confirms it, and B cancels the dialog.</p>
+<h2 id="exiting-kiln"><a class="header" href="#exiting-kiln">Exiting Kiln</a></h2>
+<p>When Kiln runs as an app, B on Home exits to the firmware’s menu. As the
+main interface, Kiln has no exit, because the console returns to Kiln
+after every game and app. When the queue has downloads, a dialog asks
+before Kiln exits or starts a game, because the downloads pause while
+Kiln is closed.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="home"><a class="header" href="#home">Home</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/home.png" alt="Home"><span class="img-wrapper"><img src="img/home.png" alt="Home"></span></label></p>
+<p>Home is the first page. It has these tiles:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tile</th><th>Content</th></tr>
+</thead>
+<tbody>
+<tr><td>Recent</td><td>The games you played last. See <a href="#recent-and-favourites">Recent and Favourites</a>.</td></tr>
+<tr><td>Favourites</td><td>The games you added to your favourites.</td></tr>
+<tr><td>Games</td><td>Every system on the card. See <a href="#games">Games</a>.</td></tr>
+<tr><td>Apps</td><td>The apps of the firmware. See <a href="#apps">Apps</a>.</td></tr>
+<tr><td>Downloads</td><td>The download queue, and the <a href="#folders-outside-roms">folders outside Roms</a> that have sources. The tile shows the number of queued downloads. Kiln hides it when Settings, Downloads, “Download games” is off.</td></tr>
+<tr><td>Settings</td><td>The settings of Kiln and of the console. The tile has an “Update” badge when a new version of Kiln is available.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The bar at the top shows the page title, the time and the battery. It
+also shows the Wi-Fi network when “Network name in title bar” is on in
+Settings, Interface.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="games"><a class="header" href="#games">Games</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/systems.png" alt="Games"><span class="img-wrapper"><img src="img/systems.png" alt="Games"></span></label></p>
+<p>Games lists every system that has a ROM folder on the card, or an
+emulator that could start the games of one, with the number of games in
+each. Kiln dims the systems with no games. With “Systems with games
+first” on in Settings, Interface, those systems come after the others.</p>
+<p>A system’s tile shows the progress of its active download, or the number
+of its queued downloads.</p>
+<h2 id="folder-tabs"><a class="header" href="#folder-tabs">Folder tabs</a></h2>
+<p>A on a system opens its folder. The folder has up to three tabs, and L1
+and R1 switch between them.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tab</th><th>Content</th></tr>
+</thead>
+<tbody>
+<tr><td>On SD</td><td>The games on the SD card. A plays the selected game.</td></tr>
+<tr><td>To download</td><td>The games you can download into this folder. Only a folder with sources has this tab. See <a href="#games-to-download-1">Games to download</a>.</td></tr>
+<tr><td>Settings</td><td>The systems of the folder and the emulator that starts its games. See <a href="#systems-and-emulator-of-a-folder">Systems and emulator of a folder</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/folder-sd.png" alt="A system’s folder, On SD"><span class="img-wrapper"><img src="img/folder-sd.png" alt="A system’s folder, On SD"></span></label></p>
+<p>The folder opens on “On SD”, or on “To download” when it has no game on
+the SD card yet. Each tab’s label shows its number of rows.</p>
+<p>The list shows the subfolders first, then the games, each group in name
+order. Kiln hides files whose name starts with a dot, and the <code>Imgs</code>
+folder. A game shows its file name without the extension. Arcade games
+show their full title in place of the short file name, as in MainUI.
+Kiln lists an EasyRPG game folder as one game, which A starts.</p>
+<h2 id="search"><a class="header" href="#search">Search</a></h2>
+<ul>
+<li>Y in a folder searches both of its tabs.</li>
+<li>Y on Games searches every system. The results list the games on the SD
+card first, which A plays, and then the games to download. The search
+skips a system whose list of games to download Kiln has not read yet,
+and a row at the end offers to download the missing lists.</li>
+</ul>
+<h2 id="system-menu"><a class="header" href="#system-menu">System menu</a></h2>
+<p>SELECT on a system opens its menu:</p>
+<ul>
+<li>Open opens the folder.</li>
+<li>Fetch missing images downloads the images that the folder’s games lack.
+See <a href="#game-images">Game images</a>.</li>
+<li>Fetch game information asks ScreenScraper about every game that has no
+information yet, one game at a time.</li>
+<li>Refresh download list reads the folder’s sources again.</li>
+<li>Enable and Disable, on Onion, install or remove the system’s emulator
+package, as Onion’s Package Manager does.</li>
+</ul>
+<h2 id="systems-that-are-not-installed"><a class="header" href="#systems-that-are-not-installed">Systems that are not installed</a></h2>
+<p>On Onion, a “Not installed” section after the installed systems lists the
+emulator packages of the Package Manager that the card lacks. A on one of
+them asks for confirmation, then installs it. Disable removes only the
+package’s files. It does not delete your ROMs, saves and images.</p>
+<p>Kiln also lists a folder whose system no emulator runs. Starting a game
+there opens the folder’s Settings tab, where you choose an emulator.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="the-game-menu"><a class="header" href="#the-game-menu">The game menu</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/menu.png" alt="The game menu"><span class="img-wrapper"><img src="img/menu.png" alt="The game menu"></span></label></p>
+<p>SELECT on a game opens its menu. The entries depend on the page.</p>
+<h2 id="games-on-the-sd-card"><a class="header" href="#games-on-the-sd-card">Games on the SD card</a></h2>
+<p>In a system’s folder, Recent, Favourites and the search, the menu has:</p>
+<ul>
+<li>Play.</li>
+<li>Add to favourites, or Remove from favourites.</li>
+<li>Remove from recent, on the Recent page.</li>
+<li>Hacks &amp; translations, when romhacking.net’s archive has patches for the
+game. See <a href="#hacks-and-translations">Hacks and translations</a>.</li>
+<li>Fetch images and information, which downloads the images the game
+lacks and asks ScreenScraper about the game again. Its label is “Fetch
+missing images” or “Fetch game information” when only one of the two
+has something to download. It needs Wi-Fi.</li>
+<li>Download SBI file, for a PlayStation game that needs one. See
+<a href="#sbi-files-for-playstation">SBI files for PlayStation</a>.</li>
+<li>Delete and Purge, in a system’s folder. See
+<a href="#delete-and-purge">Delete and Purge</a>.</li>
+</ul>
+<h2 id="games-to-download"><a class="header" href="#games-to-download">Games to download</a></h2>
+<ul>
+<li>Download, or Versions when the game has more than one version.</li>
+<li>Hacks &amp; translations, when the game has patches.</li>
+<li>Move to end of queue and Cancel download, after you queue the game.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="game-information"><a class="header" href="#game-information">Game information</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/info.png" alt="The information panel"><span class="img-wrapper"><img src="img/info.png" alt="The information panel"></span></label></p>
+<p>START on a game opens a panel on the right of the list. START again
+closes it, and Kiln remembers the choice. The panel works on the games of
+a folder, Recent, Favourites, the search and the games to download.</p>
+<p>The panel shows:</p>
+<ul>
+<li>the game’s image;</li>
+<li>the developer, the publisher and the year;</li>
+<li>the genre and the number of players;</li>
+<li>the rating out of 10;</li>
+<li>for a game to download, its size and its number of versions and
+patches;</li>
+<li>the system, outside the system’s own folder;</li>
+<li>the description.</li>
+</ul>
+<p>LEFT and RIGHT scroll the panel when the text does not fit on the screen.</p>
+<h2 id="information-sources"><a class="header" href="#information-sources">Information sources</a></h2>
+<p>Kiln ships facts from libretro-database for about 47 systems. They work
+without a network, and only the PlayStation facts have a description.</p>
+<p>When the panel shows a game that Kiln has not asked about yet and Wi-Fi
+is connected, Kiln asks ScreenScraper and fills the panel with the
+answer. The description is in Kiln’s language when ScreenScraper has it,
+and in English otherwise. Kiln saves each answer on the card, so the
+panel needs no network the next time.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/info-it.png" alt="The same panel with an Italian description"><span class="img-wrapper"><img src="img/info-it.png" alt="The same panel with an Italian description"></span></label></p>
+<p>ScreenScraper limits the number of requests per day. A ScreenScraper
+account of your own raises the limit. Enter it in Settings, Downloads,
+“ScreenScraper account”. On Onion, when that setting is empty, Kiln uses
+the account of Onion’s Scraper app.</p>
+<p>To fetch the information of a whole system, use “Fetch game information”
+in the system’s menu on Games. Kiln asks about one game at a time, and
+shows the progress in a message at the bottom of the screen.</p>
+<p>When ScreenScraper does not know a game, Kiln asks again after 30 days,
+or at once when you change the folder’s systems.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="game-images"><a class="header" href="#game-images">Game images</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/md-download.png" alt="Box art beside the list and a screenshot behind it"><span class="img-wrapper"><img src="img/md-download.png" alt="Box art beside the list and a screenshot behind it"></span></label></p>
+<p>A game can have three images: box art, a screenshot and a title screen.
+Two settings in Settings, Interface choose the images that Kiln shows.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Position</th><th>Default</th></tr>
+</thead>
+<tbody>
+<tr><td>Image beside the list</td><td>On the right of the list, in the half away from the selected row</td><td>Box art</td></tr>
+<tr><td>Background image</td><td>Behind the whole window, darkened so that the text is readable</td><td>Screenshot</td></tr>
+</tbody>
+</table>
+</div>
+<p>Each one is None, Box art, Screenshot or Title screen, and both can be
+on at once. When the game lacks the chosen image, Kiln shows no image. It
+does not show another type in its place.</p>
+<p>An icon in place of the image shows its state. The game has no image,
+Kiln could not read or download it, its download is queued, or it is
+downloading.</p>
+<h2 id="image-files"><a class="header" href="#image-files">Image files</a></h2>
+<p>The box art is the image file that the firmware’s own menu shows:</p>
+<ul>
+<li><code>Roms/&lt;folder&gt;/Imgs/&lt;game&gt;.png</code> on Onion and the RG35XXSP;</li>
+<li><code>Imgs/&lt;folder&gt;/&lt;game&gt;.png</code> on the stock Miyoo firmware.</li>
+</ul>
+<p>Kiln saves screenshots in <code>Snaps/</code> and title screens in <code>Titles/</code> inside
+that <code>Imgs</code> folder. Kiln uses an image that you put in <code>Imgs/</code> yourself,
+for example with Onion’s Scraper, as box art.</p>
+<h2 id="image-downloads"><a class="header" href="#image-downloads">Image downloads</a></h2>
+<ul>
+<li>After each install, Kiln downloads the chosen types of image for the
+new game from libretro’s thumbnails.</li>
+<li>“Fetch missing images” in a system’s menu downloads them for every game
+of the folder that lacks one. Kiln never replaces an image you already
+have.</li>
+<li>“Fetch images and information” in a game’s menu does the same for one
+game.</li>
+<li>With “Images of games to download” on in Settings, Downloads, Kiln also
+shows the images of a game that is not on the card yet, half a second
+after you select it. Kiln keeps up to 300 of these images per system
+and type, and moves them into the image folder when you install the
+game.</li>
+</ul>
+<p>A PICO-8 cart is also its own image. See <a href="#pico-8">PICO-8</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="recent-and-favourites"><a class="header" href="#recent-and-favourites">Recent and Favourites</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/recent.png" alt="Recent, in the light theme"><span class="img-wrapper"><img src="img/recent.png" alt="Recent, in the light theme"></span></label></p>
+<p>These two pages read and write the same lists as MainUI, so the lists
+are the same in Kiln and in MainUI.</p>
+<h2 id="recent"><a class="header" href="#recent">Recent</a></h2>
+<p>Recent lists the games you played last, the newest first. Kiln lists a
+game you played more than once one time only. Each row shows the game’s
+system on the right.</p>
+<p>A plays the game. SELECT offers Play, Add to or Remove from favourites,
+and Remove from recent.</p>
+<h2 id="favourites"><a class="header" href="#favourites">Favourites</a></h2>
+<p>Favourites lists the games you added, in name order. To add a game, use
+“Add to favourites” in the SELECT menu of a folder, Recent or the search.
+On Favourites, SELECT offers Play and Remove from favourites.</p>
+<p>When the card no longer has a game’s file, A shows a message in place of
+starting the game.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="apps"><a class="header" href="#apps">Apps</a></h1>
+<h2 id="miyoo"><a class="header" href="#miyoo">Miyoo</a></h2>
+<p>Apps lists the apps in the card’s <code>App/</code> folder, in name order, as
+MainUI’s Apps menu does. A starts the app. When the queue has downloads,
+a dialog asks first. When the app exits, the console returns to Kiln.</p>
+<h2 id="rg35xxsp"><a class="header" href="#rg35xxsp">RG35XXSP</a></h2>
+<p>Apps first lists the firmware’s own programs: Music, Video, E-book, File
+Manager and Wiliwili. Kiln lists each one only when the firmware has it.
+With two cards, E-book asks which card to read.</p>
+<p>After them, Apps lists the scripts of the stock frontend’s Apps room,
+which are the <code>.sh</code> files in <code>Roms/APPS/</code> on either card. Kiln shows each
+<code>_</code> in a file name as a space.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="delete-and-purge"><a class="header" href="#delete-and-purge">Delete and Purge</a></h1>
+<p>SELECT on a game in a system’s folder has two entries that remove the
+game. Both show a dialog first, with the number of files to delete.</p>
+<p><strong>Delete</strong> removes the game itself. That is the ROM file, the tracks of a
+CD game, the discs of a multi-disc game, or the folder of an EasyRPG
+game. Delete also removes the game from Recent and Favourites. It keeps
+the saves, states, images and screenshots.</p>
+<p><strong>Purge</strong> removes the game, and also these files when the card has them:</p>
+<ul>
+<li>the game’s images;</li>
+<li>its per-game settings in <code>.game_config/</code>;</li>
+<li>its saves and save states in both of Onion’s profiles;</li>
+<li>its RetroArch per-game settings and play logs;</li>
+<li>its GameSwitcher screenshot;</li>
+<li>its screenshots in <code>Screenshots/</code>.</li>
+</ul>
+<p>Purge keeps the files of another game whose name starts the same way,
+such as “Game.v2” next to “Game”.</p>
+<p>Neither entry changes the play time in Onion’s Activity Tracker.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="kiln-as-the-main-interface"><a class="header" href="#kiln-as-the-main-interface">Kiln as the main interface</a></h1>
+<h2 id="miyoo-mini-flip-and-miyoo-mini-plus-2"><a class="header" href="#miyoo-mini-flip-and-miyoo-mini-plus-2">Miyoo Mini Flip and Miyoo Mini Plus</a></h2>
+<p>Kiln first runs as an app from the firmware’s Apps menu. To open Kiln at
+boot and after every game and app, turn on Settings, Interface, “Kiln as
+main interface”. A dialog asks for confirmation, and Kiln then starts
+again in place of MainUI.</p>
+<p>To use MainUI again, turn the same setting off. MainUI then opens at
+boot, and Kiln remains available in Apps.</p>
+<h2 id="anbernic-rg35xxsp-2"><a class="header" href="#anbernic-rg35xxsp-2">Anbernic RG35XXSP</a></h2>
+<p>Kiln is the frontend as soon as its <code>dmenu.bin</code> is on the card. See
+<a href="#install">Install</a>.</p>
+<h2 id="differences-from-kiln-as-an-app"><a class="header" href="#differences-from-kiln-as-an-app">Differences from Kiln as an app</a></h2>
+<ul>
+<li>After a game or an app, Kiln opens the page and the row you left, with
+the same search and filter.</li>
+<li>B on Home does nothing, because the console returns to Kiln after every
+game and app.</li>
+<li>On Onion, MENU on Home opens the GameSwitcher. Kiln opens again when the
+GameSwitcher closes.</li>
+<li>To open the firmware’s own menu once, hold SELECT while the console
+boots. See <a href="#if-kiln-does-not-start">If Kiln does not start</a>.</li>
+</ul>
+<h2 id="missing-mainui-features"><a class="header" href="#missing-mainui-features">Missing MainUI features</a></h2>
+<p>Kiln does not have these MainUI features:</p>
+<ul>
+<li>the theme’s background music;</li>
+<li>the MENU, X and Y shortcuts of Onion’s Tweaks.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="how-downloads-work"><a class="header" href="#how-downloads-work">How downloads work</a></h1>
+<p>Kiln downloads games into the folders of the SD card, only from the
+sources that each folder’s <code>.kiln.toml</code> file lists. Kiln has no sources
+of its own. A folder without that file offers no downloads, and Kiln
+shows its games as usual. Download only what you have the right to.</p>
+<p>Downloads need Wi-Fi. Turn it on in Settings, Network, Wi-Fi.</p>
+<h2 id="the-queue"><a class="header" href="#the-queue">The queue</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/folder-download.png" alt="The games to download of a folder"><span class="img-wrapper"><img src="img/folder-download.png" alt="The games to download of a folder"></span></label></p>
+<p>Download adds the game to the end of the queue. Home, Downloads lists
+every queued job with its state:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>State</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Queued</td><td>The job waits for its turn.</td></tr>
+<tr><td>A percentage</td><td>The file is downloading.</td></tr>
+<tr><td>Waiting</td><td>No peer or server has sent data for a while. Kiln keeps trying.</td></tr>
+<tr><td>Waiting to install</td><td>The file is complete, and waits for the previous install to end.</td></tr>
+<tr><td>Installing</td><td>Kiln is extracting the game or moving it into its folder.</td></tr>
+<tr><td>Waiting for its SD card</td><td>The console does not have the card of the job. Kiln moves the job to the end of the queue.</td></tr>
+<tr><td>Failed</td><td>The download or the install failed. The row shows the reason.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A on a job offers Move to end of queue and Cancel download. In a folder,
+the rows of queued games have the same badge and a thin progress bar,
+and the system’s tile on Games shows its active download.</p>
+<h2 id="simultaneous-downloads"><a class="header" href="#simultaneous-downloads">Simultaneous downloads</a></h2>
+<p>The Miyoo runs one download at a time. The RG35XXSP runs up to four, as
+Settings, Downloads, “Simultaneous downloads” sets, with 2 by default.
+When a download has waited for peers for 90 seconds, Kiln starts the next
+job in its place. Kiln runs installs and patches one at a time, after the
+downloads.</p>
+<h2 id="pausing-and-resuming"><a class="header" href="#pausing-and-resuming">Pausing and resuming</a></h2>
+<p>Downloads run only while Kiln is open. Kiln pauses them when you start a
+game or an app, or exit Kiln, and a dialog asks first when the queue is
+not empty. The next time Kiln opens, it resumes the queue. A partial file
+continues from where it stopped when its server supports that.</p>
+<p>Settings, Downloads, “Download games” turns every download off. Kiln then
+keeps the queue paused until you turn downloads back on.</p>
+<h2 id="temporary-files"><a class="header" href="#temporary-files">Temporary files</a></h2>
+<p>During a download, Kiln writes the file as <code>.kiln-&lt;number&gt;.part</code> in its
+destination folder. The name starts with a dot, so the firmware does not
+list the file. At the end, Kiln renames it to its final name. Cancel
+deletes the temporary files of the job.</p>
+<p>After an install, Kiln also:</p>
+<ul>
+<li>downloads the game’s images;</li>
+<li>extracts a zip when the source sets <code>install = "extract"</code>, as for CD
+games;</li>
+<li>puts the discs of a multi-disc game in a hidden <code>.&lt;Game&gt;/</code> folder, with
+a <code>&lt;Game&gt;.m3u</code> playlist next to it, as Onion does;</li>
+<li>on Onion, writes <code>.game_config/&lt;game&gt;.cfg</code> for an arcade game, so that
+the game starts with the right core;</li>
+<li>for a PlayStation game, downloads the SBI file the game needs, if any.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="games-to-download-1"><a class="header" href="#games-to-download-1">Games to download</a></h1>
+<p>A system’s folder with sources has a “To download” tab after “On SD”. The
+tab lists the games of the folder’s sources that are not on the card. A
+game is on the card when the folder has a file or folder with the same
+name, with any extension.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/folder-download.png" alt="Games to download"><span class="img-wrapper"><img src="img/folder-download.png" alt="Games to download"></span></label></p>
+<p>Each row shows the game’s size, and its number of versions and patches.
+While Kiln reads the list, the tab shows one line that says so. It shows
+the same kind of line when Wi-Fi is off and Kiln has not read the list
+before. Kiln saves each list on the card, and checks some kinds of
+sources for changes once a day at most. “Refresh download list” in the
+system’s menu reads the sources again.</p>
+<h2 id="versions"><a class="header" href="#versions">Versions</a></h2>
+<p>With “Group ROM versions” on in Settings, Downloads, Kiln shows the
+regions and revisions of a game as one row. A opens its Versions page,
+where the versions on the card have an “On SD” badge. A game with one
+version opens its download dialog at once.</p>
+<h2 id="the-download-dialog"><a class="header" href="#the-download-dialog">The download dialog</a></h2>
+<p>The dialog shows the size, the destination folder, and the other files
+the game needs:</p>
+<ul>
+<li>“Also downloads …” lists the files the game needs, such as the parent
+and BIOS sets of an arcade game, with their size.</li>
+<li>“Already on the SD card: it will be replaced.” means that the folder
+has a file with the same name.</li>
+<li>“Which SD card?” asks for the card when both cards have the folder.</li>
+</ul>
+<h2 id="hidden-categories"><a class="header" href="#hidden-categories">Hidden categories</a></h2>
+<p>Settings, Downloads, “Hidden ROMs” removes categories from the list:
+BIOS, betas, protos, demos, pirates, unlicensed and aftermarket. Kiln
+hides all of them by default. X in the folder shows them dimmed, and X
+again hides them. Kiln reads the category from the tags in the file
+name, such as <code>(Beta)</code> or <code>[BIOS]</code>.</p>
+<h2 id="search-1"><a class="header" href="#search-1">Search</a></h2>
+<p>Y searches both tabs of the folder. Y on Games searches every system that
+has sources. See <a href="#search">Games</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="hacks-and-translations"><a class="header" href="#hacks-and-translations">Hacks and translations</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/patches.png" alt="The hacks of a game"><span class="img-wrapper"><img src="img/patches.png" alt="The hacks of a game"></span></label></p>
+<p>A folder’s <code>.kiln.toml</code> can list a source of patches, which are hacks and
+fan translations of the folder’s games. The usual source is the archive
+of romhacking.net, a site that closed in August 2024. The row of a game
+with patches shows their number, and the game’s menu has “Hacks &amp;
+translations”.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/translations.png" alt="The translations of Seiken Densetsu 3"><span class="img-wrapper"><img src="img/translations.png" alt="The translations of Seiken Densetsu 3"></span></label></p>
+<p>The page lists the patches with their kind and version, and the language
+of each translation. A on a patch offers two ways to install it:</p>
+<ul>
+<li>Install writes the patched game next to the original, as
+<code>&lt;game&gt; [&lt;hack&gt; v&lt;version&gt;].&lt;ext&gt;</code>, with a copy of the original’s
+images.</li>
+<li>Install, remove original also deletes the original game afterwards.</li>
+</ul>
+<p>When the card does not have the original game, Kiln queues it first.
+When the patch archive has more than one patch file, a dialog asks which
+one to apply.</p>
+<h2 id="patch-formats"><a class="header" href="#patch-formats">Patch formats</a></h2>
+<p>Kiln applies IPS, UPS, BPS, PPF and xdelta patches on the console. It
+also opens zip, 7z and RAR archives on the console.</p>
+<ul>
+<li>UPS and BPS patches check the original game, and Kiln rejects a
+different dump.</li>
+<li>IPS patches and most PPF patches have no check. When an archive has one
+patch per region or dump, Kiln installs any of them, but only the patch
+for your dump works.</li>
+</ul>
+<h2 id="cd-games"><a class="header" href="#cd-games">CD games</a></h2>
+<p>PlayStation, Sega CD, PC Engine CD and Neo Geo CD games have patches too.
+Kiln copies every track of the disc and patches the data track, so you
+can delete the patched copy and the original separately. The dialog shows
+the free space that the copy needs. Kiln cannot patch a disc in the CHD,
+PBP or ISO format. Download the original as a <code>.cue</code> file with its
+tracks instead.</p>
+<h2 id="your-own-patches"><a class="header" href="#your-own-patches">Your own patches</a></h2>
+<p>A folder can list your own patch files, for example a folder of <code>.ips</code>
+files on a server, each named after its game. See
+<a href="#patches-1">Patches</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="arcade-pico-8-and-other-special-cases"><a class="header" href="#arcade-pico-8-and-other-special-cases">Arcade, PICO-8 and other special cases</a></h1>
+<h2 id="arcade-sets"><a class="header" href="#arcade-sets">Arcade sets</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/neogeo.png" alt="Neo Geo sets listed by their titles"><span class="img-wrapper"><img src="img/neogeo.png" alt="Neo Geo sets listed by their titles"></span></label></p>
+<p>An arcade game is a zip with a short name, such as <code>mslug.zip</code>. A source
+with a <a href="#set-lists">set list</a> gives Kiln the full title of each
+game and the list of the other files it needs:</p>
+<ul>
+<li>A clone, or a game that runs on a BIOS, needs its parent and BIOS zips.
+Kiln queues them with the game, also when the source’s filters exclude
+them.</li>
+<li>Some MAME games also need a CHD disc image. Kiln queues it and installs
+it in the game’s folder, where the emulator reads it.</li>
+<li>On Onion, Kiln writes <code>.game_config/&lt;game&gt;.cfg</code> for each FinalBurn Neo
+game, so that the game starts with the FinalBurn Neo core. Onion’s
+default arcade core expects older sets.</li>
+</ul>
+<p>A line under the folder’s title names the kind of set the folder expects.</p>
+<h2 id="disc-games"><a class="header" href="#disc-games">Disc games</a></h2>
+<p>A CD game usually comes as a zip of a <code>.cue</code> file and its <code>.bin</code> tracks.
+With <code>install = "extract"</code> in the source, Kiln extracts the zip into the
+folder. For a game with more than one disc, Kiln puts the discs in a
+hidden <code>.&lt;Game&gt;/</code> folder and writes a <code>&lt;Game&gt;.m3u</code> playlist that the
+emulator opens, as Onion does.</p>
+<h2 id="sbi-files-for-playstation"><a class="header" href="#sbi-files-for-playstation">SBI files for PlayStation</a></h2>
+<p>Many European PlayStation discs have LibCrypt copy protection. The
+emulator needs a <code>&lt;disc&gt;.sbi</code> file next to the disc, or the game stops at
+some point. After each PlayStation install, Kiln downloads the SBI files
+that the game needs from the <code>psx-cue-sbi-collection</code> repository on
+GitHub. For a game you copied yourself, the SELECT menu has “Download SBI
+file” when the collection has a file for the game and the folder does
+not. Delete and Purge also delete the SBI file of the disc.</p>
+<h2 id="pico-8"><a class="header" href="#pico-8">PICO-8</a></h2>
+<p>The source <code>lexaloffle-bbs:featured</code> of the PICO folder lists the
+featured carts of the Lexaloffle BBS, the same list as PICO-8’s Splore.
+Kiln saves each cart as <code>Roms/PICO/&lt;title&gt;.png</code>. A PICO-8 cart is a PNG
+image, so the cart file is also the game’s box art. The list has no file
+sizes, so each row shows the cart’s author instead.</p>
+<p>Kiln also shows a <code>.p8</code> cart as its own image when the file is a PNG
+image.</p>
+<h2 id="easyrpg"><a class="header" href="#easyrpg">EasyRPG</a></h2>
+<p>An EasyRPG game is a folder with an <code>RPG_RT</code> file in it. Kiln lists the
+folder as one game with the folder’s name, and A starts it. The game’s
+image, its information and Purge use the folder’s name.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="folders-outside-roms"><a class="header" href="#folders-outside-roms">Folders outside Roms</a></h1>
+<p>Sources also work for files other than games. A folder at the root of a
+card, or one level below the root, can have a <code>.kiln.toml</code>. Examples are
+<code>BIOS/</code> for the BIOS files of the emulators, or <code>Media/Music/</code> for music.</p>
+<p>Kiln lists these folders in Home, Downloads, under “Folders”, after the
+queue. A folder’s page lists its files first, then “Available to
+download” with the files of its sources that the folder does not have. A
+on a file to download queues it. With two cards, Kiln asks for the
+destination card.</p>
+<p>These pages have no images, versions, hidden categories or patches. Kiln
+does not look for these folders inside <code>Roms/</code>, because every folder
+there is a system’s folder.</p>
+<p>The <a href="#bios-folder">BIOS folder recipe</a> is an
+example.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="your-first-source-file"><a class="header" href="#your-first-source-file">Your first source file</a></h1>
+<p>A source file lists what Kiln can download into one folder. It is a text
+file named <code>.kiln.toml</code> in that folder, written in
+<a href="https://toml.io">TOML</a>. Kiln reads it every time it opens the folder.</p>
+<h2 id="a-minimal-file"><a class="header" href="#a-minimal-file">A minimal file</a></h2>
+<p>Suppose a computer at home has your Game Boy games, and a web server on
+it shows the list of the folder’s files. Write this in
+<code>Roms/GB/.kiln.toml</code>:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "http://192.168.1.10/games/gb/"
+</code></pre>
+<p>The file has three parts:</p>
+<ul>
+<li><code>format = 1</code> is the version of the file format. Every file starts with
+it.</li>
+<li><code>[[source]]</code> starts one source. A file can have any number of sources,
+each with its own <code>[[source]]</code> line.</li>
+<li><code>url</code> is the address of the files. The URL ends with <code>/</code>, so Kiln reads
+it as a folder and lists its files.</li>
+</ul>
+<p>Open the Game Boy folder in Kiln and press R1. The “To download” tab
+lists the files of that folder that are not on the card.</p>
+<h2 id="filters"><a class="header" href="#filters">Filters</a></h2>
+<p>This source lists only the zips, without betas:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "http://192.168.1.10/games/gb/"
+include = ["*.zip"]
+exclude = ["*(Beta)*"]
+</code></pre>
+<h2 id="several-sources"><a class="header" href="#several-sources">Several sources</a></h2>
+<p>When two sources have a file with the same name, Kiln shows one row and
+downloads the file from the first of those sources in the file. When
+that download fails, Kiln tries the next source that has the file.</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "http://192.168.1.10/games/gb/"
+
+[[source]]
+url = "https://games.example.org/gb/"
+label = "Mirror"
+</code></pre>
+<h2 id="file-location"><a class="header" href="#file-location">File location</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Console</th><th>Path of the Game Boy folder’s file</th></tr>
+</thead>
+<tbody>
+<tr><td>Miyoo, Onion</td><td><code>/mnt/SDCARD/Roms/GB/.kiln.toml</code></td></tr>
+<tr><td>Miyoo, stock firmware</td><td><code>Roms/GB/.kiln.toml</code> on the card</td></tr>
+<tr><td>RG35XXSP</td><td><code>Roms/GB/.kiln.toml</code> on either card</td></tr>
+</tbody>
+</table>
+</div>
+<p>A folder of games is a folder under <code>Roms/</code>. For other folders, such as
+<code>BIOS/</code>, see <a href="#folders-outside-roms">Folders outside Roms</a>.</p>
+<p>The name starts with a dot, so the firmware does not list the file as a
+game. Some file managers on a computer hide such files until you turn on
+an option such as “show hidden files”.</p>
+<h2 id="toml-syntax"><a class="header" href="#toml-syntax">TOML syntax</a></h2>
+<ul>
+<li>Edit the file with a plain text editor, and save it as UTF-8.</li>
+<li>Write text values in double quotes. Write a list in square brackets,
+with commas between its values.</li>
+<li>A line that starts with <code>#</code> is a comment.</li>
+<li>Kiln rejects a file with an unknown key, so it reports a misspelled
+key as an error.</li>
+</ul>
+<h2 id="errors"><a class="header" href="#errors">Errors</a></h2>
+<p>Kiln shows a problem with the file on the “To download” tab of the
+folder. The line starts with “Could not read the download sources” and
+ends with the reason. When only some sources fail, the line starts with
+“Some download sources could not be read”, and the other sources still
+work.</p>
+<p>After you correct the file, open the folder again. To read a source again
+without a change to the file, use “Refresh download list” in the system’s
+menu on Games.</p>
+<h2 id="further-reading"><a class="header" href="#further-reading">Further reading</a></h2>
+<ul>
+<li><a href="#reference">Reference</a> lists every key.</li>
+<li><a href="#supported-protocols">Supported protocols</a> lists the kinds of servers that Kiln
+reads.</li>
+<li><a href="#recipes">Recipes</a> has complete files for common setups.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="reference"><a class="header" href="#reference">Reference</a></h1>
+<p>A <code>.kiln.toml</code> starts with a few top keys, then has any number of
+<code>[[source]]</code> and <code>[[patches]]</code> tables.</p>
+<pre><code class="language-toml">format = 1
+systems = [21, 2]
+emulator = "Emu/GG"
+
+[[source]]
+url = "https://example.org/roms/gamegear/"
+include = ["*.zip"]
+
+[[patches]]
+url = "webdavs://cloud.example.org/patches/gamegear/"
+</code></pre>
+<h2 id="top-keys"><a class="header" href="#top-keys">Top keys</a></h2>
+<p>Write these keys before the first table.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Required</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>format</code></td><td>yes</td><td>The version of the format, which is 1. Kiln rejects a file with another number.</td></tr>
+<tr><td><code>systems</code></td><td>no</td><td>The folder’s systems, the main one first. Only a folder under <code>Roms/</code> reads it.</td></tr>
+<tr><td><code>emulator</code></td><td>no</td><td>The emulator that starts the folder’s games. Only a folder under <code>Roms/</code> reads it.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="systems"><a class="header" href="#systems">systems</a></h3>
+<p><code>systems</code> is a list of ScreenScraper system ids. 21 is the Game Gear and
+2 is the Master System, so <code>systems = [21, 2]</code> describes a folder of Game
+Gear games that also has Master System games. The first system is the
+main one. The folder’s name, icon, images and game information come from
+the main system.</p>
+<p>Without <code>systems</code>, Kiln knows many folders by their name, such as <code>GB</code>,
+<code>SFC</code> or <code>PS</code>, on every console. See
+<a href="#folders-and-system-ids">Folders and system ids</a>. A folder inside another
+folder, with no systems of its own, has the systems of the outer folder.
+For example, <code>Roms/MD/Hacks/</code> is a Mega Drive folder.</p>
+<h3 id="emulator"><a class="header" href="#emulator">emulator</a></h3>
+<ul>
+<li>On the Miyoo, <code>emulator</code> is a folder of the card, <code>Emu/&lt;name&gt;</code> or
+<code>RApp/&lt;name&gt;</code>, such as <code>"Emu/GG"</code>.</li>
+<li>On the RG35XXSP, <code>emulator</code> is a folder name from the stock frontend’s
+list of systems, such as <code>"PS"</code> or <code>"FBNEO"</code>.</li>
+</ul>
+<p>Without <code>emulator</code>, Kiln chooses the emulator that runs the main system
+best.</p>
+<p>The folder’s Settings tab writes these two keys for you. See
+<a href="#systems-and-emulator-of-a-folder">Systems and emulator of a folder</a>.</p>
+<h2 id="source"><a class="header" href="#source">[[source]]</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>url</code></td><td>required</td><td>The address of the files. Its scheme selects the protocol. See <a href="#supported-protocols">Supported protocols</a>.</td></tr>
+<tr><td><code>as</code></td><td>from the URL</td><td>The kind of resource at the URL: <code>"file"</code>, <code>"listing"</code>, <code>"index"</code> or <code>"archive"</code>.</td></tr>
+<tr><td><code>path</code></td><td><code>""</code></td><td>A folder inside the resource, such as a folder of the torrent, of the listing or of the zip. It ends with <code>/</code>.</td></tr>
+<tr><td><code>depth</code></td><td><code>0</code></td><td>The number of subfolder levels below <code>path</code> that a listing reads.</td></tr>
+<tr><td><code>archive</code></td><td>none</td><td>The path of a zip inside a torrent or a listing, from its root. Only with <code>as = "archive"</code>.</td></tr>
+<tr><td><code>include</code></td><td>every file</td><td>Patterns. Kiln lists a file only when it matches one of them.</td></tr>
+<tr><td><code>exclude</code></td><td>none</td><td>Patterns. Kiln does not list a file that matches one of them.</td></tr>
+<tr><td><code>label</code></td><td>none</td><td>A short text that Kiln shows next to the files of this source, such as <code>"Aftermarket"</code>.</td></tr>
+<tr><td><code>install</code></td><td><code>"keep"</code></td><td><code>"keep"</code> saves the file unchanged. <code>"extract"</code> extracts a zip into the folder.</td></tr>
+<tr><td><code>core</code></td><td>none</td><td>On Onion, the libretro core that starts the games of this source, such as <code>"fbneo_libretro"</code>.</td></tr>
+<tr><td><code>sets</code></td><td>none</td><td>A <a href="#set-lists">set list</a> that Kiln ships, for arcade games.</td></tr>
+<tr><td><code>id</code></td><td>from <code>url</code>, <code>path</code> and <code>archive</code></td><td>A fixed name for the source, for when you change its URL.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="as"><a class="header" href="#as">as</a></h3>
+<ul>
+<li><code>"file"</code>: the URL is one file. It is the default for a URL that does
+not end with <code>/</code>, except torrents.</li>
+<li><code>"listing"</code>: the URL is a folder, and Kiln lists its files. It is the
+default for a URL that ends with <code>/</code>, for torrents and for magnet
+links.</li>
+<li><code>"index"</code>: the URL is an <a href="#index-files">index file</a>, a list of files
+that you write.</li>
+<li><code>"archive"</code>: the URL is a zip file, and Kiln lists the files in it.
+Kiln downloads only the bytes of the file you choose, so a 10 GB zip
+needs no more time or space than a small one. With <code>archive</code> set, the
+zip is a file inside a torrent or a listing. The server must support
+partial downloads. See
+<a href="#server-requirements">Supported protocols</a>.</li>
+</ul>
+<h3 id="path-and-depth"><a class="header" href="#path-and-depth">path and depth</a></h3>
+<p><code>path</code> names a folder inside the source, relative to its root, such as
+<code>"Nintendo - Game Boy/"</code>. It must end with <code>/</code>, and must not start with
+<code>/</code>.</p>
+<p>A listing reads only that folder. <code>depth = 1</code> also reads its subfolders,
+<code>depth = 2</code> also reads their subfolders, and so on.</p>
+<h3 id="include-and-exclude"><a class="header" href="#include-and-exclude">include and exclude</a></h3>
+<p>Kiln matches each pattern against the file’s path below <code>path</code>, and
+ignores upper and lower case.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Pattern</th><th>Matches</th></tr>
+</thead>
+<tbody>
+<tr><td><code>*</code></td><td>any sequence of characters</td></tr>
+<tr><td><code>?</code></td><td>one character</td></tr>
+<tr><td><code>[abc]</code></td><td>one of the characters in the brackets</td></tr>
+</tbody>
+</table>
+</div>
+<p>Examples:</p>
+<pre><code class="language-toml">include = ["*.zip", "*.7z"]
+exclude = ["*(Beta)*", "*(Proto)*", "*[BIOS]*"]
+</code></pre>
+<p><code>include</code> and <code>exclude</code> decide which files Kiln lists at all. The filters
+of Settings, Downloads, “Hidden ROMs” apply afterwards, and only hide
+rows that X can show again.</p>
+<h3 id="install-1"><a class="header" href="#install-1">install</a></h3>
+<p>Use <code>install = "extract"</code> for a source of zips that each contain a disc
+with its tracks, such as PlayStation games. Kiln extracts the zip in the
+folder, and writes a <code>.m3u</code> playlist for a game with more than one disc.</p>
+<h3 id="core"><a class="header" href="#core">core</a></h3>
+<p>On Onion, every game of this source starts with this core in place of
+the emulator’s default core. This applies also to games you copied
+yourself, and the GameSwitcher and Recent use the same core. Kiln also
+writes a <code>.game_config/&lt;game&gt;.cfg</code> file for each game it installs. A
+folder with <code>emulator</code> set ignores <code>core</code>. Only Onion uses <code>core</code>. The
+stock Miyoo firmware and the RG35XXSP ignore it.</p>
+<h3 id="id"><a class="header" href="#id">id</a></h3>
+<p>Each queued download records the id of its source. Without <code>id</code>, Kiln
+computes the id from <code>url</code>, <code>path</code> and <code>archive</code>, so a change to one of
+them makes the queued jobs of that source fail. Set <code>id</code> before you
+change the URL of a source with queued jobs:</p>
+<pre><code class="language-toml">[[source]]
+id = "nas-gba"
+url = "smb://nas.local/games/gba/"
+</code></pre>
+<h2 id="patches"><a class="header" href="#patches">[[patches]]</a></h2>
+<p>A <code>[[patches]]</code> table lists hacks and translations for the folder’s
+games. It has the keys <code>url</code>, <code>as</code>, <code>path</code>, <code>depth</code>, <code>archive</code>,
+<code>include</code>, <code>exclude</code>, <code>label</code> and <code>id</code> of a source, and also
+<code>catalogue</code>. See <a href="#patches-1">Patches</a>.</p>
+<h2 id="two-cards"><a class="header" href="#two-cards">Two cards</a></h2>
+<p>On the RG35XXSP, when the same folder has a <code>.kiln.toml</code> on both cards,
+Kiln uses the sources of both files. Two sources with the same <code>url</code>,
+<code>path</code> and <code>archive</code> count as one. Kiln reads <code>systems</code> and <code>emulator</code>
+from the first card that sets them.</p>
+<h2 id="updates-of-a-sources-list"><a class="header" href="#updates-of-a-sources-list">Updates of a source’s list</a></h2>
+<p>Kiln saves the list of each source on the card. It checks an index file
+and a web server’s listing once a day at most, when the folder opens and
+Wi-Fi is on. It downloads the list again only when the server reports a
+change. Kiln reads other sources again only with “Refresh download list”.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="supported-protocols"><a class="header" href="#supported-protocols">Supported protocols</a></h1>
+<p>The scheme at the start of a source’s <code>url</code> selects the protocol that
+Kiln uses to read it.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Scheme</th><th>Protocol</th><th>Miyoo</th><th>RG35XXSP</th></tr>
+</thead>
+<tbody>
+<tr><td><code>torrent://</code></td><td>BitTorrent, from a <code>.torrent</code> file at the <code>https://</code> address after the scheme</td><td>yes</td><td>yes</td></tr>
+<tr><td><code>magnet:</code></td><td>BitTorrent, from a magnet link</td><td>yes</td><td>yes</td></tr>
+<tr><td><code>http://</code>, <code>https://</code></td><td>HTTP and HTTPS</td><td>yes</td><td>yes</td></tr>
+<tr><td><code>webdav://</code>, <code>webdavs://</code></td><td>WebDAV over HTTP or HTTPS</td><td>yes</td><td>yes</td></tr>
+<tr><td><code>ftp://</code>, <code>ftps://</code></td><td>FTP, and FTP over TLS</td><td>yes</td><td>yes</td></tr>
+<tr><td><code>sftp://</code></td><td>SFTP over SSH</td><td>no</td><td>yes</td></tr>
+<tr><td><code>smb://</code></td><td>SMB 2 and 3, the protocol of Windows and Samba shares</td><td>yes</td><td>yes</td></tr>
+<tr><td><code>lexaloffle-bbs:featured</code></td><td>The featured PICO-8 carts of the Lexaloffle BBS</td><td>yes</td><td>yes</td></tr>
+</tbody>
+</table>
+</div>
+<p>Write spaces and other special characters of a URL as <code>%20</code> and so on,
+as in a browser’s address bar. <code>path</code>, <code>archive</code> and the patterns are
+plain text and need no such encoding.</p>
+<p>A URL can contain a login, as in <code>ftp://user:password@host/</code>. Do not
+share a file with a password in it. Kiln can read logins from a separate
+file instead. See <a href="#logins-and-certificates">Logins and certificates</a>.</p>
+<h2 id="bittorrent"><a class="header" href="#bittorrent">BitTorrent</a></h2>
+<pre><code class="language-toml">[[source]]
+url = "torrent://example.org/sets/Nintendo%20-%20Game%20Boy.torrent"
+path = "Nintendo - Game Boy/"
+include = ["*.zip"]
+</code></pre>
+<p>For <code>torrent://example.org/x.torrent</code>, Kiln downloads
+<code>https://example.org/x.torrent</code> and reads it. The file list of the
+torrent is the list of games, and a download fetches only the file you
+choose. A magnet link works the same way. Kiln first fetches the
+torrent’s information from its peers, for two minutes at most.</p>
+<p>A torrent always contains files, so its <code>as</code> is <code>"listing"</code>, or
+<code>"archive"</code> for a zip inside it. Kiln does not upload data to other
+peers.</p>
+<p>Kiln reads large torrents. The Miyoo reads up to 20,000 files of one
+source, and the RG35XXSP up to 200,000. Use <code>path</code> and <code>include</code> to
+limit the list to the files of the folder.</p>
+<h2 id="http"><a class="header" href="#http">HTTP</a></h2>
+<pre><code class="language-toml">[[source]]
+url = "https://example.org/files/gba/"
+</code></pre>
+<p>A URL that ends with <code>/</code> is a folder. Kiln reads the file list page that
+Apache, nginx and lighttpd generate for a folder without an index page.
+For a server without that page, write an
+<a href="#index-files">index file</a> and set <code>as = "index"</code> in the source.</p>
+<p>A URL that does not end with <code>/</code> is one file.</p>
+<h2 id="webdav"><a class="header" href="#webdav">WebDAV</a></h2>
+<pre><code class="language-toml">[[source]]
+url = "webdavs://cloud.example.org/remote.php/dav/files/alice/Games/GBA/"
+</code></pre>
+<p><code>webdav://</code> uses HTTP and <code>webdavs://</code> uses HTTPS. Nextcloud, ownCloud,
+many NAS systems and rclone’s WebDAV server support WebDAV.</p>
+<h2 id="ftp"><a class="header" href="#ftp">FTP</a></h2>
+<pre><code class="language-toml">[[source]]
+url = "ftps://nas.local:2121/games/snes/"
+</code></pre>
+<ul>
+<li><code>ftps://</code> is FTP with explicit TLS, which starts with the <code>AUTH TLS</code>
+command.</li>
+<li>Kiln uses passive mode only.</li>
+<li>On the Miyoo, Kiln cannot resume an FTP download, or read part of a
+file, past 4 GiB.</li>
+</ul>
+<h2 id="sftp"><a class="header" href="#sftp">SFTP</a></h2>
+<p>Only the RG35XXSP supports SFTP.</p>
+<pre><code class="language-toml">[[source]]
+url = "sftp://games@nas.local/srv/games/psx/"
+</code></pre>
+<p>Kiln logs in with a password, or with a private key without a
+passphrase. On the first connection to a server, Kiln saves the server’s
+key. A different key on a later connection is an error. See
+<a href="#sftp-host-keys">Logins and certificates</a>.</p>
+<h2 id="smb"><a class="header" href="#smb">SMB</a></h2>
+<pre><code class="language-toml">[[source]]
+url = "smb://nas.local/Games/MD/"
+</code></pre>
+<p>The URL has the form <code>smb://host/share/folder/</code>. Without a user, Kiln
+logs in as a guest. For a user in a domain, write
+<code>smb://DOMAIN;user@host/share/</code>.</p>
+<h2 id="lexaloffle-bbs"><a class="header" href="#lexaloffle-bbs">Lexaloffle BBS</a></h2>
+<pre><code class="language-toml">[[source]]
+url = "lexaloffle-bbs:featured"
+</code></pre>
+<p>This source lists the featured PICO-8 carts, for the PICO folder. It
+accepts no <code>as</code>, <code>path</code>, <code>depth</code> or <code>archive</code>. See
+<a href="#pico-8">PICO-8</a>.</p>
+<h2 id="server-requirements"><a class="header" href="#server-requirements">Server requirements</a></h2>
+<ul>
+<li>To resume a download, the server must support partial downloads. HTTP
+and WebDAV servers support them with <code>Range</code>, and FTP servers with
+<code>REST</code>. SFTP and SMB servers always support them. When the server does
+not, or when the file on the server changed, Kiln downloads the file
+again from the start.</li>
+<li><code>as = "archive"</code> needs partial downloads too, because Kiln downloads
+only the bytes of one file of the zip. With a server that does not
+support them, the source shows an error. Kiln never downloads the whole
+zip instead.</li>
+<li>A folder over HTTP needs the server’s file list page, as described
+above.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="index-files"><a class="header" href="#index-files">Index files</a></h1>
+<p>An index file is a list of files that you write by hand or with a script.
+Use one when the server shows no file list, when the files are on
+different servers, or when you want to give the files other names.</p>
+<h2 id="format"><a class="header" href="#format">Format</a></h2>
+<p>An index is a UTF-8 text file with one file per line, and a tab between
+the columns. The first line is <code>#kiln-index 1</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Column</th><th>Required</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>1. name</td><td>yes</td><td>The name of the file in the folder. It can contain <code>/</code> for a subfolder.</td></tr>
+<tr><td>2. size</td><td>yes</td><td>The size in bytes.</td></tr>
+<tr><td>3. url</td><td>no</td><td>The address of the file. Kiln resolves a relative URL against the index’s own URL. An empty column means the index’s folder followed by the name.</td></tr>
+<tr><td>4. crc32</td><td>no</td><td>The file’s CRC32, as eight hex digits. Kiln checks the download against it.</td></tr>
+<tr><td>5. label</td><td>no</td><td>A label for this row, in place of the source’s <code>label</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A line can omit empty columns at its end.</p>
+<h2 id="example"><a class="header" href="#example">Example</a></h2>
+<p>The file <code>https://example.org/homebrew/index.tsv</code>, with tabs between the
+columns:</p>
+<pre><code class="language-text">#kiln-index 1
+Tobu Tobu Girl (World).zip	291640
+Dangan GB (World).zip	198112	https://mirror.example.net/dangan-gb.zip	1a2b3c4d
+Infinity (World).zip	524288	files/infinity.zip		Homebrew
+</code></pre>
+<ul>
+<li>Kiln downloads the first file from
+<code>https://example.org/homebrew/Tobu Tobu Girl (World).zip</code>.</li>
+<li>Kiln downloads the second file from another server, and checks its
+CRC32.</li>
+<li>Kiln downloads the third file from
+<code>https://example.org/homebrew/files/infinity.zip</code>, and shows the label
+“Homebrew” on its row. Its CRC32 column is empty.</li>
+</ul>
+<p>The source for this index:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "https://example.org/homebrew/index.tsv"
+as = "index"
+</code></pre>
+<p><code>include</code> and <code>exclude</code> also apply to the names of an index.</p>
+<p>Kiln checks an index for changes once a day at most. When the server
+sends <code>ETag</code> or <code>Last-Modified</code> headers, Kiln downloads the index again
+only after a change.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="patches-1"><a class="header" href="#patches-1">Patches</a></h1>
+<p>A <code>[[patches]]</code> table lists hacks and translations for the games of a
+folder. A patch modifies a game, and is not a file of the folder, so the
+“To download” tab does not list it. Kiln shows the patches on each game’s
+“Hacks &amp; translations” page. See
+<a href="#hacks-and-translations">Hacks and translations</a>.</p>
+<p>A <code>[[patches]]</code> table has the keys of a source that locate the files:
+<code>url</code>, <code>as</code>, <code>path</code>, <code>depth</code>, <code>archive</code>, <code>include</code>, <code>exclude</code>, <code>label</code> and
+<code>id</code>. It also has <code>catalogue</code>.</p>
+<h2 id="patches-matched-by-name"><a class="header" href="#patches-matched-by-name">Patches matched by name</a></h2>
+<p>Without <code>catalogue</code>, Kiln matches each patch file to the game with the
+same name, without the extension. A folder of patches with the names of
+their games is enough:</p>
+<pre><code class="language-text">patches/snes/
+  Super Mario World (USA).bps
+  Chrono Trigger (USA).ips
+</code></pre>
+<pre><code class="language-toml">format = 1
+
+[[patches]]
+url = "https://example.org/patches/snes/"
+</code></pre>
+<p>Kiln then offers <code>Super Mario World (USA).bps</code> for
+<code>Super Mario World (USA).sfc</code> or <code>.zip</code>. A patch file can be IPS, UPS,
+BPS, PPF or xdelta, or a zip, 7z or RAR archive of such files.</p>
+<h2 id="patches-with-a-catalogue"><a class="header" href="#patches-with-a-catalogue">Patches with a catalogue</a></h2>
+<p><code>catalogue</code> is a list that maps each patch to its game by the game’s
+No-Intro or Redump name and CRC32. Its value is the path of a file
+relative to the folder, or a URL. With a catalogue, the patch files can
+have any name, and they can all be inside one large archive.</p>
+<p>The catalogue of romhacking.net’s archive is a generated file named
+<code>.kiln-patches.tsv</code>, one per folder, next to the <code>.kiln.toml</code>. The
+<code>[[patches]]</code> table for it looks like this:</p>
+<pre><code class="language-toml">[[patches]]
+url = "torrent://example.org/archive/romhacking_net.torrent"
+as = "archive"
+archive = "romhacking.net-20240801/rhdn_20240801.zip"
+catalogue = ".kiln-patches.tsv"
+</code></pre>
+<p>Your own patches need no catalogue. Name each patch file after its game
+instead.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="logins-and-certificates"><a class="header" href="#logins-and-certificates">Logins and certificates</a></h1>
+<h2 id="credentialstoml"><a class="header" href="#credentialstoml">credentials.toml</a></h2>
+<p>A URL can contain the login of a server:</p>
+<pre><code class="language-toml">[[source]]
+url = "ftp://games:secret@nas.local/roms/gba/"
+</code></pre>
+<p>Do not share a file with a password in it. Kiln also reads logins from
+<code>credentials.toml</code> in its own folder, which is <code>App/Kiln/</code> on the Miyoo
+and <code>Kiln/</code> on the RG35XXSP. Kiln reads the file at start, so restart
+Kiln after you change it. Settings has no row for this file.</p>
+<pre><code class="language-toml">["sftp://nas.local"]
+user = "games"
+key = "keys/nas"
+
+["webdavs://alice@cloud.example.org"]
+password = "app-password-here"
+
+["ftps://nas.local:2121"]
+user = "games"
+password = "secret"
+fingerprint = "sha256:3f0a..."
+
+["smb://nas.local"]
+user = "games"
+password = "secret"
+</code></pre>
+<p>The name of each table is the server’s address, <code>scheme://host</code>, with
+the user and the port when they matter, as in <code>scheme://user@host:port</code>.
+A table has these keys:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>user</code></td><td>The user name.</td></tr>
+<tr><td><code>password</code></td><td>The password.</td></tr>
+<tr><td><code>key</code></td><td>For SFTP, the path of a private key, relative to Kiln’s folder. The key must have no passphrase.</td></tr>
+<tr><td><code>fingerprint</code></td><td>The fingerprint of the server’s certificate, or of the SFTP host key. See below.</td></tr>
+<tr><td><code>insecure</code></td><td><code>true</code> turns off the certificate check of HTTPS, WebDAV and FTPS.</td></tr>
+</tbody>
+</table>
+</div>
+<p>For a source, Kiln first uses the user and password of its URL. Then it
+uses the table that names the URL’s user, and then the table without a
+user.</p>
+<h2 id="certificates"><a class="header" href="#certificates">Certificates</a></h2>
+<p>Kiln checks the certificates of HTTPS, WebDAVS and FTPS servers against
+the list of certificate authorities that it ships. A server at home with
+a self-signed certificate fails that check. Two keys accept such a
+server:</p>
+<ul>
+<li><code>fingerprint = "sha256:&lt;hex&gt;"</code> accepts only the certificate with that
+fingerprint. This is the safe choice.</li>
+<li><code>insecure = true</code> accepts any certificate.</li>
+</ul>
+<p>This command prints the fingerprint of a server’s certificate on a
+computer:</p>
+<pre><code class="language-sh">openssl s_client -connect nas.local:443 &lt;/dev/null 2&gt;/dev/null \
+  | openssl x509 -noout -fingerprint -sha256
+</code></pre>
+<p>For an FTPS server, add <code>-starttls ftp</code> and use its FTP port, such as
+<code>nas.local:21</code>. The command prints <code>sha256 Fingerprint=3F:0A:...</code>. Write
+it in <code>credentials.toml</code> as <code>sha256:3F:0A:...</code>. Kiln accepts the hex
+digits with or without colons, in upper or lower case.</p>
+<h2 id="sftp-host-keys"><a class="header" href="#sftp-host-keys">SFTP host keys</a></h2>
+<p>On the first connection to an SFTP server, Kiln saves the server’s key in
+<code>known_hosts</code> in its folder. A different key on a later connection is an
+error, which stops another server from posing as yours. After you
+reinstall the server, delete its line from <code>known_hosts</code>.</p>
+<p>For SFTP, <code>fingerprint</code> names the host key instead, in OpenSSH’s format
+<code>SHA256:&lt;base64&gt;</code>, and Kiln then ignores <code>known_hosts</code>. This command
+prints it on the server:</p>
+<pre><code class="language-sh">ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="recipes"><a class="header" href="#recipes">Recipes</a></h1>
+<p>These are complete <code>.kiln.toml</code> files for common setups. Replace the
+addresses and folder names with your own.</p>
+<h2 id="web-server-at-home"><a class="header" href="#web-server-at-home">Web server at home</a></h2>
+<p>Kiln reads the file list page of Apache, nginx and lighttpd. In nginx,
+<code>autoindex on</code> turns that page on for a folder:</p>
+<pre><code class="language-nginx">location /gba/ {
+    root /srv/games;
+    autoindex on;
+}
+</code></pre>
+<p><code>Roms/GBA/.kiln.toml</code>:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "http://192.168.1.10/gba/"
+include = ["*.zip", "*.gba"]
+</code></pre>
+<h2 id="nas-over-smb"><a class="header" href="#nas-over-smb">NAS over SMB</a></h2>
+<p><code>Roms/MD/.kiln.toml</code>, for the share <code>Games</code> of a NAS:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+id = "nas-md"
+url = "smb://nas.local/Games/Mega%20Drive/"
+include = ["*.zip"]
+</code></pre>
+<p>The login, in <code>App/Kiln/credentials.toml</code> on the Miyoo or
+<code>Kiln/credentials.toml</code> on the RG35XXSP:</p>
+<pre><code class="language-toml">["smb://nas.local"]
+user = "games"
+password = "secret"
+</code></pre>
+<h2 id="nextcloud-over-webdav"><a class="header" href="#nextcloud-over-webdav">Nextcloud over WebDAV</a></h2>
+<p><code>Roms/SFC/.kiln.toml</code>:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "webdavs://cloud.example.org/remote.php/dav/files/alice/Games/SNES/"
+</code></pre>
+<p><code>credentials.toml</code>, with an app password from Nextcloud’s security
+settings:</p>
+<pre><code class="language-toml">["webdavs://cloud.example.org"]
+user = "alice"
+password = "xxxxx-xxxxx-xxxxx-xxxxx-xxxxx"
+</code></pre>
+<h2 id="single-file"><a class="header" href="#single-file">Single file</a></h2>
+<p>A source whose URL does not end with <code>/</code> is one file. This
+<code>Roms/PICO/.kiln.toml</code> adds a cart that is not in the BBS’s featured
+list:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "lexaloffle-bbs:featured"
+
+[[source]]
+url = "https://example.org/carts/my-game.p8.png"
+label = "Mine"
+</code></pre>
+<h2 id="subfolders-of-a-torrent"><a class="header" href="#subfolders-of-a-torrent">Subfolders of a torrent</a></h2>
+<p>This torrent has one subfolder per system, and the Game Boy Color folder
+reads two of them:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "torrent://example.org/sets/Big%20Collection.torrent"
+path = "Nintendo - Game Boy Color/"
+include = ["*.zip"]
+exclude = ["*(Beta*", "*(Proto*", "*(Demo)*"]
+
+[[source]]
+url = "torrent://example.org/sets/Big%20Collection.torrent"
+path = "Nintendo - Game Boy Color (Aftermarket)/"
+label = "Aftermarket"
+</code></pre>
+<p>Both sources use the same torrent, and Kiln reads its file list once.</p>
+<h2 id="cd-games-in-zips"><a class="header" href="#cd-games-in-zips">CD games in zips</a></h2>
+<p><code>Roms/PS/.kiln.toml</code>, for zips that each contain a <code>.cue</code> file and its
+tracks:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "https://example.org/psx/"
+include = ["*.zip"]
+install = "extract"
+</code></pre>
+<h2 id="zip-of-many-games"><a class="header" href="#zip-of-many-games">Zip of many games</a></h2>
+<p>Kiln downloads one game at a time from this large zip on a web server:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "https://example.org/collections/atari-2600.zip"
+as = "archive"
+</code></pre>
+<p>The same zip, as a file inside a torrent:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "torrent://example.org/collections.torrent"
+as = "archive"
+archive = "Atari/atari-2600.zip"
+</code></pre>
+<h2 id="arcade-games-for-finalburn-neo"><a class="header" href="#arcade-games-for-finalburn-neo">Arcade games for FinalBurn Neo</a></h2>
+<p><code>Roms/ARCADE/.kiln.toml</code> on Onion:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "torrent://example.org/fbneo.torrent"
+path = "FinalBurn Neo/arcade/"
+include = ["*.zip"]
+core = "fbneo_libretro"
+sets = "fbneo-arcade"
+</code></pre>
+<p>With <code>sets</code>, Kiln shows the full titles of the games, and queues the
+parent and BIOS zips that each game needs. See <a href="#set-lists">Set lists</a>.</p>
+<h2 id="patch-files-named-after-their-games"><a class="header" href="#patch-files-named-after-their-games">Patch files named after their games</a></h2>
+<p><code>Roms/GBA/.kiln.toml</code>, with the patch files on the same server as the
+games. Each patch file has the name of its game:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "http://192.168.1.10/gba/"
+include = ["*.zip"]
+
+[[patches]]
+url = "http://192.168.1.10/gba-patches/"
+include = ["*.ips", "*.ups", "*.bps", "*.zip"]
+</code></pre>
+<h2 id="bios-folder"><a class="header" href="#bios-folder">BIOS folder</a></h2>
+<p><code>BIOS/.kiln.toml</code>, for the BIOS files of the emulators. Kiln lists this
+folder in Home, Downloads, under “Folders”:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "smb://nas.local/Games/BIOS/"
+</code></pre>
+<h2 id="index-file"><a class="header" href="#index-file">Index file</a></h2>
+<p>For files on several servers, write an
+<a href="#index-files">index file</a>, and use its URL with <code>as = "index"</code>:</p>
+<pre><code class="language-toml">format = 1
+
+[[source]]
+url = "https://example.org/homebrew/gb-index.tsv"
+as = "index"
+</code></pre>
+<h2 id="folder-with-its-own-systems"><a class="header" href="#folder-with-its-own-systems">Folder with its own systems</a></h2>
+<p><code>Roms/HACKS/.kiln.toml</code>, for a folder of Mega Drive hacks that Onion’s
+Mega Drive emulator starts:</p>
+<pre><code class="language-toml">format = 1
+systems = [1]
+emulator = "Emu/MD"
+
+[[source]]
+url = "https://example.org/md-hacks/"
+</code></pre>
+<p>1 is the ScreenScraper id of the Mega Drive. See
+<a href="#folders-and-system-ids">Folders and system ids</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="systems-and-emulator-of-a-folder"><a class="header" href="#systems-and-emulator-of-a-folder">Systems and emulator of a folder</a></h1>
+<p>Each system’s folder has a Settings tab, after “On SD” and “To download”.
+The tab has two rows.</p>
+<p>Systems lists the folder’s systems and the origin of each one:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Label</th><th>Origin</th></tr>
+</thead>
+<tbody>
+<tr><td>set here</td><td>the folder’s <code>.kiln.toml</code></td></tr>
+<tr><td>from the folder name</td><td>the name of the folder</td></tr>
+<tr><td>from the folder above</td><td>the folder that contains this folder</td></tr>
+</tbody>
+</table>
+</div>
+<p>Emulator shows the emulator that starts the folder’s games. “Automatic”
+means that Kiln chooses it.</p>
+<h2 id="changing-the-systems"><a class="header" href="#changing-the-systems">Changing the systems</a></h2>
+<p>Systems opens a list of every system by name. A on a system adds it at
+the end of the folder’s list, or removes it from the list. “Automatic”
+deletes the folder’s own list, and the folder then has its default
+systems again.</p>
+<p>The first system is the main one. The folder’s name, icon, images and
+game information come from it, so a folder named <code>MYGAMES</code> becomes a
+Game Boy folder when Game Boy is its first system.</p>
+<h2 id="changing-the-emulator"><a class="header" href="#changing-the-emulator">Changing the emulator</a></h2>
+<p>Emulator lists the emulators that run the folder’s systems first, then
+the other emulators. “Automatic” restores Kiln’s choice.</p>
+<h2 id="changes-to-the-file"><a class="header" href="#changes-to-the-file">Changes to the file</a></h2>
+<p>Kiln writes both choices as <code>systems</code> and <code>emulator</code> in the folder’s
+<code>.kiln.toml</code>, and creates the file when the folder has none. It changes
+only the lines before the first <code>[[source]]</code> or <code>[[patches]]</code> table, and
+keeps your sources and the comments below them unchanged.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sound-and-display"><a class="header" href="#sound-and-display">Sound and Display</a></h1>
+<p>Settings has one tab per section, and L1 and R1 switch between the tabs.
+Kiln omits a tab that has no settings on your console. On a slider or a
+choice, LEFT and RIGHT change the value. On a switch, A turns it on or
+off.</p>
+<p>Kiln saves its settings in <code>settings.json</code> in its folder. On the Miyoo it
+also writes the sound and display values to the firmware’s settings, so
+the volume and brightness keys start from the value you set.</p>
+<h2 id="sound"><a class="header" href="#sound">Sound</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Consoles</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Volume</td><td>all</td><td>The volume, from 0 to 20 on the Miyoo.</td></tr>
+<tr><td>Mute</td><td>Miyoo with Onion</td><td>Turns the sound off.</td></tr>
+<tr><td>Background music volume</td><td>Miyoo</td><td>The volume of the theme’s music in MainUI. Kiln plays no music.</td></tr>
+<tr><td>Audio fix</td><td>Miyoo</td><td>The firmware’s audio fix setting. Kiln writes it to the firmware’s settings.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="display"><a class="header" href="#display">Display</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Consoles</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Brightness</td><td>all</td><td>The brightness of the backlight.</td></tr>
+<tr><td>Luminance, Hue, Saturation, Contrast</td><td>Miyoo</td><td>The colours of the panel, from 0 to 20, as in Onion’s Tweaks.</td></tr>
+</tbody>
+</table>
+</div>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="interface"><a class="header" href="#interface">Interface</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/settings-interface.png" alt="Settings, Interface"><span class="img-wrapper"><img src="img/settings-interface.png" alt="Settings, Interface"></span></label></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Values</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Image beside the list</td><td>None, Box art, Screenshot, Title screen</td><td>The image on the right of a list of games. Box art by default. See <a href="#game-images">Game images</a>.</td></tr>
+<tr><td>Background image</td><td>None, Box art, Screenshot, Title screen</td><td>The image behind the whole window. Screenshot by default.</td></tr>
+<tr><td>Network name in title bar</td><td>on, off</td><td>Shows the Wi-Fi network next to the clock.</td></tr>
+<tr><td>Systems with games first</td><td>on, off</td><td>On Games, lists the systems with no games after the others. On by default.</td></tr>
+<tr><td>Battery</td><td>Icon, Percentage and icon, Percentage in icon</td><td>The battery indicator in the title bar.</td></tr>
+<tr><td>Theme</td><td>Dark, Light</td><td>The colours of the interface.</td></tr>
+<tr><td>Accent colour</td><td>Orange, Yellow, Green, Teal, Blue, Purple, Pink, Red</td><td>The colour of the selection, the icons and the badges.</td></tr>
+<tr><td>Kiln as main interface</td><td>on, off</td><td>Miyoo only. See <a href="#kiln-as-the-main-interface">Kiln as the main interface</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/theme-light.png" alt="The light theme with the blue accent"><span class="img-wrapper"><img src="img/theme-light.png" alt="The light theme with the blue accent"></span></label></p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="network"><a class="header" href="#network">Network</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/network.png" alt="Settings, Network"><span class="img-wrapper"><img src="img/network.png" alt="Settings, Network"></span></label></p>
+<h2 id="wi-fi"><a class="header" href="#wi-fi">Wi-Fi</a></h2>
+<p>The Wi-Fi row shows the network the console is connected to. A opens the
+Wi-Fi page, with the switch that turns Wi-Fi on and off, the saved
+networks and the networks in range.</p>
+<p>In the list of available networks, A on a network asks for its password
+and connects. An open network needs no password. “Scan again” searches
+for networks again. “Add hidden network” asks for the name and the
+password of a network that does not broadcast its name.</p>
+<p>In the list of saved networks, A connects to the network, X deletes it
+and Y makes it the preferred network. Kiln saves every network you join,
+and the console joins any saved network in range.</p>
+<p>After a wrong password, Kiln shows “Could not connect to …: check the
+password”, and does not save the network. A password has 8 to 63
+characters. For a network whose security Kiln does not support, such as
+WPA-Enterprise, Kiln shows “This network’s security is not supported”.</p>
+<h2 id="hotspot"><a class="header" href="#hotspot">Hotspot</a></h2>
+<p>Onion only. The hotspot turns the console into a Wi-Fi access point, as
+in Onion’s Tweaks. It needs Wi-Fi on.</p>
+<h2 id="network-services"><a class="header" href="#network-services">Network services</a></h2>
+<p>Onion only. These are the services of Tweaks, Network, and Kiln and
+Tweaks share their values.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Samba</td><td>Shares the SD card with computers on the network. Each share has its own switch.</td></tr>
+<tr><td>HTTP</td><td>Onion’s web file server, with the “HTTP authentication” switch.</td></tr>
+<tr><td>SSH</td><td>An SSH server, with the “SSH authentication” switch.</td></tr>
+<tr><td>FTP</td><td>An FTP server, with the “FTP authentication” switch.</td></tr>
+<tr><td>Telnet</td><td>A Telnet server.</td></tr>
+<tr><td>VNC</td><td>Shows the console’s screen on a computer. “VNC framerate” sets 1 to 20 frames per second.</td></tr>
+<tr><td>Disable services in games</td><td>Stops the services while a game runs.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Kiln shows the options of a service only while the service is on. With
+Wi-Fi off, Kiln dims the services.</p>
+<p>A change to SSH or to SSH authentication ends every SSH session with the
+console.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="system"><a class="header" href="#system">System</a></h1>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Consoles</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Sleep timer</td><td>Miyoo</td><td>Off, or 1, 3, 5, 10, 15, 30 or 60 minutes without a key press before the console sleeps.</td></tr>
+<tr><td>Language</td><td>all</td><td>The language of Kiln. See <a href="#languages-and-fonts">Languages and fonts</a>.</td></tr>
+<tr><td>Time zone</td><td>Miyoo with the stock firmware, RG35XXSP</td><td>The time zone of the clock. On Onion, Tweaks sets it.</td></tr>
+<tr><td>Reset settings</td><td>Miyoo</td><td>Restores the default volume, display, sleep timer and language. It does not change the Wi-Fi networks or the SD card.</td></tr>
+<tr><td>About device</td><td>all</td><td>The versions of Kiln and of the firmware, and the used space of the card.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="updates-1"><a class="header" href="#updates-1">Updates</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Check for updates</td><td>Asks GitHub for a newer Kiln and offers to install it. The row shows the running version, or the new version when there is one.</td></tr>
+<tr><td>Check for updates automatically</td><td>Checks once a day at most, while Wi-Fi is connected.</td></tr>
+</tbody>
+</table>
+</div>
+<p>See <a href="#updates">Updates</a>.</p>
+<h2 id="clock"><a class="header" href="#clock">Clock</a></h2>
+<p>The RG35XXSP and the stock Miyoo firmware do not set the clock from the
+network. When the date is before 2026, Kiln sets the clock from the
+internet after Wi-Fi connects.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="downloads"><a class="header" href="#downloads">Downloads</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/settings-downloads.png" alt="Settings, Downloads"><span class="img-wrapper"><img src="img/settings-downloads.png" alt="Settings, Downloads"></span></label></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Download games</td><td>Turns every download on or off. When it is off, Kiln hides the “To download” tabs, the Downloads tile on Home and the hacks and translations, and pauses the queue. “Fetch missing images” still works.</td></tr>
+<tr><td>Simultaneous downloads</td><td>RG35XXSP only. 1 to 4 downloads at a time, 2 by default. The Miyoo runs one download at a time.</td></tr>
+<tr><td>Group ROM versions</td><td>Shows the regions and revisions of a game as one row with a Versions page. On by default.</td></tr>
+<tr><td>Hidden ROMs</td><td>The categories that Kiln hides from the games to download: BIOS, betas, protos, demos, pirates, unlicensed and aftermarket. Kiln hides all of them by default. X in a folder shows them.</td></tr>
+<tr><td>Images of games to download</td><td>Downloads the images of a game that is not on the card when you select it. On by default.</td></tr>
+<tr><td>ScreenScraper account</td><td>Your ScreenScraper login, which raises the daily limit of game information requests. On Onion, when it is empty, Kiln uses the account of Onion’s Scraper app.</td></tr>
+</tbody>
+</table>
+</div>
+<p>When you turn “Download games” off with jobs in the queue, a dialog asks
+first. Kiln keeps the jobs, and resumes them when you turn downloads back
+on.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="languages-and-fonts"><a class="header" href="#languages-and-fonts">Languages and fonts</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/lang-ja.png" alt="The home screen in Japanese"><span class="img-wrapper"><img src="img/lang-ja.png" alt="The home screen in Japanese"></span></label></p>
+<p>Settings, System, Language sets the language of Kiln. Kiln has a
+translation for every language of MainUI, including Arabic, Korean and
+Bengali. Kiln shows a text without a translation in English. Kiln draws
+Arabic text from right to left, but does not mirror the layout of the
+pages.</p>
+<p>Kiln does not translate the names of systems, games and Wi-Fi networks,
+or file paths.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/lang-ar.png" alt="The home screen in Arabic"><span class="img-wrapper"><img src="img/lang-ar.png" alt="The home screen in Arabic"></span></label></p>
+<h2 id="fonts"><a class="header" href="#fonts">Fonts</a></h2>
+<p>Kiln ships Noto Sans for the Latin, Greek and Cyrillic alphabets, and
+small fonts for Arabic, Bengali and Korean. For Chinese and Japanese,
+Kiln uses the font of the firmware. On Onion and the stock Miyoo
+firmware, that font is <code>miyoo/app/wqy-microhei.ttc</code> on the card.</p>
+<p>To use another main font, such as the font of a theme, add a <code>font</code> key
+to <code>settings.json</code> in Kiln’s folder. Its value is the path of a <code>.ttf</code>,
+<code>.otf</code> or <code>.ttc</code> file, absolute or relative to Kiln’s folder:</p>
+<pre><code class="language-json">{
+  "font": "fonts/MyFont.ttf"
+}
+</code></pre>
+<p>Edit the file while Kiln is closed, and keep its other keys. Kiln then
+uses Noto Sans for the characters that your font lacks.</p>
+<h2 id="translations"><a class="header" href="#translations">Translations</a></h2>
+<p>The translations are gettext <code>.po</code> files in <code>app/po/</code> of Kiln’s
+repository on GitHub. Send corrections and new translations as pull
+requests.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="questions-and-answers"><a class="header" href="#questions-and-answers">Questions and answers</a></h1>
+<h2 id="does-kiln-include-games"><a class="header" href="#does-kiln-include-games">Does Kiln include games?</a></h2>
+<p>No. Kiln downloads only from the sources that each folder’s <code>.kiln.toml</code>
+lists. Without those files, Kiln is a game list with images and
+information.</p>
+<h2 id="why-is-the-to-download-tab-missing"><a class="header" href="#why-is-the-to-download-tab-missing">Why is the “To download” tab missing?</a></h2>
+<ul>
+<li>The folder has no <code>.kiln.toml</code>, or the file has no <code>[[source]]</code>.</li>
+<li>Settings, Downloads, “Download games” is off.</li>
+<li>Only the top of a system’s folder has the tab. Its subfolders do not.</li>
+</ul>
+<h2 id="why-does-the-tab-say-turn-on-wi-fi-to-see-the-games-to-download"><a class="header" href="#why-does-the-tab-say-turn-on-wi-fi-to-see-the-games-to-download">Why does the tab say “Turn on Wi-Fi to see the games to download”?</a></h2>
+<p>Kiln has not read the list of this folder yet, and Wi-Fi is off. After
+Kiln reads the list, it saves the list on the card and shows it also
+without Wi-Fi.</p>
+<h2 id="why-does-a-source-fail"><a class="header" href="#why-does-a-source-fail">Why does a source fail?</a></h2>
+<p>The “To download” tab shows the reason. These are the common ones:</p>
+<ul>
+<li>a misspelled key, which Kiln reports as an unknown field;</li>
+<li>a <code>path</code> without a <code>/</code> at the end;</li>
+<li>a server that needs a login, or has a certificate that Kiln does not
+trust. See <a href="#logins-and-certificates">Logins and certificates</a>;</li>
+<li><code>as = "archive"</code> on a server without partial downloads.</li>
+</ul>
+<h2 id="why-does-a-download-show-waiting"><a class="header" href="#why-does-a-download-show-waiting">Why does a download show “Waiting”?</a></h2>
+<p>No peer of the torrent sends data. After 90 seconds, Kiln starts the
+next job, and keeps trying the waiting one.</p>
+<h2 id="can-i-turn-the-console-off-during-a-download"><a class="header" href="#can-i-turn-the-console-off-during-a-download">Can I turn the console off during a download?</a></h2>
+<p>Yes. Kiln pauses the downloads when you exit it, start a game, or turn
+the console off with the power button. The download resumes the next
+time Kiln opens.</p>
+<h2 id="do-downloads-run-while-i-play"><a class="header" href="#do-downloads-run-while-i-play">Do downloads run while I play?</a></h2>
+<p>No. Downloads run only while Kiln is open.</p>
+<h2 id="where-does-kiln-save-its-settings"><a class="header" href="#where-does-kiln-save-its-settings">Where does Kiln save its settings?</a></h2>
+<p>In <code>settings.json</code> in Kiln’s folder, which is <code>App/Kiln/</code> on the Miyoo
+and <code>Kiln/</code> on the RG35XXSP. The same folder has the download queue, the
+caches and the logs.</p>
+<h2 id="how-do-i-report-a-problem"><a class="header" href="#how-do-i-report-a-problem">How do I report a problem?</a></h2>
+<p>Open an issue on <a href="https://github.com/mtorromeo/kiln/issues">GitHub</a>, and
+attach <code>kiln.log</code> and <code>kiln.log.old</code> from Kiln’s folder.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="set-lists"><a class="header" href="#set-lists">Set lists</a></h1>
+<p>The <code>sets</code> key of a source names one of the lists of arcade sets that
+Kiln ships. A list gives the full title of each game, and the parent,
+BIOS and CHD files that the game needs. Kiln queues those files with the
+game.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Name</th><th>Sets</th><th>Folder</th></tr>
+</thead>
+<tbody>
+<tr><td><code>fbneo-arcade</code></td><td>The arcade games of FinalBurn Neo</td><td><code>ARCADE</code> on the Miyoo, <code>FBNEO</code> on the RG35XXSP</td></tr>
+<tr><td><code>fbneo-vertical</code></td><td>The arcade games of FinalBurn Neo with a vertical screen</td><td><code>VARCADE</code> on the RG35XXSP</td></tr>
+<tr><td><code>fbneo-spectrum</code></td><td>The ZX Spectrum games of FinalBurn Neo</td><td><code>ZXS</code></td></tr>
+<tr><td><code>mame-naomi</code></td><td>The NAOMI games of MAME that Flycast runs, with their CHD files</td><td><code>NAOMI</code></td></tr>
+<tr><td><code>mame-atomiswave</code></td><td>The Atomiswave games of MAME</td><td><code>ATOMISWAVE</code></td></tr>
+<tr><td><code>mame-pgm2</code></td><td>The PGM2 games of MAME that the console’s MAME core runs</td><td><code>PGM2</code></td></tr>
+<tr><td><code>hbmame</code></td><td>The merged set of HBMAME. The NebulARM core starts the original game of each zip</td><td><code>HBMAME</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Kiln takes the files that a set list adds to a game from the same source,
+regardless of its <code>include</code>, <code>exclude</code> and <code>depth</code>. For a source other
+than a torrent, Kiln looks for them in <code>path</code> and in the folders one
+level below it.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="folders-and-system-ids"><a class="header" href="#folders-and-system-ids">Folders and system ids</a></h1>
+<p>Kiln recognises a folder of games by its name, in upper or lower case.
+Each folder in the table below has the listed systems, unless its
+<code>.kiln.toml</code> sets <code>systems</code>. The numbers are ScreenScraper system ids,
+the values that <code>systems</code> takes. Ids from 100000 up are systems that
+ScreenScraper does not list.</p>
+<p>For a folder with another name, Kiln looks for a system with that name
+in ScreenScraper’s list, such as <code>megadrive</code> or <code>snes</code>, the folder names
+of Recalbox and RetroPie. The full list of ScreenScraper ids is on
+<a href="https://www.screenscraper.fr/">screenscraper.fr</a>.</p>
+<p>The folders <code>APPS</code>, <code>GME</code>, <code>Imgs</code> and <code>BIOS</code> are not systems, and their
+subfolders do not have the systems of an outer folder.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Folder</th><th>Systems</th></tr>
+</thead>
+<tbody>
+<tr><td><code>CPC</code></td><td>65 Amstrad CPC</td></tr>
+<tr><td><code>ARCADE</code></td><td>75 Arcade</td></tr>
+<tr><td><code>FBNEO</code></td><td>75 Arcade</td></tr>
+<tr><td><code>VARCADE</code></td><td>75 Arcade</td></tr>
+<tr><td><code>HBMAME</code></td><td>75 Arcade</td></tr>
+<tr><td><code>MAME</code></td><td>75 Arcade</td></tr>
+<tr><td><code>MAME2003PLUS</code></td><td>75 Arcade</td></tr>
+<tr><td><code>PGM2</code></td><td>75 Arcade</td></tr>
+<tr><td><code>ATOMISWAVE</code></td><td>53 Atomiswave</td></tr>
+<tr><td><code>NAOMI</code></td><td>56 SEGA Naomi</td></tr>
+<tr><td><code>Shoot</code></td><td>75 Arcade</td></tr>
+<tr><td><code>FBAHACK</code></td><td>75 Arcade</td></tr>
+<tr><td><code>ADVMAME</code></td><td>75 Arcade</td></tr>
+<tr><td><code>FBA2012</code></td><td>75 Arcade</td></tr>
+<tr><td><code>MBA</code></td><td>75 Arcade</td></tr>
+<tr><td><code>MAME2000</code></td><td>75 Arcade</td></tr>
+<tr><td><code>IGS</code></td><td>176 IGS IGS</td></tr>
+<tr><td><code>CPS1</code></td><td>6 Capcom Capcom Play System</td></tr>
+<tr><td><code>CPS2</code></td><td>7 Capcom Capcom Play System 2</td></tr>
+<tr><td><code>CPS3</code></td><td>8 Capcom Capcom Play System 3</td></tr>
+<tr><td><code>NEOGEO</code></td><td>142 SNK Neo-Geo</td></tr>
+<tr><td><code>GNGEO</code></td><td>142 SNK Neo-Geo</td></tr>
+<tr><td><code>DAPHNE</code></td><td>49 Daphne</td></tr>
+<tr><td><code>ATARI</code></td><td>26 Atari Atari 2600</td></tr>
+<tr><td><code>A2600</code></td><td>26 Atari Atari 2600</td></tr>
+<tr><td><code>FIFTYTWOHUNDRED</code></td><td>40 Atari Atari 5200</td></tr>
+<tr><td><code>A5200</code></td><td>40 Atari Atari 5200</td></tr>
+<tr><td><code>SEVENTYEIGHTHUNDRED</code></td><td>41 Atari Atari 7800</td></tr>
+<tr><td><code>A7800</code></td><td>41 Atari Atari 7800</td></tr>
+<tr><td><code>A800</code></td><td>43 Atari Atari 8bit</td></tr>
+<tr><td><code>EIGHTHUNDRED</code></td><td>43 Atari Atari 8bit</td></tr>
+<tr><td><code>LYNX</code></td><td>28 Atari Lynx</td></tr>
+<tr><td><code>ATARIST</code></td><td>42 Atari Atari ST</td></tr>
+<tr><td><code>JAGUAR</code></td><td>27 Atari Jaguar</td></tr>
+<tr><td><code>SUFAMI</code></td><td>108 Sufami Turbo</td></tr>
+<tr><td><code>WS</code></td><td>45 WonderSwan</td></tr>
+<tr><td><code>WSC</code></td><td>45 WonderSwan</td></tr>
+<tr><td><code>COLECO</code></td><td>48 Colecovision</td></tr>
+<tr><td><code>COMMODORE</code></td><td>66 Commodore Commodore 64</td></tr>
+<tr><td><code>C64</code></td><td>66 Commodore Commodore 64</td></tr>
+<tr><td><code>AMIGA</code></td><td>64 Commodore Amiga, 130 Commodore Amiga CD32</td></tr>
+<tr><td><code>AMIGACD</code></td><td>130 Commodore Amiga CD32, 134 Commodore Amiga CD</td></tr>
+<tr><td><code>VIC20</code></td><td>73 Commodore Vic-20</td></tr>
+<tr><td><code>FAIRCHILD</code></td><td>80 Channel F</td></tr>
+<tr><td><code>VECTREX</code></td><td>102 Vectrex</td></tr>
+<tr><td><code>ODYSSEY</code></td><td>104 Videopac G7000</td></tr>
+<tr><td><code>VIDEOPAC</code></td><td>104 Videopac G7000</td></tr>
+<tr><td><code>INTELLIVISION</code></td><td>115 Intellivision</td></tr>
+<tr><td><code>MEGADUCK</code></td><td>90 Mega Duck</td></tr>
+<tr><td><code>DOS</code></td><td>135 Microsoft PC Dos</td></tr>
+<tr><td><code>MSX</code></td><td>113 Microsoft MSX</td></tr>
+<tr><td><code>PCE</code></td><td>31 PC Engine</td></tr>
+<tr><td><code>PCECD</code></td><td>114 PC Engine CD-Rom</td></tr>
+<tr><td><code>SGFX</code></td><td>105 PC Engine SuperGrafx</td></tr>
+<tr><td><code>PCFX</code></td><td>72 PC-FX</td></tr>
+<tr><td><code>NDS</code></td><td>15 Nintendo Nintendo DS</td></tr>
+<tr><td><code>FDS</code></td><td>106 Nintendo Family Computer Disk System</td></tr>
+<tr><td><code>GB</code></td><td>9 Nintendo Game Boy</td></tr>
+<tr><td><code>GBC</code></td><td>10 Nintendo Game Boy Color</td></tr>
+<tr><td><code>SGB</code></td><td>127 Nintendo Super Game Boy</td></tr>
+<tr><td><code>GBA</code></td><td>12 Nintendo Game Boy Advance</td></tr>
+<tr><td><code>GW</code></td><td>52 Nintendo Game &amp; Watch</td></tr>
+<tr><td><code>FC</code></td><td>3 Nintendo NES</td></tr>
+<tr><td><code>POKE</code></td><td>211 Nintendo Pokémon mini</td></tr>
+<tr><td><code>SFC</code></td><td>4 Nintendo Super Nintendo</td></tr>
+<tr><td><code>SATELLAVIEW</code></td><td>107 Nintendo Satellaview</td></tr>
+<tr><td><code>VB</code></td><td>11 Nintendo Virtual Boy</td></tr>
+<tr><td><code>N64</code></td><td>14 Nintendo Nintendo 64</td></tr>
+<tr><td><code>PICO</code></td><td>234 Pico-8</td></tr>
+<tr><td><code>TIC</code></td><td>222 TIC-80</td></tr>
+<tr><td><code>PORTS</code></td><td>100002 Ports</td></tr>
+<tr><td><code>PRBOOM</code></td><td>290 PrBoom</td></tr>
+<tr><td><code>SCUMMVM</code></td><td>123 ScummVM</td></tr>
+<tr><td><code>EASYRPG</code></td><td>231 EasyRPG</td></tr>
+<tr><td><code>OPENBOR</code></td><td>214 OpenBOR</td></tr>
+<tr><td><code>ONS</code></td><td>100001 ONScripter</td></tr>
+<tr><td><code>JAVA</code></td><td>302 J2ME</td></tr>
+<tr><td><code>NEOCD</code></td><td>70 SNK Neo-Geo CD</td></tr>
+<tr><td><code>NGP</code></td><td>82 SNK Neo-Geo Pocket Color</td></tr>
+<tr><td><code>THIRTYTWOX</code></td><td>19 SEGA Megadrive 32X</td></tr>
+<tr><td><code>SEGA32X</code></td><td>19 SEGA Megadrive 32X</td></tr>
+<tr><td><code>MD32X</code></td><td>19 SEGA Megadrive 32X</td></tr>
+<tr><td><code>SEGACD</code></td><td>20 SEGA Mega-CD</td></tr>
+<tr><td><code>MDCD</code></td><td>20 SEGA Mega-CD</td></tr>
+<tr><td><code>DREAMCAST</code></td><td>23 SEGA Dreamcast</td></tr>
+<tr><td><code>SATURN</code></td><td>22 SEGA Saturn</td></tr>
+<tr><td><code>GG</code></td><td>21 SEGA Game Gear</td></tr>
+<tr><td><code>GameGear</code></td><td>21 SEGA Game Gear</td></tr>
+<tr><td><code>MD</code></td><td>1 SEGA Megadrive</td></tr>
+<tr><td><code>MDHACKS</code></td><td>1 SEGA Megadrive</td></tr>
+<tr><td><code>MS</code></td><td>2 SEGA Master System</td></tr>
+<tr><td><code>SMS</code></td><td>2 SEGA Master System</td></tr>
+<tr><td><code>SEGASGONE</code></td><td>109 SEGA SG-1000</td></tr>
+<tr><td><code>ZXS</code></td><td>76 Sinclair ZX Spectrum</td></tr>
+<tr><td><code>ZXEIGHTYONE</code></td><td>77 Sinclair ZX81</td></tr>
+<tr><td><code>PS</code></td><td>57 Sony Playstation</td></tr>
+<tr><td><code>PSX</code></td><td>57 Sony Playstation</td></tr>
+<tr><td><code>PSP</code></td><td>61 Sony PSP</td></tr>
+<tr><td><code>SUPERVISION</code></td><td>207 Watara Watara Supervision</td></tr>
+<tr><td><code>PANASONIC</code></td><td>29 Panasonic 3DO</td></tr>
+<tr><td><code>ARDUBOY</code></td><td>263 Arduboy</td></tr>
+<tr><td><code>EBK</code></td><td>93 Elektronika BK</td></tr>
+<tr><td><code>XONE</code></td><td>220 Sharp Sharp X1</td></tr>
+<tr><td><code>X68000</code></td><td>79 Sharp Sharp X68000</td></tr>
+<tr><td><code>PCEIGHTYEIGHT</code></td><td>221 NEC PC-8801</td></tr>
+<tr><td><code>PCNINETYEIGHT</code></td><td>208 NEC PC-9801</td></tr>
+<tr><td><code>PALM</code></td><td>219 Palm OS</td></tr>
+<tr><td><code>THOMSON</code></td><td>141 Thomson MO/TO</td></tr>
+<tr><td><code>UZEBOX</code></td><td>216 Uzebox</td></tr>
+<tr><td><code>LOWRESNX</code></td><td>244 LowRes NX</td></tr>
+<tr><td><code>LUTRO</code></td><td>206 Lutro</td></tr>
+<tr><td><code>CHAI</code></td><td>100003 ChaiLove</td></tr>
+<tr><td><code>MICROW8</code></td><td>100004 MicroW8</td></tr>
+<tr><td><code>PUZZLE</code></td><td>100005 PuzzleScript</td></tr>
+<tr><td><code>VMU</code></td><td>100006 Dreamcast VMU</td></tr>
+<tr><td><code>TI83</code></td><td>100007 TI-83</td></tr>
+</tbody>
+</table>
+</div>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>
