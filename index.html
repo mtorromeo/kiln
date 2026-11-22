@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiln — a frontend for handheld consoles</title>
-<meta name="description" content="Kiln is a fast, native frontend for the Miyoo Mini Flip, Miyoo Mini Plus and Anbernic RG35XXSP that downloads games, hacks and translations from the game list.">
+<title>Kiln, a frontend for handheld consoles</title>
+<meta name="description" content="Kiln is a frontend for the Miyoo Mini Flip, Miyoo Mini Plus and Anbernic RG35XXSP. It downloads games, hacks and translations from the game list.">
 <meta property="og:title" content="Kiln">
-<meta property="og:description" content="Kiln is a fast, native frontend for the Miyoo Mini Flip, Miyoo Mini Plus and Anbernic RG35XXSP that downloads games, hacks and translations from the game list.">
+<meta property="og:description" content="Kiln is a frontend for the Miyoo Mini Flip, Miyoo Mini Plus and Anbernic RG35XXSP. It downloads games, hacks and translations from the game list.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mtorromeo.github.io/kiln/">
 <meta property="og:image" content="https://mtorromeo.github.io/kiln/img/folder-download.png">
@@ -59,6 +59,7 @@ html{scroll-behavior:smooth}
 <a href="#platforms" style="color: #c6c6cc; text-decoration: none">Consoles</a>
 <a href="#gallery" style="color: #c6c6cc; text-decoration: none">Gallery</a>
 <a href="#install" style="color: #c6c6cc; text-decoration: none">Install</a>
+<a href="docs/" style="color: #c6c6cc; text-decoration: none">Docs</a>
 <a href="https://github.com/mtorromeo/kiln" style="color: #ececef; text-decoration: none; border: 1px solid #3a3a42; border-radius: 8px; padding: 8px 14px">GitHub</a>
 </nav>
 </div>
@@ -68,8 +69,8 @@ html{scroll-behavior:smooth}
 <div class="hero">
 <div style="display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #f0915a">Miyoo Mini Flip · Miyoo Mini Plus · Anbernic RG35XXSP</p>
-<h1 class="h1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; letter-spacing: -0.025em; font-weight: 700">The games on your card, and the ones that are not there yet.</h1>
-<p style="margin: 0; font-size: 19px; color: #b4b4bc; max-width: 34em">Kiln is a fast, native frontend that replaces the main menu of your handheld. Every system folder shows the games you have and, one tab away, the games you can download, with hacks, translations, box art and descriptions fetched on the console itself.</p>
+<h1 class="h1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; letter-spacing: -0.025em; font-weight: 700">The games on your card, and the games you can download.</h1>
+<p style="margin: 0; font-size: 19px; color: #b4b4bc; max-width: 34em">Kiln is a frontend that replaces the main menu of your handheld. Each system folder has a tab with the games on the card and a tab with the games you can download. The console itself downloads the games, their hacks and translations, their box art and their descriptions.</p>
 <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px">
 <a href="https://github.com/mtorromeo/kiln/releases/latest" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #e07a3f; color: #141416; font-weight: 600; text-decoration: none">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
@@ -88,24 +89,24 @@ Download the latest release</a>
 <section id="platforms" style="border-top: 1px solid #24242a; border-bottom: 1px solid #24242a; background: #18181b">
 <div class="wrap" style="padding-top: 56px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.015em">Runs on three consoles, on their own firmware</h2>
-<p style="margin: 0; color: #a3a3ab; font-size: 15px; max-width: 30em">No custom OS to flash: Kiln installs next to what your console already runs, and hands the screen back if anything goes wrong.</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.015em">Three consoles, each with its own firmware</h2>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px; max-width: 30em">Kiln needs no custom firmware. It installs as files on the SD card, and the console opens its own menu again when Kiln exits with an error.</p>
 </div>
 <div class="plat">
 <div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Miyoo Mini Flip</h3>
 <p style="margin: 0; color: #f0915a; font-size: 14px; font-weight: 600">Onion OS · stock Miyoo firmware</p>
-<p style="margin: 0; color: #b4b4bc; font-size: 15px">Takes MainUI's place at 752×560 and keeps the rest of Onion: GameSwitcher, keymon, Tweaks and network services.</p>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">Kiln replaces MainUI at 752×560. The GameSwitcher, keymon, Tweaks and the network services of Onion keep working.</p>
 </div>
 <div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Miyoo Mini Plus</h3>
 <p style="margin: 0; color: #f0915a; font-size: 14px; font-weight: 600">Stock Miyoo firmware · Onion OS</p>
-<p style="margin: 0; color: #b4b4bc; font-size: 15px">The same build as the Flip. Kiln detects the firmware at start and drives volume, brightness and Wi-Fi the way it expects.</p>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">The same release zip as the Flip. Kiln detects the firmware at start, and sets volume, brightness and Wi-Fi the way that firmware expects.</p>
 </div>
 <div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Anbernic RG35XXSP</h3>
 <p style="margin: 0; color: #f0915a; font-size: 14px; font-weight: 600">Stock Anbernic firmware</p>
-<p style="margin: 0; color: #b4b4bc; font-size: 15px">Replaces the stock frontend through the firmware's own hook, lists games from both SD cards and launches RetroArch and the native emulators.</p>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">Kiln replaces the stock frontend through a file that the firmware runs at boot. It lists the games of both SD cards, and starts RetroArch and the native emulators.</p>
 </div>
 </div>
 </div>
@@ -113,16 +114,16 @@ Download the latest release</a>
 
 <section id="features" class="wrap" style="padding-top: 96px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 96px">
 <div style="max-width: 760px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #f0915a">What sets Kiln apart</p>
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; letter-spacing: -0.02em">Things the stock menus and MainUI do not do</h2>
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #f0915a">Features</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; letter-spacing: -0.02em">What the stock menus and MainUI do not have</h2>
 </div>
 
 <div class="feat">
 <div class="feat-text" style="display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #8f8f98">01</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">Download games straight from the game list</h3>
-<p style="margin: 0; color: #b4b4bc">Press R1 in any system folder and the games you do not have are right there, filtered, grouped by title and searchable. A queue keeps going across restarts and resumes partial files.</p>
-<p style="margin: 0; color: #b4b4bc">You choose the sources: BitTorrent, HTTP, WebDAV, FTP, SFTP or SMB, listed in a small <code style="font-size: 15px; color: #ececef; background: #232328; padding: 2px 6px; border-radius: 5px">.kiln.toml</code> in each folder. Kiln ships no sources of its own.</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">Downloads from the game list</h3>
+<p style="margin: 0; color: #b4b4bc">R1 in a system folder opens the list of the games you can download, filtered, grouped by title and searchable. Kiln keeps the download queue across restarts, and resumes partial files.</p>
+<p style="margin: 0; color: #b4b4bc">You choose the sources, over BitTorrent, HTTP, WebDAV, FTP, SMB, or SFTP on the RG35XXSP. A small <code style="font-size: 15px; color: #ececef; background: #232328; padding: 2px 6px; border-radius: 5px">.kiln.toml</code> in each folder lists them, and Kiln ships no sources of its own. The <a href="docs/sources/basics.html">user guide</a> explains how to write one.</p>
 </div>
 <button class="shotbtn" type="button" data-shot="4" aria-label="Enlarge: the Mega Drive folder's To download tab">
 <img src="img/md-download.png" alt="Mega Drive games to download, with the box art of Sonic The Hedgehog 2 beside the list and its screenshot behind it" style="display: block; width: 100%; border-radius: 14px; border: 1px solid #2e2e35; box-shadow: 0 24px 48px rgba(0,0,0,0.4)">
@@ -133,8 +134,8 @@ Download the latest release</a>
 <div class="feat-text" style="display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #8f8f98">02</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">Hacks and translations, patched on the console</h3>
-<p style="margin: 0; color: #b4b4bc">Each game shows how many patches exist for it. Pick one and Kiln fetches the base ROM if it is missing, takes the patch from romhacking.net's archive and writes the patched copy next to the original.</p>
-<p style="margin: 0; color: #b4b4bc">IPS, UPS, BPS, PPF and xdelta are applied on the device, also to CD games of PlayStation, Sega CD, PC Engine CD and Neo Geo CD.</p>
+<p style="margin: 0; color: #b4b4bc">Each game shows its number of patches. When you choose one, Kiln downloads the original ROM if the card lacks it, downloads the patch from romhacking.net's archive, and writes the patched copy next to the original.</p>
+<p style="margin: 0; color: #b4b4bc">Kiln applies IPS, UPS, BPS, PPF and xdelta patches on the console, also to the CD games of PlayStation, Sega CD, PC Engine CD and Neo Geo CD.</p>
 </div>
 <button class="shotbtn" type="button" data-shot="8" aria-label="Enlarge: the translations of Seiken Densetsu 3">
 <img src="img/translations.png" alt="Hacks and translations of Seiken Densetsu 3: English, German, Italian, Portuguese and Spanish translations" style="display: block; width: 100%; border-radius: 14px; border: 1px solid #2e2e35; box-shadow: 0 24px 48px rgba(0,0,0,0.4)">
@@ -144,9 +145,9 @@ Download the latest release</a>
 <div class="feat">
 <div class="feat-text" style="display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #8f8f98">03</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">Box art, screenshots and the story behind each game</h3>
-<p style="margin: 0; color: #b4b4bc">START opens the info panel: image, year, developer, genre, players, rating and a description. Facts from libretro-database ship with Kiln and work offline; descriptions come from ScreenScraper in your language.</p>
-<p style="margin: 0; color: #b4b4bc">Missing images are fetched from the libretro thumbnails for every game you install. Choose box art, screenshot or title screen beside the list, behind it, or both.</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">Box art, screenshots and game information</h3>
+<p style="margin: 0; color: #b4b4bc">START opens a panel with the game's image, year, developer, genre, players, rating and description. Kiln ships the facts of libretro-database, which work without a network. The descriptions come from ScreenScraper, in your language when it has one.</p>
+<p style="margin: 0; color: #b4b4bc">Kiln downloads the images of every game you install from libretro's thumbnails. Box art, screenshot or title screen can appear beside the list, behind it, or both.</p>
 </div>
 <button class="shotbtn" type="button" data-shot="5" aria-label="Enlarge: the info panel of a game">
 <img src="img/info.png" alt="Info panel of Sonic the Hedgehog 2 with screenshot, rating, publisher, year, genre, players and description" style="display: block; width: 100%; border-radius: 14px; border: 1px solid #2e2e35; box-shadow: 0 24px 48px rgba(0,0,0,0.4)">
@@ -156,9 +157,9 @@ Download the latest release</a>
 <div class="feat flip">
 <div class="feat-text" style="display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #8f8f98">04</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">Your main menu, without touching the firmware</h3>
-<p style="margin: 0; color: #b4b4bc">Kiln opens at boot and after every game, on the page and row you left. It changes none of the firmware's files: hold SELECT at boot, or let a crash happen, and the stock menu comes back.</p>
-<p style="margin: 0; color: #b4b4bc">Recent and Favourites use MainUI's own lists, so nothing is lost when you switch. Kiln also runs as a plain app next to MainUI.</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">A main menu that changes no firmware file</h3>
+<p style="margin: 0; color: #b4b4bc">Kiln opens at boot and after every game, on the page and row you left. It changes none of the firmware's files. Hold SELECT at boot to open the stock menu, which also opens by itself after a crash of Kiln.</p>
+<p style="margin: 0; color: #b4b4bc">Recent and Favourites read and write MainUI's own lists, so both menus show the same games. Kiln also runs as an app from MainUI's Apps menu.</p>
 </div>
 <button class="shotbtn" type="button" data-shot="10" aria-label="Enlarge: the Recent page">
 <img src="img/recent.png" alt="The Recent page in the light theme: Sonic the Hedgehog 2, Zelda, Metal Slug, Pokemon Yellow and more, with the system of each game" style="display: block; width: 100%; border-radius: 14px; border: 1px solid #2e2e35; box-shadow: 0 24px 48px rgba(0,0,0,0.4)">
@@ -168,9 +169,9 @@ Download the latest release</a>
 <div class="feat">
 <div class="feat-text" style="display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #8f8f98">05</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">32 languages, Arabic and Korean included</h3>
-<p style="margin: 0; color: #b4b4bc">Every MainUI language has a translation, with fonts for Arabic, Bengali and Hangul and the firmware's font for Chinese and Japanese. Arabic is drawn right to left.</p>
-<p style="margin: 0; color: #b4b4bc">Text is shaped and rendered at run time, so a theme's own font can replace the default one.</p>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">Every MainUI language, Arabic and Korean included</h3>
+<p style="margin: 0; color: #b4b4bc">Kiln has a translation for every MainUI language. It ships fonts for Arabic, Bengali and Hangul, and uses the firmware's font for Chinese and Japanese. Kiln draws Arabic from right to left.</p>
+<p style="margin: 0; color: #b4b4bc">Kiln shapes and draws text at run time, so the font of a theme can replace the default font.</p>
 </div>
 <button class="shotbtn" type="button" data-shot="17" aria-label="Enlarge: the home screen in Arabic">
 <img src="img/lang-ar.png" alt="The home screen in Arabic" style="display: block; width: 100%; border-radius: 14px; border: 1px solid #2e2e35; box-shadow: 0 24px 48px rgba(0,0,0,0.4)">
@@ -179,37 +180,37 @@ Download the latest release</a>
 </section>
 
 <section class="wrap" style="padding-top: 56px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 32px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.015em">And the rest of a good frontend</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.015em">More features</h2>
 <div class="more">
 <div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"></path><circle cx="12" cy="19.5" r="1"></circle></svg>
 <h3 style="margin: 0; font-size: 18px; font-weight: 600">Every Wi-Fi network saved</h3>
-<p style="margin: 0; color: #a3a3ab; font-size: 15px">Home, office, phone hotspot: Kiln keeps them all and joins whichever is in range. MainUI keeps only the last one.</p>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Kiln saves every network you join, such as home, office and a phone hotspot, and the console joins any of them in range. MainUI saves only the last one.</p>
 </div>
 <div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"></path></svg>
-<h3 style="margin: 0; font-size: 18px; font-weight: 600">Updates itself</h3>
-<p style="margin: 0; color: #a3a3ab; font-size: 15px">Checks GitHub releases at most once a day, shows a badge, and installs the new version from Settings.</p>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">Updates from Settings</h3>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Kiln checks its GitHub releases once a day at most, shows a badge when a new version is out, and installs it from Settings.</p>
 </div>
 <div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
 <h3 style="margin: 0; font-size: 18px; font-weight: 600">Light, dark and accent colours</h3>
-<p style="margin: 0; color: #a3a3ab; font-size: 15px">Two themes and a choice of accent colours, plus volume, brightness and display colours from the same Settings page.</p>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">A dark and a light theme with eight accent colours. The same Settings page also sets volume, brightness and display colours.</p>
 </div>
 <div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"></path></svg>
 <h3 style="margin: 0; font-size: 18px; font-weight: 600">PICO-8, EasyRPG and arcade sets</h3>
-<p style="margin: 0; color: #a3a3ab; font-size: 15px">Featured carts from the Lexaloffle BBS, EasyRPG game folders as games, and FBNeo and MAME sets with their parents and BIOS.</p>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Kiln downloads the featured carts of the Lexaloffle BBS, lists each EasyRPG game folder as one game, and downloads FBNeo and MAME sets with their parent and BIOS sets.</p>
 </div>
 <div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>
 <h3 style="margin: 0; font-size: 18px; font-weight: 600">Delete and Purge</h3>
-<p style="margin: 0; color: #a3a3ab; font-size: 15px">Remove a game with its favourite and recent entries, or purge it with its images, saves, states and per-game settings.</p>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Delete removes a game and its favourite and recent entries. Purge also removes its images, saves, states and per-game settings.</p>
 </div>
 <div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"></path><circle cx="17" cy="6" r="2"></circle><circle cx="14" cy="18" r="2"></circle></svg>
 <h3 style="margin: 0; font-size: 18px; font-weight: 600">Per-folder emulator and core</h3>
-<p style="margin: 0; color: #a3a3ab; font-size: 15px">Each folder's Settings tab picks its systems and emulator; a missing emulator can be enabled from the folder itself.</p>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">The Settings tab of each folder sets its systems and emulator. On Onion, the folder also offers to enable a missing emulator.</p>
 </div>
 </div>
 </section>
@@ -218,7 +219,7 @@ Download the latest release</a>
 <div class="wrap" style="padding-top: 88px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 42px; letter-spacing: -0.02em">Gallery</h2>
-<p style="margin: 0; color: #a3a3ab; font-size: 15px">Screenshots taken on the consoles. Select one to enlarge it.</p>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Kiln's screen on the consoles. Select a screenshot to enlarge it.</p>
 </div>
 <div class="gallery">
 
@@ -248,7 +249,7 @@ Download the latest release</a>
 </button>
 <figcaption style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-weight: 600; font-size: 16px">On the SD card</span>
-<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">A folder’s games with the image of the selected one.</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">A folder's games, with the image of the selected game.</span>
 </figcaption>
 </figure>
 
@@ -338,7 +339,7 @@ Download the latest release</a>
 </button>
 <figcaption style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-weight: 600; font-size: 16px">Game menu</span>
-<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">SELECT on a game: favourites, recent and images.</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">The SELECT menu of a game, with favourites, recent games and images.</span>
 </figcaption>
 </figure>
 
@@ -358,7 +359,7 @@ Download the latest release</a>
 </button>
 <figcaption style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-weight: 600; font-size: 16px">Network</span>
-<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Wi-Fi, hotspot and Onion’s network services.</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Wi-Fi, hotspot and the network services of Onion.</span>
 </figcaption>
 </figure>
 
@@ -411,22 +412,22 @@ Download the latest release</a>
 <div class="steps">
 <div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #f0915a">1</span>
-<h3 style="margin: 0; font-size: 19px">Get the release</h3>
-<p style="margin: 0; color: #b4b4bc; font-size: 15px">From GitHub Releases: <code style="color: #ececef">kiln-miyoo-&lt;version&gt;.zip</code> for both Miyoo consoles, <code style="color: #ececef">kiln-rg35xxsp-stock-&lt;version&gt;.zip</code> for the RG35XXSP.</p>
+<h3 style="margin: 0; font-size: 19px">Download the release</h3>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">On GitHub Releases, <code style="color: #ececef">kiln-miyoo-&lt;version&gt;.zip</code> for both Miyoo consoles, <code style="color: #ececef">kiln-rg35xxsp-stock-&lt;version&gt;.zip</code> for the RG35XXSP.</p>
 </div>
 <div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #f0915a">2</span>
-<h3 style="margin: 0; font-size: 19px">Extract it on the SD card</h3>
-<p style="margin: 0; color: #b4b4bc; font-size: 15px">Turn the console off, put its SD card in your computer and extract the zip at the root of the card, not in a folder named after the zip.</p>
-<p style="margin: 0; color: #b4b4bc; font-size: 15px">On the Miyoo, open Kiln from the Apps menu and turn on Settings, Interface, "Kiln as main interface". On the RG35XXSP, use the card in the first slot, and Kiln opens at the next boot.</p>
+<h3 style="margin: 0; font-size: 19px">Extract the zip on the SD card</h3>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">Turn the console off, put its SD card in your computer, and extract the zip at the root of the card. The files must not end up in a new folder named after the zip.</p>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">On the Miyoo, open Kiln from the Apps menu and turn on Settings, Interface, "Kiln as main interface". On the RG35XXSP, use the card in the first slot. Kiln opens at the next boot.</p>
 </div>
 <div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #f0915a">3</span>
 <h3 style="margin: 0; font-size: 19px">Add your sources</h3>
-<p style="margin: 0; color: #b4b4bc; font-size: 15px">Put a <code style="color: #ececef">.kiln.toml</code> in the folders you want to download into. After that, Kiln keeps itself up to date.</p>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">Put a <code style="color: #ececef">.kiln.toml</code> in each folder you want to download into, as the <a href="docs/sources/basics.html">guide to source files</a> shows. Kiln installs its own updates from Settings.</p>
 </div>
 </div>
-<p style="margin: 0; color: #a3a3ab; font-size: 15px">Full instructions, uninstalling and recovery are in the <a href="https://github.com/mtorromeo/kiln#readme">README</a>.</p>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">The <a href="docs/">user guide</a> has the full instructions, and explains how to uninstall Kiln and how to recover from a failed start.</p>
 </section>
 
 <footer style="border-top: 1px solid #24242a">
@@ -447,7 +448,7 @@ Download the latest release</a>
 <button type="button" id="lb-close" style="min-height:48px;padding:0 18px;border-radius:10px;border:0;background:#e07a3f;color:#141416;font-weight:600;cursor:pointer;font:inherit;font-weight:600;font-size:16px">Close</button>
 </div></div></div></dialog>
 <script>
-const SHOTS=[{"src": "img/home.png", "title": "Home", "caption": "Recent, Favourites, Games, Apps, Downloads and Settings.", "alt": "Kiln home screen with six tiles"}, {"src": "img/systems.png", "title": "Games", "caption": "Every system with its number of games, here with the teal accent.", "alt": "Grid of game systems with game counts, SNES selected"}, {"src": "img/folder-sd.png", "title": "On the SD card", "caption": "A folder\u2019s games with the image of the selected one.", "alt": "SNES games on the SD card with A Link to the Past selected and its screenshot beside the list"}, {"src": "img/folder-download.png", "title": "To download", "caption": "Versions, sizes and patches of the games you do not have.", "alt": "SNES games to download with Super Mario World selected"}, {"src": "img/md-download.png", "title": "Images before you download", "caption": "Box art beside the list, the screenshot behind it.", "alt": "Mega Drive games to download with Sonic The Hedgehog 2 selected"}, {"src": "img/info.png", "title": "Game information", "caption": "Rating, publisher, year, genre, players and description.", "alt": "Info panel of Sonic the Hedgehog 2"}, {"src": "img/info-it.png", "title": "Descriptions in your language", "caption": "The same panel in Italian, from ScreenScraper.", "alt": "Info panel of Sonic the Hedgehog 2 with an Italian description"}, {"src": "img/patches.png", "title": "276 hacks for one game", "caption": "The hacks of Super Mario World, ready to install.", "alt": "List of Super Mario World hacks with Kaizo Mario World selected"}, {"src": "img/translations.png", "title": "Fan translations", "caption": "Seiken Densetsu 3 in English, German, Italian and more.", "alt": "Translations of Seiken Densetsu 3"}, {"src": "img/neogeo.png", "title": "Arcade sets", "caption": "Neo Geo sets listed by their full titles.", "alt": "Neo Geo folder with Metal Slug selected and its screenshot"}, {"src": "img/recent.png", "title": "Recent", "caption": "The games you played last, in the light theme.", "alt": "Recent page in the light theme"}, {"src": "img/menu.png", "title": "Game menu", "caption": "SELECT on a game: favourites, recent and images.", "alt": "Menu of Metal Slug with Play, Add to favourites, Remove from recent and Fetch images and information"}, {"src": "img/settings-downloads.png", "title": "Download settings", "caption": "Grouped versions, hidden ROMs, images and ScreenScraper account.", "alt": "Settings, Downloads tab"}, {"src": "img/network.png", "title": "Network", "caption": "Wi-Fi, hotspot and Onion\u2019s network services.", "alt": "Settings, Network tab with Wi-Fi, Hotspot, Samba, HTTP, SSH, FTP, Telnet and VNC"}, {"src": "img/settings-interface.png", "title": "Interface settings", "caption": "Images, battery, theme and accent colour.", "alt": "Settings, Interface tab in the light theme with the teal accent"}, {"src": "img/theme-light.png", "title": "Light theme", "caption": "The home screen with the blue accent.", "alt": "Home screen in the light theme"}, {"src": "img/lang-ja.png", "title": "Japanese", "caption": "The home screen in Japanese.", "alt": "Home screen in Japanese"}, {"src": "img/lang-ar.png", "title": "Arabic", "caption": "The home screen in Arabic.", "alt": "Home screen in Arabic"}];
+const SHOTS=[{"src": "img/home.png", "title": "Home", "caption": "Recent, Favourites, Games, Apps, Downloads and Settings.", "alt": "Kiln home screen with six tiles"}, {"src": "img/systems.png", "title": "Games", "caption": "Every system with its number of games, here with the teal accent.", "alt": "Grid of game systems with game counts, SNES selected"}, {"src": "img/folder-sd.png", "title": "On the SD card", "caption": "A folder's games, with the image of the selected game.", "alt": "SNES games on the SD card with A Link to the Past selected and its screenshot beside the list"}, {"src": "img/folder-download.png", "title": "To download", "caption": "Versions, sizes and patches of the games you do not have.", "alt": "SNES games to download with Super Mario World selected"}, {"src": "img/md-download.png", "title": "Images before you download", "caption": "Box art beside the list, the screenshot behind it.", "alt": "Mega Drive games to download with Sonic The Hedgehog 2 selected"}, {"src": "img/info.png", "title": "Game information", "caption": "Rating, publisher, year, genre, players and description.", "alt": "Info panel of Sonic the Hedgehog 2"}, {"src": "img/info-it.png", "title": "Descriptions in your language", "caption": "The same panel in Italian, from ScreenScraper.", "alt": "Info panel of Sonic the Hedgehog 2 with an Italian description"}, {"src": "img/patches.png", "title": "276 hacks for one game", "caption": "The hacks of Super Mario World, ready to install.", "alt": "List of Super Mario World hacks with Kaizo Mario World selected"}, {"src": "img/translations.png", "title": "Fan translations", "caption": "Seiken Densetsu 3 in English, German, Italian and more.", "alt": "Translations of Seiken Densetsu 3"}, {"src": "img/neogeo.png", "title": "Arcade sets", "caption": "Neo Geo sets listed by their full titles.", "alt": "Neo Geo folder with Metal Slug selected and its screenshot"}, {"src": "img/recent.png", "title": "Recent", "caption": "The games you played last, in the light theme.", "alt": "Recent page in the light theme"}, {"src": "img/menu.png", "title": "Game menu", "caption": "The SELECT menu of a game, with favourites, recent games and images.", "alt": "Menu of Metal Slug with Play, Add to favourites, Remove from recent and Fetch images and information"}, {"src": "img/settings-downloads.png", "title": "Download settings", "caption": "Grouped versions, hidden ROMs, images and ScreenScraper account.", "alt": "Settings, Downloads tab"}, {"src": "img/network.png", "title": "Network", "caption": "Wi-Fi, hotspot and the network services of Onion.", "alt": "Settings, Network tab with Wi-Fi, Hotspot, Samba, HTTP, SSH, FTP, Telnet and VNC"}, {"src": "img/settings-interface.png", "title": "Interface settings", "caption": "Images, battery, theme and accent colour.", "alt": "Settings, Interface tab in the light theme with the teal accent"}, {"src": "img/theme-light.png", "title": "Light theme", "caption": "The home screen with the blue accent.", "alt": "Home screen in the light theme"}, {"src": "img/lang-ja.png", "title": "Japanese", "caption": "The home screen in Japanese.", "alt": "Home screen in Japanese"}, {"src": "img/lang-ar.png", "title": "Arabic", "caption": "The home screen in Arabic.", "alt": "Home screen in Arabic"}];
 const lb=document.getElementById('lb');let cur=0;
 function show(i){cur=(i+SHOTS.length)%SHOTS.length;const s=SHOTS[cur];
 document.getElementById('lb-img').src=s.src;document.getElementById('lb-img').alt=s.alt;
