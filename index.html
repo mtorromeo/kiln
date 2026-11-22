@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln — a frontend for handheld consoles</title>
+<meta name="description" content="Kiln is a fast, native frontend for the Miyoo Mini Flip, Miyoo Mini Plus and Anbernic RG35XXSP that downloads games, hacks and translations from the game list.">
+<meta property="og:title" content="Kiln">
+<meta property="og:description" content="Kiln is a fast, native frontend for the Miyoo Mini Flip, Miyoo Mini Plus and Anbernic RG35XXSP that downloads games, hacks and translations from the game list.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mtorromeo.github.io/kiln/">
+<meta property="og:image" content="https://mtorromeo.github.io/kiln/img/folder-download.png">
+<meta name="theme-color" content="#141416">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%23e07a3f'/%3E%3Cpath d='M11 9v14M11 16l9-7M13.5 14l7 9' stroke='%23141416' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141416}
+a{color:#f0915a}a:hover{color:#ffb27f}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.plat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.feat.flip > .feat-text{order:2}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.navlinks{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.shotbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left;font:inherit;color:inherit}
+.shotbtn:focus-visible{outline:2px solid #f0915a;outline-offset:4px;border-radius:12px}
+.cmp td,.cmp th{padding:14px 16px;border-bottom:1px solid #2a2a30;text-align:left}
+@media (max-width:900px){
+.hero,.feat{grid-template-columns:minmax(0,1fr);gap:32px}
+.feat.flip > .feat-text{order:0}
+.plat,.more,.steps{grid-template-columns:minmax(0,1fr)}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.navlinks{gap:16px}
+.h1{font-size:44px !important}
+}
+@media (max-width:520px){.gallery{grid-template-columns:minmax(0,1fr)}.hide-sm{display:none}}
+</style>
+<style>
+dialog#lb::backdrop{background:rgba(8,8,10,.92)}
+.lbb{min-width:48px;min-height:48px;border-radius:10px;border:1px solid #3a3a42;background:#1f1f23;color:#ececef;font-size:20px;cursor:pointer}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div style="background: #141416; color: #ececef; font-family: 'Noto Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #24242a">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #ececef">
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="#e07a3f"></rect><path d="M11 9v14M11 16l9-7M13.5 14l7 9" stroke="#141416" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.01em">Kiln</span>
+</a>
+<nav class="navlinks" aria-label="Main" style="font-size: 15px">
+<a href="#features" style="color: #c6c6cc; text-decoration: none">Features</a>
+<a href="#platforms" style="color: #c6c6cc; text-decoration: none">Consoles</a>
+<a href="#gallery" style="color: #c6c6cc; text-decoration: none">Gallery</a>
+<a href="#install" style="color: #c6c6cc; text-decoration: none">Install</a>
+<a href="https://github.com/mtorromeo/kiln" style="color: #ececef; text-decoration: none; border: 1px solid #3a3a42; border-radius: 8px; padding: 8px 14px">GitHub</a>
+</nav>
+</div>
+</header>
+
+<section id="top" class="wrap" style="padding-top: 88px; padding-bottom: 72px">
+<div class="hero">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #f0915a">Miyoo Mini Flip · Miyoo Mini Plus · Anbernic RG35XXSP</p>
+<h1 class="h1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; letter-spacing: -0.025em; font-weight: 700">The games on your card, and the ones that are not there yet.</h1>
+<p style="margin: 0; font-size: 19px; color: #b4b4bc; max-width: 34em">Kiln is a fast, native frontend that replaces the main menu of your handheld. Every system folder shows the games you have and, one tab away, the games you can download, with hacks, translations, box art and descriptions fetched on the console itself.</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px">
+<a href="https://github.com/mtorromeo/kiln/releases/latest" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #e07a3f; color: #141416; font-weight: 600; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+Download the latest release</a>
+<a href="#gallery" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid #3a3a42; color: #ececef; font-weight: 500; text-decoration: none">See it on screen</a>
+</div>
+<p style="margin: 0; font-size: 14px; color: #8f8f98">Free software · GPL-3.0 · written in Rust with Slint</p>
+</div>
+<div style="position: relative; padding-bottom: 48px">
+<img src="img/folder-download.png" alt="A Master System folder on the To download tab, listing games with their size, versions and patches" style="display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; border: 1px solid #2e2e35; box-shadow: 0 30px 60px rgba(0,0,0,0.45)">
+<img class="hide-sm" src="img/home.png" alt="Kiln's home screen" style="position: absolute; width: 42%; aspect-ratio: 4 / 3; left: -36px; bottom: 0; border-radius: 10px; border: 1px solid #2e2e35; box-shadow: 0 20px 40px rgba(0,0,0,0.55)">
+</div>
+</div>
+</section>
+
+<section id="platforms" style="border-top: 1px solid #24242a; border-bottom: 1px solid #24242a; background: #18181b">
+<div class="wrap" style="padding-top: 56px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.015em">Runs on three consoles, on their own firmware</h2>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px; max-width: 30em">No custom OS to flash: Kiln installs next to what your console already runs, and hands the screen back if anything goes wrong.</p>
+</div>
+<div class="plat">
+<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Miyoo Mini Flip</h3>
+<p style="margin: 0; color: #f0915a; font-size: 14px; font-weight: 600">Onion OS · stock Miyoo firmware</p>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">Takes MainUI's place at 752×560 and keeps the rest of Onion: GameSwitcher, keymon, Tweaks and network services.</p>
+</div>
+<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Miyoo Mini Plus</h3>
+<p style="margin: 0; color: #f0915a; font-size: 14px; font-weight: 600">Stock Miyoo firmware · Onion OS</p>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">The same build as the Flip. Kiln detects the firmware at start and drives volume, brightness and Wi-Fi the way it expects.</p>
+</div>
+<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px">Anbernic RG35XXSP</h3>
+<p style="margin: 0; color: #f0915a; font-size: 14px; font-weight: 600">Stock Anbernic firmware</p>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">Replaces the stock frontend through the firmware's own hook, lists games from both SD cards and launches RetroArch and the native emulators.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="features" class="wrap" style="padding-top: 96px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 96px">
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #f0915a">What sets Kiln apart</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; letter-spacing: -0.02em">Things the stock menus and MainUI do not do</h2>
+</div>
+
+<div class="feat">
+<div class="feat-text" style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #8f8f98">01</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">Download games straight from the game list</h3>
+<p style="margin: 0; color: #b4b4bc">Press R1 in any system folder and the games you do not have are right there, filtered, grouped by title and searchable. A queue keeps going across restarts and resumes partial files.</p>
+<p style="margin: 0; color: #b4b4bc">You choose the sources: BitTorrent, HTTP, WebDAV, FTP, SFTP or SMB, listed in a small <code style="font-size: 15px; color: #ececef; background: #232328; padding: 2px 6px; border-radius: 5px">.kiln.toml</code> in each folder. Kiln ships no sources of its own.</p>
+</div>
+<button class="shotbtn" type="button" data-shot="4" aria-label="Enlarge: the Arcade folder's To download tab">
+<img src="img/arcade-download.png" alt="Arcade (FBNeo) folder, To download tab, with the selected game's screenshot beside the list" style="display: block; width: 100%; border-radius: 14px; border: 1px solid #2e2e35; box-shadow: 0 24px 48px rgba(0,0,0,0.4)">
+</button>
+</div>
+
+<div class="feat flip">
+<div class="feat-text" style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #8f8f98">02</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">Hacks and translations, patched on the console</h3>
+<p style="margin: 0; color: #b4b4bc">Each game shows how many patches exist for it. Pick one and Kiln fetches the base ROM if it is missing, takes the patch from romhacking.net's archive and writes the patched copy next to the original.</p>
+<p style="margin: 0; color: #b4b4bc">IPS, UPS, BPS, PPF and xdelta are applied on the device, also to CD games of PlayStation, Sega CD, PC Engine CD and Neo Geo CD.</p>
+</div>
+<button class="shotbtn" type="button" data-shot="3" aria-label="Enlarge: games with versions and patches">
+<img src="img/folder-download.png" alt="Master System games to download, each with its size, versions and number of patches" style="display: block; width: 100%; border-radius: 14px; border: 1px solid #2e2e35; box-shadow: 0 24px 48px rgba(0,0,0,0.4)">
+</button>
+</div>
+
+<div class="feat">
+<div class="feat-text" style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #8f8f98">03</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">Box art, screenshots and the story behind each game</h3>
+<p style="margin: 0; color: #b4b4bc">START opens the info panel: image, year, developer, genre, players, rating and a description. Facts from libretro-database ship with Kiln and work offline; descriptions come from ScreenScraper in your language.</p>
+<p style="margin: 0; color: #b4b4bc">Missing images are fetched from the libretro thumbnails for every game you install. Choose box art, screenshot or title screen beside the list, behind it, or both.</p>
+</div>
+<button class="shotbtn" type="button" data-shot="5" aria-label="Enlarge: the info panel of a game">
+<img src="img/info.png" alt="Info panel of 19XX: The War Against Destiny with screenshot, publisher, year, genre and description" style="display: block; width: 100%; border-radius: 14px; border: 1px solid #2e2e35; box-shadow: 0 24px 48px rgba(0,0,0,0.4)">
+</button>
+</div>
+
+<div class="feat flip">
+<div class="feat-text" style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #8f8f98">04</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">Your main menu, without touching the firmware</h3>
+<p style="margin: 0; color: #b4b4bc">Kiln opens at boot and after every game, on the page and row you left. It changes none of the firmware's files: hold SELECT at boot, or let a crash happen, and the stock menu comes back.</p>
+<p style="margin: 0; color: #b4b4bc">Recent and Favourites use MainUI's own lists, so nothing is lost when you switch. Kiln also runs as a plain app next to MainUI.</p>
+</div>
+<button class="shotbtn" type="button" data-shot="8" aria-label="Enlarge: the Recent page">
+<img src="img/recent.png" alt="Recent games list with the system of each game and the image of the selected one" style="display: block; width: 100%; border-radius: 14px; border: 1px solid #2e2e35; box-shadow: 0 24px 48px rgba(0,0,0,0.4)">
+</button>
+</div>
+
+<div class="feat">
+<div class="feat-text" style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #8f8f98">05</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em">32 languages, Arabic and Korean included</h3>
+<p style="margin: 0; color: #b4b4bc">Every MainUI language has a translation, with fonts for Arabic, Bengali and Hangul and the firmware's font for Chinese and Japanese. Arabic is drawn right to left.</p>
+<p style="margin: 0; color: #b4b4bc">Text is shaped and rendered at run time, so a theme's own font can replace the default one.</p>
+</div>
+<button class="shotbtn" type="button" data-shot="13" aria-label="Enlarge: Settings in French">
+<img src="img/french.png" alt="The Settings page in French" style="display: block; width: 100%; border-radius: 14px; border: 1px solid #2e2e35; box-shadow: 0 24px 48px rgba(0,0,0,0.4)">
+</button>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 56px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; letter-spacing: -0.015em">And the rest of a good frontend</h2>
+<div class="more">
+<div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"></path><circle cx="12" cy="19.5" r="1"></circle></svg>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">Every Wi-Fi network saved</h3>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Home, office, phone hotspot: Kiln keeps them all and joins whichever is in range. MainUI keeps only the last one.</p>
+</div>
+<div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"></path></svg>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">Updates itself</h3>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Checks GitHub releases at most once a day, shows a badge, and installs the new version from Settings.</p>
+</div>
+<div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">Light, dark and accent colours</h3>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Two themes and a choice of accent colours, plus volume, brightness and display colours from the same Settings page.</p>
+</div>
+<div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01"></path></svg>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">PICO-8, EasyRPG and arcade sets</h3>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Featured carts from the Lexaloffle BBS, EasyRPG game folders as games, and FBNeo and MAME sets with their parents and BIOS.</p>
+</div>
+<div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">Delete and Purge</h3>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Remove a game with its favourite and recent entries, or purge it with its images, saves, states and per-game settings.</p>
+</div>
+<div style="border: 1px solid #2c2c32; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0915a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"></path><circle cx="17" cy="6" r="2"></circle><circle cx="14" cy="18" r="2"></circle></svg>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600">Per-folder emulator and core</h3>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Each folder's Settings tab picks its systems and emulator; a missing emulator can be enabled from the folder itself.</p>
+</div>
+</div>
+</section>
+
+<section id="gallery" style="background: #18181b; border-top: 1px solid #24242a; border-bottom: 1px solid #24242a">
+<div class="wrap" style="padding-top: 88px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 42px; letter-spacing: -0.02em">Gallery</h2>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Screenshots taken on the consoles. Select one to enlarge it.</p>
+</div>
+<div class="gallery">
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="0" aria-label="Enlarge: Home">
+<img src="img/home.png" alt="Kiln home screen with six tiles" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Home</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Recent, Favourites, Games, Apps, Downloads and Settings.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="1" aria-label="Enlarge: Games">
+<img src="img/systems.png" alt="Grid of game systems with game counts" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Games</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Every system folder with its number of games.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="2" aria-label="Enlarge: On the SD card">
+<img src="img/folder-sd.png" alt="Master System games on the SD card with a background image" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">On the SD card</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">A folder’s games, with the selected game’s art behind the list.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="3" aria-label="Enlarge: To download">
+<img src="img/folder-download.png" alt="Master System games to download with versions and patches" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">To download</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Versions, sizes and patches of every game you do not have.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="4" aria-label="Enlarge: Arcade downloads">
+<img src="img/arcade-download.png" alt="Arcade games to download with a screenshot beside the list" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Arcade downloads</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Images of games you have not downloaded yet.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="5" aria-label="Enlarge: Game information">
+<img src="img/info.png" alt="Info panel of 19XX" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Game information</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Publisher, year, genre, players, rating and description.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="6" aria-label="Enlarge: Descriptions in your language">
+<img src="img/info-italian.png" alt="Info panel with an Italian description" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Descriptions in your language</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">The info panel in Italian, from ScreenScraper.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="7" aria-label="Enlarge: Box art beside the list">
+<img src="img/hbmame.png" alt="HBMAME folder with box art and release facts" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Box art beside the list</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Release facts under the image of the selected game.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="8" aria-label="Enlarge: Recent">
+<img src="img/recent.png" alt="Recent games list" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Recent</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">The games you played last, with their systems.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="9" aria-label="Enlarge: Download settings">
+<img src="img/settings-downloads.png" alt="Settings, Downloads tab" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Download settings</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Grouped versions, hidden ROMs, images and ScreenScraper account.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="10" aria-label="Enlarge: Wi-Fi">
+<img src="img/wifi.png" alt="Wi-Fi settings with saved and available networks" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Wi-Fi</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Saved networks and the ones in range.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="11" aria-label="Enlarge: Light theme">
+<img src="img/theme-light.png" alt="Home screen in the light theme" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Light theme</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">The home screen with the light theme.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="12" aria-label="Enlarge: Accent colours">
+<img src="img/accent-blue.png" alt="Settings page with a blue accent colour" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Accent colours</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Settings with the blue accent.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="13" aria-label="Enlarge: Translations">
+<img src="img/french.png" alt="Settings page in French" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">Translations</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">Settings in French, one of 32 languages.</span>
+</figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<button class="shotbtn" type="button" data-shot="14" aria-label="Enlarge: EasyRPG">
+<img src="img/easyrpg.png" alt="EasyRPG folder with three games" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid #2e2e35">
+</button>
+<figcaption style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 16px">EasyRPG</span>
+<span style="color: #a3a3ab; font-size: 14px; line-height: 1.5">RPG Maker game folders listed as games.</span>
+</figcaption>
+</figure>
+
+</div>
+</div>
+</section>
+
+<section id="install" class="wrap" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 36px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 42px; letter-spacing: -0.02em">Install</h2>
+<div class="steps">
+<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #f0915a">1</span>
+<h3 style="margin: 0; font-size: 19px">Get the release</h3>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">From GitHub Releases: <code style="color: #ececef">kiln-miyoo-&lt;version&gt;.zip</code> for both Miyoo consoles, <code style="color: #ececef">kiln-rg35xxsp-stock-&lt;version&gt;.zip</code> for the RG35XXSP.</p>
+</div>
+<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #f0915a">2</span>
+<h3 style="margin: 0; font-size: 19px">Install it</h3>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px"><code style="color: #ececef">app/install.sh</code> copies Kiln over SSH, or onto the SD card mounted on your computer, and makes it the main interface.</p>
+</div>
+<div style="background: #1f1f23; border: 1px solid #2c2c32; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #f0915a">3</span>
+<h3 style="margin: 0; font-size: 19px">Add your sources</h3>
+<p style="margin: 0; color: #b4b4bc; font-size: 15px">Put a <code style="color: #ececef">.kiln.toml</code> in the folders you want to download into. After that, Kiln keeps itself up to date.</p>
+</div>
+</div>
+<p style="margin: 0; color: #a3a3ab; font-size: 15px">Full instructions, uninstalling and recovery are in the <a href="https://github.com/mtorromeo/kiln#readme">README</a>.</p>
+</section>
+
+<footer style="border-top: 1px solid #24242a">
+<div class="wrap" style="padding-top: 28px; padding-bottom: 36px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: #8f8f98; font-size: 14px">
+<span>Kiln is free software under the GNU GPL, version 3 or later.</span>
+<a href="https://github.com/mtorromeo/kiln" style="color: #c6c6cc">github.com/mtorromeo/kiln</a>
+</div>
+</footer>
+</div>
+<dialog id="lb" aria-label="Screenshot" style="border:0;padding:24px;background:transparent;max-width:1048px;width:100%;box-sizing:border-box;color:#ececef;font-family:'Noto Sans',system-ui,sans-serif">
+<div style="display:flex;flex-direction:column;gap:16px">
+<img id="lb-img" src="" alt="" style="display:block;width:100%;max-height:78vh;object-fit:contain;border-radius:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column"><span id="lb-title" style="font-weight:600"></span><span id="lb-cap" style="color:#a3a3ab;font-size:15px"></span></div>
+<div style="display:flex;gap:10px">
+<button type="button" id="lb-prev" aria-label="Previous screenshot" class="lbb">&lsaquo;</button>
+<button type="button" id="lb-next" aria-label="Next screenshot" class="lbb">&rsaquo;</button>
+<button type="button" id="lb-close" style="min-height:48px;padding:0 18px;border-radius:10px;border:0;background:#e07a3f;color:#141416;font-weight:600;cursor:pointer;font:inherit;font-weight:600;font-size:16px">Close</button>
+</div></div></div></dialog>
+<script>
+const SHOTS=[{"src": "img/home.png", "title": "Home", "caption": "Recent, Favourites, Games, Apps, Downloads and Settings.", "alt": "Kiln home screen with six tiles"}, {"src": "img/systems.png", "title": "Games", "caption": "Every system folder with its number of games.", "alt": "Grid of game systems with game counts"}, {"src": "img/folder-sd.png", "title": "On the SD card", "caption": "A folder\u2019s games, with the selected game\u2019s art behind the list.", "alt": "Master System games on the SD card with a background image"}, {"src": "img/folder-download.png", "title": "To download", "caption": "Versions, sizes and patches of every game you do not have.", "alt": "Master System games to download with versions and patches"}, {"src": "img/arcade-download.png", "title": "Arcade downloads", "caption": "Images of games you have not downloaded yet.", "alt": "Arcade games to download with a screenshot beside the list"}, {"src": "img/info.png", "title": "Game information", "caption": "Publisher, year, genre, players, rating and description.", "alt": "Info panel of 19XX"}, {"src": "img/info-italian.png", "title": "Descriptions in your language", "caption": "The info panel in Italian, from ScreenScraper.", "alt": "Info panel with an Italian description"}, {"src": "img/hbmame.png", "title": "Box art beside the list", "caption": "Release facts under the image of the selected game.", "alt": "HBMAME folder with box art and release facts"}, {"src": "img/recent.png", "title": "Recent", "caption": "The games you played last, with their systems.", "alt": "Recent games list"}, {"src": "img/settings-downloads.png", "title": "Download settings", "caption": "Grouped versions, hidden ROMs, images and ScreenScraper account.", "alt": "Settings, Downloads tab"}, {"src": "img/wifi.png", "title": "Wi-Fi", "caption": "Saved networks and the ones in range.", "alt": "Wi-Fi settings with saved and available networks"}, {"src": "img/theme-light.png", "title": "Light theme", "caption": "The home screen with the light theme.", "alt": "Home screen in the light theme"}, {"src": "img/accent-blue.png", "title": "Accent colours", "caption": "Settings with the blue accent.", "alt": "Settings page with a blue accent colour"}, {"src": "img/french.png", "title": "Translations", "caption": "Settings in French, one of 32 languages.", "alt": "Settings page in French"}, {"src": "img/easyrpg.png", "title": "EasyRPG", "caption": "RPG Maker game folders listed as games.", "alt": "EasyRPG folder with three games"}];
+const lb=document.getElementById('lb');let cur=0;
+function show(i){cur=(i+SHOTS.length)%SHOTS.length;const s=SHOTS[cur];
+document.getElementById('lb-img').src=s.src;document.getElementById('lb-img').alt=s.alt;
+document.getElementById('lb-title').textContent=s.title;document.getElementById('lb-cap').textContent=s.caption;
+if(!lb.open)lb.showModal();}
+document.querySelectorAll('[data-shot]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.shot)));
+document.getElementById('lb-prev').onclick=()=>show(cur-1);
+document.getElementById('lb-next').onclick=()=>show(cur+1);
+document.getElementById('lb-close').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+</script>
+</body>
+</html>
