@@ -1,0 +1,8 @@
+#!/bin/sh
+# C compiler for the C parts of dependencies (crypto) on the RG35XXSP
+# (aarch64, Cortex-A53). See zig-cc-armv7 for the flags it drops and adds.
+for a; do
+  shift
+  case "$a" in --target=*) ;; *) set -- "$@" "$a" ;; esac
+done
+exec zig cc -target aarch64-linux-musl -mcpu=cortex_a53 -fno-sanitize=undefined "$@"

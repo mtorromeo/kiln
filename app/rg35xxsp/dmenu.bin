@@ -1,0 +1,76 @@
+#!/bin/bash
+# Starts another frontend in place of the stock dmenu.bin.
+#
+# /mnt/vendor/ctrl/dmenu_ln runs /mnt/mmc/dmenu.bin instead of
+# /mnt/vendor/bin/dmenu.bin when this file exists. Deleting this file
+# gives the screen back to the stock frontend.
+#
+# The firmware finds the frontend by the name dmenu.bin. launcher.sh stop
+# sends it SIGUSR1 with killall, and /mnt/mod/ctrl/pwr_new.sh checks
+# pidof dmenu.bin to pick the power off path. So this script keeps
+# running while the frontend runs, and forwards those signals to it.
+#
+# The frontend starts a game by writing /tmp/.next and exiting with 0.
+# dmenu_ln then runs /tmp/.next with sh and starts this script again.
+
+STOCK=/mnt/vendor/bin/dmenu.bin
+DIR=/mnt/mmc/Kiln
+FRONTEND="$DIR/kiln"
+LOG="$DIR/kiln.log"
+# /run is a tmpfs, so the flag is gone after a reboot.
+CRASHED=/run/kiln_crashed
+# Holding SELECT while the frontend starts opens the stock one. The
+# firmware reports the SELECT button as BTN_TL on event1.
+BYPASS_KEY=BTN_TL
+
+stock() {
+    exec "$STOCK" "$@"
+}
+
+[ -f "$DIR/disabled" ] && stock
+[ -f "$CRASHED" ] && stock
+[ -x "$FRONTEND" ] || stock
+
+# evtest --query exits with 10 when the key is down.
+for ev in /dev/input/event1; do
+    evtest --query "$ev" EV_KEY "$BYPASS_KEY" 2>/dev/null
+    [ $? -eq 10 ] && stock
+done
+
+# dmenu_ln never deletes /tmp/.next. Without this, a frontend that exits
+# with 0 and starts nothing would run the last game again.
+rm -f /tmp/.next
+
+cd "$DIR" || stock
+echo "--- $(date '+%F %T') start" >>"$LOG"
+# pidof skips scripts, so it does not find this one. The frontend gets
+# dmenu.bin as its argv[0], which pidof matches. killall matches the
+# process name, kiln, so SIGUSR1 reaches the frontend only through this
+# script.
+(exec -a dmenu.bin "$FRONTEND" >>"$LOG" 2>&1) &
+pid=$!
+
+forward() {
+    kill -s "$1" "$pid" 2>/dev/null
+}
+trap 'forward USR1' USR1
+trap 'forward TERM' TERM
+trap 'forward INT' INT
+
+# wait returns early when a trapped signal arrives, so it runs again
+# until the frontend has exited.
+while :; do
+    wait "$pid"
+    status=$?
+    kill -0 "$pid" 2>/dev/null || break
+done
+trap - USR1 TERM INT
+echo "--- $(date '+%F %T') exit $status" >>"$LOG"
+
+if [ "$status" -ne 0 ]; then
+    # The stock frontend stays on until the next boot.
+    touch "$CRASHED"
+    rm -f /tmp/.next
+    stock
+fi
+exit 0

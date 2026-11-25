@@ -1,0 +1,27 @@
+# The user guide, published at https://mtorromeo.github.io/kiln/docs/ by
+# .github/workflows/book.yml. Build it with `mdbook build book`.
+[book]
+title = "Kiln user guide"
+authors = ["Massimiliano Torromeo"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "build"
+create-missing = false
+
+[output.html]
+site-url = "/kiln/docs/"
+default-theme = "coal"
+preferred-dark-theme = "coal"
+additional-css = ["theme/kiln.css"]
+git-repository-url = "https://github.com/mtorromeo/kiln"
+edit-url-template = "https://github.com/mtorromeo/kiln/edit/main/book/{path}"
+no-section-label = true
+
+[output.html.fold]
+enable = true
+level = 1
+
+[output.html.search]
+limit-results = 20

@@ -1,0 +1,1799 @@
+# German translation of Kiln's user interface.
+# Update it with: msgmerge -U po/de.po po/kiln.pot
+msgid ""
+msgstr ""
+"Project-Id-Version: Kiln\n"
+"PO-Revision-Date: 2026-11-08 15:30+0100\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/app/finder.rs:41
+msgid "No supported patch in this archive (IPS, UPS, BPS, PPF or xdelta)"
+msgstr ""
+"Kein unterstützter Patch in diesem Archiv (IPS, UPS, BPS, PPF oder xdelta)"
+
+#: src/app/finder.rs:166 src/app/folders.rs:199
+msgid "the download thread did not start"
+msgstr "der Download-Thread ist nicht gestartet"
+
+#: src/app/finder.rs:293
+msgid "by {author}"
+msgstr "von {author}"
+
+#: src/app/finder.rs:623 src/app/folders.rs:371
+msgid "{label} · {value}"
+msgstr "{label} · {value}"
+
+#: src/app/finder.rs:635
+msgid "{min} – {max}"
+msgstr "{min} – {max}"
+
+#: src/app/finder.rs:639
+msgid "{n} version · {size}"
+msgid_plural "{n} versions · {size}"
+msgstr[0] "{n} Version · {size}"
+msgstr[1] "{n} Versionen · {size}"
+
+#: src/app/finder.rs:656
+msgid "{value} · {n} patch"
+msgid_plural "{value} · {n} patches"
+msgstr[0] "{value} · {n} Patch"
+msgstr[1] "{value} · {n} Patches"
+
+#: src/app/finder.rs:664
+msgid "{system} · {value}"
+msgstr "{system} · {value}"
+
+#: src/app/finder.rs:680 src/app/finder.rs:851 src/app/tabs.rs:152
+msgid "On SD"
+msgstr "Auf SD"
+
+#: src/app/finder.rs:697 src/app/finder.rs:766 src/app/folders.rs:287
+msgid "Available to download"
+msgstr "Zum Herunterladen"
+
+#: src/app/finder.rs:702 src/app/folders.rs:293
+msgid "Some download sources could not be read: {err}"
+msgstr "Einige Download-Quellen konnten nicht gelesen werden: {err}"
+
+#: src/app/finder.rs:709
+msgid "Every game of the list is on the SD card"
+msgstr "Alle Spiele der Liste sind auf der SD-Karte"
+
+#: src/app/finder.rs:711
+msgid "No game to download matches"
+msgstr "Kein Spiel zum Herunterladen passt"
+
+#: src/app/finder.rs:725 src/app/folders.rs:315
+msgid "Could not read the download sources: {err}"
+msgstr "Die Download-Quellen konnten nicht gelesen werden: {err}"
+
+#: src/app/finder.rs:727
+msgid "Loading the list from the Lexaloffle BBS…"
+msgstr "Liste wird vom Lexaloffle-BBS geladen…"
+
+#: src/app/finder.rs:729 src/app/folders.rs:317
+msgid "Loading the list…"
+msgstr "Liste wird geladen…"
+
+#: src/app/finder.rs:731
+msgid "Turn on Wi-Fi to see the games to download"
+msgstr "Schalte das WLAN ein, um die Spiele zum Herunterladen zu sehen"
+
+#: src/app/finder.rs:733 src/app/folders.rs:321
+msgid "Could not load the list: {err}"
+msgstr "Die Liste konnte nicht geladen werden: {err}"
+
+#: src/app/finder.rs:735 src/app/folders.rs:323
+msgid "No list yet"
+msgstr "Noch keine Liste"
+
+#: src/app/finder.rs:749
+msgid "Press Y to type what to look for"
+msgstr "Drücke Y, um einen Suchbegriff einzugeben"
+
+#: src/app/finder.rs:760
+msgid "No game on the SD card matches"
+msgstr "Kein Spiel auf der SD-Karte passt"
+
+#: src/app/finder.rs:778
+msgid "Loading the list of {n} system…"
+msgid_plural "Loading the lists of {n} systems…"
+msgstr[0] "Liste von {n} System wird geladen…"
+msgstr[1] "Listen von {n} Systemen werden geladen…"
+
+#: src/app/finder.rs:788
+msgid "Download the list of {n} more system"
+msgid_plural "Download the lists of {n} more systems"
+msgstr[0] "Liste von {n} weiteren System herunterladen"
+msgstr[1] "Listen von {n} weiteren Systemen herunterladen"
+
+#: src/app/finder.rs:837 src/finder/install/patches.rs:125
+msgid "Hack"
+msgstr "Hack"
+
+#: src/app/finder.rs:838 src/finder/install/patches.rs:127
+#: src/finder/lists.rs:128
+msgid "Translation"
+msgstr "Übersetzung"
+
+#: src/app/finder.rs:842
+msgid "{kind} · v{version}"
+msgstr "{kind} · v{version}"
+
+#: src/app/finder.rs:853 src/app.rs:1182
+msgid "Unsupported"
+msgstr "Nicht unterstützt"
+
+#: src/app/finder.rs:867
+msgid "{system} · {state}"
+msgstr "{system} · {state}"
+
+#: src/app/finder.rs:882
+msgid "{n} in queue"
+msgid_plural "{n} in queue"
+msgstr[0] "{n} in der Warteschlange"
+msgstr[1] "{n} in der Warteschlange"
+
+#: src/app/finder.rs:906
+msgid "{n} queued"
+msgid_plural "{n} queued"
+msgstr[0] "{n} wartend"
+msgstr[1] "{n} wartend"
+
+#: src/app/finder.rs:914 src/app/folder_settings.rs:81
+#: src/app/folder_settings.rs:103 src/app/folder_settings.rs:128
+#: src/app/folder_settings.rs:187 src/app/info.rs:379 src/settings.rs:42
+msgid "None"
+msgstr "Keine"
+
+#: src/app/finder.rs:915
+msgid "{n} of {total}"
+msgstr "{n} von {total}"
+
+#: src/app/finder.rs:919 src/app/tabs.rs:53 src/app.rs:755 src/app.rs:830
+msgid "Downloads"
+msgstr "Downloads"
+
+#: src/app/finder.rs:920
+msgid "Download games"
+msgstr "Spiele herunterladen"
+
+#: src/app/finder.rs:926
+msgid "Simultaneous downloads"
+msgstr "Gleichzeitige Downloads"
+
+#: src/app/finder.rs:935
+msgid "Group ROM versions"
+msgstr "ROM-Versionen gruppieren"
+
+#: src/app/finder.rs:939 src/app.rs:760
+msgid "Hidden ROMs"
+msgstr "Ausgeblendete ROMs"
+
+#: src/app/finder.rs:944
+msgid "Images of games to download"
+msgstr "Bilder der herunterladbaren Spiele"
+
+#: src/app/finder.rs:955
+msgid "Left out of the games to download; X shows them"
+msgstr "Nicht unter den Spielen zum Herunterladen; X zeigt sie"
+
+#: src/app/finder.rs:960
+msgid "Hide {category}"
+msgstr "{category} ausblenden"
+
+#: src/app/finder.rs:991 src/app/finder.rs:1890 src/app/folder_settings.rs:290
+#: src/app/info.rs:195 src/app/info.rs:419 src/app/timezone.rs:106
+#: src/app/timezone.rs:110 src/app/update.rs:126 src/app.rs:1094
+#: src/app.rs:1110 src/app.rs:1459 src/app.rs:1729 src/app.rs:1930
+msgid "Could not save the settings"
+msgstr "Die Einstellungen konnten nicht gespeichert werden"
+
+#: src/app/finder.rs:1032
+msgid "{size} · saved to Roms/{dir}/"
+msgstr "{size} · gespeichert in Roms/{dir}/"
+
+#: src/app/finder.rs:1041
+msgid "Also downloads {games} ({size})"
+msgstr "Lädt auch {games} herunter ({size})"
+
+#: src/app/finder.rs:1049
+msgid "Needs {games}, which no source has"
+msgstr "Benötigt {games}, das keine Quelle hat"
+
+#: src/app/finder.rs:1058 src/app/finder.rs:1388
+msgid "Already on the SD card: it will be replaced."
+msgstr "Schon auf der SD-Karte: wird ersetzt."
+
+#: src/app/finder.rs:1065 src/app/finder.rs:1108 src/app/folders.rs:433
+#: src/app/folders.rs:452 src/app.rs:2929
+msgid "Download"
+msgstr "Herunterladen"
+
+#: src/app/finder.rs:1070 src/app/finder.rs:1115 src/app/finder.rs:1171
+msgid "Hacks & translations ({n})"
+msgstr "Hacks und Übersetzungen ({n})"
+
+#: src/app/finder.rs:1078 src/app/finder.rs:1273 src/app/finder.rs:1413
+#: src/app/finder.rs:1502 src/app/finder.rs:1580 src/app/finder.rs:1876
+#: src/app/finder.rs:1951 src/app/finder.rs:1991 src/app/finder.rs:2016
+#: src/app/folders.rs:434 src/app/folders.rs:512 src/app/info.rs:549
+#: src/app/interface.rs:110 src/app.rs:1750 src/app.rs:1854 src/app.rs:1884
+#: src/app.rs:2251 src/app.rs:2835 src/app.rs:2900 src/app.rs:2904
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: src/app/finder.rs:1127 src/app.rs:2927
+msgid "Versions"
+msgstr "Versionen"
+
+#: src/app/finder.rs:1142 src/app/finder.rs:1517 src/app/folders.rs:457
+msgid "Move to end of queue"
+msgstr "Ans Ende der Warteschlange"
+
+#: src/app/finder.rs:1145 src/app/finder.rs:1518 src/app/folders.rs:458
+msgid "Cancel download"
+msgstr "Download abbrechen"
+
+#: src/app/finder.rs:1194
+msgid "Download SBI file"
+msgstr "SBI-Datei herunterladen"
+
+#: src/app/finder.rs:1218 src/app/finder.rs:1618 src/app/finder.rs:1640
+#: src/app/info.rs:494
+msgid "The download thread did not start"
+msgstr "Der Download-Thread ist nicht gestartet"
+
+#: src/app/finder.rs:1222
+msgid "Fetching the patch from the romhacking.net archive…"
+msgstr "Patch wird aus dem Archiv von romhacking.net geholt…"
+
+#: src/app/finder.rs:1252
+msgid "{n} patch files: choose one (first {shown} shown)"
+msgstr "{n} Patch-Dateien: wähle eine (die ersten {shown} werden angezeigt)"
+
+#: src/app/finder.rs:1258
+msgid "{n} patch files: choose one"
+msgstr "{n} Patch-Dateien: wähle eine"
+
+#: src/app/finder.rs:1266
+msgid "{name} ({n} disc)"
+msgid_plural "{name} ({n} discs)"
+msgstr[0] "{name} ({n} Disc)"
+msgstr[1] "{name} ({n} Discs)"
+
+#: src/app/finder.rs:1315
+msgid ""
+"Saved to Roms/{dir}/ as\n"
+"{stem}"
+msgstr ""
+"Gespeichert in Roms/{dir}/ als\n"
+"{stem}"
+
+#: src/app/finder.rs:1333 src/app/finder.rs:1357
+msgid "The original game is not on the SD card any more"
+msgstr "Das Originalspiel ist nicht mehr auf der SD-Karte"
+
+#: src/app/finder.rs:1338
+msgid "Also downloads the original game ({n} disc, {size})"
+msgid_plural "Also downloads the original game ({n} discs, {size})"
+msgstr[0] "Lädt auch das Originalspiel herunter ({n} Disc, {size})"
+msgstr[1] "Lädt auch das Originalspiel herunter ({n} Discs, {size})"
+
+#: src/app/finder.rs:1349
+msgid "Also downloads the original game ({size})"
+msgstr "Lädt auch das Originalspiel herunter ({size})"
+
+#: src/app/finder.rs:1381
+msgid "Needs about {size} free: the patched copy has all the tracks"
+msgstr ""
+"Braucht etwa {size} freien Platz: die gepatchte Kopie enthält alle Tracks"
+
+#: src/app/finder.rs:1408 src/app.rs:2938
+msgid "Install"
+msgstr "Installieren"
+
+#: src/app/finder.rs:1410
+msgid "Install, remove original"
+msgstr "Installieren, Original entfernen"
+
+#: src/app/finder.rs:1449
+msgid "No image source for {system}"
+msgstr "Keine Bildquelle für {system}"
+
+#: src/app/finder.rs:1454
+msgid "Both game images are set to None in Settings"
+msgstr "Beide Spielbilder stehen in den Einstellungen auf Keine"
+
+#: src/app/finder.rs:1484
+msgid "Every game in Roms/{dir} has an image"
+msgstr "Alle Spiele in Roms/{dir} haben ein Bild"
+
+#: src/app/finder.rs:1492
+msgid "Images for {system}"
+msgstr "Bilder für {system}"
+
+#: src/app/finder.rs:1493
+msgid ""
+"{n} game in Roms/{dir} lacks an image. From thumbnails.libretro.com: {types}."
+msgid_plural ""
+"{n} games in Roms/{dir} lack an image. From thumbnails.libretro.com: {types}."
+msgstr[0] ""
+"{n} Spiel in Roms/{dir} hat kein Bild. Von thumbnails.libretro.com: {types}."
+msgstr[1] ""
+"{n} Spiele in Roms/{dir} haben kein Bild. Von thumbnails.libretro.com: "
+"{types}."
+
+#: src/app/finder.rs:1501
+msgid "Fetch images"
+msgstr "Bilder holen"
+
+#: src/app/finder.rs:1519 src/app/folders.rs:495 src/app.rs:2974
+msgid "Back"
+msgstr "Zurück"
+
+#: src/app/finder.rs:1532
+msgid "Downloading the list of {n} system…"
+msgid_plural "Downloading the lists of {n} systems…"
+msgstr[0] "Liste von {n} System wird heruntergeladen…"
+msgstr[1] "Listen von {n} Systemen werden heruntergeladen…"
+
+#: src/app/finder.rs:1548
+msgid "The file is saved to {dir}/ on the card you choose."
+msgstr "Die Datei wird in {dir}/ auf der gewählten Karte gespeichert."
+
+#: src/app/finder.rs:1552
+msgid "The game is saved to Roms/{dir}/ on the card you choose."
+msgstr "Das Spiel wird in Roms/{dir}/ auf der gewählten Karte gespeichert."
+
+#: src/app/finder.rs:1562 src/app.rs:975 src/console/device.rs:64
+msgid "unknown"
+msgstr "unbekannt"
+
+#: src/app/finder.rs:1563
+msgid "Card {n} ({path}): {free} free"
+msgstr "Karte {n} ({path}): {free} frei"
+
+#: src/app/finder.rs:1582 src/app/finder.rs:1993
+msgid "Which SD card?"
+msgstr "Welche SD-Karte?"
+
+#: src/app/finder.rs:1611
+msgid "Queued {game}"
+msgstr "{game} in der Warteschlange"
+
+#: src/app/finder.rs:1638
+msgid "Downloading the SBI file…"
+msgstr "SBI-Datei wird heruntergeladen…"
+
+#: src/app/finder.rs:1644
+msgid "Fetching {n} image for {system}"
+msgid_plural "Fetching {n} images for {system}"
+msgstr[0] "{n} Bild für {system} wird geholt"
+msgstr[1] "{n} Bilder für {system} werden geholt"
+
+#: src/app/finder.rs:1657 src/app/folders.rs:521
+msgid "Downloading the list of {system}…"
+msgstr "Liste von {system} wird heruntergeladen…"
+
+#: src/app/finder.rs:1706 src/app/folders.rs:551
+msgid "List of {system} updated"
+msgstr "Liste von {system} aktualisiert"
+
+#: src/app/finder.rs:1720 src/app/folders.rs:561
+msgid "Could not load the list of {system}"
+msgstr "Die Liste von {system} konnte nicht geladen werden"
+
+#: src/app/finder.rs:1735
+msgid "Fetching the patch from the romhacking.net archive… {done} of {total}"
+msgstr ""
+"Patch wird aus dem Archiv von romhacking.net geholt… {done} von {total}"
+
+#: src/app/finder.rs:1748
+msgid "Patch not available: {e}"
+msgstr "Patch nicht verfügbar: {e}"
+
+#: src/app/finder.rs:1761 src/app/folders.rs:577
+msgid "Installed {game}"
+msgstr "{game} installiert"
+
+#: src/app/finder.rs:1777
+msgid "Images for {system} stopped: {err}"
+msgstr "Bilder für {system} abgebrochen: {err}"
+
+#: src/app/finder.rs:1783
+msgid "Images for {system}: {found} of {total} found"
+msgstr "Bilder für {system}: {found} von {total} gefunden"
+
+#: src/app/finder.rs:1789
+msgid "Images for {system}: {done} of {total}, {found} found"
+msgstr "Bilder für {system}: {done} von {total}, {found} gefunden"
+
+#: src/app/finder.rs:1810
+msgid "{n} SBI file saved"
+msgid_plural "{n} SBI files saved"
+msgstr[0] "{n} SBI-Datei gespeichert"
+msgstr[1] "{n} SBI-Dateien gespeichert"
+
+#: src/app/finder.rs:1811
+msgid "No SBI file to download"
+msgstr "Keine SBI-Datei zum Herunterladen"
+
+#: src/app/finder.rs:1812
+msgid "Could not download the SBI file"
+msgstr "Die SBI-Datei konnte nicht heruntergeladen werden"
+
+#: src/app/finder.rs:1867
+msgid "The queued download stays paused until downloads are turned back on."
+msgid_plural ""
+"{n} queued downloads stay paused until downloads are turned back on."
+msgstr[0] ""
+"Der wartende Download bleibt pausiert, bis Downloads wieder eingeschaltet "
+"werden."
+msgstr[1] ""
+"Die {n} wartenden Downloads bleiben pausiert, bis Downloads wieder "
+"eingeschaltet werden."
+
+#: src/app/finder.rs:1873
+msgid "Turn off downloads?"
+msgstr "Downloads ausschalten?"
+
+#: src/app/finder.rs:1877
+msgid "Turn off"
+msgstr "Ausschalten"
+
+#: src/app/finder.rs:1910
+msgid "Open the GameSwitcher?"
+msgstr "GameSwitcher öffnen?"
+
+#: src/app/finder.rs:1910 src/app/finder.rs:2017 src/app/folders.rs:507
+#: src/app.rs:2410 src/app.rs:2916 src/app.rs:2941 src/app.rs:2951
+#: src/app.rs:2955
+msgid "Open"
+msgstr "Öffnen"
+
+#: src/app/finder.rs:1912
+msgid "Exit Kiln?"
+msgstr "Kiln beenden?"
+
+#: src/app/finder.rs:1912 src/app.rs:2978
+msgid "Exit"
+msgstr "Beenden"
+
+#: src/app/finder.rs:1916
+msgid "The download pauses and goes on the next time Kiln opens."
+msgid_plural "{n} downloads pause and go on the next time Kiln opens."
+msgstr[0] ""
+"Der Download pausiert und läuft beim nächsten Start von Kiln weiter."
+msgstr[1] ""
+"Die {n} Downloads pausieren und laufen beim nächsten Start von Kiln weiter."
+
+#: src/app/finder.rs:1921
+msgid "Stay"
+msgstr "Bleiben"
+
+#: src/app/finder.rs:1944
+msgid "Play {game}?"
+msgstr "{game} spielen?"
+
+#: src/app/finder.rs:1945
+msgid ""
+"The download pauses while you play and goes on the next time Kiln opens."
+msgid_plural ""
+"{n} downloads pause while you play and go on the next time Kiln opens."
+msgstr[0] ""
+"Der Download pausiert, während du spielst, und läuft beim nächsten Start von "
+"Kiln weiter."
+msgstr[1] ""
+"Die {n} Downloads pausieren, während du spielst, und laufen beim nächsten "
+"Start von Kiln weiter."
+
+#: src/app/finder.rs:1952 src/app.rs:2306 src/app.rs:2353 src/app.rs:2370
+#: src/app.rs:2918
+msgid "Play"
+msgstr "Spielen"
+
+#: src/app/finder.rs:1967
+msgid "Could not start the game"
+msgstr "Das Spiel konnte nicht gestartet werden"
+
+#: src/app/finder.rs:1987
+msgid "Card {n} ({path})"
+msgstr "Karte {n} ({path})"
+
+#: src/app/finder.rs:2009
+msgid "Open {app}?"
+msgstr "{app} öffnen?"
+
+#: src/app/finder.rs:2010
+msgid ""
+"The download pauses while the app runs and goes on the next time Kiln opens."
+msgid_plural ""
+"{n} downloads pause while the app runs and go on the next time Kiln opens."
+msgstr[0] ""
+"Der Download pausiert, solange die App läuft, und geht beim nächsten Start "
+"von Kiln weiter."
+msgstr[1] ""
+"{n} Downloads pausieren, solange die App läuft, und gehen beim nächsten "
+"Start von Kiln weiter."
+
+#: src/app/finder.rs:2032
+msgid "Could not start the app"
+msgstr "Die App konnte nicht gestartet werden"
+
+#: src/app/finder.rs:2049
+msgid "Pausing downloads…"
+msgstr "Downloads werden pausiert…"
+
+#: src/app/folder_settings.rs:23 src/app/folder_settings.rs:107
+msgid "set here"
+msgstr "hier festgelegt"
+
+#: src/app/folder_settings.rs:24 src/app/folder_settings.rs:109
+msgid "default"
+msgstr "Standard"
+
+#: src/app/folder_settings.rs:25
+msgid "from the folder name"
+msgstr "aus dem Ordnernamen"
+
+#: src/app/folder_settings.rs:26
+msgid "from the folder above"
+msgstr "vom übergeordneten Ordner"
+
+#: src/app/folder_settings.rs:27
+msgid "none"
+msgstr "keine"
+
+#: src/app/folder_settings.rs:87 src/app.rs:761
+msgid "Systems"
+msgstr "Systeme"
+
+#: src/app/folder_settings.rs:112 src/app.rs:762
+msgid "Emulator"
+msgstr "Emulator"
+
+#: src/app/folder_settings.rs:134
+msgid "Automatic ({systems})"
+msgstr "Automatisch ({systems})"
+
+#: src/app/folder_settings.rs:138 src/app/folder_settings.rs:194
+#: src/app/folder_settings.rs:208 src/app/timezone.rs:54 src/app.rs:956
+msgid "Current"
+msgstr "Aktuell"
+
+#: src/app/folder_settings.rs:190
+msgid "Automatic ({emulator})"
+msgstr "Automatisch ({emulator})"
+
+#: src/app/folder_settings.rs:236 src/app.rs:861 src/app.rs:887
+msgid "Enabling"
+msgstr "Wird aktiviert"
+
+#: src/app/folder_settings.rs:244 src/app.rs:881
+msgid "Not installed"
+msgstr "Nicht installiert"
+
+#: src/app/folders.rs:241
+msgid "Queue"
+msgstr "Warteschlange"
+
+#: src/app/folders.rs:243
+msgid "No download in the queue"
+msgstr "Kein Download in der Warteschlange"
+
+#: src/app/folders.rs:246
+msgid "Folders"
+msgstr "Ordner"
+
+#: src/app/folders.rs:300
+msgid "Every file of the list is in the folder"
+msgstr "Alle Dateien der Liste sind im Ordner"
+
+#: src/app/folders.rs:302
+msgid "No file to download matches"
+msgstr "Keine Datei zum Herunterladen passt"
+
+#: src/app/folders.rs:319
+msgid "Turn on Wi-Fi to see the files to download"
+msgstr "Schalte das WLAN ein, um die Dateien zum Herunterladen zu sehen"
+
+#: src/app/folders.rs:420
+msgid "Saved to {dir}/"
+msgstr "Gespeichert in {dir}/"
+
+#: src/app/folders.rs:422
+msgid "{size} · saved to {dir}/"
+msgstr "{size} · gespeichert in {dir}/"
+
+#: src/app/folders.rs:462 src/app/folders.rs:492 src/app/folders.rs:509
+#: src/app.rs:2424
+msgid "Refresh download list"
+msgstr "Download-Liste aktualisieren"
+
+#: src/app/info.rs:202
+msgid "Hide info"
+msgstr "Infos ausblenden"
+
+#: src/app/info.rs:204
+msgid "Info"
+msgstr "Infos"
+
+#: src/app/info.rs:261
+msgid "No information about this game"
+msgstr "Keine Informationen zu diesem Spiel"
+
+#: src/app/info.rs:279
+msgid "Data: {sources}"
+msgstr "Daten: {sources}"
+
+#: src/app/info.rs:381
+msgid "{user} (Onion's Scraper)"
+msgstr "{user} (Onions Scraper)"
+
+#: src/app/info.rs:384
+msgid "ScreenScraper account"
+msgstr "ScreenScraper-Konto"
+
+#: src/app/info.rs:391
+msgid "ScreenScraper user name, empty to use Onion's Scraper account"
+msgstr "ScreenScraper-Benutzername, leer für das Konto von Onions Scraper"
+
+#: src/app/info.rs:405
+msgid "ScreenScraper password for {user}"
+msgstr "ScreenScraper-Passwort für {user}"
+
+#: src/app/info.rs:453
+msgid "Fetch images and information"
+msgstr "Bilder und Informationen abrufen"
+
+#: src/app/info.rs:454 src/app.rs:2414
+msgid "Fetch missing images"
+msgstr "Fehlende Bilder holen"
+
+#: src/app/info.rs:455 src/app.rs:2418
+msgid "Fetch game information"
+msgstr "Spielinformationen holen"
+
+#: src/app/info.rs:482 src/app/update.rs:115 src/app/update.rs:192
+msgid "Connect to Wi-Fi first"
+msgstr "Verbinde dich zuerst mit dem WLAN"
+
+#: src/app/info.rs:509
+msgid "Fetching {game}…"
+msgstr "{game} wird abgerufen…"
+
+#: src/app/info.rs:515
+msgid "Information saved for {game}"
+msgstr "Informationen für {game} gespeichert"
+
+#: src/app/info.rs:516
+msgid "ScreenScraper does not know {game}"
+msgstr "ScreenScraper kennt {game} nicht"
+
+#: src/app/info.rs:517
+msgid "Could not get the information: {err}"
+msgstr "Informationen konnten nicht abgerufen werden: {err}"
+
+#: src/app/info.rs:525
+msgid "No information source for {system}"
+msgstr "Keine Informationsquelle für {system}"
+
+#: src/app/info.rs:533
+msgid "Every game in Roms/{dir} has its information"
+msgstr "Jedes Spiel in Roms/{dir} hat seine Informationen"
+
+#: src/app/info.rs:540
+msgid "Information for {system}"
+msgstr "Informationen für {system}"
+
+#: src/app/info.rs:541
+msgid ""
+"{n} game in Roms/{dir} has no information yet. From ScreenScraper, one game "
+"at a time."
+msgid_plural ""
+"{n} games in Roms/{dir} have no information yet. From ScreenScraper, one "
+"game at a time."
+msgstr[0] ""
+"{n} Spiel in Roms/{dir} hat noch keine Informationen. Von ScreenScraper, ein "
+"Spiel nach dem anderen."
+msgstr[1] ""
+"{n} Spiele in Roms/{dir} haben noch keine Informationen. Von ScreenScraper, "
+"ein Spiel nach dem anderen."
+
+#: src/app/info.rs:548
+msgid "Fetch information"
+msgstr "Informationen holen"
+
+#: src/app/info.rs:587
+msgid "Fetching information for {n} game of {system}"
+msgid_plural "Fetching information for {n} games of {system}"
+msgstr[0] "Hole Informationen für {n} Spiel von {system}"
+msgstr[1] "Hole Informationen für {n} Spiele von {system}"
+
+#: src/app/info.rs:606
+msgid "Information for {system} stopped: {err}"
+msgstr "Informationen für {system} abgebrochen: {err}"
+
+#: src/app/info.rs:611
+msgid "Information for {system}: {found} of {total} found"
+msgstr "Informationen für {system}: {found} von {total} gefunden"
+
+#: src/app/info.rs:617
+msgid "Information for {system}: {done} of {total}, {found} found"
+msgstr "Informationen für {system}: {done} von {total}, {found} gefunden"
+
+#: src/app/interface.rs:93
+msgid "Use Kiln as the main interface?"
+msgstr "Kiln als Hauptoberfläche verwenden?"
+
+#: src/app/interface.rs:94
+msgid ""
+"Kiln opens at boot and after every game and app. Hold SELECT at boot to "
+"start MainUI instead."
+msgstr ""
+"Kiln öffnet sich beim Start und nach jedem Spiel und jeder App. Halte beim "
+"Start SELECT gedrückt, um stattdessen MainUI zu starten."
+
+#: src/app/interface.rs:97
+msgid "Use Kiln"
+msgstr "Kiln verwenden"
+
+#: src/app/interface.rs:101
+msgid "Go back to MainUI?"
+msgstr "Zurück zu MainUI?"
+
+#: src/app/interface.rs:102
+msgid "MainUI opens at boot again. Kiln stays in Apps."
+msgstr "Beim Start öffnet sich wieder MainUI. Kiln bleibt unter Apps."
+
+#: src/app/interface.rs:103
+msgid "Use MainUI"
+msgstr "MainUI verwenden"
+
+#: src/app/interface.rs:123
+msgid "Could not change the main interface"
+msgstr "Die Hauptoberfläche konnte nicht geändert werden"
+
+#: src/app/interface.rs:129
+msgid "Kiln is the main interface"
+msgstr "Kiln ist die Hauptoberfläche"
+
+#: src/app/interface.rs:131
+msgid "MainUI opens at the next boot"
+msgstr "MainUI öffnet sich beim nächsten Start"
+
+#: src/app/interface.rs:139
+msgid "Could not open the GameSwitcher"
+msgstr "Der GameSwitcher konnte nicht geöffnet werden"
+
+#: src/app/levels.rs:104
+msgid "Volume {v}/{max}"
+msgstr "Lautstärke {v}/{max}"
+
+#: src/app/levels.rs:105
+msgid "Brightness {v}/{max}"
+msgstr "Hintergrundbeleuchtung {v}/{max}"
+
+#: src/app/osk.rs:62 src/app.rs:2897
+msgid "Shift"
+msgstr "Umschalt"
+
+#: src/app/osk.rs:76 src/app.rs:2896
+msgid "Space"
+msgstr "Leerzeichen"
+
+#: src/app/osk.rs:77
+msgid "Del"
+msgstr "Entf"
+
+#: src/app/osk.rs:78 src/app.rs:2899
+msgid "Done"
+msgstr "Fertig"
+
+#: src/app/tabs.rs:48
+msgid "Sound"
+msgstr "Ton"
+
+#: src/app/tabs.rs:49
+msgid "Display"
+msgstr "Bildschirm"
+
+#: src/app/tabs.rs:50
+msgid "Interface"
+msgstr "Oberfläche"
+
+#: src/app/tabs.rs:51
+msgid "Network"
+msgstr "Netzwerk"
+
+#: src/app/tabs.rs:52
+msgid "System"
+msgstr "System"
+
+#: src/app/tabs.rs:145 src/app/tabs.rs:147
+msgid "To download"
+msgstr "Zum Herunterladen"
+
+#: src/app/tabs.rs:154 src/app.rs:749 src/app.rs:834
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/app/tabs.rs:233 src/app/tabs.rs:235
+msgid "Volume"
+msgstr "Lautstärke"
+
+#: src/app/tabs.rs:239
+msgid "Mute"
+msgstr "Stumm"
+
+#: src/app/tabs.rs:242
+msgid "Background music volume"
+msgstr "Lautstärke der Hintergrundmusik"
+
+#: src/app/tabs.rs:244
+msgid "Audio fix"
+msgstr "Audiokorrektur"
+
+#: src/app/tabs.rs:254 src/app/tabs.rs:257
+msgid "Brightness"
+msgstr "Hintergrundbeleuchtung"
+
+#: src/app/tabs.rs:258
+msgid "Luminance"
+msgstr "Helligkeit"
+
+#: src/app/tabs.rs:259
+msgid "Hue"
+msgstr "Farbton"
+
+#: src/app/tabs.rs:260
+msgid "Saturation"
+msgstr "Sättigung"
+
+#: src/app/tabs.rs:261
+msgid "Contrast"
+msgstr "Kontrast"
+
+#: src/app/tabs.rs:270
+msgid "Image beside the list"
+msgstr "Bild neben der Liste"
+
+#: src/app/tabs.rs:276
+msgid "Background image"
+msgstr "Hintergrundbild"
+
+#: src/app/tabs.rs:281
+msgid "Network name in title bar"
+msgstr "Netzwerkname in der Titelleiste"
+
+#: src/app/tabs.rs:286
+msgid "Systems with games first"
+msgstr "Systeme mit Spielen zuerst"
+
+#: src/app/tabs.rs:290
+msgid "Battery"
+msgstr "Akku"
+
+#: src/app/tabs.rs:292
+msgid "Theme"
+msgstr "Design"
+
+#: src/app/tabs.rs:293
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+#: src/app/tabs.rs:298
+msgid "Kiln as main interface"
+msgstr "Kiln als Hauptoberfläche"
+
+#: src/app/tabs.rs:311 src/app/tabs.rs:334
+msgid "Off"
+msgstr "Aus"
+
+#: src/app/tabs.rs:315 src/app.rs:1155
+msgid "Not connected"
+msgstr "Nicht verbunden"
+
+#: src/app/tabs.rs:317 src/app.rs:753 src/app.rs:1133
+msgid "Wi-Fi"
+msgstr "WLAN"
+
+#: src/app/tabs.rs:321 src/app.rs:3161
+msgid "Hotspot"
+msgstr "Hotspot"
+
+#: src/app/tabs.rs:335
+msgid "{n} min"
+msgid_plural "{n} min"
+msgstr[0] "{n} Minute"
+msgstr[1] "{n} Minuten"
+
+#: src/app/tabs.rs:338
+msgid "Sleep timer"
+msgstr "Automatischer Ruhezustand"
+
+#: src/app/tabs.rs:348 src/app.rs:750
+msgid "Language"
+msgstr "Sprache"
+
+#: src/app/tabs.rs:353
+msgid "Reset settings"
+msgstr "Einstellungen zurücksetzen"
+
+#: src/app/tabs.rs:355 src/app.rs:754
+msgid "About device"
+msgstr "Über das Gerät"
+
+#: src/app/timezone.rs:40 src/app.rs:751
+msgid "Time zone"
+msgstr "Zeitzone"
+
+#: src/app/update.rs:70 src/app/update.rs:73 src/app/update.rs:76
+msgid "Check for updates"
+msgstr "Nach Updates suchen"
+
+#: src/app/update.rs:71
+msgid "Kiln {version}"
+msgstr "Kiln {version}"
+
+#: src/app/update.rs:73
+msgid "Checking…"
+msgstr "Suche…"
+
+#: src/app/update.rs:76
+msgid "Up to date"
+msgstr "Aktuell"
+
+#: src/app/update.rs:78 src/app/update.rs:91
+msgid "Update Kiln"
+msgstr "Kiln aktualisieren"
+
+#: src/app/update.rs:79
+msgid "{version} available"
+msgstr "{version} verfügbar"
+
+#: src/app/update.rs:87
+msgid "Installing…"
+msgstr "Installation…"
+
+#: src/app/update.rs:89
+msgid "Downloading {percent}%"
+msgstr "Download {percent}%"
+
+#: src/app/update.rs:97
+msgid "Updates"
+msgstr "Updates"
+
+#: src/app/update.rs:100
+msgid "Check for updates automatically"
+msgstr "Automatisch nach Updates suchen"
+
+#: src/app/update.rs:150 src/app/update.rs:245
+msgid "Could not check for updates"
+msgstr "Suche nach Updates fehlgeschlagen"
+
+#: src/app/update.rs:180
+msgid "Update Kiln to {version}?"
+msgstr "Kiln auf {version} aktualisieren?"
+
+#: src/app/update.rs:181
+msgid "Kiln downloads the update ({size}) and starts again."
+msgstr "Kiln lädt das Update ({size}) herunter und startet neu."
+
+#: src/app/update.rs:183
+msgid "Later"
+msgstr "Später"
+
+#: src/app/update.rs:184 src/app.rs:836
+msgid "Update"
+msgstr "Aktualisieren"
+
+#: src/app/update.rs:196 src/app/update.rs:265
+msgid "Could not install the update"
+msgstr "Update konnte nicht installiert werden"
+
+#: src/app/update.rs:229
+msgid "Kiln {version} is available in Settings"
+msgstr "Kiln {version} ist in den Einstellungen verfügbar"
+
+#: src/app/update.rs:238
+msgid "Kiln is up to date"
+msgstr "Kiln ist aktuell"
+
+#: src/app/update.rs:285
+msgid "Kiln updated, starting again…"
+msgstr "Kiln aktualisiert, Neustart…"
+
+#: src/app.rs:529
+msgid "Enabling {label}…"
+msgstr "{label} wird aktiviert…"
+
+#: src/app.rs:531
+msgid "Disabling {label}…"
+msgstr "{label} wird deaktiviert…"
+
+#: src/app.rs:539
+msgid "{label} enabled"
+msgstr "{label} aktiviert"
+
+#: src/app.rs:541
+msgid "{label} disabled"
+msgstr "{label} deaktiviert"
+
+#: src/app.rs:549
+msgid "Could not enable {label}"
+msgstr "{label} konnte nicht aktiviert werden"
+
+#: src/app.rs:551
+msgid "Could not disable {label}"
+msgstr "{label} konnte nicht deaktiviert werden"
+
+#: src/app.rs:738 src/app.rs:823
+msgid "Games"
+msgstr "Spiele"
+
+#: src/app.rs:739 src/app.rs:821
+msgid "Recent"
+msgstr "Zuletzt gespielt"
+
+#: src/app.rs:740 src/app.rs:822
+msgid "Favourites"
+msgstr "Favoriten"
+
+#: src/app.rs:741 src/app.rs:826
+msgid "Apps"
+msgstr "Apps"
+
+#: src/app.rs:757 src/app.rs:1414 src/app.rs:2960
+msgid "Search"
+msgstr "Suchen"
+
+#: src/app.rs:759
+msgid "Hacks & translations"
+msgstr "Hacks und Übersetzungen"
+
+#: src/app.rs:767
+msgid "{title} \"{query}\""
+msgstr "{title} „{query}“"
+
+#: src/app.rs:858
+msgid "Disabling"
+msgstr "Wird deaktiviert"
+
+#: src/app.rs:979
+msgid "Onion version"
+msgstr "Onion-Version"
+
+#: src/app.rs:983
+msgid "Kiln version"
+msgstr "Kiln-Version"
+
+#: src/app.rs:984
+msgid "Used / total storage"
+msgstr "Speicher belegt / gesamt"
+
+#: src/app.rs:1033
+msgid "Share: {name}"
+msgstr "Freigabe: {name}"
+
+#: src/app.rs:1045
+msgid "{service} authentication"
+msgstr "{service}-Anmeldung"
+
+#: src/app.rs:1056
+msgid "VNC framerate"
+msgstr "VNC-Bildrate"
+
+#: src/app.rs:1057
+msgid "{n} fps"
+msgid_plural "{n} fps"
+msgstr[0] "{n} fps"
+msgstr[1] "{n} fps"
+
+#: src/app.rs:1062
+msgid "Disable services in games"
+msgstr "Dienste in Spielen beenden"
+
+#: src/app.rs:1125
+msgid "{service} on"
+msgstr "{service} an"
+
+#: src/app.rs:1127
+msgid "{service} off"
+msgstr "{service} aus"
+
+#: src/app.rs:1135
+msgid "Turn on Wi-Fi to manage networks"
+msgstr "Schalte das WLAN ein, um Netzwerke zu verwalten"
+
+#: src/app.rs:1140
+msgid "Starting Wi-Fi…"
+msgstr "WLAN wird gestartet…"
+
+#: src/app.rs:1145
+msgid "no address yet"
+msgstr "noch keine Adresse"
+
+#: src/app.rs:1149
+msgid "Connected to {ssid} ({ip})"
+msgstr "Verbunden mit {ssid} ({ip})"
+
+#: src/app.rs:1152
+msgid "Searching…"
+msgstr "Suche…"
+
+#: src/app.rs:1154 src/app.rs:2610
+msgid "Connecting…"
+msgstr "Verbindung wird hergestellt…"
+
+#: src/app.rs:1160
+msgid "Saved networks"
+msgstr "Gespeicherte Netzwerke"
+
+#: src/app.rs:1162
+msgid "No saved networks"
+msgstr "Keine gespeicherten Netzwerke"
+
+#: src/app.rs:1168
+msgid "Connected"
+msgstr "Verbunden"
+
+#: src/app.rs:1170
+msgid "Preferred"
+msgstr "Bevorzugt"
+
+#: src/app.rs:1177
+msgid "Available networks"
+msgstr "Verfügbare Netzwerke"
+
+#: src/app.rs:1180 src/i18n/mod.rs:175
+msgctxt "network security"
+msgid "Open"
+msgstr "Offen"
+
+#: src/app.rs:1192
+msgid "Saved"
+msgstr "Gespeichert"
+
+#: src/app.rs:1197
+msgid "Scanning…"
+msgstr "Netzwerke werden gesucht…"
+
+#: src/app.rs:1199
+msgid "Scan again"
+msgstr "Erneut suchen"
+
+#: src/app.rs:1202
+msgid "Add hidden network"
+msgstr "Verstecktes Netzwerk hinzufügen"
+
+#: src/app.rs:1585 src/app.rs:1675 src/app.rs:1690
+msgid "Turn on Wi-Fi first"
+msgstr "Schalte zuerst das WLAN ein"
+
+#: src/app.rs:1667
+msgid "Turning on Wi-Fi…"
+msgstr "WLAN wird eingeschaltet…"
+
+#: src/app.rs:1670
+msgid "Wi-Fi off"
+msgstr "WLAN aus"
+
+#: src/app.rs:1681
+msgid "Starting hotspot…"
+msgstr "Hotspot wird gestartet…"
+
+#: src/app.rs:1683
+msgid "Hotspot off"
+msgstr "Hotspot aus"
+
+#: src/app.rs:1706
+msgid "{service} authentication on"
+msgstr "{service}-Anmeldung an"
+
+#: src/app.rs:1708
+msgid "{service} authentication off"
+msgstr "{service}-Anmeldung aus"
+
+#: src/app.rs:1743
+msgid "Reset settings?"
+msgstr "Einstellungen zurücksetzen?"
+
+#: src/app.rs:1744
+msgid ""
+"Volume, display, sleep timer and language go back to their defaults. Wi-Fi "
+"networks and the SD card stay as they are."
+msgstr ""
+"Lautstärke, Bildschirm, Ruhezustand und Sprache werden zurückgesetzt. WLAN-"
+"Netzwerke und SD-Karte bleiben, wie sie sind."
+
+#: src/app.rs:1751
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: src/app.rs:1779 src/app.rs:2633 src/app.rs:2645
+msgid "Password for {ssid}"
+msgstr "Passwort für {ssid}"
+
+#: src/app.rs:1782
+msgid "This network's security is not supported"
+msgstr "Die Sicherheit dieses Netzwerks wird nicht unterstützt"
+
+#: src/app.rs:1791
+msgid "Network name (SSID)"
+msgstr "Netzwerkname (SSID)"
+
+#: src/app.rs:1831
+msgid "Wait until {label} is enabled"
+msgstr "Warte, bis {label} aktiviert ist"
+
+#: src/app.rs:1833
+msgid "Wait until {label} is disabled"
+msgstr "Warte, bis {label} deaktiviert ist"
+
+#: src/app.rs:1847
+msgid "Enable {label}?"
+msgstr "{label} aktivieren?"
+
+#: src/app.rs:1848
+msgid ""
+"Package Manager's \"{package}\" package is copied to the SD card. MainUI "
+"shows it from its next start."
+msgstr ""
+"Das Paket „{package}“ des Package Managers wird auf die SD-Karte kopiert. "
+"MainUI zeigt es ab dem nächsten Start."
+
+#: src/app.rs:1855 src/app.rs:2439 src/app.rs:2459 src/app.rs:2945
+msgid "Enable"
+msgstr "Aktivieren"
+
+#: src/app.rs:1867
+msgid "{system} was not installed by Package Manager"
+msgstr "{system} wurde nicht mit dem Package Manager installiert"
+
+#: src/app.rs:1877
+msgid "Disable {label}?"
+msgstr "{label} deaktivieren?"
+
+#: src/app.rs:1878
+msgid ""
+"Package Manager's files for this system are removed from the SD card. ROMs, "
+"saves and images stay."
+msgstr ""
+"Die Dateien des Package Managers für dieses System werden von der SD-Karte "
+"entfernt. ROMs, Spielstände und Bilder bleiben."
+
+#: src/app.rs:1885 src/app.rs:2437
+msgid "Disable"
+msgstr "Deaktivieren"
+
+#: src/app.rs:2223
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} Datei"
+msgstr[1] "{n} Dateien"
+
+#: src/app.rs:2226
+msgid "Purge {label}?"
+msgstr "{label} mit allen Daten löschen?"
+
+#: src/app.rs:2227
+msgid ""
+"Deletes {files}: the game and what belongs to it, such as saves, states, its "
+"image, screenshots and per-game settings. It also leaves the favourites and "
+"the recent games."
+msgstr ""
+"Löscht {files}: das Spiel und alles, was dazugehört, wie Spielstände, "
+"Savestates, sein Bild, Screenshots und Einstellungen pro Spiel. Es "
+"verschwindet auch aus Favoriten und zuletzt gespielten Spielen."
+
+#: src/app.rs:2233 src/app.rs:2314
+msgid "Purge"
+msgstr "Alles löschen"
+
+#: src/app.rs:2237 src/i18n/mod.rs:9
+msgid "Delete {label}?"
+msgstr "{label} löschen?"
+
+#: src/app.rs:2238
+msgid ""
+"Deletes {files}: only the game, with its tracks or discs if it has them, and "
+"it leaves the favourites and the recent games. Saves, states, its image and "
+"screenshots stay."
+msgstr ""
+"Löscht {files}: nur das Spiel, mit seinen Tracks oder Discs, falls "
+"vorhanden, und es verschwindet aus Favoriten und zuletzt gespielten Spielen. "
+"Spielstände, Savestates, sein Bild und Screenshots bleiben."
+
+#: src/app.rs:2244 src/app.rs:2313 src/app.rs:2895
+msgid "Delete"
+msgstr "Löschen"
+
+#: src/app.rs:2270
+msgid "{label} purged"
+msgstr "{label} mit allen Daten gelöscht"
+
+#: src/app.rs:2271
+msgid "{label} deleted"
+msgstr "{label} gelöscht"
+
+#: src/app.rs:2274
+msgid "Could not delete {label}"
+msgstr "{label} konnte nicht gelöscht werden"
+
+#: src/app.rs:2295 src/app.rs:2346 src/app.rs:2375
+msgid "Remove from favourites"
+msgstr "Aus Favoriten entfernen"
+
+#: src/app.rs:2299 src/app.rs:2350 src/app.rs:2380
+msgid "Add to favourites"
+msgstr "Zu Favoriten hinzufügen"
+
+#: src/app.rs:2386
+msgid "Remove from recent"
+msgstr "Aus zuletzt gespielt entfernen"
+
+#: src/app.rs:2446
+msgid "Not installed by Package Manager"
+msgstr "Nicht mit dem Package Manager installiert"
+
+#: src/app.rs:2553
+msgid "No emulator runs this folder: choose one in its settings"
+msgstr ""
+"Kein Emulator startet diesen Ordner: Wähle einen in seinen Einstellungen"
+
+#: src/app.rs:2597
+msgid "The game is not on the SD card any more"
+msgstr "Das Spiel ist nicht mehr auf der SD-Karte"
+
+#: src/app.rs:2607
+msgid "Already connected"
+msgstr "Bereits verbunden"
+
+#: src/app.rs:2615
+msgid "Connecting to {ssid}…"
+msgstr "Verbindung mit {ssid}…"
+
+#: src/app.rs:2623
+msgid "Password for {ssid}, empty for an open network"
+msgstr "Passwort für {ssid}, leer für ein offenes Netzwerk"
+
+#: src/app.rs:2644
+msgid "The password must be 8 to 63 characters"
+msgstr "Das Passwort muss 8 bis 63 Zeichen lang sein"
+
+#: src/app.rs:2659
+msgid "Settings reset"
+msgstr "Einstellungen zurückgesetzt"
+
+#: src/app.rs:2668
+msgid "Added to favourites"
+msgstr "Zu Favoriten hinzugefügt"
+
+#: src/app.rs:2671 src/app.rs:2679
+msgid "Could not change the favourites"
+msgstr "Die Favoriten konnten nicht geändert werden"
+
+#: src/app.rs:2676
+msgid "Removed from favourites"
+msgstr "Aus Favoriten entfernt"
+
+#: src/app.rs:2687
+msgid "Removed from recent"
+msgstr "Aus zuletzt gespielt entfernt"
+
+#: src/app.rs:2690
+msgid "Could not change the recent games"
+msgstr "Die zuletzt gespielten Spiele konnten nicht geändert werden"
+
+#: src/app.rs:2832
+msgid "Forget {ssid}?"
+msgstr "{ssid} vergessen?"
+
+#: src/app.rs:2833
+msgid "This deletes its password from the device."
+msgstr "Das löscht sein Passwort vom Gerät."
+
+#: src/app.rs:2836 src/app.rs:2911
+msgid "Forget"
+msgstr "Vergessen"
+
+#: src/app.rs:2894
+msgid "Type"
+msgstr "Tippen"
+
+#: src/app.rs:2898
+msgid "Symbols"
+msgstr "Symbole"
+
+#: src/app.rs:2904
+msgid "Choose"
+msgstr "Wählen"
+
+#: src/app.rs:2910 src/app.rs:2915
+msgid "Connect"
+msgstr "Verbinden"
+
+#: src/app.rs:2912
+msgid "Prefer"
+msgstr "Bevorzugen"
+
+#: src/app.rs:2918 src/app.rs:2932 src/app.rs:2939 src/app.rs:2941
+#: src/app.rs:2947 src/app.rs:2951
+msgid "Menu"
+msgstr "Menü"
+
+#: src/app.rs:2943
+msgid "Options"
+msgstr "Optionen"
+
+#: src/app.rs:2953
+msgid "Change"
+msgstr "Ändern"
+
+#: src/app.rs:2954
+msgid "Toggle"
+msgstr "Umschalten"
+
+#: src/app.rs:2956
+msgid "Select"
+msgstr "Wählen"
+
+#: src/app.rs:2967
+msgid "Filter"
+msgstr "Filtern"
+
+#: src/app.rs:2969
+msgid "Show all"
+msgstr "Alle zeigen"
+
+#: src/app.rs:2976
+msgid "GameSwitcher"
+msgstr "GameSwitcher"
+
+#: src/app.rs:3124
+msgid "Nothing here"
+msgstr "Hier ist nichts"
+
+#: src/finder/install/patches.rs:130
+msgid "Translation ({language})"
+msgstr "Übersetzung ({language})"
+
+#: src/finder/install/thumbs.rs:53
+msgid "Box art"
+msgstr "Cover"
+
+#: src/finder/install/thumbs.rs:54
+msgid "Screenshot"
+msgstr "Screenshot"
+
+#: src/finder/install/thumbs.rs:55
+msgid "Title screen"
+msgstr "Titelbild"
+
+#: src/finder/lists.rs:129
+msgid "{language} translation"
+msgstr "Übersetzung ({language})"
+
+#: src/finder/lists.rs:160
+msgid "queued"
+msgstr "wartend"
+
+#: src/finder/lists.rs:161
+msgid "starting…"
+msgstr "startet…"
+
+#: src/finder/lists.rs:162
+msgid "checking downloaded data…"
+msgstr "heruntergeladene Daten werden geprüft…"
+
+#: src/finder/lists.rs:168
+msgid "{percent}% · {speed} MiB/s · {n} peer"
+msgid_plural "{percent}% · {speed} MiB/s · {n} peers"
+msgstr[0] "{percent}% · {speed} MiB/s · {n} Peer"
+msgstr[1] "{percent}% · {speed} MiB/s · {n} Peers"
+
+#: src/finder/lists.rs:177
+msgid "{percent}% · waiting for peers"
+msgstr "{percent}% · warte auf Peers"
+
+#: src/finder/lists.rs:179
+msgid "waiting to install"
+msgstr "wartet auf die Installation"
+
+#: src/finder/lists.rs:180
+msgid "waiting for its SD card"
+msgstr "wartet auf seine SD-Karte"
+
+#: src/finder/lists.rs:181
+msgid "installing…"
+msgstr "wird installiert…"
+
+#: src/finder/lists.rs:182
+msgid "patching… {percent}%"
+msgstr "wird gepatcht… {percent}%"
+
+#: src/finder/lists.rs:186
+msgid "failed: {e}"
+msgstr "fehlgeschlagen: {e}"
+
+#: src/finder/lists.rs:201
+msgid "Queued"
+msgstr "Wartend"
+
+#: src/finder/lists.rs:202
+msgid "Starting"
+msgstr "Startet"
+
+#: src/finder/lists.rs:210
+msgid "Downloading"
+msgstr "Lädt"
+
+#: src/finder/lists.rs:214
+msgid "Waiting"
+msgstr "Wartet"
+
+#: src/finder/lists.rs:215
+msgid "Waiting to install"
+msgstr "Wartet auf die Installation"
+
+#: src/finder/lists.rs:216
+msgid "Waiting for its SD card"
+msgstr "Wartet auf seine SD-Karte"
+
+#: src/finder/lists.rs:217
+msgid "Installing"
+msgstr "Installiert"
+
+#: src/finder/lists.rs:226
+msgid "Failed"
+msgstr "Fehler"
+
+#: src/finder/model/names.rs:68
+msgid "betas"
+msgstr "Betas"
+
+#: src/finder/model/names.rs:69
+msgid "protos"
+msgstr "Prototypen"
+
+#: src/finder/model/names.rs:70
+msgid "demos"
+msgstr "Demos"
+
+#: src/finder/model/names.rs:71
+msgid "pirates"
+msgstr "Raubkopien"
+
+#: src/finder/model/names.rs:72
+msgid "unlicensed"
+msgstr "Unlizenzierte"
+
+#: src/finder/model/names.rs:73
+msgid "aftermarket"
+msgstr "Drittanbieter"
+
+#: src/net/networkmanager.rs:91 src/net.rs:372
+msgid "Forgot {ssid}"
+msgstr "{ssid} vergessen"
+
+#: src/net/networkmanager.rs:94 src/net.rs:373
+msgid "Could not forget {ssid}"
+msgstr "{ssid} konnte nicht vergessen werden"
+
+#: src/net/networkmanager.rs:118 src/net.rs:388
+msgid "{ssid} is now preferred"
+msgstr "{ssid} ist jetzt bevorzugt"
+
+#: src/net/networkmanager.rs:121 src/net.rs:389
+msgid "Could not save the network list"
+msgstr "Die Netzwerkliste konnte nicht gespeichert werden"
+
+#: src/net/networkmanager.rs:132
+msgid "Could not change Wi-Fi"
+msgstr "WLAN konnte nicht geändert werden"
+
+#: src/net/networkmanager.rs:189 src/net/networkmanager.rs:247 src/net.rs:541
+#: src/net.rs:592
+msgid "Could not connect to {ssid}"
+msgstr "Verbindung mit {ssid} fehlgeschlagen"
+
+#: src/net/networkmanager.rs:243 src/net.rs:567
+msgid "Connected to {ssid}"
+msgstr "Verbunden mit {ssid}"
+
+#: src/net/networkmanager.rs:245 src/net.rs:590
+msgid "Could not connect to {ssid}: check the password"
+msgstr "Verbindung mit {ssid} fehlgeschlagen: prüfe das Passwort"
+
+#: src/net.rs:347
+msgid "Already connected to {ssid}"
+msgstr "Bereits mit {ssid} verbunden"
+
+#: src/net.rs:362 src/net.rs:461
+msgid "Could not reach wpa_supplicant"
+msgstr "wpa_supplicant ist nicht erreichbar"
+
+#: src/net.rs:440
+msgid "network {id}"
+msgstr "Netzwerk {id}"
+
+#: src/net.rs:493
+msgid "Could not set up {ssid}"
+msgstr "{ssid} konnte nicht eingerichtet werden"
+
+#: src/net.rs:568
+msgid "Connected to {ssid}, but could not save it"
+msgstr "Verbunden mit {ssid}, aber nicht gespeichert"
+
+#: src/os/rg35xxsp/apps.rs:57
+msgid "Music"
+msgstr "Musik"
+
+#: src/os/rg35xxsp/apps.rs:63
+msgid "Video"
+msgstr "Video"
+
+#: src/os/rg35xxsp/apps.rs:70
+msgid "E-book"
+msgstr "E-Book"
+
+#: src/os/rg35xxsp/apps.rs:77
+msgid "File Manager"
+msgstr "Dateimanager"
+
+#: src/settings.rs:80
+msgid "Icon"
+msgstr "Symbol"
+
+#: src/settings.rs:81
+msgid "Percentage and icon"
+msgstr "Prozent und Symbol"
+
+#: src/settings.rs:82
+msgid "Percentage in icon"
+msgstr "Prozent im Symbol"
+
+#: src/settings.rs:111
+msgid "Dark"
+msgstr "Dunkel"
+
+#: src/settings.rs:112
+msgid "Light"
+msgstr "Hell"
+
+#: src/settings.rs:153
+msgid "Orange"
+msgstr "Orange"
+
+#: src/settings.rs:154
+msgid "Yellow"
+msgstr "Gelb"
+
+#: src/settings.rs:155
+msgid "Green"
+msgstr "Grün"
+
+#: src/settings.rs:156
+msgid "Teal"
+msgstr "Petrol"
+
+#: src/settings.rs:157
+msgid "Blue"
+msgstr "Blau"
+
+#: src/settings.rs:158
+msgid "Purple"
+msgstr "Lila"
+
+#: src/settings.rs:159
+msgid "Pink"
+msgstr "Rosa"
+
+#: src/settings.rs:160
+msgid "Red"
+msgstr "Rot"
+
+#: src/systems/folders.rs:53
+msgid ""
+"MAME romset: games also get their parent and BIOS zips, and their CHD when "
+"they have one"
+msgstr ""
+"MAME-Romset: Spiele bekommen auch die ZIPs ihres Parents und BIOS und ihre "
+"CHD, wenn sie eine haben"
+
+#: src/systems/folders.rs:66
+msgid ""
+"FBNeo romset: games get the FBNeo core, clones and BIOS-based games their "
+"parent/BIOS zips"
+msgstr ""
+"FBNeo-Romset: Spiele bekommen den FBNeo-Core, Klone und BIOS-basierte Spiele "
+"die ZIPs ihres Parents oder BIOS"
+
+#: src/systems/folders.rs:71
+msgid ""
+"FBNeo romset, vertical games only: clones and BIOS-based games get their "
+"parent/BIOS zips"
+msgstr ""
+"FBNeo-Romset, nur vertikale Spiele: Klone und BIOS-basierte Spiele bekommen "
+"die ZIPs ihres Parents oder BIOS"
+
+#: src/systems/folders.rs:75
+msgid ""
+"HBMAME merged romset: a zip holds the original game, which NebulARM starts, "
+"and its HBMAME hacks, which it does not"
+msgstr ""
+"HBMAME-Merged-Romset: Ein ZIP enthält das Originalspiel, das NebulARM "
+"startet, und seine HBMAME-Hacks, die es nicht startet"
+
+#: src/systems/folders.rs:142
+msgid "Featured carts from the Lexaloffle BBS"
+msgstr "Empfohlene Carts aus dem Lexaloffle-BBS"
+
+#~ msgid "Game images"
+#~ msgstr "Spielbilder"
+
+#~ msgid "Saved with each download: the first type found, top first"
+#~ msgstr ""
+#~ "Wird mit jedem Download gespeichert: der erste gefundene Typ, von oben"
+
+#~ msgid "All image types are off in Settings"
+#~ msgstr "Alle Bildtypen sind in den Einstellungen aus"
+
+#~ msgid ""
+#~ "{n} game in Roms/{dir} has no image. From thumbnails.libretro.com, the "
+#~ "first found of: {types}."
+#~ msgid_plural ""
+#~ "{n} games in Roms/{dir} have no image. From thumbnails.libretro.com, the "
+#~ "first found of: {types}."
+#~ msgstr[0] ""
+#~ "{n} Spiel in Roms/{dir} hat kein Bild. Von thumbnails.libretro.com, das "
+#~ "erste gefundene aus: {types}."
+#~ msgstr[1] ""
+#~ "{n} Spiele in Roms/{dir} haben kein Bild. Von thumbnails.libretro.com, "
+#~ "das erste gefundene aus: {types}."
+
+#~ msgid "Released"
+#~ msgstr "Erschienen"
+
+#~ msgid "Genre"
+#~ msgstr "Genre"
+
+#~ msgid "Developer"
+#~ msgstr "Entwickler"
+
+#~ msgid "Publisher"
+#~ msgstr "Publisher"
+
+#~ msgid "Players"
+#~ msgstr "Spieler"
+
+#~ msgid "Rating"
+#~ msgstr "Wertung"
+
+#~ msgid "Game image"
+#~ msgstr "Spielbild"
+
+#~ msgid "Background"
+#~ msgstr "Im Hintergrund"
+
+#~ msgid "Beside the list"
+#~ msgstr "Neben der Liste"
+
+#~ msgid "On/off"
+#~ msgstr "An/aus"
+
+#~ msgid "Move"
+#~ msgstr "Verschieben"
+
+#~ msgid "Logo"
+#~ msgstr "Logo"
+
+#~ msgid "MainUI uses the new language from its next start"
+#~ msgstr "MainUI verwendet die neue Sprache ab dem nächsten Start"

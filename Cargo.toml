@@ -1,0 +1,55 @@
+[workspace]
+resolver = "3"
+members = ["app", "kiln-slintui", "xdelta3"]
+
+[workspace.package]
+edition = "2024"
+# Slint is free for embedded devices only under GPL-3.0-only. Every other
+# dependency has a licence that GPL-3.0 accepts.
+license = "GPL-3.0-or-later"
+repository = "https://github.com/mtorromeo/kiln"
+
+[workspace.dependencies]
+anyhow = "1"
+libc = "0.2"
+slint = { git = "https://github.com/mtorromeo/slint.git", rev = "bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8", default-features = false, features = ["compat-1-2", "std", "renderer-software", "software-renderer-path", "software-renderer-systemfonts", "unstable-fontique-012"] }
+slint-build = { git = "https://github.com/mtorromeo/slint.git", rev = "bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8", features = ["renderer-software"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std", "ansi"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+debug = 0
+
+# The build for tests on the console, with the debug-state feature: a dev
+# build, quick to compile, with the dependencies and kiln-slintui
+# optimised, because Slint's software renderer without optimisations is
+# too slow on the consoles.
+[profile.device-debug]
+inherits = "dev"
+panic = "abort"
+strip = true
+
+[profile.device-debug.package."*"]
+opt-level = 2
+
+[profile.device-debug.package.kiln-slintui]
+opt-level = 2
+
+# librqbit binds its UDP tracker socket to [::] unconditionally, and the
+# console's kernel has no IPv6. The patched copy falls back to 0.0.0.0 (see
+# vendor/README.md).
+[patch.crates-io]
+librqbit-tracker-comms = { path = "vendor/librqbit-tracker-comms" }

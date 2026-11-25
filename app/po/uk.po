@@ -1,0 +1,1836 @@
+# Ukrainian translation of Kiln's user interface.
+# Update it with: msgmerge -U po/uk.po po/kiln.pot
+msgid ""
+msgstr ""
+"Project-Id-Version: Kiln\n"
+"PO-Revision-Date: 2026-11-08 20:30+0100\n"
+"Last-Translator: Massimiliano Torromeo\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/app/finder.rs:41
+msgid "No supported patch in this archive (IPS, UPS, BPS, PPF or xdelta)"
+msgstr ""
+"У цьому архіві немає підтримуваного патча (IPS, UPS, BPS, PPF або xdelta)"
+
+#: src/app/finder.rs:166 src/app/folders.rs:199
+msgid "the download thread did not start"
+msgstr "потік завантажень не запустився"
+
+#: src/app/finder.rs:293
+msgid "by {author}"
+msgstr "автор: {author}"
+
+#: src/app/finder.rs:623 src/app/folders.rs:371
+msgid "{label} · {value}"
+msgstr "{label} · {value}"
+
+#: src/app/finder.rs:635
+msgid "{min} – {max}"
+msgstr "{min} – {max}"
+
+#: src/app/finder.rs:639
+msgid "{n} version · {size}"
+msgid_plural "{n} versions · {size}"
+msgstr[0] "{n} версія · {size}"
+msgstr[1] "{n} версії · {size}"
+msgstr[2] "{n} версій · {size}"
+
+#: src/app/finder.rs:656
+msgid "{value} · {n} patch"
+msgid_plural "{value} · {n} patches"
+msgstr[0] "{value} · {n} патч"
+msgstr[1] "{value} · {n} патчі"
+msgstr[2] "{value} · {n} патчів"
+
+#: src/app/finder.rs:664
+msgid "{system} · {value}"
+msgstr "{system} · {value}"
+
+#: src/app/finder.rs:680 src/app/finder.rs:851 src/app/tabs.rs:152
+msgid "On SD"
+msgstr "На SD"
+
+#: src/app/finder.rs:697 src/app/finder.rs:766 src/app/folders.rs:287
+msgid "Available to download"
+msgstr "Можна завантажити"
+
+#: src/app/finder.rs:702 src/app/folders.rs:293
+msgid "Some download sources could not be read: {err}"
+msgstr "Не вдалося прочитати деякі джерела завантаження: {err}"
+
+#: src/app/finder.rs:709
+msgid "Every game of the list is on the SD card"
+msgstr "Усі ігри зі списку є на SD-картці"
+
+#: src/app/finder.rs:711
+msgid "No game to download matches"
+msgstr "Немає відповідних ігор для завантаження"
+
+#: src/app/finder.rs:725 src/app/folders.rs:315
+msgid "Could not read the download sources: {err}"
+msgstr "Не вдалося прочитати джерела завантаження: {err}"
+
+#: src/app/finder.rs:727
+msgid "Loading the list from the Lexaloffle BBS…"
+msgstr "Завантаження списку з BBS Lexaloffle…"
+
+#: src/app/finder.rs:729 src/app/folders.rs:317
+msgid "Loading the list…"
+msgstr "Завантаження списку…"
+
+#: src/app/finder.rs:731
+msgid "Turn on Wi-Fi to see the games to download"
+msgstr "Увімкніть Wi-Fi, щоб побачити ігри для завантаження"
+
+#: src/app/finder.rs:733 src/app/folders.rs:321
+msgid "Could not load the list: {err}"
+msgstr "Не вдалося завантажити список: {err}"
+
+#: src/app/finder.rs:735 src/app/folders.rs:323
+msgid "No list yet"
+msgstr "Списку ще немає"
+
+#: src/app/finder.rs:749
+msgid "Press Y to type what to look for"
+msgstr "Натисніть Y, щоб ввести, що шукати"
+
+#: src/app/finder.rs:760
+msgid "No game on the SD card matches"
+msgstr "Немає відповідних ігор на SD-картці"
+
+#: src/app/finder.rs:778
+msgid "Loading the list of {n} system…"
+msgid_plural "Loading the lists of {n} systems…"
+msgstr[0] "Завантаження списку {n} системи…"
+msgstr[1] "Завантаження списків {n} систем…"
+msgstr[2] "Завантаження списків {n} систем…"
+
+#: src/app/finder.rs:788
+msgid "Download the list of {n} more system"
+msgid_plural "Download the lists of {n} more systems"
+msgstr[0] "Завантажити список ще {n} системи"
+msgstr[1] "Завантажити списки ще {n} систем"
+msgstr[2] "Завантажити списки ще {n} систем"
+
+#: src/app/finder.rs:837 src/finder/install/patches.rs:125
+msgid "Hack"
+msgstr "Хак"
+
+#: src/app/finder.rs:838 src/finder/install/patches.rs:127
+#: src/finder/lists.rs:128
+msgid "Translation"
+msgstr "Переклад"
+
+#: src/app/finder.rs:842
+msgid "{kind} · v{version}"
+msgstr "{kind} · v{version}"
+
+#: src/app/finder.rs:853 src/app.rs:1182
+msgid "Unsupported"
+msgstr "Не підтримується"
+
+#: src/app/finder.rs:867
+msgid "{system} · {state}"
+msgstr "{system} · {state}"
+
+#: src/app/finder.rs:882
+msgid "{n} in queue"
+msgid_plural "{n} in queue"
+msgstr[0] "{n} у черзі"
+msgstr[1] "{n} у черзі"
+msgstr[2] "{n} у черзі"
+
+#: src/app/finder.rs:906
+msgid "{n} queued"
+msgid_plural "{n} queued"
+msgstr[0] "{n} у черзі"
+msgstr[1] "{n} у черзі"
+msgstr[2] "{n} у черзі"
+
+#: src/app/finder.rs:914 src/app/folder_settings.rs:81
+#: src/app/folder_settings.rs:103 src/app/folder_settings.rs:128
+#: src/app/folder_settings.rs:187 src/app/info.rs:379 src/settings.rs:42
+msgid "None"
+msgstr "Немає"
+
+#: src/app/finder.rs:915
+msgid "{n} of {total}"
+msgstr "{n} з {total}"
+
+#: src/app/finder.rs:919 src/app/tabs.rs:53 src/app.rs:755 src/app.rs:830
+msgid "Downloads"
+msgstr "Завантаження"
+
+#: src/app/finder.rs:920
+msgid "Download games"
+msgstr "Завантажувати ігри"
+
+#: src/app/finder.rs:926
+msgid "Simultaneous downloads"
+msgstr "Одночасні завантаження"
+
+#: src/app/finder.rs:935
+msgid "Group ROM versions"
+msgstr "Групувати версії ROM"
+
+#: src/app/finder.rs:939 src/app.rs:760
+msgid "Hidden ROMs"
+msgstr "Приховані ROM"
+
+#: src/app/finder.rs:944
+msgid "Images of games to download"
+msgstr "Зображення ігор для завантаження"
+
+#: src/app/finder.rs:955
+msgid "Left out of the games to download; X shows them"
+msgstr "Виключені з ігор для завантаження; X показує їх"
+
+#: src/app/finder.rs:960
+msgid "Hide {category}"
+msgstr "Приховати: {category}"
+
+#: src/app/finder.rs:991 src/app/finder.rs:1890 src/app/folder_settings.rs:290
+#: src/app/info.rs:195 src/app/info.rs:419 src/app/timezone.rs:106
+#: src/app/timezone.rs:110 src/app/update.rs:126 src/app.rs:1094
+#: src/app.rs:1110 src/app.rs:1459 src/app.rs:1729 src/app.rs:1930
+msgid "Could not save the settings"
+msgstr "Не вдалося зберегти налаштування"
+
+#: src/app/finder.rs:1032
+msgid "{size} · saved to Roms/{dir}/"
+msgstr "{size} · зберігається в Roms/{dir}/"
+
+#: src/app/finder.rs:1041
+msgid "Also downloads {games} ({size})"
+msgstr "Також завантажує {games} ({size})"
+
+#: src/app/finder.rs:1049
+msgid "Needs {games}, which no source has"
+msgstr "Потребує {games}, чого немає в жодному джерелі"
+
+#: src/app/finder.rs:1058 src/app/finder.rs:1388
+msgid "Already on the SD card: it will be replaced."
+msgstr "Уже є на SD-картці: буде замінено."
+
+#: src/app/finder.rs:1065 src/app/finder.rs:1108 src/app/folders.rs:433
+#: src/app/folders.rs:452 src/app.rs:2929
+msgid "Download"
+msgstr "Завантажити"
+
+#: src/app/finder.rs:1070 src/app/finder.rs:1115 src/app/finder.rs:1171
+msgid "Hacks & translations ({n})"
+msgstr "Хаки й переклади ({n})"
+
+#: src/app/finder.rs:1078 src/app/finder.rs:1273 src/app/finder.rs:1413
+#: src/app/finder.rs:1502 src/app/finder.rs:1580 src/app/finder.rs:1876
+#: src/app/finder.rs:1951 src/app/finder.rs:1991 src/app/finder.rs:2016
+#: src/app/folders.rs:434 src/app/folders.rs:512 src/app/info.rs:549
+#: src/app/interface.rs:110 src/app.rs:1750 src/app.rs:1854 src/app.rs:1884
+#: src/app.rs:2251 src/app.rs:2835 src/app.rs:2900 src/app.rs:2904
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: src/app/finder.rs:1127 src/app.rs:2927
+msgid "Versions"
+msgstr "Версії"
+
+#: src/app/finder.rs:1142 src/app/finder.rs:1517 src/app/folders.rs:457
+msgid "Move to end of queue"
+msgstr "У кінець черги"
+
+#: src/app/finder.rs:1145 src/app/finder.rs:1518 src/app/folders.rs:458
+msgid "Cancel download"
+msgstr "Скасувати завантаження"
+
+#: src/app/finder.rs:1194
+msgid "Download SBI file"
+msgstr "Завантажити файл SBI"
+
+#: src/app/finder.rs:1218 src/app/finder.rs:1618 src/app/finder.rs:1640
+#: src/app/info.rs:494
+msgid "The download thread did not start"
+msgstr "Потік завантажень не запустився"
+
+#: src/app/finder.rs:1222
+msgid "Fetching the patch from the romhacking.net archive…"
+msgstr "Отримання патча з архіву romhacking.net…"
+
+#: src/app/finder.rs:1252
+msgid "{n} patch files: choose one (first {shown} shown)"
+msgstr "Файлів патчів: {n}, виберіть один (показано перші {shown})"
+
+#: src/app/finder.rs:1258
+msgid "{n} patch files: choose one"
+msgstr "Файлів патчів: {n}, виберіть один"
+
+#: src/app/finder.rs:1266
+msgid "{name} ({n} disc)"
+msgid_plural "{name} ({n} discs)"
+msgstr[0] "{name} ({n} диск)"
+msgstr[1] "{name} ({n} диски)"
+msgstr[2] "{name} ({n} дисків)"
+
+#: src/app/finder.rs:1315
+msgid ""
+"Saved to Roms/{dir}/ as\n"
+"{stem}"
+msgstr ""
+"Збережено в Roms/{dir}/ як\n"
+"{stem}"
+
+#: src/app/finder.rs:1333 src/app/finder.rs:1357
+msgid "The original game is not on the SD card any more"
+msgstr "Оригінальної гри вже немає на SD-картці"
+
+#: src/app/finder.rs:1338
+msgid "Also downloads the original game ({n} disc, {size})"
+msgid_plural "Also downloads the original game ({n} discs, {size})"
+msgstr[0] "Також завантажує оригінальну гру ({n} диск, {size})"
+msgstr[1] "Також завантажує оригінальну гру ({n} диски, {size})"
+msgstr[2] "Також завантажує оригінальну гру ({n} дисків, {size})"
+
+#: src/app/finder.rs:1349
+msgid "Also downloads the original game ({size})"
+msgstr "Також завантажує оригінальну гру ({size})"
+
+#: src/app/finder.rs:1381
+msgid "Needs about {size} free: the patched copy has all the tracks"
+msgstr ""
+"Потрібно близько {size} вільного місця: копія з патчем містить усі доріжки"
+
+#: src/app/finder.rs:1408 src/app.rs:2938
+msgid "Install"
+msgstr "Установити"
+
+#: src/app/finder.rs:1410
+msgid "Install, remove original"
+msgstr "Установити й видалити оригінал"
+
+#: src/app/finder.rs:1449
+msgid "No image source for {system}"
+msgstr "Немає джерела зображень для {system}"
+
+#: src/app/finder.rs:1454
+msgid "Both game images are set to None in Settings"
+msgstr "Для обох зображень ігор у налаштуваннях вибрано «Немає»"
+
+#: src/app/finder.rs:1484
+msgid "Every game in Roms/{dir} has an image"
+msgstr "Кожна гра в Roms/{dir} має зображення"
+
+#: src/app/finder.rs:1492
+msgid "Images for {system}"
+msgstr "Зображення для {system}"
+
+#: src/app/finder.rs:1493
+msgid ""
+"{n} game in Roms/{dir} lacks an image. From thumbnails.libretro.com: {types}."
+msgid_plural ""
+"{n} games in Roms/{dir} lack an image. From thumbnails.libretro.com: {types}."
+msgstr[0] ""
+"{n} гра в Roms/{dir} не має зображення. З thumbnails.libretro.com: {types}."
+msgstr[1] ""
+"{n} гри в Roms/{dir} не мають зображення. З thumbnails.libretro.com: {types}."
+msgstr[2] ""
+"{n} ігор у Roms/{dir} не мають зображення. З thumbnails.libretro.com: "
+"{types}."
+
+#: src/app/finder.rs:1501
+msgid "Fetch images"
+msgstr "Отримати зображення"
+
+#: src/app/finder.rs:1519 src/app/folders.rs:495 src/app.rs:2974
+msgid "Back"
+msgstr "Назад"
+
+#: src/app/finder.rs:1532
+msgid "Downloading the list of {n} system…"
+msgid_plural "Downloading the lists of {n} systems…"
+msgstr[0] "Завантаження списку {n} системи…"
+msgstr[1] "Завантаження списків {n} систем…"
+msgstr[2] "Завантаження списків {n} систем…"
+
+#: src/app/finder.rs:1548
+msgid "The file is saved to {dir}/ on the card you choose."
+msgstr "Файл зберігається в {dir}/ на вибраній картці."
+
+#: src/app/finder.rs:1552
+msgid "The game is saved to Roms/{dir}/ on the card you choose."
+msgstr "Гра зберігається в Roms/{dir}/ на вибраній картці."
+
+#: src/app/finder.rs:1562 src/app.rs:975 src/console/device.rs:64
+msgid "unknown"
+msgstr "невідома"
+
+#: src/app/finder.rs:1563
+msgid "Card {n} ({path}): {free} free"
+msgstr "Картка {n} ({path}): вільно {free}"
+
+#: src/app/finder.rs:1582 src/app/finder.rs:1993
+msgid "Which SD card?"
+msgstr "Яка SD-картка?"
+
+#: src/app/finder.rs:1611
+msgid "Queued {game}"
+msgstr "{game} у черзі"
+
+#: src/app/finder.rs:1638
+msgid "Downloading the SBI file…"
+msgstr "Завантаження файлу SBI…"
+
+#: src/app/finder.rs:1644
+msgid "Fetching {n} image for {system}"
+msgid_plural "Fetching {n} images for {system}"
+msgstr[0] "Отримання {n} зображення для {system}"
+msgstr[1] "Отримання {n} зображень для {system}"
+msgstr[2] "Отримання {n} зображень для {system}"
+
+#: src/app/finder.rs:1657 src/app/folders.rs:521
+msgid "Downloading the list of {system}…"
+msgstr "Завантаження списку {system}…"
+
+#: src/app/finder.rs:1706 src/app/folders.rs:551
+msgid "List of {system} updated"
+msgstr "Список {system} оновлено"
+
+#: src/app/finder.rs:1720 src/app/folders.rs:561
+msgid "Could not load the list of {system}"
+msgstr "Не вдалося завантажити список {system}"
+
+#: src/app/finder.rs:1735
+msgid "Fetching the patch from the romhacking.net archive… {done} of {total}"
+msgstr "Отримання патча з архіву romhacking.net… {done} з {total}"
+
+#: src/app/finder.rs:1748
+msgid "Patch not available: {e}"
+msgstr "Патч недоступний: {e}"
+
+#: src/app/finder.rs:1761 src/app/folders.rs:577
+msgid "Installed {game}"
+msgstr "{game} установлено"
+
+#: src/app/finder.rs:1777
+msgid "Images for {system} stopped: {err}"
+msgstr "Зображення для {system} зупинено: {err}"
+
+#: src/app/finder.rs:1783
+msgid "Images for {system}: {found} of {total} found"
+msgstr "Зображення для {system}: знайдено {found} з {total}"
+
+#: src/app/finder.rs:1789
+msgid "Images for {system}: {done} of {total}, {found} found"
+msgstr "Зображення для {system}: {done} з {total}, знайдено {found}"
+
+#: src/app/finder.rs:1810
+msgid "{n} SBI file saved"
+msgid_plural "{n} SBI files saved"
+msgstr[0] "Збережено {n} файл SBI"
+msgstr[1] "Збережено {n} файли SBI"
+msgstr[2] "Збережено {n} файлів SBI"
+
+#: src/app/finder.rs:1811
+msgid "No SBI file to download"
+msgstr "Немає файлу SBI для завантаження"
+
+#: src/app/finder.rs:1812
+msgid "Could not download the SBI file"
+msgstr "Не вдалося завантажити файл SBI"
+
+#: src/app/finder.rs:1867
+msgid "The queued download stays paused until downloads are turned back on."
+msgid_plural ""
+"{n} queued downloads stay paused until downloads are turned back on."
+msgstr[0] ""
+"Завантаження в черзі залишиться на паузі, доки завантаження знову не "
+"ввімкнуть."
+msgstr[1] ""
+"{n} завантаження в черзі залишаться на паузі, доки завантаження знову не "
+"ввімкнуть."
+msgstr[2] ""
+"{n} завантажень у черзі залишаться на паузі, доки завантаження знову не "
+"ввімкнуть."
+
+#: src/app/finder.rs:1873
+msgid "Turn off downloads?"
+msgstr "Вимкнути завантаження?"
+
+#: src/app/finder.rs:1877
+msgid "Turn off"
+msgstr "Вимкнути"
+
+#: src/app/finder.rs:1910
+msgid "Open the GameSwitcher?"
+msgstr "Відкрити GameSwitcher?"
+
+#: src/app/finder.rs:1910 src/app/finder.rs:2017 src/app/folders.rs:507
+#: src/app.rs:2410 src/app.rs:2916 src/app.rs:2941 src/app.rs:2951
+#: src/app.rs:2955
+msgid "Open"
+msgstr "Відкрити"
+
+#: src/app/finder.rs:1912
+msgid "Exit Kiln?"
+msgstr "Вийти з Kiln?"
+
+#: src/app/finder.rs:1912 src/app.rs:2978
+msgid "Exit"
+msgstr "Вийти"
+
+#: src/app/finder.rs:1916
+msgid "The download pauses and goes on the next time Kiln opens."
+msgid_plural "{n} downloads pause and go on the next time Kiln opens."
+msgstr[0] ""
+"Завантаження стане на паузу й продовжиться під час наступного відкриття Kiln."
+msgstr[1] ""
+"{n} завантаження стануть на паузу й продовжаться під час наступного "
+"відкриття Kiln."
+msgstr[2] ""
+"{n} завантажень стануть на паузу й продовжаться під час наступного відкриття "
+"Kiln."
+
+#: src/app/finder.rs:1921
+msgid "Stay"
+msgstr "Залишитися"
+
+#: src/app/finder.rs:1944
+msgid "Play {game}?"
+msgstr "Грати в {game}?"
+
+#: src/app/finder.rs:1945
+msgid ""
+"The download pauses while you play and goes on the next time Kiln opens."
+msgid_plural ""
+"{n} downloads pause while you play and go on the next time Kiln opens."
+msgstr[0] ""
+"Завантаження стане на паузу під час гри й продовжиться під час наступного "
+"відкриття Kiln."
+msgstr[1] ""
+"{n} завантаження стануть на паузу під час гри й продовжаться під час "
+"наступного відкриття Kiln."
+msgstr[2] ""
+"{n} завантажень стануть на паузу під час гри й продовжаться під час "
+"наступного відкриття Kiln."
+
+#: src/app/finder.rs:1952 src/app.rs:2306 src/app.rs:2353 src/app.rs:2370
+#: src/app.rs:2918
+msgid "Play"
+msgstr "Грати"
+
+#: src/app/finder.rs:1967
+msgid "Could not start the game"
+msgstr "Не вдалося запустити гру"
+
+#: src/app/finder.rs:1987
+msgid "Card {n} ({path})"
+msgstr "Картка {n} ({path})"
+
+#: src/app/finder.rs:2009
+msgid "Open {app}?"
+msgstr "Відкрити {app}?"
+
+#: src/app/finder.rs:2010
+msgid ""
+"The download pauses while the app runs and goes on the next time Kiln opens."
+msgid_plural ""
+"{n} downloads pause while the app runs and go on the next time Kiln opens."
+msgstr[0] ""
+"Завантаження стане на паузу, поки працює застосунок, і продовжиться під час "
+"наступного відкриття Kiln."
+msgstr[1] ""
+"{n} завантаження стануть на паузу, поки працює застосунок, і продовжаться "
+"під час наступного відкриття Kiln."
+msgstr[2] ""
+"{n} завантажень стануть на паузу, поки працює застосунок, і продовжаться під "
+"час наступного відкриття Kiln."
+
+#: src/app/finder.rs:2032
+msgid "Could not start the app"
+msgstr "Не вдалося запустити застосунок"
+
+#: src/app/finder.rs:2049
+msgid "Pausing downloads…"
+msgstr "Призупинення завантажень…"
+
+#: src/app/folder_settings.rs:23 src/app/folder_settings.rs:107
+msgid "set here"
+msgstr "задано тут"
+
+#: src/app/folder_settings.rs:24 src/app/folder_settings.rs:109
+msgid "default"
+msgstr "типово"
+
+#: src/app/folder_settings.rs:25
+msgid "from the folder name"
+msgstr "за назвою папки"
+
+#: src/app/folder_settings.rs:26
+msgid "from the folder above"
+msgstr "з папки вище"
+
+#: src/app/folder_settings.rs:27
+msgid "none"
+msgstr "немає"
+
+#: src/app/folder_settings.rs:87 src/app.rs:761
+msgid "Systems"
+msgstr "Системи"
+
+#: src/app/folder_settings.rs:112 src/app.rs:762
+msgid "Emulator"
+msgstr "Емулятор"
+
+#: src/app/folder_settings.rs:134
+msgid "Automatic ({systems})"
+msgstr "Автоматично ({systems})"
+
+#: src/app/folder_settings.rs:138 src/app/folder_settings.rs:194
+#: src/app/folder_settings.rs:208 src/app/timezone.rs:54 src/app.rs:956
+msgid "Current"
+msgstr "Поточна"
+
+#: src/app/folder_settings.rs:190
+msgid "Automatic ({emulator})"
+msgstr "Автоматично ({emulator})"
+
+#: src/app/folder_settings.rs:236 src/app.rs:861 src/app.rs:887
+msgid "Enabling"
+msgstr "Увімкнення"
+
+#: src/app/folder_settings.rs:244 src/app.rs:881
+msgid "Not installed"
+msgstr "Не встановлено"
+
+#: src/app/folders.rs:241
+msgid "Queue"
+msgstr "Черга"
+
+#: src/app/folders.rs:243
+msgid "No download in the queue"
+msgstr "У черзі немає завантажень"
+
+#: src/app/folders.rs:246
+msgid "Folders"
+msgstr "Папки"
+
+#: src/app/folders.rs:300
+msgid "Every file of the list is in the folder"
+msgstr "Усі файли зі списку є в папці"
+
+#: src/app/folders.rs:302
+msgid "No file to download matches"
+msgstr "Немає відповідних файлів для завантаження"
+
+#: src/app/folders.rs:319
+msgid "Turn on Wi-Fi to see the files to download"
+msgstr "Увімкніть Wi-Fi, щоб побачити файли для завантаження"
+
+#: src/app/folders.rs:420
+msgid "Saved to {dir}/"
+msgstr "Зберігається в {dir}/"
+
+#: src/app/folders.rs:422
+msgid "{size} · saved to {dir}/"
+msgstr "{size} · зберігається в {dir}/"
+
+#: src/app/folders.rs:462 src/app/folders.rs:492 src/app/folders.rs:509
+#: src/app.rs:2424
+msgid "Refresh download list"
+msgstr "Оновити список завантажень"
+
+#: src/app/info.rs:202
+msgid "Hide info"
+msgstr "Сховати інфо"
+
+#: src/app/info.rs:204
+msgid "Info"
+msgstr "Інфо"
+
+#: src/app/info.rs:261
+msgid "No information about this game"
+msgstr "Немає відомостей про цю гру"
+
+#: src/app/info.rs:279
+msgid "Data: {sources}"
+msgstr "Дані: {sources}"
+
+#: src/app/info.rs:381
+msgid "{user} (Onion's Scraper)"
+msgstr "{user} (Scraper Onion)"
+
+#: src/app/info.rs:384
+msgid "ScreenScraper account"
+msgstr "Обліковий запис ScreenScraper"
+
+#: src/app/info.rs:391
+msgid "ScreenScraper user name, empty to use Onion's Scraper account"
+msgstr ""
+"Ім'я користувача ScreenScraper, порожньо — обліковий запис зі Scraper Onion"
+
+#: src/app/info.rs:405
+msgid "ScreenScraper password for {user}"
+msgstr "Пароль ScreenScraper для {user}"
+
+#: src/app/info.rs:453
+msgid "Fetch images and information"
+msgstr "Завантажити зображення та відомості"
+
+#: src/app/info.rs:454 src/app.rs:2414
+msgid "Fetch missing images"
+msgstr "Отримати відсутні зображення"
+
+#: src/app/info.rs:455 src/app.rs:2418
+msgid "Fetch game information"
+msgstr "Отримати відомості про ігри"
+
+#: src/app/info.rs:482 src/app/update.rs:115 src/app/update.rs:192
+msgid "Connect to Wi-Fi first"
+msgstr "Спершу підключіться до Wi-Fi"
+
+#: src/app/info.rs:509
+msgid "Fetching {game}…"
+msgstr "Завантаження {game}…"
+
+#: src/app/info.rs:515
+msgid "Information saved for {game}"
+msgstr "Відомості про {game} збережено"
+
+#: src/app/info.rs:516
+msgid "ScreenScraper does not know {game}"
+msgstr "ScreenScraper не знає {game}"
+
+#: src/app/info.rs:517
+msgid "Could not get the information: {err}"
+msgstr "Не вдалося отримати відомості: {err}"
+
+#: src/app/info.rs:525
+msgid "No information source for {system}"
+msgstr "Немає джерела відомостей для {system}"
+
+#: src/app/info.rs:533
+msgid "Every game in Roms/{dir} has its information"
+msgstr "Кожна гра в Roms/{dir} має свої відомості"
+
+#: src/app/info.rs:540
+msgid "Information for {system}"
+msgstr "Відомості для {system}"
+
+#: src/app/info.rs:541
+msgid ""
+"{n} game in Roms/{dir} has no information yet. From ScreenScraper, one game "
+"at a time."
+msgid_plural ""
+"{n} games in Roms/{dir} have no information yet. From ScreenScraper, one "
+"game at a time."
+msgstr[0] ""
+"{n} гра в Roms/{dir} ще не має відомостей. Із ScreenScraper, по одній грі."
+msgstr[1] ""
+"{n} гри в Roms/{dir} ще не мають відомостей. Із ScreenScraper, по одній грі."
+msgstr[2] ""
+"{n} ігор у Roms/{dir} ще не мають відомостей. Із ScreenScraper, по одній грі."
+
+#: src/app/info.rs:548
+msgid "Fetch information"
+msgstr "Отримати відомості"
+
+#: src/app/info.rs:587
+msgid "Fetching information for {n} game of {system}"
+msgid_plural "Fetching information for {n} games of {system}"
+msgstr[0] "Отримання відомостей про {n} гру ({system})"
+msgstr[1] "Отримання відомостей про {n} гри ({system})"
+msgstr[2] "Отримання відомостей про {n} ігор ({system})"
+
+#: src/app/info.rs:606
+msgid "Information for {system} stopped: {err}"
+msgstr "Відомості для {system} зупинено: {err}"
+
+#: src/app/info.rs:611
+msgid "Information for {system}: {found} of {total} found"
+msgstr "Відомості для {system}: знайдено {found} з {total}"
+
+#: src/app/info.rs:617
+msgid "Information for {system}: {done} of {total}, {found} found"
+msgstr "Відомості для {system}: {done} з {total}, знайдено {found}"
+
+#: src/app/interface.rs:93
+msgid "Use Kiln as the main interface?"
+msgstr "Зробити Kiln основним інтерфейсом?"
+
+#: src/app/interface.rs:94
+msgid ""
+"Kiln opens at boot and after every game and app. Hold SELECT at boot to "
+"start MainUI instead."
+msgstr ""
+"Kiln відкривається під час увімкнення та після кожної гри й застосунку. Щоб "
+"натомість запустити MainUI, утримуйте SELECT під час увімкнення."
+
+#: src/app/interface.rs:97
+msgid "Use Kiln"
+msgstr "Використовувати Kiln"
+
+#: src/app/interface.rs:101
+msgid "Go back to MainUI?"
+msgstr "Повернутися до MainUI?"
+
+#: src/app/interface.rs:102
+msgid "MainUI opens at boot again. Kiln stays in Apps."
+msgstr ""
+"Під час увімкнення знову відкриватиметься MainUI. Kiln залишиться в "
+"Застосунках."
+
+#: src/app/interface.rs:103
+msgid "Use MainUI"
+msgstr "Використовувати MainUI"
+
+#: src/app/interface.rs:123
+msgid "Could not change the main interface"
+msgstr "Не вдалося змінити основний інтерфейс"
+
+#: src/app/interface.rs:129
+msgid "Kiln is the main interface"
+msgstr "Kiln — основний інтерфейс"
+
+#: src/app/interface.rs:131
+msgid "MainUI opens at the next boot"
+msgstr "MainUI відкриється під час наступного увімкнення"
+
+#: src/app/interface.rs:139
+msgid "Could not open the GameSwitcher"
+msgstr "Не вдалося відкрити GameSwitcher"
+
+#: src/app/levels.rs:104
+msgid "Volume {v}/{max}"
+msgstr "Гучність {v}/{max}"
+
+#: src/app/levels.rs:105
+msgid "Brightness {v}/{max}"
+msgstr "Підсвічування {v}/{max}"
+
+#: src/app/osk.rs:62 src/app.rs:2897
+msgid "Shift"
+msgstr "Shift"
+
+#: src/app/osk.rs:76 src/app.rs:2896
+msgid "Space"
+msgstr "Пробіл"
+
+#: src/app/osk.rs:77
+msgid "Del"
+msgstr "Del"
+
+#: src/app/osk.rs:78 src/app.rs:2899
+msgid "Done"
+msgstr "Готово"
+
+#: src/app/tabs.rs:48
+msgid "Sound"
+msgstr "Звук"
+
+#: src/app/tabs.rs:49
+msgid "Display"
+msgstr "Екран"
+
+#: src/app/tabs.rs:50
+msgid "Interface"
+msgstr "Інтерфейс"
+
+#: src/app/tabs.rs:51
+msgid "Network"
+msgstr "Мережа"
+
+#: src/app/tabs.rs:52
+msgid "System"
+msgstr "Система"
+
+#: src/app/tabs.rs:145 src/app/tabs.rs:147
+msgid "To download"
+msgstr "Для завантаження"
+
+#: src/app/tabs.rs:154 src/app.rs:749 src/app.rs:834
+msgid "Settings"
+msgstr "Налаштування"
+
+#: src/app/tabs.rs:233 src/app/tabs.rs:235
+msgid "Volume"
+msgstr "Гучність"
+
+#: src/app/tabs.rs:239
+msgid "Mute"
+msgstr "Без звуку"
+
+#: src/app/tabs.rs:242
+msgid "Background music volume"
+msgstr "Гучність фонової музики"
+
+#: src/app/tabs.rs:244
+msgid "Audio fix"
+msgstr "Виправлення звуку"
+
+#: src/app/tabs.rs:254 src/app/tabs.rs:257
+msgid "Brightness"
+msgstr "Підсвічування"
+
+#: src/app/tabs.rs:258
+msgid "Luminance"
+msgstr "Яскравість"
+
+#: src/app/tabs.rs:259
+msgid "Hue"
+msgstr "Відтінок"
+
+#: src/app/tabs.rs:260
+msgid "Saturation"
+msgstr "Насиченість"
+
+#: src/app/tabs.rs:261
+msgid "Contrast"
+msgstr "Контраст"
+
+#: src/app/tabs.rs:270
+msgid "Image beside the list"
+msgstr "Зображення поруч зі списком"
+
+#: src/app/tabs.rs:276
+msgid "Background image"
+msgstr "Фонове зображення"
+
+#: src/app/tabs.rs:281
+msgid "Network name in title bar"
+msgstr "Назва мережі в заголовку"
+
+#: src/app/tabs.rs:286
+msgid "Systems with games first"
+msgstr "Спершу системи з іграми"
+
+#: src/app/tabs.rs:290
+msgid "Battery"
+msgstr "Батарея"
+
+#: src/app/tabs.rs:292
+msgid "Theme"
+msgstr "Тема"
+
+#: src/app/tabs.rs:293
+msgid "Accent colour"
+msgstr "Колір акценту"
+
+#: src/app/tabs.rs:298
+msgid "Kiln as main interface"
+msgstr "Kiln як основний інтерфейс"
+
+#: src/app/tabs.rs:311 src/app/tabs.rs:334
+msgid "Off"
+msgstr "Вимк."
+
+#: src/app/tabs.rs:315 src/app.rs:1155
+msgid "Not connected"
+msgstr "Не підключено"
+
+#: src/app/tabs.rs:317 src/app.rs:753 src/app.rs:1133
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/app/tabs.rs:321 src/app.rs:3161
+msgid "Hotspot"
+msgstr "Точка доступу"
+
+#: src/app/tabs.rs:335
+msgid "{n} min"
+msgid_plural "{n} min"
+msgstr[0] "{n} хв"
+msgstr[1] "{n} хв"
+msgstr[2] "{n} хв"
+
+#: src/app/tabs.rs:338
+msgid "Sleep timer"
+msgstr "Таймер сну"
+
+#: src/app/tabs.rs:348 src/app.rs:750
+msgid "Language"
+msgstr "Мова"
+
+#: src/app/tabs.rs:353
+msgid "Reset settings"
+msgstr "Скинути налаштування"
+
+#: src/app/tabs.rs:355 src/app.rs:754
+msgid "About device"
+msgstr "Про пристрій"
+
+#: src/app/timezone.rs:40 src/app.rs:751
+msgid "Time zone"
+msgstr "Часовий пояс"
+
+#: src/app/update.rs:70 src/app/update.rs:73 src/app/update.rs:76
+msgid "Check for updates"
+msgstr "Перевірити оновлення"
+
+#: src/app/update.rs:71
+msgid "Kiln {version}"
+msgstr "Kiln {version}"
+
+#: src/app/update.rs:73
+msgid "Checking…"
+msgstr "Перевірка…"
+
+#: src/app/update.rs:76
+msgid "Up to date"
+msgstr "Актуальна версія"
+
+#: src/app/update.rs:78 src/app/update.rs:91
+msgid "Update Kiln"
+msgstr "Оновити Kiln"
+
+#: src/app/update.rs:79
+msgid "{version} available"
+msgstr "Доступна {version}"
+
+#: src/app/update.rs:87
+msgid "Installing…"
+msgstr "Установлення…"
+
+#: src/app/update.rs:89
+msgid "Downloading {percent}%"
+msgstr "Завантаження {percent}%"
+
+#: src/app/update.rs:97
+msgid "Updates"
+msgstr "Оновлення"
+
+#: src/app/update.rs:100
+msgid "Check for updates automatically"
+msgstr "Перевіряти оновлення автоматично"
+
+#: src/app/update.rs:150 src/app/update.rs:245
+msgid "Could not check for updates"
+msgstr "Не вдалося перевірити оновлення"
+
+#: src/app/update.rs:180
+msgid "Update Kiln to {version}?"
+msgstr "Оновити Kiln до {version}?"
+
+#: src/app/update.rs:181
+msgid "Kiln downloads the update ({size}) and starts again."
+msgstr "Kiln завантажить оновлення ({size}) і перезапуститься."
+
+#: src/app/update.rs:183
+msgid "Later"
+msgstr "Пізніше"
+
+#: src/app/update.rs:184 src/app.rs:836
+msgid "Update"
+msgstr "Оновити"
+
+#: src/app/update.rs:196 src/app/update.rs:265
+msgid "Could not install the update"
+msgstr "Не вдалося встановити оновлення"
+
+#: src/app/update.rs:229
+msgid "Kiln {version} is available in Settings"
+msgstr "Kiln {version} доступний у налаштуваннях"
+
+#: src/app/update.rs:238
+msgid "Kiln is up to date"
+msgstr "У вас остання версія Kiln"
+
+#: src/app/update.rs:285
+msgid "Kiln updated, starting again…"
+msgstr "Kiln оновлено, перезапуск…"
+
+#: src/app.rs:529
+msgid "Enabling {label}…"
+msgstr "Увімкнення: {label}…"
+
+#: src/app.rs:531
+msgid "Disabling {label}…"
+msgstr "Вимкнення: {label}…"
+
+#: src/app.rs:539
+msgid "{label} enabled"
+msgstr "{label}: увімкнено"
+
+#: src/app.rs:541
+msgid "{label} disabled"
+msgstr "{label}: вимкнено"
+
+#: src/app.rs:549
+msgid "Could not enable {label}"
+msgstr "Не вдалося увімкнути: {label}"
+
+#: src/app.rs:551
+msgid "Could not disable {label}"
+msgstr "Не вдалося вимкнути: {label}"
+
+#: src/app.rs:738 src/app.rs:823
+msgid "Games"
+msgstr "Ігри"
+
+#: src/app.rs:739 src/app.rs:821
+msgid "Recent"
+msgstr "Нещодавні"
+
+#: src/app.rs:740 src/app.rs:822
+msgid "Favourites"
+msgstr "Вибране"
+
+#: src/app.rs:741 src/app.rs:826
+msgid "Apps"
+msgstr "Застосунки"
+
+#: src/app.rs:757 src/app.rs:1414 src/app.rs:2960
+msgid "Search"
+msgstr "Пошук"
+
+#: src/app.rs:759
+msgid "Hacks & translations"
+msgstr "Хаки й переклади"
+
+#: src/app.rs:767
+msgid "{title} \"{query}\""
+msgstr "{title} «{query}»"
+
+#: src/app.rs:858
+msgid "Disabling"
+msgstr "Вимкнення"
+
+#: src/app.rs:979
+msgid "Onion version"
+msgstr "Версія Onion"
+
+#: src/app.rs:983
+msgid "Kiln version"
+msgstr "Версія Kiln"
+
+#: src/app.rs:984
+msgid "Used / total storage"
+msgstr "Зайнято / усього пам'яті"
+
+#: src/app.rs:1033
+msgid "Share: {name}"
+msgstr "Спільна папка: {name}"
+
+#: src/app.rs:1045
+msgid "{service} authentication"
+msgstr "Автентифікація {service}"
+
+#: src/app.rs:1056
+msgid "VNC framerate"
+msgstr "Частота кадрів VNC"
+
+#: src/app.rs:1057
+msgid "{n} fps"
+msgid_plural "{n} fps"
+msgstr[0] "{n} кадр/с"
+msgstr[1] "{n} кадри/с"
+msgstr[2] "{n} кадрів/с"
+
+#: src/app.rs:1062
+msgid "Disable services in games"
+msgstr "Вимикати служби в іграх"
+
+#: src/app.rs:1125
+msgid "{service} on"
+msgstr "{service} увімкнено"
+
+#: src/app.rs:1127
+msgid "{service} off"
+msgstr "{service} вимкнено"
+
+#: src/app.rs:1135
+msgid "Turn on Wi-Fi to manage networks"
+msgstr "Увімкніть Wi-Fi, щоб керувати мережами"
+
+#: src/app.rs:1140
+msgid "Starting Wi-Fi…"
+msgstr "Запуск Wi-Fi…"
+
+#: src/app.rs:1145
+msgid "no address yet"
+msgstr "адреси ще немає"
+
+#: src/app.rs:1149
+msgid "Connected to {ssid} ({ip})"
+msgstr "Підключено до {ssid} ({ip})"
+
+#: src/app.rs:1152
+msgid "Searching…"
+msgstr "Пошук…"
+
+#: src/app.rs:1154 src/app.rs:2610
+msgid "Connecting…"
+msgstr "Підключення…"
+
+#: src/app.rs:1160
+msgid "Saved networks"
+msgstr "Збережені мережі"
+
+#: src/app.rs:1162
+msgid "No saved networks"
+msgstr "Немає збережених мереж"
+
+#: src/app.rs:1168
+msgid "Connected"
+msgstr "Підключено"
+
+#: src/app.rs:1170
+msgid "Preferred"
+msgstr "Пріоритетна"
+
+#: src/app.rs:1177
+msgid "Available networks"
+msgstr "Доступні мережі"
+
+#: src/app.rs:1180 src/i18n/mod.rs:175
+msgctxt "network security"
+msgid "Open"
+msgstr "Відкрита"
+
+#: src/app.rs:1192
+msgid "Saved"
+msgstr "Збережена"
+
+#: src/app.rs:1197
+msgid "Scanning…"
+msgstr "Пошук мереж…"
+
+#: src/app.rs:1199
+msgid "Scan again"
+msgstr "Шукати знову"
+
+#: src/app.rs:1202
+msgid "Add hidden network"
+msgstr "Додати приховану мережу"
+
+#: src/app.rs:1585 src/app.rs:1675 src/app.rs:1690
+msgid "Turn on Wi-Fi first"
+msgstr "Спершу увімкніть Wi-Fi"
+
+#: src/app.rs:1667
+msgid "Turning on Wi-Fi…"
+msgstr "Увімкнення Wi-Fi…"
+
+#: src/app.rs:1670
+msgid "Wi-Fi off"
+msgstr "Wi-Fi вимкнено"
+
+#: src/app.rs:1681
+msgid "Starting hotspot…"
+msgstr "Запуск точки доступу…"
+
+#: src/app.rs:1683
+msgid "Hotspot off"
+msgstr "Точку доступу вимкнено"
+
+#: src/app.rs:1706
+msgid "{service} authentication on"
+msgstr "Автентифікацію {service} увімкнено"
+
+#: src/app.rs:1708
+msgid "{service} authentication off"
+msgstr "Автентифікацію {service} вимкнено"
+
+#: src/app.rs:1743
+msgid "Reset settings?"
+msgstr "Скинути налаштування?"
+
+#: src/app.rs:1744
+msgid ""
+"Volume, display, sleep timer and language go back to their defaults. Wi-Fi "
+"networks and the SD card stay as they are."
+msgstr ""
+"Гучність, екран, таймер сну й мова повернуться до типових значень. Мережі Wi-"
+"Fi і SD-картка залишаться без змін."
+
+#: src/app.rs:1751
+msgid "Reset"
+msgstr "Скинути"
+
+#: src/app.rs:1779 src/app.rs:2633 src/app.rs:2645
+msgid "Password for {ssid}"
+msgstr "Пароль для {ssid}"
+
+#: src/app.rs:1782
+msgid "This network's security is not supported"
+msgstr "Захист цієї мережі не підтримується"
+
+#: src/app.rs:1791
+msgid "Network name (SSID)"
+msgstr "Назва мережі (SSID)"
+
+#: src/app.rs:1831
+msgid "Wait until {label} is enabled"
+msgstr "Зачекайте, доки {label} увімкнеться"
+
+#: src/app.rs:1833
+msgid "Wait until {label} is disabled"
+msgstr "Зачекайте, доки {label} вимкнеться"
+
+#: src/app.rs:1847
+msgid "Enable {label}?"
+msgstr "Увімкнути {label}?"
+
+#: src/app.rs:1848
+msgid ""
+"Package Manager's \"{package}\" package is copied to the SD card. MainUI "
+"shows it from its next start."
+msgstr ""
+"Пакет «{package}» із Package Manager буде скопійовано на SD-картку. MainUI "
+"покаже його з наступного запуску."
+
+#: src/app.rs:1855 src/app.rs:2439 src/app.rs:2459 src/app.rs:2945
+msgid "Enable"
+msgstr "Увімкнути"
+
+#: src/app.rs:1867
+msgid "{system} was not installed by Package Manager"
+msgstr "{system} встановлено не через Package Manager"
+
+#: src/app.rs:1877
+msgid "Disable {label}?"
+msgstr "Вимкнути {label}?"
+
+#: src/app.rs:1878
+msgid ""
+"Package Manager's files for this system are removed from the SD card. ROMs, "
+"saves and images stay."
+msgstr ""
+"Файли Package Manager для цієї системи буде видалено з SD-картки. ROM, "
+"збереження й зображення залишаться."
+
+#: src/app.rs:1885 src/app.rs:2437
+msgid "Disable"
+msgstr "Вимкнути"
+
+#: src/app.rs:2223
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} файл"
+msgstr[1] "{n} файли"
+msgstr[2] "{n} файлів"
+
+#: src/app.rs:2226
+msgid "Purge {label}?"
+msgstr "Видалити {label} з усіма даними?"
+
+#: src/app.rs:2227
+msgid ""
+"Deletes {files}: the game and what belongs to it, such as saves, states, its "
+"image, screenshots and per-game settings. It also leaves the favourites and "
+"the recent games."
+msgstr ""
+"Видаляє {files}: гру і все, що до неї належить, як-от збереження, стани, "
+"зображення, знімки екрана й налаштування гри. Також прибирає її з вибраного "
+"й нещодавніх ігор."
+
+#: src/app.rs:2233 src/app.rs:2314
+msgid "Purge"
+msgstr "Видалити все"
+
+#: src/app.rs:2237 src/i18n/mod.rs:9
+msgid "Delete {label}?"
+msgstr "Видалити {label}?"
+
+#: src/app.rs:2238
+msgid ""
+"Deletes {files}: only the game, with its tracks or discs if it has them, and "
+"it leaves the favourites and the recent games. Saves, states, its image and "
+"screenshots stay."
+msgstr ""
+"Видаляє {files}: лише гру, з доріжками або дисками, якщо вони є, і прибирає "
+"її з вибраного й нещодавніх ігор. Збереження, стани, зображення й знімки "
+"екрана залишаться."
+
+#: src/app.rs:2244 src/app.rs:2313 src/app.rs:2895
+msgid "Delete"
+msgstr "Видалити"
+
+#: src/app.rs:2270
+msgid "{label} purged"
+msgstr "{label} видалено з усіма даними"
+
+#: src/app.rs:2271
+msgid "{label} deleted"
+msgstr "{label} видалено"
+
+#: src/app.rs:2274
+msgid "Could not delete {label}"
+msgstr "Не вдалося видалити {label}"
+
+#: src/app.rs:2295 src/app.rs:2346 src/app.rs:2375
+msgid "Remove from favourites"
+msgstr "Прибрати з вибраного"
+
+#: src/app.rs:2299 src/app.rs:2350 src/app.rs:2380
+msgid "Add to favourites"
+msgstr "Додати до вибраного"
+
+#: src/app.rs:2386
+msgid "Remove from recent"
+msgstr "Прибрати з нещодавніх"
+
+#: src/app.rs:2446
+msgid "Not installed by Package Manager"
+msgstr "Установлено не через Package Manager"
+
+#: src/app.rs:2553
+msgid "No emulator runs this folder: choose one in its settings"
+msgstr "Жоден емулятор не запускає цю папку: виберіть його в її налаштуваннях"
+
+#: src/app.rs:2597
+msgid "The game is not on the SD card any more"
+msgstr "Гри вже немає на SD-картці"
+
+#: src/app.rs:2607
+msgid "Already connected"
+msgstr "Уже підключено"
+
+#: src/app.rs:2615
+msgid "Connecting to {ssid}…"
+msgstr "Підключення до {ssid}…"
+
+#: src/app.rs:2623
+msgid "Password for {ssid}, empty for an open network"
+msgstr "Пароль для {ssid}, порожній для відкритої мережі"
+
+#: src/app.rs:2644
+msgid "The password must be 8 to 63 characters"
+msgstr "Пароль має містити від 8 до 63 символів"
+
+#: src/app.rs:2659
+msgid "Settings reset"
+msgstr "Налаштування скинуто"
+
+#: src/app.rs:2668
+msgid "Added to favourites"
+msgstr "Додано до вибраного"
+
+#: src/app.rs:2671 src/app.rs:2679
+msgid "Could not change the favourites"
+msgstr "Не вдалося змінити вибране"
+
+#: src/app.rs:2676
+msgid "Removed from favourites"
+msgstr "Прибрано з вибраного"
+
+#: src/app.rs:2687
+msgid "Removed from recent"
+msgstr "Прибрано з нещодавніх"
+
+#: src/app.rs:2690
+msgid "Could not change the recent games"
+msgstr "Не вдалося змінити нещодавні ігри"
+
+#: src/app.rs:2832
+msgid "Forget {ssid}?"
+msgstr "Забути {ssid}?"
+
+#: src/app.rs:2833
+msgid "This deletes its password from the device."
+msgstr "Її пароль буде видалено з пристрою."
+
+#: src/app.rs:2836 src/app.rs:2911
+msgid "Forget"
+msgstr "Забути"
+
+#: src/app.rs:2894
+msgid "Type"
+msgstr "Ввести"
+
+#: src/app.rs:2898
+msgid "Symbols"
+msgstr "Символи"
+
+#: src/app.rs:2904
+msgid "Choose"
+msgstr "Вибрати"
+
+#: src/app.rs:2910 src/app.rs:2915
+msgid "Connect"
+msgstr "Підключити"
+
+#: src/app.rs:2912
+msgid "Prefer"
+msgstr "Надавати перевагу"
+
+#: src/app.rs:2918 src/app.rs:2932 src/app.rs:2939 src/app.rs:2941
+#: src/app.rs:2947 src/app.rs:2951
+msgid "Menu"
+msgstr "Меню"
+
+#: src/app.rs:2943
+msgid "Options"
+msgstr "Параметри"
+
+#: src/app.rs:2953
+msgid "Change"
+msgstr "Змінити"
+
+#: src/app.rs:2954
+msgid "Toggle"
+msgstr "Перемкнути"
+
+#: src/app.rs:2956
+msgid "Select"
+msgstr "Вибрати"
+
+#: src/app.rs:2967
+msgid "Filter"
+msgstr "Фільтр"
+
+#: src/app.rs:2969
+msgid "Show all"
+msgstr "Показати все"
+
+#: src/app.rs:2976
+msgid "GameSwitcher"
+msgstr "GameSwitcher"
+
+#: src/app.rs:3124
+msgid "Nothing here"
+msgstr "Тут нічого немає"
+
+#: src/finder/install/patches.rs:130
+msgid "Translation ({language})"
+msgstr "Переклад ({language})"
+
+#: src/finder/install/thumbs.rs:53
+msgid "Box art"
+msgstr "Обкладинка"
+
+#: src/finder/install/thumbs.rs:54
+msgid "Screenshot"
+msgstr "Знімок екрана"
+
+#: src/finder/install/thumbs.rs:55
+msgid "Title screen"
+msgstr "Титульний екран"
+
+#: src/finder/lists.rs:129
+msgid "{language} translation"
+msgstr "Переклад ({language})"
+
+#: src/finder/lists.rs:160
+msgid "queued"
+msgstr "у черзі"
+
+#: src/finder/lists.rs:161
+msgid "starting…"
+msgstr "запуск…"
+
+#: src/finder/lists.rs:162
+msgid "checking downloaded data…"
+msgstr "перевірка завантажених даних…"
+
+#: src/finder/lists.rs:168
+msgid "{percent}% · {speed} MiB/s · {n} peer"
+msgid_plural "{percent}% · {speed} MiB/s · {n} peers"
+msgstr[0] "{percent}% · {speed} МіБ/с · {n} пір"
+msgstr[1] "{percent}% · {speed} МіБ/с · {n} піри"
+msgstr[2] "{percent}% · {speed} МіБ/с · {n} пірів"
+
+#: src/finder/lists.rs:177
+msgid "{percent}% · waiting for peers"
+msgstr "{percent}% · очікування пірів"
+
+#: src/finder/lists.rs:179
+msgid "waiting to install"
+msgstr "очікує на встановлення"
+
+#: src/finder/lists.rs:180
+msgid "waiting for its SD card"
+msgstr "очікує на свою SD-картку"
+
+#: src/finder/lists.rs:181
+msgid "installing…"
+msgstr "установлення…"
+
+#: src/finder/lists.rs:182
+msgid "patching… {percent}%"
+msgstr "застосування патча… {percent}%"
+
+#: src/finder/lists.rs:186
+msgid "failed: {e}"
+msgstr "помилка: {e}"
+
+#: src/finder/lists.rs:201
+msgid "Queued"
+msgstr "У черзі"
+
+#: src/finder/lists.rs:202
+msgid "Starting"
+msgstr "Запуск"
+
+#: src/finder/lists.rs:210
+msgid "Downloading"
+msgstr "Завантаження"
+
+#: src/finder/lists.rs:214
+msgid "Waiting"
+msgstr "Очікування"
+
+#: src/finder/lists.rs:215
+msgid "Waiting to install"
+msgstr "Очікує на встановлення"
+
+#: src/finder/lists.rs:216
+msgid "Waiting for its SD card"
+msgstr "Очікує на свою SD-картку"
+
+#: src/finder/lists.rs:217
+msgid "Installing"
+msgstr "Установлення"
+
+#: src/finder/lists.rs:226
+msgid "Failed"
+msgstr "Помилка"
+
+#: src/finder/model/names.rs:68
+msgid "betas"
+msgstr "бета-версії"
+
+#: src/finder/model/names.rs:69
+msgid "protos"
+msgstr "прототипи"
+
+#: src/finder/model/names.rs:70
+msgid "demos"
+msgstr "демоверсії"
+
+#: src/finder/model/names.rs:71
+msgid "pirates"
+msgstr "піратські"
+
+#: src/finder/model/names.rs:72
+msgid "unlicensed"
+msgstr "неліцензійні"
+
+#: src/finder/model/names.rs:73
+msgid "aftermarket"
+msgstr "сторонні"
+
+#: src/net/networkmanager.rs:91 src/net.rs:372
+msgid "Forgot {ssid}"
+msgstr "Мережу {ssid} забуто"
+
+#: src/net/networkmanager.rs:94 src/net.rs:373
+msgid "Could not forget {ssid}"
+msgstr "Не вдалося забути {ssid}"
+
+#: src/net/networkmanager.rs:118 src/net.rs:388
+msgid "{ssid} is now preferred"
+msgstr "{ssid} тепер пріоритетна"
+
+#: src/net/networkmanager.rs:121 src/net.rs:389
+msgid "Could not save the network list"
+msgstr "Не вдалося зберегти список мереж"
+
+#: src/net/networkmanager.rs:132
+msgid "Could not change Wi-Fi"
+msgstr "Не вдалося змінити Wi-Fi"
+
+#: src/net/networkmanager.rs:189 src/net/networkmanager.rs:247 src/net.rs:541
+#: src/net.rs:592
+msgid "Could not connect to {ssid}"
+msgstr "Не вдалося підключитися до {ssid}"
+
+#: src/net/networkmanager.rs:243 src/net.rs:567
+msgid "Connected to {ssid}"
+msgstr "Підключено до {ssid}"
+
+#: src/net/networkmanager.rs:245 src/net.rs:590
+msgid "Could not connect to {ssid}: check the password"
+msgstr "Не вдалося підключитися до {ssid}: перевірте пароль"
+
+#: src/net.rs:347
+msgid "Already connected to {ssid}"
+msgstr "Уже підключено до {ssid}"
+
+#: src/net.rs:362 src/net.rs:461
+msgid "Could not reach wpa_supplicant"
+msgstr "Не вдалося зв'язатися з wpa_supplicant"
+
+#: src/net.rs:440
+msgid "network {id}"
+msgstr "мережа {id}"
+
+#: src/net.rs:493
+msgid "Could not set up {ssid}"
+msgstr "Не вдалося налаштувати {ssid}"
+
+#: src/net.rs:568
+msgid "Connected to {ssid}, but could not save it"
+msgstr "Підключено до {ssid}, але зберегти не вдалося"
+
+#: src/os/rg35xxsp/apps.rs:57
+msgid "Music"
+msgstr "Музика"
+
+#: src/os/rg35xxsp/apps.rs:63
+msgid "Video"
+msgstr "Відео"
+
+#: src/os/rg35xxsp/apps.rs:70
+msgid "E-book"
+msgstr "Електронні книги"
+
+#: src/os/rg35xxsp/apps.rs:77
+msgid "File Manager"
+msgstr "Файловий менеджер"
+
+#: src/settings.rs:80
+msgid "Icon"
+msgstr "Значок"
+
+#: src/settings.rs:81
+msgid "Percentage and icon"
+msgstr "Відсотки й значок"
+
+#: src/settings.rs:82
+msgid "Percentage in icon"
+msgstr "Відсотки в значку"
+
+#: src/settings.rs:111
+msgid "Dark"
+msgstr "Темна"
+
+#: src/settings.rs:112
+msgid "Light"
+msgstr "Світла"
+
+#: src/settings.rs:153
+msgid "Orange"
+msgstr "Помаранчевий"
+
+#: src/settings.rs:154
+msgid "Yellow"
+msgstr "Жовтий"
+
+#: src/settings.rs:155
+msgid "Green"
+msgstr "Зелений"
+
+#: src/settings.rs:156
+msgid "Teal"
+msgstr "Бірюзовий"
+
+#: src/settings.rs:157
+msgid "Blue"
+msgstr "Синій"
+
+#: src/settings.rs:158
+msgid "Purple"
+msgstr "Фіолетовий"
+
+#: src/settings.rs:159
+msgid "Pink"
+msgstr "Рожевий"
+
+#: src/settings.rs:160
+msgid "Red"
+msgstr "Червоний"
+
+#: src/systems/folders.rs:53
+msgid ""
+"MAME romset: games also get their parent and BIOS zips, and their CHD when "
+"they have one"
+msgstr ""
+"Ромсет MAME: ігри отримують також zip батьківської гри та BIOS, а ще свій "
+"CHD, якщо він є"
+
+#: src/systems/folders.rs:66
+msgid ""
+"FBNeo romset: games get the FBNeo core, clones and BIOS-based games their "
+"parent/BIOS zips"
+msgstr ""
+"Ромсет FBNeo: ігри отримують ядро FBNeo, клони й ігри на основі BIOS — zip "
+"батьківської гри або BIOS"
+
+#: src/systems/folders.rs:71
+msgid ""
+"FBNeo romset, vertical games only: clones and BIOS-based games get their "
+"parent/BIOS zips"
+msgstr ""
+"Ромсет FBNeo, лише вертикальні ігри: клони й ігри на основі BIOS — zip "
+"батьківської гри або BIOS"
+
+#: src/systems/folders.rs:75
+msgid ""
+"HBMAME merged romset: a zip holds the original game, which NebulARM starts, "
+"and its HBMAME hacks, which it does not"
+msgstr ""
+"Об'єднаний ромсет HBMAME: zip містить оригінальну гру, яку NebulARM "
+"запускає, і її хаки HBMAME, які він не запускає"
+
+#: src/systems/folders.rs:142
+msgid "Featured carts from the Lexaloffle BBS"
+msgstr "Вибрані картриджі з BBS Lexaloffle"
+
+#~ msgid "Game images"
+#~ msgstr "Зображення ігор"
+
+#~ msgid "Saved with each download: the first type found, top first"
+#~ msgstr ""
+#~ "Зберігається з кожним завантаженням: перший знайдений тип, згори вниз"
+
+#~ msgid "All image types are off in Settings"
+#~ msgstr "Усі типи зображень вимкнено в налаштуваннях"
+
+#~ msgid ""
+#~ "{n} game in Roms/{dir} has no image. From thumbnails.libretro.com, the "
+#~ "first found of: {types}."
+#~ msgid_plural ""
+#~ "{n} games in Roms/{dir} have no image. From thumbnails.libretro.com, the "
+#~ "first found of: {types}."
+#~ msgstr[0] ""
+#~ "{n} гра в Roms/{dir} не має зображення. З thumbnails.libretro.com, перше "
+#~ "знайдене з: {types}."
+#~ msgstr[1] ""
+#~ "{n} гри в Roms/{dir} не мають зображення. З thumbnails.libretro.com, "
+#~ "перше знайдене з: {types}."
+#~ msgstr[2] ""
+#~ "{n} ігор у Roms/{dir} не мають зображення. З thumbnails.libretro.com, "
+#~ "перше знайдене з: {types}."
+
+#~ msgid "Released"
+#~ msgstr "Випуск"
+
+#~ msgid "Genre"
+#~ msgstr "Жанр"
+
+#~ msgid "Developer"
+#~ msgstr "Розробник"
+
+#~ msgid "Publisher"
+#~ msgstr "Видавець"
+
+#~ msgid "Players"
+#~ msgstr "Гравці"
+
+#~ msgid "Rating"
+#~ msgstr "Оцінка"
+
+#~ msgid "Game image"
+#~ msgstr "Зображення гри"
+
+#~ msgid "Background"
+#~ msgstr "На тлі"
+
+#~ msgid "Beside the list"
+#~ msgstr "Поруч зі списком"
+
+#~ msgid "On/off"
+#~ msgstr "Увімк./вимк."
+
+#~ msgid "Move"
+#~ msgstr "Перемістити"
+
+#~ msgid "Logo"
+#~ msgstr "Логотип"
+
+#~ msgid "MainUI uses the new language from its next start"
+#~ msgstr "MainUI використовуватиме нову мову з наступного запуску"

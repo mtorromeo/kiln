@@ -1,0 +1,1741 @@
+# Simplified Chinese translation of Kiln's user interface.
+# Update it with: msgmerge -U po/ch.po po/kiln.pot
+msgid ""
+msgstr ""
+"Project-Id-Version: Kiln\n"
+"PO-Revision-Date: 2026-11-08 20:30+0100\n"
+"Last-Translator: Massimiliano Torromeo\n"
+"Language-Team: Simplified Chinese\n"
+"Language: ch\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/app/finder.rs:41
+msgid "No supported patch in this archive (IPS, UPS, BPS, PPF or xdelta)"
+msgstr "此存档中没有支持的补丁（IPS、UPS、BPS、PPF 或 xdelta）"
+
+#: src/app/finder.rs:166 src/app/folders.rs:199
+msgid "the download thread did not start"
+msgstr "下载线程未能启动"
+
+#: src/app/finder.rs:293
+msgid "by {author}"
+msgstr "作者：{author}"
+
+#: src/app/finder.rs:623 src/app/folders.rs:371
+msgid "{label} · {value}"
+msgstr "{label} · {value}"
+
+#: src/app/finder.rs:635
+msgid "{min} – {max}"
+msgstr "{min} – {max}"
+
+#: src/app/finder.rs:639
+msgid "{n} version · {size}"
+msgid_plural "{n} versions · {size}"
+msgstr[0] "{n} 个版本 · {size}"
+
+#: src/app/finder.rs:656
+msgid "{value} · {n} patch"
+msgid_plural "{value} · {n} patches"
+msgstr[0] "{value} · {n} 个补丁"
+
+#: src/app/finder.rs:664
+msgid "{system} · {value}"
+msgstr "{system} · {value}"
+
+#: src/app/finder.rs:680 src/app/finder.rs:851 src/app/tabs.rs:152
+msgid "On SD"
+msgstr "SD 卡中"
+
+#: src/app/finder.rs:697 src/app/finder.rs:766 src/app/folders.rs:287
+msgid "Available to download"
+msgstr "可下载"
+
+#: src/app/finder.rs:702 src/app/folders.rs:293
+msgid "Some download sources could not be read: {err}"
+msgstr "部分下载源无法读取：{err}"
+
+#: src/app/finder.rs:709
+msgid "Every game of the list is on the SD card"
+msgstr "列表中的游戏都已在 SD 卡中"
+
+#: src/app/finder.rs:711
+msgid "No game to download matches"
+msgstr "没有匹配的可下载游戏"
+
+#: src/app/finder.rs:725 src/app/folders.rs:315
+msgid "Could not read the download sources: {err}"
+msgstr "无法读取下载源：{err}"
+
+#: src/app/finder.rs:727
+msgid "Loading the list from the Lexaloffle BBS…"
+msgstr "正在从 Lexaloffle BBS 加载列表…"
+
+#: src/app/finder.rs:729 src/app/folders.rs:317
+msgid "Loading the list…"
+msgstr "正在加载列表…"
+
+#: src/app/finder.rs:731
+msgid "Turn on Wi-Fi to see the games to download"
+msgstr "打开 Wi-Fi 以查看可下载的游戏"
+
+#: src/app/finder.rs:733 src/app/folders.rs:321
+msgid "Could not load the list: {err}"
+msgstr "无法加载列表：{err}"
+
+#: src/app/finder.rs:735 src/app/folders.rs:323
+msgid "No list yet"
+msgstr "还没有列表"
+
+#: src/app/finder.rs:749
+msgid "Press Y to type what to look for"
+msgstr "按 Y 输入要查找的内容"
+
+#: src/app/finder.rs:760
+msgid "No game on the SD card matches"
+msgstr "SD 卡中没有匹配的游戏"
+
+#: src/app/finder.rs:778
+msgid "Loading the list of {n} system…"
+msgid_plural "Loading the lists of {n} systems…"
+msgstr[0] "正在加载 {n} 个系统的列表…"
+
+#: src/app/finder.rs:788
+msgid "Download the list of {n} more system"
+msgid_plural "Download the lists of {n} more systems"
+msgstr[0] "再下载 {n} 个系统的列表"
+
+#: src/app/finder.rs:837 src/finder/install/patches.rs:125
+msgid "Hack"
+msgstr "修改版"
+
+#: src/app/finder.rs:838 src/finder/install/patches.rs:127
+#: src/finder/lists.rs:128
+msgid "Translation"
+msgstr "翻译"
+
+#: src/app/finder.rs:842
+msgid "{kind} · v{version}"
+msgstr "{kind} · v{version}"
+
+#: src/app/finder.rs:853 src/app.rs:1182
+msgid "Unsupported"
+msgstr "不支持"
+
+#: src/app/finder.rs:867
+msgid "{system} · {state}"
+msgstr "{system} · {state}"
+
+#: src/app/finder.rs:882
+msgid "{n} in queue"
+msgid_plural "{n} in queue"
+msgstr[0] "队列中 {n} 个"
+
+#: src/app/finder.rs:906
+msgid "{n} queued"
+msgid_plural "{n} queued"
+msgstr[0] "{n} 个排队中"
+
+#: src/app/finder.rs:914 src/app/folder_settings.rs:81
+#: src/app/folder_settings.rs:103 src/app/folder_settings.rs:128
+#: src/app/folder_settings.rs:187 src/app/info.rs:379 src/settings.rs:42
+msgid "None"
+msgstr "无"
+
+#: src/app/finder.rs:915
+msgid "{n} of {total}"
+msgstr "{n}/{total}"
+
+#: src/app/finder.rs:919 src/app/tabs.rs:53 src/app.rs:755 src/app.rs:830
+msgid "Downloads"
+msgstr "下载"
+
+#: src/app/finder.rs:920
+msgid "Download games"
+msgstr "下载游戏"
+
+#: src/app/finder.rs:926
+msgid "Simultaneous downloads"
+msgstr "同时下载数"
+
+#: src/app/finder.rs:935
+msgid "Group ROM versions"
+msgstr "合并 ROM 版本"
+
+#: src/app/finder.rs:939 src/app.rs:760
+msgid "Hidden ROMs"
+msgstr "隐藏的 ROM"
+
+#: src/app/finder.rs:944
+msgid "Images of games to download"
+msgstr "可下载游戏的图片"
+
+#: src/app/finder.rs:955
+msgid "Left out of the games to download; X shows them"
+msgstr "不在可下载游戏中显示；按 X 显示"
+
+#: src/app/finder.rs:960
+msgid "Hide {category}"
+msgstr "隐藏{category}"
+
+#: src/app/finder.rs:991 src/app/finder.rs:1890 src/app/folder_settings.rs:290
+#: src/app/info.rs:195 src/app/info.rs:419 src/app/timezone.rs:106
+#: src/app/timezone.rs:110 src/app/update.rs:126 src/app.rs:1094
+#: src/app.rs:1110 src/app.rs:1459 src/app.rs:1729 src/app.rs:1930
+msgid "Could not save the settings"
+msgstr "无法保存设置"
+
+#: src/app/finder.rs:1032
+msgid "{size} · saved to Roms/{dir}/"
+msgstr "{size} · 保存到 Roms/{dir}/"
+
+#: src/app/finder.rs:1041
+msgid "Also downloads {games} ({size})"
+msgstr "同时下载 {games}（{size}）"
+
+#: src/app/finder.rs:1049
+msgid "Needs {games}, which no source has"
+msgstr "需要 {games}，但没有任何来源提供"
+
+#: src/app/finder.rs:1058 src/app/finder.rs:1388
+msgid "Already on the SD card: it will be replaced."
+msgstr "已在 SD 卡中：将被替换。"
+
+#: src/app/finder.rs:1065 src/app/finder.rs:1108 src/app/folders.rs:433
+#: src/app/folders.rs:452 src/app.rs:2929
+msgid "Download"
+msgstr "下载"
+
+#: src/app/finder.rs:1070 src/app/finder.rs:1115 src/app/finder.rs:1171
+msgid "Hacks & translations ({n})"
+msgstr "修改版和翻译（{n}）"
+
+#: src/app/finder.rs:1078 src/app/finder.rs:1273 src/app/finder.rs:1413
+#: src/app/finder.rs:1502 src/app/finder.rs:1580 src/app/finder.rs:1876
+#: src/app/finder.rs:1951 src/app/finder.rs:1991 src/app/finder.rs:2016
+#: src/app/folders.rs:434 src/app/folders.rs:512 src/app/info.rs:549
+#: src/app/interface.rs:110 src/app.rs:1750 src/app.rs:1854 src/app.rs:1884
+#: src/app.rs:2251 src/app.rs:2835 src/app.rs:2900 src/app.rs:2904
+msgid "Cancel"
+msgstr "取消"
+
+#: src/app/finder.rs:1127 src/app.rs:2927
+msgid "Versions"
+msgstr "版本"
+
+#: src/app/finder.rs:1142 src/app/finder.rs:1517 src/app/folders.rs:457
+msgid "Move to end of queue"
+msgstr "移到队列末尾"
+
+#: src/app/finder.rs:1145 src/app/finder.rs:1518 src/app/folders.rs:458
+msgid "Cancel download"
+msgstr "取消下载"
+
+#: src/app/finder.rs:1194
+msgid "Download SBI file"
+msgstr "下载 SBI 文件"
+
+#: src/app/finder.rs:1218 src/app/finder.rs:1618 src/app/finder.rs:1640
+#: src/app/info.rs:494
+msgid "The download thread did not start"
+msgstr "下载线程未能启动"
+
+#: src/app/finder.rs:1222
+msgid "Fetching the patch from the romhacking.net archive…"
+msgstr "正在从 romhacking.net 存档获取补丁…"
+
+#: src/app/finder.rs:1252
+msgid "{n} patch files: choose one (first {shown} shown)"
+msgstr "{n} 个补丁文件：选择一个（显示前 {shown} 个）"
+
+#: src/app/finder.rs:1258
+msgid "{n} patch files: choose one"
+msgstr "{n} 个补丁文件：选择一个"
+
+#: src/app/finder.rs:1266
+msgid "{name} ({n} disc)"
+msgid_plural "{name} ({n} discs)"
+msgstr[0] "{name}（{n} 张光盘）"
+
+#: src/app/finder.rs:1315
+msgid ""
+"Saved to Roms/{dir}/ as\n"
+"{stem}"
+msgstr ""
+"保存到 Roms/{dir}/，名称为\n"
+"{stem}"
+
+#: src/app/finder.rs:1333 src/app/finder.rs:1357
+msgid "The original game is not on the SD card any more"
+msgstr "原版游戏已不在 SD 卡中"
+
+#: src/app/finder.rs:1338
+msgid "Also downloads the original game ({n} disc, {size})"
+msgid_plural "Also downloads the original game ({n} discs, {size})"
+msgstr[0] "同时下载原版游戏（{n} 张光盘，{size}）"
+
+#: src/app/finder.rs:1349
+msgid "Also downloads the original game ({size})"
+msgstr "同时下载原版游戏（{size}）"
+
+#: src/app/finder.rs:1381
+msgid "Needs about {size} free: the patched copy has all the tracks"
+msgstr "需要约 {size} 可用空间：打过补丁的副本包含所有音轨"
+
+#: src/app/finder.rs:1408 src/app.rs:2938
+msgid "Install"
+msgstr "安装"
+
+#: src/app/finder.rs:1410
+msgid "Install, remove original"
+msgstr "安装并删除原版"
+
+#: src/app/finder.rs:1449
+msgid "No image source for {system}"
+msgstr "{system} 没有图片来源"
+
+#: src/app/finder.rs:1454
+msgid "Both game images are set to None in Settings"
+msgstr "设置中两种游戏图片都设为无"
+
+#: src/app/finder.rs:1484
+msgid "Every game in Roms/{dir} has an image"
+msgstr "Roms/{dir} 中的每个游戏都有图片"
+
+#: src/app/finder.rs:1492
+msgid "Images for {system}"
+msgstr "{system} 的图片"
+
+#: src/app/finder.rs:1493
+msgid ""
+"{n} game in Roms/{dir} lacks an image. From thumbnails.libretro.com: {types}."
+msgid_plural ""
+"{n} games in Roms/{dir} lack an image. From thumbnails.libretro.com: {types}."
+msgstr[0] ""
+"Roms/{dir} 中有 {n} 个游戏没有图片。来自 thumbnails.libretro.com：{types}。"
+
+#: src/app/finder.rs:1501
+msgid "Fetch images"
+msgstr "获取图片"
+
+#: src/app/finder.rs:1519 src/app/folders.rs:495 src/app.rs:2974
+msgid "Back"
+msgstr "返回"
+
+#: src/app/finder.rs:1532
+msgid "Downloading the list of {n} system…"
+msgid_plural "Downloading the lists of {n} systems…"
+msgstr[0] "正在下载 {n} 个系统的列表…"
+
+#: src/app/finder.rs:1548
+msgid "The file is saved to {dir}/ on the card you choose."
+msgstr "文件会保存到你所选存储卡上的 {dir}/。"
+
+#: src/app/finder.rs:1552
+msgid "The game is saved to Roms/{dir}/ on the card you choose."
+msgstr "游戏会保存到你所选存储卡上的 Roms/{dir}/。"
+
+#: src/app/finder.rs:1562 src/app.rs:975 src/console/device.rs:64
+msgid "unknown"
+msgstr "未知"
+
+#: src/app/finder.rs:1563
+msgid "Card {n} ({path}): {free} free"
+msgstr "存储卡 {n}（{path}）：可用 {free}"
+
+#: src/app/finder.rs:1582 src/app/finder.rs:1993
+msgid "Which SD card?"
+msgstr "哪张 SD 卡？"
+
+#: src/app/finder.rs:1611
+msgid "Queued {game}"
+msgstr "{game} 已加入队列"
+
+#: src/app/finder.rs:1638
+msgid "Downloading the SBI file…"
+msgstr "正在下载 SBI 文件…"
+
+#: src/app/finder.rs:1644
+msgid "Fetching {n} image for {system}"
+msgid_plural "Fetching {n} images for {system}"
+msgstr[0] "正在为 {system} 获取 {n} 张图片"
+
+#: src/app/finder.rs:1657 src/app/folders.rs:521
+msgid "Downloading the list of {system}…"
+msgstr "正在下载 {system} 的列表…"
+
+#: src/app/finder.rs:1706 src/app/folders.rs:551
+msgid "List of {system} updated"
+msgstr "{system} 的列表已更新"
+
+#: src/app/finder.rs:1720 src/app/folders.rs:561
+msgid "Could not load the list of {system}"
+msgstr "无法加载 {system} 的列表"
+
+#: src/app/finder.rs:1735
+msgid "Fetching the patch from the romhacking.net archive… {done} of {total}"
+msgstr "正在从 romhacking.net 存档获取补丁… {done}/{total}"
+
+#: src/app/finder.rs:1748
+msgid "Patch not available: {e}"
+msgstr "补丁不可用：{e}"
+
+#: src/app/finder.rs:1761 src/app/folders.rs:577
+msgid "Installed {game}"
+msgstr "已安装 {game}"
+
+#: src/app/finder.rs:1777
+msgid "Images for {system} stopped: {err}"
+msgstr "{system} 的图片获取已停止：{err}"
+
+#: src/app/finder.rs:1783
+msgid "Images for {system}: {found} of {total} found"
+msgstr "{system} 的图片：找到 {found}/{total}"
+
+#: src/app/finder.rs:1789
+msgid "Images for {system}: {done} of {total}, {found} found"
+msgstr "{system} 的图片：{done}/{total}，找到 {found}"
+
+#: src/app/finder.rs:1810
+msgid "{n} SBI file saved"
+msgid_plural "{n} SBI files saved"
+msgstr[0] "已保存 {n} 个 SBI 文件"
+
+#: src/app/finder.rs:1811
+msgid "No SBI file to download"
+msgstr "没有要下载的 SBI 文件"
+
+#: src/app/finder.rs:1812
+msgid "Could not download the SBI file"
+msgstr "无法下载 SBI 文件"
+
+#: src/app/finder.rs:1867
+msgid "The queued download stays paused until downloads are turned back on."
+msgid_plural ""
+"{n} queued downloads stay paused until downloads are turned back on."
+msgstr[0] "队列中的 {n} 个下载将保持暂停，直到重新打开下载。"
+
+#: src/app/finder.rs:1873
+msgid "Turn off downloads?"
+msgstr "关闭下载？"
+
+#: src/app/finder.rs:1877
+msgid "Turn off"
+msgstr "关闭"
+
+#: src/app/finder.rs:1910
+msgid "Open the GameSwitcher?"
+msgstr "打开 GameSwitcher？"
+
+#: src/app/finder.rs:1910 src/app/finder.rs:2017 src/app/folders.rs:507
+#: src/app.rs:2410 src/app.rs:2916 src/app.rs:2941 src/app.rs:2951
+#: src/app.rs:2955
+msgid "Open"
+msgstr "打开"
+
+#: src/app/finder.rs:1912
+msgid "Exit Kiln?"
+msgstr "退出 Kiln？"
+
+#: src/app/finder.rs:1912 src/app.rs:2978
+msgid "Exit"
+msgstr "退出"
+
+#: src/app/finder.rs:1916
+msgid "The download pauses and goes on the next time Kiln opens."
+msgid_plural "{n} downloads pause and go on the next time Kiln opens."
+msgstr[0] "{n} 个下载将暂停，并在下次打开 Kiln 时继续。"
+
+#: src/app/finder.rs:1921
+msgid "Stay"
+msgstr "留下"
+
+#: src/app/finder.rs:1944
+msgid "Play {game}?"
+msgstr "玩 {game}？"
+
+#: src/app/finder.rs:1945
+msgid ""
+"The download pauses while you play and goes on the next time Kiln opens."
+msgid_plural ""
+"{n} downloads pause while you play and go on the next time Kiln opens."
+msgstr[0] "{n} 个下载将在游戏期间暂停，并在下次打开 Kiln 时继续。"
+
+#: src/app/finder.rs:1952 src/app.rs:2306 src/app.rs:2353 src/app.rs:2370
+#: src/app.rs:2918
+msgid "Play"
+msgstr "开始游戏"
+
+#: src/app/finder.rs:1967
+msgid "Could not start the game"
+msgstr "无法启动游戏"
+
+#: src/app/finder.rs:1987
+msgid "Card {n} ({path})"
+msgstr "存储卡 {n}（{path}）"
+
+#: src/app/finder.rs:2009
+msgid "Open {app}?"
+msgstr "打开 {app}？"
+
+#: src/app/finder.rs:2010
+msgid ""
+"The download pauses while the app runs and goes on the next time Kiln opens."
+msgid_plural ""
+"{n} downloads pause while the app runs and go on the next time Kiln opens."
+msgstr[0] "{n} 个下载将在应用运行期间暂停，并在下次打开 Kiln 时继续。"
+
+#: src/app/finder.rs:2032
+msgid "Could not start the app"
+msgstr "无法启动应用"
+
+#: src/app/finder.rs:2049
+msgid "Pausing downloads…"
+msgstr "正在暂停下载…"
+
+#: src/app/folder_settings.rs:23 src/app/folder_settings.rs:107
+msgid "set here"
+msgstr "在此设置"
+
+#: src/app/folder_settings.rs:24 src/app/folder_settings.rs:109
+msgid "default"
+msgstr "默认"
+
+#: src/app/folder_settings.rs:25
+msgid "from the folder name"
+msgstr "来自文件夹名称"
+
+#: src/app/folder_settings.rs:26
+msgid "from the folder above"
+msgstr "来自上级文件夹"
+
+#: src/app/folder_settings.rs:27
+msgid "none"
+msgstr "无"
+
+#: src/app/folder_settings.rs:87 src/app.rs:761
+msgid "Systems"
+msgstr "系统"
+
+#: src/app/folder_settings.rs:112 src/app.rs:762
+msgid "Emulator"
+msgstr "模拟器"
+
+#: src/app/folder_settings.rs:134
+msgid "Automatic ({systems})"
+msgstr "自动（{systems}）"
+
+#: src/app/folder_settings.rs:138 src/app/folder_settings.rs:194
+#: src/app/folder_settings.rs:208 src/app/timezone.rs:54 src/app.rs:956
+msgid "Current"
+msgstr "当前"
+
+#: src/app/folder_settings.rs:190
+msgid "Automatic ({emulator})"
+msgstr "自动（{emulator}）"
+
+#: src/app/folder_settings.rs:236 src/app.rs:861 src/app.rs:887
+msgid "Enabling"
+msgstr "正在启用"
+
+#: src/app/folder_settings.rs:244 src/app.rs:881
+msgid "Not installed"
+msgstr "未安装"
+
+#: src/app/folders.rs:241
+msgid "Queue"
+msgstr "队列"
+
+#: src/app/folders.rs:243
+msgid "No download in the queue"
+msgstr "队列中没有下载"
+
+#: src/app/folders.rs:246
+msgid "Folders"
+msgstr "文件夹"
+
+#: src/app/folders.rs:300
+msgid "Every file of the list is in the folder"
+msgstr "列表中的文件都已在文件夹中"
+
+#: src/app/folders.rs:302
+msgid "No file to download matches"
+msgstr "没有匹配的可下载文件"
+
+#: src/app/folders.rs:319
+msgid "Turn on Wi-Fi to see the files to download"
+msgstr "打开 Wi-Fi 以查看可下载的文件"
+
+#: src/app/folders.rs:420
+msgid "Saved to {dir}/"
+msgstr "保存到 {dir}/"
+
+#: src/app/folders.rs:422
+msgid "{size} · saved to {dir}/"
+msgstr "{size} · 保存到 {dir}/"
+
+#: src/app/folders.rs:462 src/app/folders.rs:492 src/app/folders.rs:509
+#: src/app.rs:2424
+msgid "Refresh download list"
+msgstr "刷新下载列表"
+
+#: src/app/info.rs:202
+msgid "Hide info"
+msgstr "隐藏信息"
+
+#: src/app/info.rs:204
+msgid "Info"
+msgstr "信息"
+
+#: src/app/info.rs:261
+msgid "No information about this game"
+msgstr "没有该游戏的信息"
+
+#: src/app/info.rs:279
+msgid "Data: {sources}"
+msgstr "数据：{sources}"
+
+#: src/app/info.rs:381
+msgid "{user} (Onion's Scraper)"
+msgstr "{user}（Onion 的 Scraper）"
+
+#: src/app/info.rs:384
+msgid "ScreenScraper account"
+msgstr "ScreenScraper 账号"
+
+#: src/app/info.rs:391
+msgid "ScreenScraper user name, empty to use Onion's Scraper account"
+msgstr "ScreenScraper 用户名，留空则使用 Onion Scraper 的账号"
+
+#: src/app/info.rs:405
+msgid "ScreenScraper password for {user}"
+msgstr "{user} 的 ScreenScraper 密码"
+
+#: src/app/info.rs:453
+msgid "Fetch images and information"
+msgstr "获取图片和信息"
+
+#: src/app/info.rs:454 src/app.rs:2414
+msgid "Fetch missing images"
+msgstr "获取缺少的图片"
+
+#: src/app/info.rs:455 src/app.rs:2418
+msgid "Fetch game information"
+msgstr "获取游戏信息"
+
+#: src/app/info.rs:482 src/app/update.rs:115 src/app/update.rs:192
+msgid "Connect to Wi-Fi first"
+msgstr "请先连接 Wi-Fi"
+
+#: src/app/info.rs:509
+msgid "Fetching {game}…"
+msgstr "正在获取 {game}…"
+
+#: src/app/info.rs:515
+msgid "Information saved for {game}"
+msgstr "已保存 {game} 的信息"
+
+#: src/app/info.rs:516
+msgid "ScreenScraper does not know {game}"
+msgstr "ScreenScraper 没有 {game}"
+
+#: src/app/info.rs:517
+msgid "Could not get the information: {err}"
+msgstr "无法获取信息：{err}"
+
+#: src/app/info.rs:525
+msgid "No information source for {system}"
+msgstr "{system} 没有信息来源"
+
+#: src/app/info.rs:533
+msgid "Every game in Roms/{dir} has its information"
+msgstr "Roms/{dir} 中的每个游戏都有信息"
+
+#: src/app/info.rs:540
+msgid "Information for {system}"
+msgstr "{system} 的信息"
+
+#: src/app/info.rs:541
+msgid ""
+"{n} game in Roms/{dir} has no information yet. From ScreenScraper, one game "
+"at a time."
+msgid_plural ""
+"{n} games in Roms/{dir} have no information yet. From ScreenScraper, one "
+"game at a time."
+msgstr[0] "Roms/{dir} 中有 {n} 个游戏还没有信息。从 ScreenScraper 逐个获取。"
+
+#: src/app/info.rs:548
+msgid "Fetch information"
+msgstr "获取信息"
+
+#: src/app/info.rs:587
+msgid "Fetching information for {n} game of {system}"
+msgid_plural "Fetching information for {n} games of {system}"
+msgstr[0] "正在获取 {system} 的 {n} 个游戏的信息"
+
+#: src/app/info.rs:606
+msgid "Information for {system} stopped: {err}"
+msgstr "{system} 的信息获取已停止：{err}"
+
+#: src/app/info.rs:611
+msgid "Information for {system}: {found} of {total} found"
+msgstr "{system} 的信息：找到 {found}/{total}"
+
+#: src/app/info.rs:617
+msgid "Information for {system}: {done} of {total}, {found} found"
+msgstr "{system} 的信息：{done}/{total}，找到 {found}"
+
+#: src/app/interface.rs:93
+msgid "Use Kiln as the main interface?"
+msgstr "将 Kiln 设为主界面？"
+
+#: src/app/interface.rs:94
+msgid ""
+"Kiln opens at boot and after every game and app. Hold SELECT at boot to "
+"start MainUI instead."
+msgstr ""
+"开机时以及每个游戏和应用结束后都会打开 Kiln。开机时按住 SELECT 可改为启动 "
+"MainUI。"
+
+#: src/app/interface.rs:97
+msgid "Use Kiln"
+msgstr "使用 Kiln"
+
+#: src/app/interface.rs:101
+msgid "Go back to MainUI?"
+msgstr "返回 MainUI？"
+
+#: src/app/interface.rs:102
+msgid "MainUI opens at boot again. Kiln stays in Apps."
+msgstr "开机时将再次打开 MainUI。Kiln 仍保留在应用中。"
+
+#: src/app/interface.rs:103
+msgid "Use MainUI"
+msgstr "使用 MainUI"
+
+#: src/app/interface.rs:123
+msgid "Could not change the main interface"
+msgstr "无法更改主界面"
+
+#: src/app/interface.rs:129
+msgid "Kiln is the main interface"
+msgstr "Kiln 已是主界面"
+
+#: src/app/interface.rs:131
+msgid "MainUI opens at the next boot"
+msgstr "下次开机时将打开 MainUI"
+
+#: src/app/interface.rs:139
+msgid "Could not open the GameSwitcher"
+msgstr "无法打开 GameSwitcher"
+
+#: src/app/levels.rs:104
+msgid "Volume {v}/{max}"
+msgstr "音量 {v}/{max}"
+
+#: src/app/levels.rs:105
+msgid "Brightness {v}/{max}"
+msgstr "背光 {v}/{max}"
+
+#: src/app/osk.rs:62 src/app.rs:2897
+msgid "Shift"
+msgstr "Shift"
+
+#: src/app/osk.rs:76 src/app.rs:2896
+msgid "Space"
+msgstr "空格"
+
+#: src/app/osk.rs:77
+msgid "Del"
+msgstr "Del"
+
+#: src/app/osk.rs:78 src/app.rs:2899
+msgid "Done"
+msgstr "完成"
+
+#: src/app/tabs.rs:48
+msgid "Sound"
+msgstr "声音"
+
+#: src/app/tabs.rs:49
+msgid "Display"
+msgstr "屏幕"
+
+#: src/app/tabs.rs:50
+msgid "Interface"
+msgstr "界面"
+
+#: src/app/tabs.rs:51
+msgid "Network"
+msgstr "网络"
+
+#: src/app/tabs.rs:52
+msgid "System"
+msgstr "系统"
+
+#: src/app/tabs.rs:145 src/app/tabs.rs:147
+msgid "To download"
+msgstr "可下载"
+
+#: src/app/tabs.rs:154 src/app.rs:749 src/app.rs:834
+msgid "Settings"
+msgstr "设置"
+
+#: src/app/tabs.rs:233 src/app/tabs.rs:235
+msgid "Volume"
+msgstr "音量"
+
+#: src/app/tabs.rs:239
+msgid "Mute"
+msgstr "静音"
+
+#: src/app/tabs.rs:242
+msgid "Background music volume"
+msgstr "背景音乐音量"
+
+#: src/app/tabs.rs:244
+msgid "Audio fix"
+msgstr "音频修复"
+
+#: src/app/tabs.rs:254 src/app/tabs.rs:257
+msgid "Brightness"
+msgstr "背光"
+
+#: src/app/tabs.rs:258
+msgid "Luminance"
+msgstr "亮度"
+
+#: src/app/tabs.rs:259
+msgid "Hue"
+msgstr "色调"
+
+#: src/app/tabs.rs:260
+msgid "Saturation"
+msgstr "饱和度"
+
+#: src/app/tabs.rs:261
+msgid "Contrast"
+msgstr "对比度"
+
+#: src/app/tabs.rs:270
+msgid "Image beside the list"
+msgstr "列表旁的图片"
+
+#: src/app/tabs.rs:276
+msgid "Background image"
+msgstr "背景图片"
+
+#: src/app/tabs.rs:281
+msgid "Network name in title bar"
+msgstr "在标题栏显示网络名称"
+
+#: src/app/tabs.rs:286
+msgid "Systems with games first"
+msgstr "有游戏的系统优先"
+
+#: src/app/tabs.rs:290
+msgid "Battery"
+msgstr "电池"
+
+#: src/app/tabs.rs:292
+msgid "Theme"
+msgstr "主题"
+
+#: src/app/tabs.rs:293
+msgid "Accent colour"
+msgstr "强调色"
+
+#: src/app/tabs.rs:298
+msgid "Kiln as main interface"
+msgstr "将 Kiln 作为主界面"
+
+#: src/app/tabs.rs:311 src/app/tabs.rs:334
+msgid "Off"
+msgstr "关闭"
+
+#: src/app/tabs.rs:315 src/app.rs:1155
+msgid "Not connected"
+msgstr "未连接"
+
+#: src/app/tabs.rs:317 src/app.rs:753 src/app.rs:1133
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/app/tabs.rs:321 src/app.rs:3161
+msgid "Hotspot"
+msgstr "热点"
+
+#: src/app/tabs.rs:335
+msgid "{n} min"
+msgid_plural "{n} min"
+msgstr[0] "{n} 分钟"
+
+#: src/app/tabs.rs:338
+msgid "Sleep timer"
+msgstr "休眠定时"
+
+#: src/app/tabs.rs:348 src/app.rs:750
+msgid "Language"
+msgstr "语言"
+
+#: src/app/tabs.rs:353
+msgid "Reset settings"
+msgstr "重置设置"
+
+#: src/app/tabs.rs:355 src/app.rs:754
+msgid "About device"
+msgstr "关于设备"
+
+#: src/app/timezone.rs:40 src/app.rs:751
+msgid "Time zone"
+msgstr "时区"
+
+#: src/app/update.rs:70 src/app/update.rs:73 src/app/update.rs:76
+msgid "Check for updates"
+msgstr "检查更新"
+
+#: src/app/update.rs:71
+msgid "Kiln {version}"
+msgstr "Kiln {version}"
+
+#: src/app/update.rs:73
+msgid "Checking…"
+msgstr "正在检查…"
+
+#: src/app/update.rs:76
+msgid "Up to date"
+msgstr "已是最新"
+
+#: src/app/update.rs:78 src/app/update.rs:91
+msgid "Update Kiln"
+msgstr "更新 Kiln"
+
+#: src/app/update.rs:79
+msgid "{version} available"
+msgstr "{version} 可用"
+
+#: src/app/update.rs:87
+msgid "Installing…"
+msgstr "正在安装…"
+
+#: src/app/update.rs:89
+msgid "Downloading {percent}%"
+msgstr "正在下载 {percent}%"
+
+#: src/app/update.rs:97
+msgid "Updates"
+msgstr "更新"
+
+#: src/app/update.rs:100
+msgid "Check for updates automatically"
+msgstr "自动检查更新"
+
+#: src/app/update.rs:150 src/app/update.rs:245
+msgid "Could not check for updates"
+msgstr "无法检查更新"
+
+#: src/app/update.rs:180
+msgid "Update Kiln to {version}?"
+msgstr "将 Kiln 更新到 {version}？"
+
+#: src/app/update.rs:181
+msgid "Kiln downloads the update ({size}) and starts again."
+msgstr "Kiln 将下载更新（{size}）并重新启动。"
+
+#: src/app/update.rs:183
+msgid "Later"
+msgstr "稍后"
+
+#: src/app/update.rs:184 src/app.rs:836
+msgid "Update"
+msgstr "更新"
+
+#: src/app/update.rs:196 src/app/update.rs:265
+msgid "Could not install the update"
+msgstr "无法安装更新"
+
+#: src/app/update.rs:229
+msgid "Kiln {version} is available in Settings"
+msgstr "可在设置中获取 Kiln {version}"
+
+#: src/app/update.rs:238
+msgid "Kiln is up to date"
+msgstr "Kiln 已是最新版本"
+
+#: src/app/update.rs:285
+msgid "Kiln updated, starting again…"
+msgstr "Kiln 已更新，正在重新启动…"
+
+#: src/app.rs:529
+msgid "Enabling {label}…"
+msgstr "正在启用{label}…"
+
+#: src/app.rs:531
+msgid "Disabling {label}…"
+msgstr "正在停用{label}…"
+
+#: src/app.rs:539
+msgid "{label} enabled"
+msgstr "已启用{label}"
+
+#: src/app.rs:541
+msgid "{label} disabled"
+msgstr "已停用{label}"
+
+#: src/app.rs:549
+msgid "Could not enable {label}"
+msgstr "无法启用{label}"
+
+#: src/app.rs:551
+msgid "Could not disable {label}"
+msgstr "无法停用{label}"
+
+#: src/app.rs:738 src/app.rs:823
+msgid "Games"
+msgstr "游戏"
+
+#: src/app.rs:739 src/app.rs:821
+msgid "Recent"
+msgstr "最近"
+
+#: src/app.rs:740 src/app.rs:822
+msgid "Favourites"
+msgstr "收藏"
+
+#: src/app.rs:741 src/app.rs:826
+msgid "Apps"
+msgstr "应用"
+
+#: src/app.rs:757 src/app.rs:1414 src/app.rs:2960
+msgid "Search"
+msgstr "搜索"
+
+#: src/app.rs:759
+msgid "Hacks & translations"
+msgstr "修改版和翻译"
+
+#: src/app.rs:767
+msgid "{title} \"{query}\""
+msgstr "{title}“{query}”"
+
+#: src/app.rs:858
+msgid "Disabling"
+msgstr "正在停用"
+
+#: src/app.rs:979
+msgid "Onion version"
+msgstr "Onion 版本"
+
+#: src/app.rs:983
+msgid "Kiln version"
+msgstr "Kiln 版本"
+
+#: src/app.rs:984
+msgid "Used / total storage"
+msgstr "已用/总存储空间"
+
+#: src/app.rs:1033
+msgid "Share: {name}"
+msgstr "共享：{name}"
+
+#: src/app.rs:1045
+msgid "{service} authentication"
+msgstr "{service} 认证"
+
+#: src/app.rs:1056
+msgid "VNC framerate"
+msgstr "VNC 帧率"
+
+#: src/app.rs:1057
+msgid "{n} fps"
+msgid_plural "{n} fps"
+msgstr[0] "{n} fps"
+
+#: src/app.rs:1062
+msgid "Disable services in games"
+msgstr "游戏中停用服务"
+
+#: src/app.rs:1125
+msgid "{service} on"
+msgstr "{service} 已打开"
+
+#: src/app.rs:1127
+msgid "{service} off"
+msgstr "{service} 已关闭"
+
+#: src/app.rs:1135
+msgid "Turn on Wi-Fi to manage networks"
+msgstr "打开 Wi-Fi 以管理网络"
+
+#: src/app.rs:1140
+msgid "Starting Wi-Fi…"
+msgstr "正在启动 Wi-Fi…"
+
+#: src/app.rs:1145
+msgid "no address yet"
+msgstr "尚无地址"
+
+#: src/app.rs:1149
+msgid "Connected to {ssid} ({ip})"
+msgstr "已连接到 {ssid}（{ip}）"
+
+#: src/app.rs:1152
+msgid "Searching…"
+msgstr "正在搜索…"
+
+#: src/app.rs:1154 src/app.rs:2610
+msgid "Connecting…"
+msgstr "正在连接…"
+
+#: src/app.rs:1160
+msgid "Saved networks"
+msgstr "已保存的网络"
+
+#: src/app.rs:1162
+msgid "No saved networks"
+msgstr "没有已保存的网络"
+
+#: src/app.rs:1168
+msgid "Connected"
+msgstr "已连接"
+
+#: src/app.rs:1170
+msgid "Preferred"
+msgstr "首选"
+
+#: src/app.rs:1177
+msgid "Available networks"
+msgstr "可用网络"
+
+#: src/app.rs:1180 src/i18n/mod.rs:175
+msgctxt "network security"
+msgid "Open"
+msgstr "开放"
+
+#: src/app.rs:1192
+msgid "Saved"
+msgstr "已保存"
+
+#: src/app.rs:1197
+msgid "Scanning…"
+msgstr "正在扫描…"
+
+#: src/app.rs:1199
+msgid "Scan again"
+msgstr "重新扫描"
+
+#: src/app.rs:1202
+msgid "Add hidden network"
+msgstr "添加隐藏网络"
+
+#: src/app.rs:1585 src/app.rs:1675 src/app.rs:1690
+msgid "Turn on Wi-Fi first"
+msgstr "请先打开 Wi-Fi"
+
+#: src/app.rs:1667
+msgid "Turning on Wi-Fi…"
+msgstr "正在打开 Wi-Fi…"
+
+#: src/app.rs:1670
+msgid "Wi-Fi off"
+msgstr "Wi-Fi 已关闭"
+
+#: src/app.rs:1681
+msgid "Starting hotspot…"
+msgstr "正在启动热点…"
+
+#: src/app.rs:1683
+msgid "Hotspot off"
+msgstr "热点已关闭"
+
+#: src/app.rs:1706
+msgid "{service} authentication on"
+msgstr "{service} 认证已打开"
+
+#: src/app.rs:1708
+msgid "{service} authentication off"
+msgstr "{service} 认证已关闭"
+
+#: src/app.rs:1743
+msgid "Reset settings?"
+msgstr "重置设置？"
+
+#: src/app.rs:1744
+msgid ""
+"Volume, display, sleep timer and language go back to their defaults. Wi-Fi "
+"networks and the SD card stay as they are."
+msgstr "音量、屏幕、休眠定时和语言将恢复默认值。Wi-Fi 网络和 SD 卡保持不变。"
+
+#: src/app.rs:1751
+msgid "Reset"
+msgstr "重置"
+
+#: src/app.rs:1779 src/app.rs:2633 src/app.rs:2645
+msgid "Password for {ssid}"
+msgstr "{ssid} 的密码"
+
+#: src/app.rs:1782
+msgid "This network's security is not supported"
+msgstr "不支持此网络的安全类型"
+
+#: src/app.rs:1791
+msgid "Network name (SSID)"
+msgstr "网络名称（SSID）"
+
+#: src/app.rs:1831
+msgid "Wait until {label} is enabled"
+msgstr "请等待{label}启用完成"
+
+#: src/app.rs:1833
+msgid "Wait until {label} is disabled"
+msgstr "请等待{label}停用完成"
+
+#: src/app.rs:1847
+msgid "Enable {label}?"
+msgstr "启用{label}？"
+
+#: src/app.rs:1848
+msgid ""
+"Package Manager's \"{package}\" package is copied to the SD card. MainUI "
+"shows it from its next start."
+msgstr ""
+"Package Manager 的“{package}”软件包将复制到 SD 卡。MainUI 将从下次启动起显示"
+"它。"
+
+#: src/app.rs:1855 src/app.rs:2439 src/app.rs:2459 src/app.rs:2945
+msgid "Enable"
+msgstr "启用"
+
+#: src/app.rs:1867
+msgid "{system} was not installed by Package Manager"
+msgstr "{system} 不是由 Package Manager 安装的"
+
+#: src/app.rs:1877
+msgid "Disable {label}?"
+msgstr "停用{label}？"
+
+#: src/app.rs:1878
+msgid ""
+"Package Manager's files for this system are removed from the SD card. ROMs, "
+"saves and images stay."
+msgstr "此系统的 Package Manager 文件将从 SD 卡中删除。ROM、存档和图片将保留。"
+
+#: src/app.rs:1885 src/app.rs:2437
+msgid "Disable"
+msgstr "停用"
+
+#: src/app.rs:2223
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} 个文件"
+
+#: src/app.rs:2226
+msgid "Purge {label}?"
+msgstr "删除{label}及其所有数据？"
+
+#: src/app.rs:2227
+msgid ""
+"Deletes {files}: the game and what belongs to it, such as saves, states, its "
+"image, screenshots and per-game settings. It also leaves the favourites and "
+"the recent games."
+msgstr ""
+"删除 {files}：游戏及其所有相关内容，如存档、即时存档、图片、截图和单独设置。"
+"同时将其从收藏和最近游戏中移除。"
+
+#: src/app.rs:2233 src/app.rs:2314
+msgid "Purge"
+msgstr "全部删除"
+
+#: src/app.rs:2237 src/i18n/mod.rs:9
+msgid "Delete {label}?"
+msgstr "删除{label}？"
+
+#: src/app.rs:2238
+msgid ""
+"Deletes {files}: only the game, with its tracks or discs if it has them, and "
+"it leaves the favourites and the recent games. Saves, states, its image and "
+"screenshots stay."
+msgstr ""
+"删除 {files}：仅删除游戏本身（包括其音轨或光盘），并将其从收藏和最近游戏中移"
+"除。存档、即时存档、图片和截图将保留。"
+
+#: src/app.rs:2244 src/app.rs:2313 src/app.rs:2895
+msgid "Delete"
+msgstr "删除"
+
+#: src/app.rs:2270
+msgid "{label} purged"
+msgstr "已删除{label}及其所有数据"
+
+#: src/app.rs:2271
+msgid "{label} deleted"
+msgstr "已删除{label}"
+
+#: src/app.rs:2274
+msgid "Could not delete {label}"
+msgstr "无法删除{label}"
+
+#: src/app.rs:2295 src/app.rs:2346 src/app.rs:2375
+msgid "Remove from favourites"
+msgstr "从收藏中移除"
+
+#: src/app.rs:2299 src/app.rs:2350 src/app.rs:2380
+msgid "Add to favourites"
+msgstr "加入收藏"
+
+#: src/app.rs:2386
+msgid "Remove from recent"
+msgstr "从最近中移除"
+
+#: src/app.rs:2446
+msgid "Not installed by Package Manager"
+msgstr "不是由 Package Manager 安装的"
+
+#: src/app.rs:2553
+msgid "No emulator runs this folder: choose one in its settings"
+msgstr "没有模拟器能运行此文件夹：请在其设置中选择一个"
+
+#: src/app.rs:2597
+msgid "The game is not on the SD card any more"
+msgstr "该游戏已不在 SD 卡中"
+
+#: src/app.rs:2607
+msgid "Already connected"
+msgstr "已连接"
+
+#: src/app.rs:2615
+msgid "Connecting to {ssid}…"
+msgstr "正在连接到 {ssid}…"
+
+#: src/app.rs:2623
+msgid "Password for {ssid}, empty for an open network"
+msgstr "{ssid} 的密码，开放网络请留空"
+
+#: src/app.rs:2644
+msgid "The password must be 8 to 63 characters"
+msgstr "密码长度必须为 8 到 63 个字符"
+
+#: src/app.rs:2659
+msgid "Settings reset"
+msgstr "设置已重置"
+
+#: src/app.rs:2668
+msgid "Added to favourites"
+msgstr "已加入收藏"
+
+#: src/app.rs:2671 src/app.rs:2679
+msgid "Could not change the favourites"
+msgstr "无法更改收藏"
+
+#: src/app.rs:2676
+msgid "Removed from favourites"
+msgstr "已从收藏中移除"
+
+#: src/app.rs:2687
+msgid "Removed from recent"
+msgstr "已从最近中移除"
+
+#: src/app.rs:2690
+msgid "Could not change the recent games"
+msgstr "无法更改最近游戏"
+
+#: src/app.rs:2832
+msgid "Forget {ssid}?"
+msgstr "忘记 {ssid}？"
+
+#: src/app.rs:2833
+msgid "This deletes its password from the device."
+msgstr "这会从设备中删除该网络的密码。"
+
+#: src/app.rs:2836 src/app.rs:2911
+msgid "Forget"
+msgstr "忘记"
+
+#: src/app.rs:2894
+msgid "Type"
+msgstr "输入"
+
+#: src/app.rs:2898
+msgid "Symbols"
+msgstr "符号"
+
+#: src/app.rs:2904
+msgid "Choose"
+msgstr "选择"
+
+#: src/app.rs:2910 src/app.rs:2915
+msgid "Connect"
+msgstr "连接"
+
+#: src/app.rs:2912
+msgid "Prefer"
+msgstr "设为首选"
+
+#: src/app.rs:2918 src/app.rs:2932 src/app.rs:2939 src/app.rs:2941
+#: src/app.rs:2947 src/app.rs:2951
+msgid "Menu"
+msgstr "菜单"
+
+#: src/app.rs:2943
+msgid "Options"
+msgstr "选项"
+
+#: src/app.rs:2953
+msgid "Change"
+msgstr "更改"
+
+#: src/app.rs:2954
+msgid "Toggle"
+msgstr "切换"
+
+#: src/app.rs:2956
+msgid "Select"
+msgstr "选择"
+
+#: src/app.rs:2967
+msgid "Filter"
+msgstr "筛选"
+
+#: src/app.rs:2969
+msgid "Show all"
+msgstr "显示全部"
+
+#: src/app.rs:2976
+msgid "GameSwitcher"
+msgstr "GameSwitcher"
+
+#: src/app.rs:3124
+msgid "Nothing here"
+msgstr "这里什么都没有"
+
+#: src/finder/install/patches.rs:130
+msgid "Translation ({language})"
+msgstr "{language}翻译"
+
+#: src/finder/install/thumbs.rs:53
+msgid "Box art"
+msgstr "封面"
+
+#: src/finder/install/thumbs.rs:54
+msgid "Screenshot"
+msgstr "截图"
+
+#: src/finder/install/thumbs.rs:55
+msgid "Title screen"
+msgstr "标题画面"
+
+#: src/finder/lists.rs:129
+msgid "{language} translation"
+msgstr "{language}翻译"
+
+#: src/finder/lists.rs:160
+msgid "queued"
+msgstr "排队中"
+
+#: src/finder/lists.rs:161
+msgid "starting…"
+msgstr "正在启动…"
+
+#: src/finder/lists.rs:162
+msgid "checking downloaded data…"
+msgstr "正在检查已下载的数据…"
+
+#: src/finder/lists.rs:168
+msgid "{percent}% · {speed} MiB/s · {n} peer"
+msgid_plural "{percent}% · {speed} MiB/s · {n} peers"
+msgstr[0] "{percent}% · {speed} MiB/s · {n} 个节点"
+
+#: src/finder/lists.rs:177
+msgid "{percent}% · waiting for peers"
+msgstr "{percent}% · 正在等待节点"
+
+#: src/finder/lists.rs:179
+msgid "waiting to install"
+msgstr "等待安装"
+
+#: src/finder/lists.rs:180
+msgid "waiting for its SD card"
+msgstr "等待其 SD 卡"
+
+#: src/finder/lists.rs:181
+msgid "installing…"
+msgstr "正在安装…"
+
+#: src/finder/lists.rs:182
+msgid "patching… {percent}%"
+msgstr "正在打补丁… {percent}%"
+
+#: src/finder/lists.rs:186
+msgid "failed: {e}"
+msgstr "失败：{e}"
+
+#: src/finder/lists.rs:201
+msgid "Queued"
+msgstr "排队中"
+
+#: src/finder/lists.rs:202
+msgid "Starting"
+msgstr "正在启动"
+
+#: src/finder/lists.rs:210
+msgid "Downloading"
+msgstr "正在下载"
+
+#: src/finder/lists.rs:214
+msgid "Waiting"
+msgstr "正在等待"
+
+#: src/finder/lists.rs:215
+msgid "Waiting to install"
+msgstr "等待安装"
+
+#: src/finder/lists.rs:216
+msgid "Waiting for its SD card"
+msgstr "等待其 SD 卡"
+
+#: src/finder/lists.rs:217
+msgid "Installing"
+msgstr "正在安装"
+
+#: src/finder/lists.rs:226
+msgid "Failed"
+msgstr "失败"
+
+#: src/finder/model/names.rs:68
+msgid "betas"
+msgstr "测试版"
+
+#: src/finder/model/names.rs:69
+msgid "protos"
+msgstr "原型版"
+
+#: src/finder/model/names.rs:70
+msgid "demos"
+msgstr "试玩版"
+
+#: src/finder/model/names.rs:71
+msgid "pirates"
+msgstr "盗版"
+
+#: src/finder/model/names.rs:72
+msgid "unlicensed"
+msgstr "无授权"
+
+#: src/finder/model/names.rs:73
+msgid "aftermarket"
+msgstr "后期发行"
+
+#: src/net/networkmanager.rs:91 src/net.rs:372
+msgid "Forgot {ssid}"
+msgstr "已忘记 {ssid}"
+
+#: src/net/networkmanager.rs:94 src/net.rs:373
+msgid "Could not forget {ssid}"
+msgstr "无法忘记 {ssid}"
+
+#: src/net/networkmanager.rs:118 src/net.rs:388
+msgid "{ssid} is now preferred"
+msgstr "{ssid} 现为首选网络"
+
+#: src/net/networkmanager.rs:121 src/net.rs:389
+msgid "Could not save the network list"
+msgstr "无法保存网络列表"
+
+#: src/net/networkmanager.rs:132
+msgid "Could not change Wi-Fi"
+msgstr "无法更改 Wi-Fi"
+
+#: src/net/networkmanager.rs:189 src/net/networkmanager.rs:247 src/net.rs:541
+#: src/net.rs:592
+msgid "Could not connect to {ssid}"
+msgstr "无法连接到 {ssid}"
+
+#: src/net/networkmanager.rs:243 src/net.rs:567
+msgid "Connected to {ssid}"
+msgstr "已连接到 {ssid}"
+
+#: src/net/networkmanager.rs:245 src/net.rs:590
+msgid "Could not connect to {ssid}: check the password"
+msgstr "无法连接到 {ssid}：请检查密码"
+
+#: src/net.rs:347
+msgid "Already connected to {ssid}"
+msgstr "已连接到 {ssid}"
+
+#: src/net.rs:362 src/net.rs:461
+msgid "Could not reach wpa_supplicant"
+msgstr "无法连接 wpa_supplicant"
+
+#: src/net.rs:440
+msgid "network {id}"
+msgstr "网络 {id}"
+
+#: src/net.rs:493
+msgid "Could not set up {ssid}"
+msgstr "无法设置 {ssid}"
+
+#: src/net.rs:568
+msgid "Connected to {ssid}, but could not save it"
+msgstr "已连接到 {ssid}，但无法保存"
+
+#: src/os/rg35xxsp/apps.rs:57
+msgid "Music"
+msgstr "音乐"
+
+#: src/os/rg35xxsp/apps.rs:63
+msgid "Video"
+msgstr "视频"
+
+#: src/os/rg35xxsp/apps.rs:70
+msgid "E-book"
+msgstr "电子书"
+
+#: src/os/rg35xxsp/apps.rs:77
+msgid "File Manager"
+msgstr "文件管理器"
+
+#: src/settings.rs:80
+msgid "Icon"
+msgstr "图标"
+
+#: src/settings.rs:81
+msgid "Percentage and icon"
+msgstr "百分比和图标"
+
+#: src/settings.rs:82
+msgid "Percentage in icon"
+msgstr "图标内显示百分比"
+
+#: src/settings.rs:111
+msgid "Dark"
+msgstr "深色"
+
+#: src/settings.rs:112
+msgid "Light"
+msgstr "浅色"
+
+#: src/settings.rs:153
+msgid "Orange"
+msgstr "橙色"
+
+#: src/settings.rs:154
+msgid "Yellow"
+msgstr "黄色"
+
+#: src/settings.rs:155
+msgid "Green"
+msgstr "绿色"
+
+#: src/settings.rs:156
+msgid "Teal"
+msgstr "青色"
+
+#: src/settings.rs:157
+msgid "Blue"
+msgstr "蓝色"
+
+#: src/settings.rs:158
+msgid "Purple"
+msgstr "紫色"
+
+#: src/settings.rs:159
+msgid "Pink"
+msgstr "粉色"
+
+#: src/settings.rs:160
+msgid "Red"
+msgstr "红色"
+
+#: src/systems/folders.rs:53
+msgid ""
+"MAME romset: games also get their parent and BIOS zips, and their CHD when "
+"they have one"
+msgstr "MAME romset：游戏还会附带父游戏和 BIOS 的 zip，有 CHD 时也会附带"
+
+#: src/systems/folders.rs:66
+msgid ""
+"FBNeo romset: games get the FBNeo core, clones and BIOS-based games their "
+"parent/BIOS zips"
+msgstr ""
+"FBNeo romset：游戏使用 FBNeo 核心，克隆版和基于 BIOS 的游戏会附带父游戏或 "
+"BIOS 的 zip"
+
+#: src/systems/folders.rs:71
+msgid ""
+"FBNeo romset, vertical games only: clones and BIOS-based games get their "
+"parent/BIOS zips"
+msgstr ""
+"FBNeo romset，仅竖屏游戏：克隆版和基于 BIOS 的游戏会附带父游戏或 BIOS 的 zip"
+
+#: src/systems/folders.rs:75
+msgid ""
+"HBMAME merged romset: a zip holds the original game, which NebulARM starts, "
+"and its HBMAME hacks, which it does not"
+msgstr ""
+"HBMAME 合并 romset：一个 zip 包含原版游戏（NebulARM 可启动）及其 HBMAME 改版"
+"（NebulARM 无法启动）"
+
+#: src/systems/folders.rs:142
+msgid "Featured carts from the Lexaloffle BBS"
+msgstr "Lexaloffle BBS 精选卡带"
+
+#~ msgid "Game images"
+#~ msgstr "游戏图片"
+
+#~ msgid "Saved with each download: the first type found, top first"
+#~ msgstr "随每次下载保存：从上到下第一个找到的类型"
+
+#~ msgid "All image types are off in Settings"
+#~ msgstr "所有图片类型都已在设置中关闭"
+
+#~ msgid ""
+#~ "{n} game in Roms/{dir} has no image. From thumbnails.libretro.com, the "
+#~ "first found of: {types}."
+#~ msgid_plural ""
+#~ "{n} games in Roms/{dir} have no image. From thumbnails.libretro.com, the "
+#~ "first found of: {types}."
+#~ msgstr[0] ""
+#~ "Roms/{dir} 中有 {n} 个游戏没有图片。从 thumbnails.libretro.com 获取，取以"
+#~ "下类型中第一个找到的：{types}。"
+
+#~ msgid "Released"
+#~ msgstr "发行"
+
+#~ msgid "Genre"
+#~ msgstr "类型"
+
+#~ msgid "Developer"
+#~ msgstr "开发商"
+
+#~ msgid "Publisher"
+#~ msgstr "发行商"
+
+#~ msgid "Players"
+#~ msgstr "玩家人数"
+
+#~ msgid "Rating"
+#~ msgstr "评分"
+
+#~ msgid "Game image"
+#~ msgstr "游戏图片"
+
+#~ msgid "Background"
+#~ msgstr "作为背景"
+
+#~ msgid "Beside the list"
+#~ msgstr "在列表旁边"
+
+#~ msgid "On/off"
+#~ msgstr "开/关"
+
+#~ msgid "Move"
+#~ msgstr "移动"
+
+#~ msgid "Logo"
+#~ msgstr "标志"
+
+#~ msgid "MainUI uses the new language from its next start"
+#~ msgstr "MainUI 将从下次启动起使用新语言"

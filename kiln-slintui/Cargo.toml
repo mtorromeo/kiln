@@ -1,0 +1,25 @@
+[package]
+name = "kiln-slintui"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Slint software-rendering platform for the framebuffer and buttons of handheld consoles"
+
+[dependencies]
+anyhow.workspace = true
+libc.workspace = true
+memmap2 = "0.9"
+slint.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+# One device at a time: the key codes, the input device, the framebuffer
+# mode and the default rotation differ.
+[features]
+default = ["miyoo"]
+miyoo = []
+rg35xxsp = []
+
+[lints]
+workspace = true

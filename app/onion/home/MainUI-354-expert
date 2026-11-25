@@ -1,0 +1,5 @@
+#!/bin/sh
+# Kiln's startup.sh mounts this file over Onion's MainUI binary of the same
+# name. runtime.sh starts it as ./MainUI, and keymon takes any process whose
+# name starts with "MainUI" for MainUI, so the script hands over to sh at once.
+exec /bin/sh /mnt/SDCARD/App/Kiln/home/run.sh

@@ -1,0 +1,17 @@
+[package]
+name = "xdelta3"
+version = "0.1.0"
+edition.workspace = true
+description = "Decoder for VCDIFF patches as xdelta3 writes them, file to file in little memory"
+# The DJW and FGK decoders are ported from xdelta3 3.1.0, GPL 2 or later.
+license.workspace = true
+
+[dependencies]
+# xz streams of xdelta3's LZMA secondary compression.
+lzma-rust2 = { version = "0.25", default-features = false, features = ["std", "xz"] }
+
+[dev-dependencies]
+lzma-rust2 = { version = "0.25", default-features = false, features = ["std", "xz", "encoder"] }
+
+[lints]
+workspace = true

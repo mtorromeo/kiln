@@ -1,0 +1,88 @@
+[package]
+name = "kiln"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Main user interface for handheld consoles: Onion OS on the Miyoo Mini Flip and the stock firmware of the Anbernic RG35XXSP"
+
+[dependencies]
+anyhow.workspace = true
+bytes = "1"
+crc32fast = "1"
+flate2 = "1"
+libc.workspace = true
+# BitTorrent client for torrent sources. No seeding.
+librqbit = { version = "9.1", default-features = false, features = ["rust-tls", "disable-upload"] }
+kiln-slintui = { path = "../kiln-slintui", default-features = false }
+png = "0.18"
+# WebDAV (`webdav` feature): the PROPFIND answer. Its certificate pin uses
+# rustls and sha2, listed with FTP below. All of them are in the build
+# already through librqbit, reqwest and sevenz-rust2.
+quick-xml = { version = "0.41", default-features = false, optional = true }
+# SMB 2 and 3 client in Rust, for smb:// sources (feature `smb`). Pinned
+# to a commit, because it had seven releases in the week before 0.43.0.
+# The fork's branch `anonymous-login` is upstream main with one change: a
+# login with no user and no password is anonymous, as `smbclient -N` does.
+# Samba's default `map to guest = never` refuses the guest login of
+# upstream and grants the anonymous one on shares open to guests.
+smb2 = { git = "https://github.com/mtorromeo/smb2.git", rev = "870c61733a0ffde019d7db40ebfabe60d49b20b2", default-features = false, features = ["tokio"], optional = true }
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+# SSH and SFTP for the `sftp://` sources, with the feature `sftp`. The
+# client is Rust, and aws-lc-rs, which rustls already uses, does the
+# ciphers and the key exchange. `rsa` reads RSA keys. SSH compression,
+# russh's `flate2` feature, is off.
+russh = { version = "0.65", optional = true, default-features = false, features = ["aws-lc-rs", "rsa"] }
+russh-sftp = { version = "3", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sevenz-rust2 = { version = "0.25.0", default-features = false }
+slint.workspace = true
+# The download sources (`.kiln.toml`) and their logins. Parsing and
+# serde only: Kiln never writes TOML.
+toml = { version = "1.2", default-features = false, features = ["parse", "serde", "std"] }
+tokio = { version = "1", features = ["rt", "macros", "time", "sync", "fs", "io-util"] }
+tracing.workspace = true
+url = "2.5"
+xdelta3 = { path = "../xdelta3" }
+# D-Bus client for NetworkManager on the RG35XXSP (os/rg35xxsp/nm.rs),
+# with the feature `rg35xxsp` only.
+zbus = { version = "5.19", default-features = false, features = ["async-io", "blocking-api"], optional = true }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# The FTP transport (feature `ftp`, src/finder/transport/ftp.rs). TLS is
+# rustls with aws-lc-rs, the stack reqwest and librqbit already use; the
+# platform verifier reads the CA store of SSL_CERT_FILE, as reqwest does.
+# `webdav` also uses rustls and sha2, and `sftp` percent-encoding.
+percent-encoding = { version = "2", optional = true }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12", "logging"], optional = true }
+rustls-platform-verifier = { version = "0.7", optional = true }
+sha2 = { version = "0.11", default-features = false, optional = true }
+suppaftp = { version = "13", default-features = false, features = ["tokio", "tokio-rustls-aws-lc-rs"], optional = true }
+
+[features]
+# One device at a time, as built for its own target:
+#   miyoo     Miyoo Mini Flip with Onion OS, armv7-unknown-linux-musleabihf
+#   rg35xxsp  Anbernic RG35XXSP with its stock firmware, aarch64-unknown-linux-musl
+default = ["miyoo"]
+miyoo = ["kiln-slintui/miyoo", "http", "webdav", "ftp", "smb"]
+rg35xxsp = ["kiln-slintui/rg35xxsp", "dep:zbus", "http", "webdav", "ftp", "sftp", "smb"]
+# The transports of the download sources besides BitTorrent, which is
+# always built (src/finder/transport/). Each device feature turns on the
+# ones its build has: the Miyoo leaves SFTP out, which is too large for it.
+http = ["dep:rustls", "dep:sha2"]
+webdav = ["dep:quick-xml", "dep:rustls", "dep:sha2"]
+ftp = ["dep:suppaftp", "dep:rustls", "dep:rustls-platform-verifier", "dep:sha2", "dep:percent-encoding"]
+sftp = ["dep:russh", "dep:russh-sftp", "dep:percent-encoding"]
+smb = ["dep:smb2"]
+# Writes the state of the screen to /tmp/kiln-state.json after each render
+# (src/app/debug.rs), for automated tests. Off in release builds.
+debug-state = []
+
+[build-dependencies]
+slint-build.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tracing-subscriber.workspace = true

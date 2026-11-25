@@ -1,0 +1,10 @@
+#!/bin/sh
+# C compiler for the C parts of dependencies (crypto): zig cc targeting the
+# Miyoo Mini Flip (armv7, Cortex-A7). cc-rs passes a clang-style --target
+# triple zig doesn't parse: drop it.
+# zig enables UBSan at -O0 (some aws-lc files), whose runtime we do not link.
+for a; do
+  shift
+  case "$a" in --target=*) ;; *) set -- "$@" "$a" ;; esac
+done
+exec zig cc -target arm-linux-musleabihf -mcpu=cortex_a7 -fno-sanitize=undefined "$@"

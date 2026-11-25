@@ -1,0 +1,24 @@
+# Static musl builds linked with the rust-lld and musl that ship with the
+# Rust target. The Miyoo Mini Flip (Cortex-A7) is the default target.
+[build]
+target = "armv7-unknown-linux-musleabihf"
+rustflags = ["-Clink-arg=-fuse-ld=mold"]
+
+[target.armv7-unknown-linux-musleabihf]
+linker = "rust-lld"
+rustflags = ["-C", "linker-flavor=ld.lld", "-C", "link-self-contained=yes", "-C", "target-cpu=cortex-a7"]
+
+# Anbernic RG35XXSP (Cortex-A53):
+#   cargo build --release -p kiln --target aarch64-unknown-linux-musl \
+#     --no-default-features --features rg35xxsp
+[target.aarch64-unknown-linux-musl]
+linker = "rust-lld"
+rustflags = ["-C", "linker-flavor=ld.lld", "-C", "link-self-contained=yes", "-C", "target-cpu=cortex-a53"]
+
+# The TLS stack (aws-lc) has C code: compiled with zig cc
+# (tools/zig-cc-armv7 and tools/zig-cc-aarch64).
+[env]
+CC_armv7_unknown_linux_musleabihf = { value = "tools/zig-cc-armv7", relative = true }
+AR_armv7_unknown_linux_musleabihf = { value = "tools/zig-ar", relative = true }
+CC_aarch64_unknown_linux_musl = { value = "tools/zig-cc-aarch64", relative = true }
+AR_aarch64_unknown_linux_musl = { value = "tools/zig-ar", relative = true }

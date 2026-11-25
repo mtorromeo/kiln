@@ -1,0 +1,75 @@
+#!/bin/sh
+# Runs Kiln in the stock MainUI's place on the Miyoo Mini Flip and Mini Plus.
+#
+# The stock boot loop, /customer/main, runs <CUSTOMER_DIR>/app/MainUI from
+# the SD card when that folder exists, and the MainUI in flash in the same
+# turn when that one exits with a status other than 0. Then it runs
+# /tmp/cmd_to_run.sh, which is how Kiln starts a game or an app, and starts
+# again. enable.sh copies this script there, and keeps a MainUI that was
+# there as MainUI.stock.
+appdir=/mnt/SDCARD/App/Kiln
+here=$(cd "$(dirname "$0")" && pwd)
+# /tmp is a tmpfs, so the flag is gone after a reboot.
+crashed=/tmp/kiln_crashed
+
+# The SD card's own MainUI, else the one in flash, which the loop runs when
+# this script exits with 1. MainUI loads its skin from its own folder.
+stock() {
+    # Without this flag MainUI shows its charging screen while the cable
+    # is in, as it does when the console starts on the charger.
+    touch /tmp/no_charging_ui
+    if [ -x "$here/MainUI.stock" ]; then
+        cd "$here" && exec ./MainUI.stock
+    fi
+    exit 1
+}
+
+[ -f "$crashed" ] && stock
+[ -x "$appdir/kiln" ] || stock
+# SELECT held while the loop starts Kiln opens MainUI once. 97 is its key
+# code. The firmware has no evtest, so Kiln reads the key itself.
+"$appdir/kiln" --key-down 97 && stock
+
+cd "$appdir" || stock
+# Kiln is static and does not load the audio preload that the loop gives
+# MainUI. Games and apps get their own through cmd_to_run.sh.
+unset LD_PRELOAD
+# The firmware has no CA store: the downloads read the bundle shipped with
+# the app.
+export SSL_CERT_FILE="$appdir/cacert.pem"
+# Tells Kiln that it is the main interface.
+export KILN_HOME=1
+
+# MainUI turns on the swap file that it creates on the SD card. Without
+# MainUI, games that need it would not have it.
+if [ -f /mnt/SDCARD/cachefile ] && ! grep -q '^/mnt/SDCARD/cachefile ' /proc/swaps; then
+    swapon /mnt/SDCARD/cachefile 2> /dev/null
+fi
+
+# The loop starts Kiln again after every game and app. The log of the run
+# before is kept, in case it crashed.
+mv -f kiln.log kiln.log.old 2> /dev/null
+./kiln 2> kiln.log
+status=$?
+
+# Kiln's power key thread asks for a power off this way, once Kiln has saved
+# its state and exited (src/os/miyoo/power.rs). sync first, because a forced
+# power off can leave the FAT on the SD card half written.
+if [ -f /tmp/kiln_poweroff ]; then
+    rm -f /tmp/kiln_poweroff
+    echo "powering off" >> kiln.log
+    sync
+    /customer/app/axp_test poweroff
+    sleep 10
+fi
+
+# Kiln exits with 0 when it starts a game or an app, and on SIGTERM. Any
+# other status is a crash: MainUI takes over until the next boot, so that a
+# Kiln that fails at start does not loop.
+if [ $status -ne 0 ]; then
+    echo "Kiln exited with status $status, MainUI takes over" >> kiln.log
+    touch "$crashed"
+    rm -f /tmp/cmd_to_run.sh
+    stock
+fi
+exit 0

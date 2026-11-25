@@ -1,0 +1,11 @@
+.*
+!.git*
+!.cargo/
+!.cargo/config.toml
+*.zip
+*.gz
+*.bz2
+*.zst
+*.tar
+/target
+/app/onion/cacert.pem

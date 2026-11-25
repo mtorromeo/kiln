@@ -1,0 +1,1800 @@
+# Finnish translation of Kiln's user interface.
+# Update it with: msgmerge -U po/fi.po po/kiln.pot
+msgid ""
+msgstr ""
+"Project-Id-Version: Kiln\n"
+"PO-Revision-Date: 2026-11-08 20:30+0100\n"
+"Last-Translator: Massimiliano Torromeo\n"
+"Language-Team: Finnish\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/app/finder.rs:41
+msgid "No supported patch in this archive (IPS, UPS, BPS, PPF or xdelta)"
+msgstr "Arkistossa ei ole tuettua korjausta (IPS, UPS, BPS, PPF tai xdelta)"
+
+#: src/app/finder.rs:166 src/app/folders.rs:199
+msgid "the download thread did not start"
+msgstr "lataussäie ei käynnistynyt"
+
+#: src/app/finder.rs:293
+msgid "by {author}"
+msgstr "tekijä: {author}"
+
+#: src/app/finder.rs:623 src/app/folders.rs:371
+msgid "{label} · {value}"
+msgstr "{label} · {value}"
+
+#: src/app/finder.rs:635
+msgid "{min} – {max}"
+msgstr "{min} – {max}"
+
+#: src/app/finder.rs:639
+msgid "{n} version · {size}"
+msgid_plural "{n} versions · {size}"
+msgstr[0] "{n} versio · {size}"
+msgstr[1] "{n} versiota · {size}"
+
+#: src/app/finder.rs:656
+msgid "{value} · {n} patch"
+msgid_plural "{value} · {n} patches"
+msgstr[0] "{value} · {n} korjaus"
+msgstr[1] "{value} · {n} korjausta"
+
+#: src/app/finder.rs:664
+msgid "{system} · {value}"
+msgstr "{system} · {value}"
+
+#: src/app/finder.rs:680 src/app/finder.rs:851 src/app/tabs.rs:152
+msgid "On SD"
+msgstr "SD-kortilla"
+
+#: src/app/finder.rs:697 src/app/finder.rs:766 src/app/folders.rs:287
+msgid "Available to download"
+msgstr "Ladattavissa"
+
+#: src/app/finder.rs:702 src/app/folders.rs:293
+msgid "Some download sources could not be read: {err}"
+msgstr "Joitakin latauslähteitä ei voitu lukea: {err}"
+
+#: src/app/finder.rs:709
+msgid "Every game of the list is on the SD card"
+msgstr "Kaikki listan pelit ovat SD-kortilla"
+
+#: src/app/finder.rs:711
+msgid "No game to download matches"
+msgstr "Mikään ladattava peli ei täsmää"
+
+#: src/app/finder.rs:725 src/app/folders.rs:315
+msgid "Could not read the download sources: {err}"
+msgstr "Latauslähteitä ei voitu lukea: {err}"
+
+#: src/app/finder.rs:727
+msgid "Loading the list from the Lexaloffle BBS…"
+msgstr "Ladataan listaa Lexaloffle-BBS:stä…"
+
+#: src/app/finder.rs:729 src/app/folders.rs:317
+msgid "Loading the list…"
+msgstr "Ladataan listaa…"
+
+#: src/app/finder.rs:731
+msgid "Turn on Wi-Fi to see the games to download"
+msgstr "Laita Wi-Fi päälle nähdäksesi ladattavat pelit"
+
+#: src/app/finder.rs:733 src/app/folders.rs:321
+msgid "Could not load the list: {err}"
+msgstr "Listan lataaminen epäonnistui: {err}"
+
+#: src/app/finder.rs:735 src/app/folders.rs:323
+msgid "No list yet"
+msgstr "Ei vielä listaa"
+
+#: src/app/finder.rs:749
+msgid "Press Y to type what to look for"
+msgstr "Paina Y kirjoittaaksesi hakusanan"
+
+#: src/app/finder.rs:760
+msgid "No game on the SD card matches"
+msgstr "Mikään SD-kortin peli ei täsmää"
+
+#: src/app/finder.rs:778
+msgid "Loading the list of {n} system…"
+msgid_plural "Loading the lists of {n} systems…"
+msgstr[0] "Ladataan {n} järjestelmän listaa…"
+msgstr[1] "Ladataan {n} järjestelmän listoja…"
+
+#: src/app/finder.rs:788
+msgid "Download the list of {n} more system"
+msgid_plural "Download the lists of {n} more systems"
+msgstr[0] "Lataa vielä {n} järjestelmän lista"
+msgstr[1] "Lataa vielä {n} järjestelmän listat"
+
+#: src/app/finder.rs:837 src/finder/install/patches.rs:125
+msgid "Hack"
+msgstr "Hakkerointi"
+
+#: src/app/finder.rs:838 src/finder/install/patches.rs:127
+#: src/finder/lists.rs:128
+msgid "Translation"
+msgstr "Käännös"
+
+#: src/app/finder.rs:842
+msgid "{kind} · v{version}"
+msgstr "{kind} · v{version}"
+
+#: src/app/finder.rs:853 src/app.rs:1182
+msgid "Unsupported"
+msgstr "Ei tuettu"
+
+#: src/app/finder.rs:867
+msgid "{system} · {state}"
+msgstr "{system} · {state}"
+
+#: src/app/finder.rs:882
+msgid "{n} in queue"
+msgid_plural "{n} in queue"
+msgstr[0] "{n} jonossa"
+msgstr[1] "{n} jonossa"
+
+#: src/app/finder.rs:906
+msgid "{n} queued"
+msgid_plural "{n} queued"
+msgstr[0] "{n} jonossa"
+msgstr[1] "{n} jonossa"
+
+#: src/app/finder.rs:914 src/app/folder_settings.rs:81
+#: src/app/folder_settings.rs:103 src/app/folder_settings.rs:128
+#: src/app/folder_settings.rs:187 src/app/info.rs:379 src/settings.rs:42
+msgid "None"
+msgstr "Ei mitään"
+
+#: src/app/finder.rs:915
+msgid "{n} of {total}"
+msgstr "{n}/{total}"
+
+#: src/app/finder.rs:919 src/app/tabs.rs:53 src/app.rs:755 src/app.rs:830
+msgid "Downloads"
+msgstr "Lataukset"
+
+#: src/app/finder.rs:920
+msgid "Download games"
+msgstr "Lataa pelejä"
+
+#: src/app/finder.rs:926
+msgid "Simultaneous downloads"
+msgstr "Samanaikaiset lataukset"
+
+#: src/app/finder.rs:935
+msgid "Group ROM versions"
+msgstr "Ryhmittele ROM-versiot"
+
+#: src/app/finder.rs:939 src/app.rs:760
+msgid "Hidden ROMs"
+msgstr "Piilotetut ROMit"
+
+#: src/app/finder.rs:944
+msgid "Images of games to download"
+msgstr "Ladattavien pelien kuvat"
+
+#: src/app/finder.rs:955
+msgid "Left out of the games to download; X shows them"
+msgstr "Jätetään pois ladattavista peleistä; X näyttää ne"
+
+#: src/app/finder.rs:960
+msgid "Hide {category}"
+msgstr "Piilota {category}"
+
+#: src/app/finder.rs:991 src/app/finder.rs:1890 src/app/folder_settings.rs:290
+#: src/app/info.rs:195 src/app/info.rs:419 src/app/timezone.rs:106
+#: src/app/timezone.rs:110 src/app/update.rs:126 src/app.rs:1094
+#: src/app.rs:1110 src/app.rs:1459 src/app.rs:1729 src/app.rs:1930
+msgid "Could not save the settings"
+msgstr "Asetusten tallentaminen epäonnistui"
+
+#: src/app/finder.rs:1032
+msgid "{size} · saved to Roms/{dir}/"
+msgstr "{size} · tallennetaan kansioon Roms/{dir}/"
+
+#: src/app/finder.rs:1041
+msgid "Also downloads {games} ({size})"
+msgstr "Lataa myös {games} ({size})"
+
+#: src/app/finder.rs:1049
+msgid "Needs {games}, which no source has"
+msgstr "Tarvitsee: {games}, jota ei ole missään lähteessä"
+
+#: src/app/finder.rs:1058 src/app/finder.rs:1388
+msgid "Already on the SD card: it will be replaced."
+msgstr "On jo SD-kortilla: se korvataan."
+
+#: src/app/finder.rs:1065 src/app/finder.rs:1108 src/app/folders.rs:433
+#: src/app/folders.rs:452 src/app.rs:2929
+msgid "Download"
+msgstr "Lataa"
+
+#: src/app/finder.rs:1070 src/app/finder.rs:1115 src/app/finder.rs:1171
+msgid "Hacks & translations ({n})"
+msgstr "Hakkeroinnit ja käännökset ({n})"
+
+#: src/app/finder.rs:1078 src/app/finder.rs:1273 src/app/finder.rs:1413
+#: src/app/finder.rs:1502 src/app/finder.rs:1580 src/app/finder.rs:1876
+#: src/app/finder.rs:1951 src/app/finder.rs:1991 src/app/finder.rs:2016
+#: src/app/folders.rs:434 src/app/folders.rs:512 src/app/info.rs:549
+#: src/app/interface.rs:110 src/app.rs:1750 src/app.rs:1854 src/app.rs:1884
+#: src/app.rs:2251 src/app.rs:2835 src/app.rs:2900 src/app.rs:2904
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: src/app/finder.rs:1127 src/app.rs:2927
+msgid "Versions"
+msgstr "Versiot"
+
+#: src/app/finder.rs:1142 src/app/finder.rs:1517 src/app/folders.rs:457
+msgid "Move to end of queue"
+msgstr "Siirrä jonon loppuun"
+
+#: src/app/finder.rs:1145 src/app/finder.rs:1518 src/app/folders.rs:458
+msgid "Cancel download"
+msgstr "Peruuta lataus"
+
+#: src/app/finder.rs:1194
+msgid "Download SBI file"
+msgstr "Lataa SBI-tiedosto"
+
+#: src/app/finder.rs:1218 src/app/finder.rs:1618 src/app/finder.rs:1640
+#: src/app/info.rs:494
+msgid "The download thread did not start"
+msgstr "Lataussäie ei käynnistynyt"
+
+#: src/app/finder.rs:1222
+msgid "Fetching the patch from the romhacking.net archive…"
+msgstr "Haetaan korjausta romhacking.netin arkistosta…"
+
+#: src/app/finder.rs:1252
+msgid "{n} patch files: choose one (first {shown} shown)"
+msgstr "{n} korjaustiedostoa: valitse yksi (näytetään ensimmäiset {shown})"
+
+#: src/app/finder.rs:1258
+msgid "{n} patch files: choose one"
+msgstr "{n} korjaustiedostoa: valitse yksi"
+
+#: src/app/finder.rs:1266
+msgid "{name} ({n} disc)"
+msgid_plural "{name} ({n} discs)"
+msgstr[0] "{name} ({n} levy)"
+msgstr[1] "{name} ({n} levyä)"
+
+#: src/app/finder.rs:1315
+msgid ""
+"Saved to Roms/{dir}/ as\n"
+"{stem}"
+msgstr ""
+"Tallennetaan kansioon Roms/{dir}/ nimellä\n"
+"{stem}"
+
+#: src/app/finder.rs:1333 src/app/finder.rs:1357
+msgid "The original game is not on the SD card any more"
+msgstr "Alkuperäinen peli ei ole enää SD-kortilla"
+
+#: src/app/finder.rs:1338
+msgid "Also downloads the original game ({n} disc, {size})"
+msgid_plural "Also downloads the original game ({n} discs, {size})"
+msgstr[0] "Lataa myös alkuperäisen pelin ({n} levy, {size})"
+msgstr[1] "Lataa myös alkuperäisen pelin ({n} levyä, {size})"
+
+#: src/app/finder.rs:1349
+msgid "Also downloads the original game ({size})"
+msgstr "Lataa myös alkuperäisen pelin ({size})"
+
+#: src/app/finder.rs:1381
+msgid "Needs about {size} free: the patched copy has all the tracks"
+msgstr ""
+"Tarvitsee noin {size} vapaata tilaa: korjattu kopio sisältää kaikki raidat"
+
+#: src/app/finder.rs:1408 src/app.rs:2938
+msgid "Install"
+msgstr "Asenna"
+
+#: src/app/finder.rs:1410
+msgid "Install, remove original"
+msgstr "Asenna ja poista alkuperäinen"
+
+#: src/app/finder.rs:1449
+msgid "No image source for {system}"
+msgstr "Järjestelmälle {system} ei ole kuvalähdettä"
+
+#: src/app/finder.rs:1454
+msgid "Both game images are set to None in Settings"
+msgstr "Molemmat pelikuvat ovat asetuksissa tilassa Ei mitään"
+
+#: src/app/finder.rs:1484
+msgid "Every game in Roms/{dir} has an image"
+msgstr "Kaikilla kansion Roms/{dir} peleillä on kuva"
+
+#: src/app/finder.rs:1492
+msgid "Images for {system}"
+msgstr "Kuvat: {system}"
+
+#: src/app/finder.rs:1493
+msgid ""
+"{n} game in Roms/{dir} lacks an image. From thumbnails.libretro.com: {types}."
+msgid_plural ""
+"{n} games in Roms/{dir} lack an image. From thumbnails.libretro.com: {types}."
+msgstr[0] ""
+"{n} pelillä kansiossa Roms/{dir} ei ole kuvaa. Lähde "
+"thumbnails.libretro.com: {types}."
+msgstr[1] ""
+"{n} pelillä kansiossa Roms/{dir} ei ole kuvaa. Lähde "
+"thumbnails.libretro.com: {types}."
+
+#: src/app/finder.rs:1501
+msgid "Fetch images"
+msgstr "Hae kuvat"
+
+#: src/app/finder.rs:1519 src/app/folders.rs:495 src/app.rs:2974
+msgid "Back"
+msgstr "Takaisin"
+
+#: src/app/finder.rs:1532
+msgid "Downloading the list of {n} system…"
+msgid_plural "Downloading the lists of {n} systems…"
+msgstr[0] "Ladataan {n} järjestelmän listaa…"
+msgstr[1] "Ladataan {n} järjestelmän listoja…"
+
+#: src/app/finder.rs:1548
+msgid "The file is saved to {dir}/ on the card you choose."
+msgstr "Tiedosto tallennetaan kansioon {dir}/ valitsemallesi kortille."
+
+#: src/app/finder.rs:1552
+msgid "The game is saved to Roms/{dir}/ on the card you choose."
+msgstr "Peli tallennetaan kansioon Roms/{dir}/ valitsemallesi kortille."
+
+#: src/app/finder.rs:1562 src/app.rs:975 src/console/device.rs:64
+msgid "unknown"
+msgstr "tuntematon"
+
+#: src/app/finder.rs:1563
+msgid "Card {n} ({path}): {free} free"
+msgstr "Kortti {n} ({path}): {free} vapaana"
+
+#: src/app/finder.rs:1582 src/app/finder.rs:1993
+msgid "Which SD card?"
+msgstr "Mikä SD-kortti?"
+
+#: src/app/finder.rs:1611
+msgid "Queued {game}"
+msgstr "{game} lisätty jonoon"
+
+#: src/app/finder.rs:1638
+msgid "Downloading the SBI file…"
+msgstr "Ladataan SBI-tiedostoa…"
+
+#: src/app/finder.rs:1644
+msgid "Fetching {n} image for {system}"
+msgid_plural "Fetching {n} images for {system}"
+msgstr[0] "Haetaan {n} kuva: {system}"
+msgstr[1] "Haetaan {n} kuvaa: {system}"
+
+#: src/app/finder.rs:1657 src/app/folders.rs:521
+msgid "Downloading the list of {system}…"
+msgstr "Ladataan listaa: {system}…"
+
+#: src/app/finder.rs:1706 src/app/folders.rs:551
+msgid "List of {system} updated"
+msgstr "Lista päivitetty: {system}"
+
+#: src/app/finder.rs:1720 src/app/folders.rs:561
+msgid "Could not load the list of {system}"
+msgstr "Listan lataaminen epäonnistui: {system}"
+
+#: src/app/finder.rs:1735
+msgid "Fetching the patch from the romhacking.net archive… {done} of {total}"
+msgstr "Haetaan korjausta romhacking.netin arkistosta… {done}/{total}"
+
+#: src/app/finder.rs:1748
+msgid "Patch not available: {e}"
+msgstr "Korjaus ei ole saatavilla: {e}"
+
+#: src/app/finder.rs:1761 src/app/folders.rs:577
+msgid "Installed {game}"
+msgstr "{game} asennettu"
+
+#: src/app/finder.rs:1777
+msgid "Images for {system} stopped: {err}"
+msgstr "Kuvien haku keskeytyi ({system}): {err}"
+
+#: src/app/finder.rs:1783
+msgid "Images for {system}: {found} of {total} found"
+msgstr "Kuvat ({system}): {found}/{total} löytyi"
+
+#: src/app/finder.rs:1789
+msgid "Images for {system}: {done} of {total}, {found} found"
+msgstr "Kuvat ({system}): {done}/{total}, {found} löytyi"
+
+#: src/app/finder.rs:1810
+msgid "{n} SBI file saved"
+msgid_plural "{n} SBI files saved"
+msgstr[0] "{n} SBI-tiedosto tallennettu"
+msgstr[1] "{n} SBI-tiedostoa tallennettu"
+
+#: src/app/finder.rs:1811
+msgid "No SBI file to download"
+msgstr "Ei ladattavaa SBI-tiedostoa"
+
+#: src/app/finder.rs:1812
+msgid "Could not download the SBI file"
+msgstr "SBI-tiedoston lataus epäonnistui"
+
+#: src/app/finder.rs:1867
+msgid "The queued download stays paused until downloads are turned back on."
+msgid_plural ""
+"{n} queued downloads stay paused until downloads are turned back on."
+msgstr[0] ""
+"Jonossa oleva lataus pysyy keskeytettynä, kunnes lataukset laitetaan taas "
+"päälle."
+msgstr[1] ""
+"{n} jonossa olevaa latausta pysyy keskeytettynä, kunnes lataukset laitetaan "
+"taas päälle."
+
+#: src/app/finder.rs:1873
+msgid "Turn off downloads?"
+msgstr "Laitetaanko lataukset pois päältä?"
+
+#: src/app/finder.rs:1877
+msgid "Turn off"
+msgstr "Pois päältä"
+
+#: src/app/finder.rs:1910
+msgid "Open the GameSwitcher?"
+msgstr "Avataanko GameSwitcher?"
+
+#: src/app/finder.rs:1910 src/app/finder.rs:2017 src/app/folders.rs:507
+#: src/app.rs:2410 src/app.rs:2916 src/app.rs:2941 src/app.rs:2951
+#: src/app.rs:2955
+msgid "Open"
+msgstr "Avaa"
+
+#: src/app/finder.rs:1912
+msgid "Exit Kiln?"
+msgstr "Suljetaanko Kiln?"
+
+#: src/app/finder.rs:1912 src/app.rs:2978
+msgid "Exit"
+msgstr "Sulje"
+
+#: src/app/finder.rs:1916
+msgid "The download pauses and goes on the next time Kiln opens."
+msgid_plural "{n} downloads pause and go on the next time Kiln opens."
+msgstr[0] "Lataus keskeytyy ja jatkuu, kun Kiln avataan seuraavan kerran."
+msgstr[1] ""
+"{n} latausta keskeytyy ja jatkuu, kun Kiln avataan seuraavan kerran."
+
+#: src/app/finder.rs:1921
+msgid "Stay"
+msgstr "Jää"
+
+#: src/app/finder.rs:1944
+msgid "Play {game}?"
+msgstr "Pelataanko {game}?"
+
+#: src/app/finder.rs:1945
+msgid ""
+"The download pauses while you play and goes on the next time Kiln opens."
+msgid_plural ""
+"{n} downloads pause while you play and go on the next time Kiln opens."
+msgstr[0] ""
+"Lataus keskeytyy pelaamisen ajaksi ja jatkuu, kun Kiln avataan seuraavan "
+"kerran."
+msgstr[1] ""
+"{n} latausta keskeytyy pelaamisen ajaksi ja jatkuu, kun Kiln avataan "
+"seuraavan kerran."
+
+#: src/app/finder.rs:1952 src/app.rs:2306 src/app.rs:2353 src/app.rs:2370
+#: src/app.rs:2918
+msgid "Play"
+msgstr "Pelaa"
+
+#: src/app/finder.rs:1967
+msgid "Could not start the game"
+msgstr "Pelin käynnistäminen epäonnistui"
+
+#: src/app/finder.rs:1987
+msgid "Card {n} ({path})"
+msgstr "Kortti {n} ({path})"
+
+#: src/app/finder.rs:2009
+msgid "Open {app}?"
+msgstr "Avataanko {app}?"
+
+#: src/app/finder.rs:2010
+msgid ""
+"The download pauses while the app runs and goes on the next time Kiln opens."
+msgid_plural ""
+"{n} downloads pause while the app runs and go on the next time Kiln opens."
+msgstr[0] ""
+"Lataus keskeytyy sovelluksen ajaksi ja jatkuu, kun Kiln avataan seuraavan "
+"kerran."
+msgstr[1] ""
+"{n} latausta keskeytyy sovelluksen ajaksi ja jatkuu, kun Kiln avataan "
+"seuraavan kerran."
+
+#: src/app/finder.rs:2032
+msgid "Could not start the app"
+msgstr "Sovelluksen käynnistäminen epäonnistui"
+
+#: src/app/finder.rs:2049
+msgid "Pausing downloads…"
+msgstr "Keskeytetään latauksia…"
+
+#: src/app/folder_settings.rs:23 src/app/folder_settings.rs:107
+msgid "set here"
+msgstr "asetettu tässä"
+
+#: src/app/folder_settings.rs:24 src/app/folder_settings.rs:109
+msgid "default"
+msgstr "oletus"
+
+#: src/app/folder_settings.rs:25
+msgid "from the folder name"
+msgstr "kansion nimestä"
+
+#: src/app/folder_settings.rs:26
+msgid "from the folder above"
+msgstr "yläkansiosta"
+
+#: src/app/folder_settings.rs:27
+msgid "none"
+msgstr "ei mitään"
+
+#: src/app/folder_settings.rs:87 src/app.rs:761
+msgid "Systems"
+msgstr "Järjestelmät"
+
+#: src/app/folder_settings.rs:112 src/app.rs:762
+msgid "Emulator"
+msgstr "Emulaattori"
+
+#: src/app/folder_settings.rs:134
+msgid "Automatic ({systems})"
+msgstr "Automaattinen ({systems})"
+
+#: src/app/folder_settings.rs:138 src/app/folder_settings.rs:194
+#: src/app/folder_settings.rs:208 src/app/timezone.rs:54 src/app.rs:956
+msgid "Current"
+msgstr "Nykyinen"
+
+#: src/app/folder_settings.rs:190
+msgid "Automatic ({emulator})"
+msgstr "Automaattinen ({emulator})"
+
+#: src/app/folder_settings.rs:236 src/app.rs:861 src/app.rs:887
+msgid "Enabling"
+msgstr "Otetaan käyttöön"
+
+#: src/app/folder_settings.rs:244 src/app.rs:881
+msgid "Not installed"
+msgstr "Ei asennettu"
+
+#: src/app/folders.rs:241
+msgid "Queue"
+msgstr "Jono"
+
+#: src/app/folders.rs:243
+msgid "No download in the queue"
+msgstr "Jonossa ei ole latauksia"
+
+#: src/app/folders.rs:246
+msgid "Folders"
+msgstr "Kansiot"
+
+#: src/app/folders.rs:300
+msgid "Every file of the list is in the folder"
+msgstr "Kaikki listan tiedostot ovat kansiossa"
+
+#: src/app/folders.rs:302
+msgid "No file to download matches"
+msgstr "Mikään ladattava tiedosto ei täsmää"
+
+#: src/app/folders.rs:319
+msgid "Turn on Wi-Fi to see the files to download"
+msgstr "Laita Wi-Fi päälle nähdäksesi ladattavat tiedostot"
+
+#: src/app/folders.rs:420
+msgid "Saved to {dir}/"
+msgstr "Tallennetaan kansioon {dir}/"
+
+#: src/app/folders.rs:422
+msgid "{size} · saved to {dir}/"
+msgstr "{size} · tallennetaan kansioon {dir}/"
+
+#: src/app/folders.rs:462 src/app/folders.rs:492 src/app/folders.rs:509
+#: src/app.rs:2424
+msgid "Refresh download list"
+msgstr "Päivitä latauslista"
+
+#: src/app/info.rs:202
+msgid "Hide info"
+msgstr "Piilota tiedot"
+
+#: src/app/info.rs:204
+msgid "Info"
+msgstr "Tiedot"
+
+#: src/app/info.rs:261
+msgid "No information about this game"
+msgstr "Tästä pelistä ei ole tietoja"
+
+#: src/app/info.rs:279
+msgid "Data: {sources}"
+msgstr "Tiedot: {sources}"
+
+#: src/app/info.rs:381
+msgid "{user} (Onion's Scraper)"
+msgstr "{user} (Onionin Scraper)"
+
+#: src/app/info.rs:384
+msgid "ScreenScraper account"
+msgstr "ScreenScraper-tili"
+
+#: src/app/info.rs:391
+msgid "ScreenScraper user name, empty to use Onion's Scraper account"
+msgstr "ScreenScraper-käyttäjänimi, tyhjä käyttää Onionin Scraperin tiliä"
+
+#: src/app/info.rs:405
+msgid "ScreenScraper password for {user}"
+msgstr "ScreenScraper-salasana käyttäjälle {user}"
+
+#: src/app/info.rs:453
+msgid "Fetch images and information"
+msgstr "Hae kuvat ja tiedot"
+
+#: src/app/info.rs:454 src/app.rs:2414
+msgid "Fetch missing images"
+msgstr "Hae puuttuvat kuvat"
+
+#: src/app/info.rs:455 src/app.rs:2418
+msgid "Fetch game information"
+msgstr "Hae pelien tiedot"
+
+#: src/app/info.rs:482 src/app/update.rs:115 src/app/update.rs:192
+msgid "Connect to Wi-Fi first"
+msgstr "Yhdistä ensin Wi-Fiin"
+
+#: src/app/info.rs:509
+msgid "Fetching {game}…"
+msgstr "Haetaan {game}…"
+
+#: src/app/info.rs:515
+msgid "Information saved for {game}"
+msgstr "Tiedot tallennettu: {game}"
+
+#: src/app/info.rs:516
+msgid "ScreenScraper does not know {game}"
+msgstr "ScreenScraper ei tunne peliä {game}"
+
+#: src/app/info.rs:517
+msgid "Could not get the information: {err}"
+msgstr "Tietoja ei saatu: {err}"
+
+#: src/app/info.rs:525
+msgid "No information source for {system}"
+msgstr "Järjestelmälle {system} ei ole tietolähdettä"
+
+#: src/app/info.rs:533
+msgid "Every game in Roms/{dir} has its information"
+msgstr "Jokaisella Roms/{dir}-kansion pelillä on tietonsa"
+
+#: src/app/info.rs:540
+msgid "Information for {system}"
+msgstr "Tiedot: {system}"
+
+#: src/app/info.rs:541
+msgid ""
+"{n} game in Roms/{dir} has no information yet. From ScreenScraper, one game "
+"at a time."
+msgid_plural ""
+"{n} games in Roms/{dir} have no information yet. From ScreenScraper, one "
+"game at a time."
+msgstr[0] ""
+"{n} peli kansiossa Roms/{dir} on vielä ilman tietoja. ScreenScraperista, "
+"peli kerrallaan."
+msgstr[1] ""
+"{n} peliä kansiossa Roms/{dir} on vielä ilman tietoja. ScreenScraperista, "
+"peli kerrallaan."
+
+#: src/app/info.rs:548
+msgid "Fetch information"
+msgstr "Hae tiedot"
+
+#: src/app/info.rs:587
+msgid "Fetching information for {n} game of {system}"
+msgid_plural "Fetching information for {n} games of {system}"
+msgstr[0] "Haetaan {n} pelin tietoja: {system}"
+msgstr[1] "Haetaan {n} pelin tietoja: {system}"
+
+#: src/app/info.rs:606
+msgid "Information for {system} stopped: {err}"
+msgstr "Tietojen haku keskeytyi ({system}): {err}"
+
+#: src/app/info.rs:611
+msgid "Information for {system}: {found} of {total} found"
+msgstr "Tiedot ({system}): {found}/{total} löytyi"
+
+#: src/app/info.rs:617
+msgid "Information for {system}: {done} of {total}, {found} found"
+msgstr "Tiedot ({system}): {done}/{total}, {found} löytyi"
+
+#: src/app/interface.rs:93
+msgid "Use Kiln as the main interface?"
+msgstr "Käytetäänkö Kilniä pääkäyttöliittymänä?"
+
+#: src/app/interface.rs:94
+msgid ""
+"Kiln opens at boot and after every game and app. Hold SELECT at boot to "
+"start MainUI instead."
+msgstr ""
+"Kiln avautuu käynnistettäessä sekä jokaisen pelin ja sovelluksen jälkeen. "
+"Pidä SELECT pohjassa käynnistettäessä avataksesi MainUI:n sen sijaan."
+
+#: src/app/interface.rs:97
+msgid "Use Kiln"
+msgstr "Käytä Kilniä"
+
+#: src/app/interface.rs:101
+msgid "Go back to MainUI?"
+msgstr "Palataanko MainUI:hin?"
+
+#: src/app/interface.rs:102
+msgid "MainUI opens at boot again. Kiln stays in Apps."
+msgstr "MainUI avautuu taas käynnistettäessä. Kiln jää Sovelluksiin."
+
+#: src/app/interface.rs:103
+msgid "Use MainUI"
+msgstr "Käytä MainUI:ta"
+
+#: src/app/interface.rs:123
+msgid "Could not change the main interface"
+msgstr "Pääkäyttöliittymän vaihtaminen epäonnistui"
+
+#: src/app/interface.rs:129
+msgid "Kiln is the main interface"
+msgstr "Kiln on pääkäyttöliittymä"
+
+#: src/app/interface.rs:131
+msgid "MainUI opens at the next boot"
+msgstr "MainUI avautuu seuraavalla käynnistyskerralla"
+
+#: src/app/interface.rs:139
+msgid "Could not open the GameSwitcher"
+msgstr "GameSwitcherin avaaminen epäonnistui"
+
+#: src/app/levels.rs:104
+msgid "Volume {v}/{max}"
+msgstr "Äänenvoimakkuus {v}/{max}"
+
+#: src/app/levels.rs:105
+msgid "Brightness {v}/{max}"
+msgstr "Taustavalo {v}/{max}"
+
+#: src/app/osk.rs:62 src/app.rs:2897
+msgid "Shift"
+msgstr "Vaihto"
+
+#: src/app/osk.rs:76 src/app.rs:2896
+msgid "Space"
+msgstr "Välilyönti"
+
+#: src/app/osk.rs:77
+msgid "Del"
+msgstr "Del"
+
+#: src/app/osk.rs:78 src/app.rs:2899
+msgid "Done"
+msgstr "Valmis"
+
+#: src/app/tabs.rs:48
+msgid "Sound"
+msgstr "Ääni"
+
+#: src/app/tabs.rs:49
+msgid "Display"
+msgstr "Näyttö"
+
+#: src/app/tabs.rs:50
+msgid "Interface"
+msgstr "Käyttöliittymä"
+
+#: src/app/tabs.rs:51
+msgid "Network"
+msgstr "Verkko"
+
+#: src/app/tabs.rs:52
+msgid "System"
+msgstr "Järjestelmä"
+
+#: src/app/tabs.rs:145 src/app/tabs.rs:147
+msgid "To download"
+msgstr "Ladattavissa"
+
+#: src/app/tabs.rs:154 src/app.rs:749 src/app.rs:834
+msgid "Settings"
+msgstr "Asetukset"
+
+#: src/app/tabs.rs:233 src/app/tabs.rs:235
+msgid "Volume"
+msgstr "Äänenvoimakkuus"
+
+#: src/app/tabs.rs:239
+msgid "Mute"
+msgstr "Mykistä"
+
+#: src/app/tabs.rs:242
+msgid "Background music volume"
+msgstr "Taustamusiikin äänenvoimakkuus"
+
+#: src/app/tabs.rs:244
+msgid "Audio fix"
+msgstr "Äänikorjaus"
+
+#: src/app/tabs.rs:254 src/app/tabs.rs:257
+msgid "Brightness"
+msgstr "Taustavalo"
+
+#: src/app/tabs.rs:258
+msgid "Luminance"
+msgstr "Kirkkaus"
+
+#: src/app/tabs.rs:259
+msgid "Hue"
+msgstr "Sävy"
+
+#: src/app/tabs.rs:260
+msgid "Saturation"
+msgstr "Kylläisyys"
+
+#: src/app/tabs.rs:261
+msgid "Contrast"
+msgstr "Kontrasti"
+
+#: src/app/tabs.rs:270
+msgid "Image beside the list"
+msgstr "Kuva listan vieressä"
+
+#: src/app/tabs.rs:276
+msgid "Background image"
+msgstr "Taustakuva"
+
+#: src/app/tabs.rs:281
+msgid "Network name in title bar"
+msgstr "Verkon nimi otsikkopalkissa"
+
+#: src/app/tabs.rs:286
+msgid "Systems with games first"
+msgstr "Järjestelmät, joissa on pelejä, ensin"
+
+#: src/app/tabs.rs:290
+msgid "Battery"
+msgstr "Akku"
+
+#: src/app/tabs.rs:292
+msgid "Theme"
+msgstr "Teema"
+
+#: src/app/tabs.rs:293
+msgid "Accent colour"
+msgstr "Korostusväri"
+
+#: src/app/tabs.rs:298
+msgid "Kiln as main interface"
+msgstr "Kiln pääkäyttöliittymänä"
+
+#: src/app/tabs.rs:311 src/app/tabs.rs:334
+msgid "Off"
+msgstr "Pois"
+
+#: src/app/tabs.rs:315 src/app.rs:1155
+msgid "Not connected"
+msgstr "Ei yhdistetty"
+
+#: src/app/tabs.rs:317 src/app.rs:753 src/app.rs:1133
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/app/tabs.rs:321 src/app.rs:3161
+msgid "Hotspot"
+msgstr "Yhteyspiste"
+
+#: src/app/tabs.rs:335
+msgid "{n} min"
+msgid_plural "{n} min"
+msgstr[0] "{n} min"
+msgstr[1] "{n} min"
+
+#: src/app/tabs.rs:338
+msgid "Sleep timer"
+msgstr "Lepoajastin"
+
+#: src/app/tabs.rs:348 src/app.rs:750
+msgid "Language"
+msgstr "Kieli"
+
+#: src/app/tabs.rs:353
+msgid "Reset settings"
+msgstr "Palauta asetukset"
+
+#: src/app/tabs.rs:355 src/app.rs:754
+msgid "About device"
+msgstr "Tietoja laitteesta"
+
+#: src/app/timezone.rs:40 src/app.rs:751
+msgid "Time zone"
+msgstr "Aikavyöhyke"
+
+#: src/app/update.rs:70 src/app/update.rs:73 src/app/update.rs:76
+msgid "Check for updates"
+msgstr "Tarkista päivitykset"
+
+#: src/app/update.rs:71
+msgid "Kiln {version}"
+msgstr "Kiln {version}"
+
+#: src/app/update.rs:73
+msgid "Checking…"
+msgstr "Tarkistetaan…"
+
+#: src/app/update.rs:76
+msgid "Up to date"
+msgstr "Ajan tasalla"
+
+#: src/app/update.rs:78 src/app/update.rs:91
+msgid "Update Kiln"
+msgstr "Päivitä Kiln"
+
+#: src/app/update.rs:79
+msgid "{version} available"
+msgstr "{version} saatavilla"
+
+#: src/app/update.rs:87
+msgid "Installing…"
+msgstr "Asennetaan…"
+
+#: src/app/update.rs:89
+msgid "Downloading {percent}%"
+msgstr "Ladataan {percent} %"
+
+#: src/app/update.rs:97
+msgid "Updates"
+msgstr "Päivitykset"
+
+#: src/app/update.rs:100
+msgid "Check for updates automatically"
+msgstr "Tarkista päivitykset automaattisesti"
+
+#: src/app/update.rs:150 src/app/update.rs:245
+msgid "Could not check for updates"
+msgstr "Päivitysten tarkistaminen epäonnistui"
+
+#: src/app/update.rs:180
+msgid "Update Kiln to {version}?"
+msgstr "Päivitetäänkö Kiln versioon {version}?"
+
+#: src/app/update.rs:181
+msgid "Kiln downloads the update ({size}) and starts again."
+msgstr "Kiln lataa päivityksen ({size}) ja käynnistyy uudelleen."
+
+#: src/app/update.rs:183
+msgid "Later"
+msgstr "Myöhemmin"
+
+#: src/app/update.rs:184 src/app.rs:836
+msgid "Update"
+msgstr "Päivitä"
+
+#: src/app/update.rs:196 src/app/update.rs:265
+msgid "Could not install the update"
+msgstr "Päivityksen asentaminen epäonnistui"
+
+#: src/app/update.rs:229
+msgid "Kiln {version} is available in Settings"
+msgstr "Kiln {version} on saatavilla asetuksissa"
+
+#: src/app/update.rs:238
+msgid "Kiln is up to date"
+msgstr "Kiln on ajan tasalla"
+
+#: src/app/update.rs:285
+msgid "Kiln updated, starting again…"
+msgstr "Kiln päivitetty, käynnistyy uudelleen…"
+
+#: src/app.rs:529
+msgid "Enabling {label}…"
+msgstr "Otetaan käyttöön: {label}…"
+
+#: src/app.rs:531
+msgid "Disabling {label}…"
+msgstr "Poistetaan käytöstä: {label}…"
+
+#: src/app.rs:539
+msgid "{label} enabled"
+msgstr "{label} otettu käyttöön"
+
+#: src/app.rs:541
+msgid "{label} disabled"
+msgstr "{label} poistettu käytöstä"
+
+#: src/app.rs:549
+msgid "Could not enable {label}"
+msgstr "Käyttöönotto epäonnistui: {label}"
+
+#: src/app.rs:551
+msgid "Could not disable {label}"
+msgstr "Käytöstä poistaminen epäonnistui: {label}"
+
+#: src/app.rs:738 src/app.rs:823
+msgid "Games"
+msgstr "Pelit"
+
+#: src/app.rs:739 src/app.rs:821
+msgid "Recent"
+msgstr "Viimeisimmät"
+
+#: src/app.rs:740 src/app.rs:822
+msgid "Favourites"
+msgstr "Suosikit"
+
+#: src/app.rs:741 src/app.rs:826
+msgid "Apps"
+msgstr "Sovellukset"
+
+#: src/app.rs:757 src/app.rs:1414 src/app.rs:2960
+msgid "Search"
+msgstr "Haku"
+
+#: src/app.rs:759
+msgid "Hacks & translations"
+msgstr "Hakkeroinnit ja käännökset"
+
+#: src/app.rs:767
+msgid "{title} \"{query}\""
+msgstr "{title} ”{query}”"
+
+#: src/app.rs:858
+msgid "Disabling"
+msgstr "Poistetaan käytöstä"
+
+#: src/app.rs:979
+msgid "Onion version"
+msgstr "Onionin versio"
+
+#: src/app.rs:983
+msgid "Kiln version"
+msgstr "Kilnin versio"
+
+#: src/app.rs:984
+msgid "Used / total storage"
+msgstr "Käytetty / kokonaistila"
+
+#: src/app.rs:1033
+msgid "Share: {name}"
+msgstr "Jako: {name}"
+
+#: src/app.rs:1045
+msgid "{service} authentication"
+msgstr "{service}-todennus"
+
+#: src/app.rs:1056
+msgid "VNC framerate"
+msgstr "VNC:n kuvataajuus"
+
+#: src/app.rs:1057
+msgid "{n} fps"
+msgid_plural "{n} fps"
+msgstr[0] "{n} fps"
+msgstr[1] "{n} fps"
+
+#: src/app.rs:1062
+msgid "Disable services in games"
+msgstr "Poista palvelut käytöstä pelien aikana"
+
+#: src/app.rs:1125
+msgid "{service} on"
+msgstr "{service} päällä"
+
+#: src/app.rs:1127
+msgid "{service} off"
+msgstr "{service} pois"
+
+#: src/app.rs:1135
+msgid "Turn on Wi-Fi to manage networks"
+msgstr "Laita Wi-Fi päälle hallitaksesi verkkoja"
+
+#: src/app.rs:1140
+msgid "Starting Wi-Fi…"
+msgstr "Käynnistetään Wi-Fiä…"
+
+#: src/app.rs:1145
+msgid "no address yet"
+msgstr "ei vielä osoitetta"
+
+#: src/app.rs:1149
+msgid "Connected to {ssid} ({ip})"
+msgstr "Yhdistetty: {ssid} ({ip})"
+
+#: src/app.rs:1152
+msgid "Searching…"
+msgstr "Haetaan…"
+
+#: src/app.rs:1154 src/app.rs:2610
+msgid "Connecting…"
+msgstr "Yhdistetään…"
+
+#: src/app.rs:1160
+msgid "Saved networks"
+msgstr "Tallennetut verkot"
+
+#: src/app.rs:1162
+msgid "No saved networks"
+msgstr "Ei tallennettuja verkkoja"
+
+#: src/app.rs:1168
+msgid "Connected"
+msgstr "Yhdistetty"
+
+#: src/app.rs:1170
+msgid "Preferred"
+msgstr "Ensisijainen"
+
+#: src/app.rs:1177
+msgid "Available networks"
+msgstr "Käytettävissä olevat verkot"
+
+#: src/app.rs:1180 src/i18n/mod.rs:175
+msgctxt "network security"
+msgid "Open"
+msgstr "Avoin"
+
+#: src/app.rs:1192
+msgid "Saved"
+msgstr "Tallennettu"
+
+#: src/app.rs:1197
+msgid "Scanning…"
+msgstr "Etsitään verkkoja…"
+
+#: src/app.rs:1199
+msgid "Scan again"
+msgstr "Etsi uudelleen"
+
+#: src/app.rs:1202
+msgid "Add hidden network"
+msgstr "Lisää piilotettu verkko"
+
+#: src/app.rs:1585 src/app.rs:1675 src/app.rs:1690
+msgid "Turn on Wi-Fi first"
+msgstr "Laita ensin Wi-Fi päälle"
+
+#: src/app.rs:1667
+msgid "Turning on Wi-Fi…"
+msgstr "Laitetaan Wi-Fi päälle…"
+
+#: src/app.rs:1670
+msgid "Wi-Fi off"
+msgstr "Wi-Fi pois"
+
+#: src/app.rs:1681
+msgid "Starting hotspot…"
+msgstr "Käynnistetään yhteyspistettä…"
+
+#: src/app.rs:1683
+msgid "Hotspot off"
+msgstr "Yhteyspiste pois"
+
+#: src/app.rs:1706
+msgid "{service} authentication on"
+msgstr "{service}-todennus päällä"
+
+#: src/app.rs:1708
+msgid "{service} authentication off"
+msgstr "{service}-todennus pois"
+
+#: src/app.rs:1743
+msgid "Reset settings?"
+msgstr "Palautetaanko asetukset?"
+
+#: src/app.rs:1744
+msgid ""
+"Volume, display, sleep timer and language go back to their defaults. Wi-Fi "
+"networks and the SD card stay as they are."
+msgstr ""
+"Äänenvoimakkuus, näyttö, lepoajastin ja kieli palautuvat oletuksiin. Wi-Fi-"
+"verkot ja SD-kortti pysyvät ennallaan."
+
+#: src/app.rs:1751
+msgid "Reset"
+msgstr "Palauta"
+
+#: src/app.rs:1779 src/app.rs:2633 src/app.rs:2645
+msgid "Password for {ssid}"
+msgstr "Salasana verkolle {ssid}"
+
+#: src/app.rs:1782
+msgid "This network's security is not supported"
+msgstr "Tämän verkon suojausta ei tueta"
+
+#: src/app.rs:1791
+msgid "Network name (SSID)"
+msgstr "Verkon nimi (SSID)"
+
+#: src/app.rs:1831
+msgid "Wait until {label} is enabled"
+msgstr "Odota, kunnes {label} on otettu käyttöön"
+
+#: src/app.rs:1833
+msgid "Wait until {label} is disabled"
+msgstr "Odota, kunnes {label} on poistettu käytöstä"
+
+#: src/app.rs:1847
+msgid "Enable {label}?"
+msgstr "Otetaanko {label} käyttöön?"
+
+#: src/app.rs:1848
+msgid ""
+"Package Manager's \"{package}\" package is copied to the SD card. MainUI "
+"shows it from its next start."
+msgstr ""
+"Package Managerin paketti ”{package}” kopioidaan SD-kortille. MainUI näyttää "
+"sen seuraavasta käynnistyksestä alkaen."
+
+#: src/app.rs:1855 src/app.rs:2439 src/app.rs:2459 src/app.rs:2945
+msgid "Enable"
+msgstr "Ota käyttöön"
+
+#: src/app.rs:1867
+msgid "{system} was not installed by Package Manager"
+msgstr "Package Manager ei asentanut järjestelmää {system}"
+
+#: src/app.rs:1877
+msgid "Disable {label}?"
+msgstr "Poistetaanko {label} käytöstä?"
+
+#: src/app.rs:1878
+msgid ""
+"Package Manager's files for this system are removed from the SD card. ROMs, "
+"saves and images stay."
+msgstr ""
+"Package Managerin tiedostot tälle järjestelmälle poistetaan SD-kortilta. "
+"ROMit, tallennukset ja kuvat jäävät."
+
+#: src/app.rs:1885 src/app.rs:2437
+msgid "Disable"
+msgstr "Poista käytöstä"
+
+#: src/app.rs:2223
+msgid "{n} file"
+msgid_plural "{n} files"
+msgstr[0] "{n} tiedosto"
+msgstr[1] "{n} tiedostoa"
+
+#: src/app.rs:2226
+msgid "Purge {label}?"
+msgstr "Poistetaanko {label} kaikkine tietoineen?"
+
+#: src/app.rs:2227
+msgid ""
+"Deletes {files}: the game and what belongs to it, such as saves, states, its "
+"image, screenshots and per-game settings. It also leaves the favourites and "
+"the recent games."
+msgstr ""
+"Poistaa {files}: pelin ja siihen kuuluvat, kuten tallennukset, tilat, kuvan, "
+"kuvakaappaukset ja pelikohtaiset asetukset. Poistaa sen myös suosikeista ja "
+"viimeisimmistä peleistä."
+
+#: src/app.rs:2233 src/app.rs:2314
+msgid "Purge"
+msgstr "Poista kaikki"
+
+#: src/app.rs:2237 src/i18n/mod.rs:9
+msgid "Delete {label}?"
+msgstr "Poistetaanko {label}?"
+
+#: src/app.rs:2238
+msgid ""
+"Deletes {files}: only the game, with its tracks or discs if it has them, and "
+"it leaves the favourites and the recent games. Saves, states, its image and "
+"screenshots stay."
+msgstr ""
+"Poistaa {files}: vain pelin raitoineen tai levyineen, jos niitä on, ja "
+"poistaa sen suosikeista ja viimeisimmistä peleistä. Tallennukset, tilat, "
+"kuva ja kuvakaappaukset jäävät."
+
+#: src/app.rs:2244 src/app.rs:2313 src/app.rs:2895
+msgid "Delete"
+msgstr "Poista"
+
+#: src/app.rs:2270
+msgid "{label} purged"
+msgstr "{label} poistettu kaikkine tietoineen"
+
+#: src/app.rs:2271
+msgid "{label} deleted"
+msgstr "{label} poistettu"
+
+#: src/app.rs:2274
+msgid "Could not delete {label}"
+msgstr "Poistaminen epäonnistui: {label}"
+
+#: src/app.rs:2295 src/app.rs:2346 src/app.rs:2375
+msgid "Remove from favourites"
+msgstr "Poista suosikeista"
+
+#: src/app.rs:2299 src/app.rs:2350 src/app.rs:2380
+msgid "Add to favourites"
+msgstr "Lisää suosikkeihin"
+
+#: src/app.rs:2386
+msgid "Remove from recent"
+msgstr "Poista viimeisimmistä"
+
+#: src/app.rs:2446
+msgid "Not installed by Package Manager"
+msgstr "Package Manager ei asentanut"
+
+#: src/app.rs:2553
+msgid "No emulator runs this folder: choose one in its settings"
+msgstr ""
+"Mikään emulaattori ei käynnistä tätä kansiota: valitse sellainen sen "
+"asetuksista"
+
+#: src/app.rs:2597
+msgid "The game is not on the SD card any more"
+msgstr "Peli ei ole enää SD-kortilla"
+
+#: src/app.rs:2607
+msgid "Already connected"
+msgstr "Jo yhdistetty"
+
+#: src/app.rs:2615
+msgid "Connecting to {ssid}…"
+msgstr "Yhdistetään verkkoon {ssid}…"
+
+#: src/app.rs:2623
+msgid "Password for {ssid}, empty for an open network"
+msgstr "Salasana verkolle {ssid}, tyhjä avoimelle verkolle"
+
+#: src/app.rs:2644
+msgid "The password must be 8 to 63 characters"
+msgstr "Salasanan pituuden on oltava 8–63 merkkiä"
+
+#: src/app.rs:2659
+msgid "Settings reset"
+msgstr "Asetukset palautettu"
+
+#: src/app.rs:2668
+msgid "Added to favourites"
+msgstr "Lisätty suosikkeihin"
+
+#: src/app.rs:2671 src/app.rs:2679
+msgid "Could not change the favourites"
+msgstr "Suosikkien muuttaminen epäonnistui"
+
+#: src/app.rs:2676
+msgid "Removed from favourites"
+msgstr "Poistettu suosikeista"
+
+#: src/app.rs:2687
+msgid "Removed from recent"
+msgstr "Poistettu viimeisimmistä"
+
+#: src/app.rs:2690
+msgid "Could not change the recent games"
+msgstr "Viimeisimpien pelien muuttaminen epäonnistui"
+
+#: src/app.rs:2832
+msgid "Forget {ssid}?"
+msgstr "Unohdetaanko {ssid}?"
+
+#: src/app.rs:2833
+msgid "This deletes its password from the device."
+msgstr "Tämä poistaa verkon salasanan laitteesta."
+
+#: src/app.rs:2836 src/app.rs:2911
+msgid "Forget"
+msgstr "Unohda"
+
+#: src/app.rs:2894
+msgid "Type"
+msgstr "Kirjoita"
+
+#: src/app.rs:2898
+msgid "Symbols"
+msgstr "Symbolit"
+
+#: src/app.rs:2904
+msgid "Choose"
+msgstr "Valitse"
+
+#: src/app.rs:2910 src/app.rs:2915
+msgid "Connect"
+msgstr "Yhdistä"
+
+#: src/app.rs:2912
+msgid "Prefer"
+msgstr "Suosi"
+
+#: src/app.rs:2918 src/app.rs:2932 src/app.rs:2939 src/app.rs:2941
+#: src/app.rs:2947 src/app.rs:2951
+msgid "Menu"
+msgstr "Valikko"
+
+#: src/app.rs:2943
+msgid "Options"
+msgstr "Asetukset"
+
+#: src/app.rs:2953
+msgid "Change"
+msgstr "Muuta"
+
+#: src/app.rs:2954
+msgid "Toggle"
+msgstr "Vaihda"
+
+#: src/app.rs:2956
+msgid "Select"
+msgstr "Valitse"
+
+#: src/app.rs:2967
+msgid "Filter"
+msgstr "Suodata"
+
+#: src/app.rs:2969
+msgid "Show all"
+msgstr "Näytä kaikki"
+
+#: src/app.rs:2976
+msgid "GameSwitcher"
+msgstr "GameSwitcher"
+
+#: src/app.rs:3124
+msgid "Nothing here"
+msgstr "Täällä ei ole mitään"
+
+#: src/finder/install/patches.rs:130
+msgid "Translation ({language})"
+msgstr "Käännös ({language})"
+
+#: src/finder/install/thumbs.rs:53
+msgid "Box art"
+msgstr "Kansikuva"
+
+#: src/finder/install/thumbs.rs:54
+msgid "Screenshot"
+msgstr "Kuvakaappaus"
+
+#: src/finder/install/thumbs.rs:55
+msgid "Title screen"
+msgstr "Aloitusruutu"
+
+#: src/finder/lists.rs:129
+msgid "{language} translation"
+msgstr "Käännös ({language})"
+
+#: src/finder/lists.rs:160
+msgid "queued"
+msgstr "jonossa"
+
+#: src/finder/lists.rs:161
+msgid "starting…"
+msgstr "käynnistetään…"
+
+#: src/finder/lists.rs:162
+msgid "checking downloaded data…"
+msgstr "tarkistetaan ladattuja tietoja…"
+
+#: src/finder/lists.rs:168
+msgid "{percent}% · {speed} MiB/s · {n} peer"
+msgid_plural "{percent}% · {speed} MiB/s · {n} peers"
+msgstr[0] "{percent} % · {speed} MiB/s · {n} vertainen"
+msgstr[1] "{percent} % · {speed} MiB/s · {n} vertaista"
+
+#: src/finder/lists.rs:177
+msgid "{percent}% · waiting for peers"
+msgstr "{percent} % · odotetaan vertaisia"
+
+#: src/finder/lists.rs:179
+msgid "waiting to install"
+msgstr "odottaa asennusta"
+
+#: src/finder/lists.rs:180
+msgid "waiting for its SD card"
+msgstr "odottaa SD-korttiaan"
+
+#: src/finder/lists.rs:181
+msgid "installing…"
+msgstr "asennetaan…"
+
+#: src/finder/lists.rs:182
+msgid "patching… {percent}%"
+msgstr "korjataan… {percent}%"
+
+#: src/finder/lists.rs:186
+msgid "failed: {e}"
+msgstr "epäonnistui: {e}"
+
+#: src/finder/lists.rs:201
+msgid "Queued"
+msgstr "Jonossa"
+
+#: src/finder/lists.rs:202
+msgid "Starting"
+msgstr "Käynnistyy"
+
+#: src/finder/lists.rs:210
+msgid "Downloading"
+msgstr "Ladataan"
+
+#: src/finder/lists.rs:214
+msgid "Waiting"
+msgstr "Odottaa"
+
+#: src/finder/lists.rs:215
+msgid "Waiting to install"
+msgstr "Odottaa asennusta"
+
+#: src/finder/lists.rs:216
+msgid "Waiting for its SD card"
+msgstr "Odottaa SD-korttiaan"
+
+#: src/finder/lists.rs:217
+msgid "Installing"
+msgstr "Asennetaan"
+
+#: src/finder/lists.rs:226
+msgid "Failed"
+msgstr "Epäonnistui"
+
+#: src/finder/model/names.rs:68
+msgid "betas"
+msgstr "beetat"
+
+#: src/finder/model/names.rs:69
+msgid "protos"
+msgstr "prototyypit"
+
+#: src/finder/model/names.rs:70
+msgid "demos"
+msgstr "demot"
+
+#: src/finder/model/names.rs:71
+msgid "pirates"
+msgstr "piraattikopiot"
+
+#: src/finder/model/names.rs:72
+msgid "unlicensed"
+msgstr "lisensoimattomat"
+
+#: src/finder/model/names.rs:73
+msgid "aftermarket"
+msgstr "kolmansien osapuolten"
+
+#: src/net/networkmanager.rs:91 src/net.rs:372
+msgid "Forgot {ssid}"
+msgstr "{ssid} unohdettu"
+
+#: src/net/networkmanager.rs:94 src/net.rs:373
+msgid "Could not forget {ssid}"
+msgstr "Verkon {ssid} unohtaminen epäonnistui"
+
+#: src/net/networkmanager.rs:118 src/net.rs:388
+msgid "{ssid} is now preferred"
+msgstr "{ssid} on nyt ensisijainen"
+
+#: src/net/networkmanager.rs:121 src/net.rs:389
+msgid "Could not save the network list"
+msgstr "Verkkolistan tallentaminen epäonnistui"
+
+#: src/net/networkmanager.rs:132
+msgid "Could not change Wi-Fi"
+msgstr "Wi-Fiä ei voitu muuttaa"
+
+#: src/net/networkmanager.rs:189 src/net/networkmanager.rs:247 src/net.rs:541
+#: src/net.rs:592
+msgid "Could not connect to {ssid}"
+msgstr "Yhdistäminen verkkoon {ssid} epäonnistui"
+
+#: src/net/networkmanager.rs:243 src/net.rs:567
+msgid "Connected to {ssid}"
+msgstr "Yhdistetty verkkoon {ssid}"
+
+#: src/net/networkmanager.rs:245 src/net.rs:590
+msgid "Could not connect to {ssid}: check the password"
+msgstr "Yhdistäminen verkkoon {ssid} epäonnistui: tarkista salasana"
+
+#: src/net.rs:347
+msgid "Already connected to {ssid}"
+msgstr "Jo yhdistetty verkkoon {ssid}"
+
+#: src/net.rs:362 src/net.rs:461
+msgid "Could not reach wpa_supplicant"
+msgstr "Yhteys wpa_supplicantiin epäonnistui"
+
+#: src/net.rs:440
+msgid "network {id}"
+msgstr "verkko {id}"
+
+#: src/net.rs:493
+msgid "Could not set up {ssid}"
+msgstr "Verkon {ssid} määrittäminen epäonnistui"
+
+#: src/net.rs:568
+msgid "Connected to {ssid}, but could not save it"
+msgstr "Yhdistetty verkkoon {ssid}, mutta tallentaminen epäonnistui"
+
+#: src/os/rg35xxsp/apps.rs:57
+msgid "Music"
+msgstr "Musiikki"
+
+#: src/os/rg35xxsp/apps.rs:63
+msgid "Video"
+msgstr "Video"
+
+#: src/os/rg35xxsp/apps.rs:70
+msgid "E-book"
+msgstr "E-kirja"
+
+#: src/os/rg35xxsp/apps.rs:77
+msgid "File Manager"
+msgstr "Tiedostonhallinta"
+
+#: src/settings.rs:80
+msgid "Icon"
+msgstr "Kuvake"
+
+#: src/settings.rs:81
+msgid "Percentage and icon"
+msgstr "Prosentti ja kuvake"
+
+#: src/settings.rs:82
+msgid "Percentage in icon"
+msgstr "Prosentti kuvakkeessa"
+
+#: src/settings.rs:111
+msgid "Dark"
+msgstr "Tumma"
+
+#: src/settings.rs:112
+msgid "Light"
+msgstr "Vaalea"
+
+#: src/settings.rs:153
+msgid "Orange"
+msgstr "Oranssi"
+
+#: src/settings.rs:154
+msgid "Yellow"
+msgstr "Keltainen"
+
+#: src/settings.rs:155
+msgid "Green"
+msgstr "Vihreä"
+
+#: src/settings.rs:156
+msgid "Teal"
+msgstr "Sinivihreä"
+
+#: src/settings.rs:157
+msgid "Blue"
+msgstr "Sininen"
+
+#: src/settings.rs:158
+msgid "Purple"
+msgstr "Violetti"
+
+#: src/settings.rs:159
+msgid "Pink"
+msgstr "Pinkki"
+
+#: src/settings.rs:160
+msgid "Red"
+msgstr "Punainen"
+
+#: src/systems/folders.rs:53
+msgid ""
+"MAME romset: games also get their parent and BIOS zips, and their CHD when "
+"they have one"
+msgstr ""
+"MAME-romset: pelit saavat myös isäntäpelin ja BIOSin zip-tiedostot sekä "
+"CHD:nsä, jos sellainen on"
+
+#: src/systems/folders.rs:66
+msgid ""
+"FBNeo romset: games get the FBNeo core, clones and BIOS-based games their "
+"parent/BIOS zips"
+msgstr ""
+"FBNeo-romset: pelit käyttävät FBNeo-ydintä, ja kloonit ja BIOSia käyttävät "
+"pelit saavat isäntäpelin tai BIOSin zip-tiedostot"
+
+#: src/systems/folders.rs:71
+msgid ""
+"FBNeo romset, vertical games only: clones and BIOS-based games get their "
+"parent/BIOS zips"
+msgstr ""
+"FBNeo-romset, vain pystysuuntaiset pelit: kloonit ja BIOSia käyttävät pelit "
+"saavat isäntäpelin tai BIOSin zip-tiedostot"
+
+#: src/systems/folders.rs:75
+msgid ""
+"HBMAME merged romset: a zip holds the original game, which NebulARM starts, "
+"and its HBMAME hacks, which it does not"
+msgstr ""
+"Yhdistetty HBMAME-romset: zip sisältää alkuperäisen pelin, jonka NebulARM "
+"käynnistää, ja sen HBMAME-hackit, joita se ei käynnistä"
+
+#: src/systems/folders.rs:142
+msgid "Featured carts from the Lexaloffle BBS"
+msgstr "Lexaloffle-BBS:n esitellyt kasetit"
+
+#~ msgid "Game images"
+#~ msgstr "Pelien kuvat"
+
+#~ msgid "Saved with each download: the first type found, top first"
+#~ msgstr ""
+#~ "Tallennetaan jokaisen latauksen mukana: ensimmäinen löytynyt tyyppi "
+#~ "ylhäältä alkaen"
+
+#~ msgid "All image types are off in Settings"
+#~ msgstr "Kaikki kuvatyypit ovat pois päältä asetuksissa"
+
+#~ msgid ""
+#~ "{n} game in Roms/{dir} has no image. From thumbnails.libretro.com, the "
+#~ "first found of: {types}."
+#~ msgid_plural ""
+#~ "{n} games in Roms/{dir} have no image. From thumbnails.libretro.com, the "
+#~ "first found of: {types}."
+#~ msgstr[0] ""
+#~ "{n} pelillä kansiossa Roms/{dir} ei ole kuvaa. Lähteestä "
+#~ "thumbnails.libretro.com, ensimmäinen löytynyt näistä: {types}."
+#~ msgstr[1] ""
+#~ "{n} pelillä kansiossa Roms/{dir} ei ole kuvaa. Lähteestä "
+#~ "thumbnails.libretro.com, ensimmäinen löytynyt näistä: {types}."
+
+#~ msgid "Released"
+#~ msgstr "Julkaistu"
+
+#~ msgid "Genre"
+#~ msgstr "Lajityyppi"
+
+#~ msgid "Developer"
+#~ msgstr "Kehittäjä"
+
+#~ msgid "Publisher"
+#~ msgstr "Julkaisija"
+
+#~ msgid "Players"
+#~ msgstr "Pelaajat"
+
+#~ msgid "Rating"
+#~ msgstr "Arvosana"
+
+#~ msgid "Game image"
+#~ msgstr "Pelin kuva"
+
+#~ msgid "Background"
+#~ msgstr "Taustalla"
+
+#~ msgid "Beside the list"
+#~ msgstr "Listan vieressä"
+
+#~ msgid "On/off"
+#~ msgstr "Päälle/pois"
+
+#~ msgid "Move"
+#~ msgstr "Siirrä"
+
+#~ msgid "Logo"
+#~ msgstr "Logo"
+
+#~ msgid "MainUI uses the new language from its next start"
+#~ msgstr "MainUI käyttää uutta kieltä seuraavasta käynnistyksestä alkaen"

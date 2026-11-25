@@ -1,0 +1,74 @@
+# Builds Kiln for the console and publishes the release that Kiln's
+# updater downloads. Push a tag vX.Y.Z equal to the version in
+# app/Cargo.toml.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag against the package version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' app/Cargo.toml | head -n 1)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME, but app/Cargo.toml has $version" >&2
+            exit 1
+          fi
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: armv7-unknown-linux-musleabihf, aarch64-unknown-linux-musl, x86_64-unknown-linux-gnu
+
+      # tools/zig-cc-armv7 and tools/zig-cc-aarch64 compile aws-lc for the consoles.
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.0
+
+      - uses: Swatinem/rust-cache@v2
+
+      # .cargo/config.toml links every build with mold.
+      - name: Install mold
+        run: sudo apt-get update && sudo apt-get install -y mold
+
+      - name: Test
+        run: |
+          cargo test --locked --target x86_64-unknown-linux-gnu
+          cargo test --locked -p kiln --target x86_64-unknown-linux-gnu \
+            --no-default-features --features rg35xxsp
+
+      - name: Build
+        env:
+          KILN_SS_DEVID: ${{ secrets.KILN_SS_DEVID }}
+          KILN_SS_DEVPASSWORD: ${{ secrets.KILN_SS_DEVPASSWORD }}
+        run: |
+          cargo build --locked --release -p kiln
+          cargo build --locked --release -p kiln --target aarch64-unknown-linux-musl \
+            --no-default-features --features rg35xxsp
+
+      # One zip per system, named as update.rs expects (`asset_name`). A
+      # release for a new system adds its build and package steps here and
+      # its zip to the publish list; a system whose build did not change
+      # can be left out of a release.
+      - name: Package
+        run: |
+          miyoo="kiln-miyoo-$GITHUB_REF_NAME.zip"
+          app/tools/package.sh miyoo \
+            target/armv7-unknown-linux-musleabihf/release/kiln "$miyoo"
+          rg="kiln-rg35xxsp-$GITHUB_REF_NAME.zip"
+          app/tools/package.sh rg35xxsp \
+            target/aarch64-unknown-linux-musl/release/kiln "$rg"
+          echo "ASSETS=$miyoo $rg" >> "$GITHUB_ENV"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" $ASSETS --title "Kiln $GITHUB_REF_NAME" --generate-notes

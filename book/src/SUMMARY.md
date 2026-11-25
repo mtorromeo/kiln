@@ -1,0 +1,60 @@
+# Summary
+
+[Introduction](introduction.md)
+
+# Getting started
+
+- [Install](install.md)
+- [Updates](updates.md)
+- [Uninstall](uninstall.md)
+- [If Kiln does not start](troubleshooting.md)
+
+# Using Kiln
+
+- [Buttons](buttons.md)
+- [Home](home.md)
+- [Games](games.md)
+- [The game menu](game-menu.md)
+- [Game information](info-panel.md)
+- [Game images](images.md)
+- [Recent and Favourites](recent-favourites.md)
+- [Apps](apps.md)
+- [Delete and Purge](delete-purge.md)
+- [Kiln as the main interface](main-interface.md)
+
+# Downloads
+
+- [How downloads work](downloads/overview.md)
+- [Games to download](downloads/to-download.md)
+- [Hacks and translations](downloads/hacks.md)
+- [Arcade, PICO-8 and other special cases](downloads/special.md)
+- [Folders outside Roms](downloads/content-folders.md)
+
+# Writing .kiln.toml
+
+- [Your first source file](sources/basics.md)
+- [Reference](sources/reference.md)
+- [Supported protocols](sources/schemes.md)
+- [Index files](sources/index-files.md)
+- [Patches](sources/patches.md)
+- [Logins and certificates](sources/credentials.md)
+- [Recipes](sources/recipes.md)
+- [Systems and emulator of a folder](sources/folder-settings.md)
+
+# Settings
+
+- [Sound and Display](settings/sound-display.md)
+- [Interface](settings/interface.md)
+- [Network](settings/network.md)
+- [System](settings/system.md)
+- [Downloads](settings/downloads.md)
+
+# More
+
+- [Languages and fonts](languages.md)
+- [Questions and answers](faq.md)
+
+# Appendices
+
+- [Set lists](appendix/sets.md)
+- [Folders and system ids](appendix/systems.md)

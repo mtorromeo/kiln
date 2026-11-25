@@ -1,0 +1,6 @@
+{
+	"label":	"Kiln",
+	"icon":	"/mnt/SDCARD/App/Kiln/icon.png",
+	"launch":	"launch.sh",
+	"description":	"Games and settings"
+}
