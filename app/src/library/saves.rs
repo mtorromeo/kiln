@@ -11,12 +11,11 @@
 //! when its setting is on.
 
 use std::fs;
-use std::io::{self, Write as _};
-use std::path::{Path, PathBuf};
+use std::io;
+use std::path::PathBuf;
 
-use crate::library::games::Rom;
+use crate::fsutil;
 use crate::library::retroarch::{GameFiles, rzip};
-use crate::paths::Paths;
 
 /// The kinds of a game's Saves.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -47,10 +46,10 @@ impl GameSaves {
         Self { files }
     }
 
-    /// The `library_name` of the core that writes the Saves. Two cores
-    /// read each other's Saves only for some pairs.
+    /// The `library_name` of the core that writes the Saves.
+    #[cfg(all(test, feature = "miyoo"))]
     pub fn core(&self) -> &str {
-        &self.files.library_name
+        &self.files.core.library_name
     }
 
     /// The name of one kind of Save's file: the game's stem and the
@@ -74,53 +73,29 @@ impl GameSaves {
         }
     }
 
-    /// Writes one kind of Save, uncompressed, in place of the one there.
-    /// The data goes to a temporary file in the same folder, which is
-    /// flushed to the card and renamed over the Save, so a cut write
-    /// leaves the old Save. The core's folder is made when it is missing,
-    /// because RetroArch makes it only when the game starts.
+    /// Writes one kind of Save, uncompressed, in place of the one there,
+    /// as [`fsutil::replace`] does.
     pub fn write(&self, kind: Kind, data: &[u8]) -> io::Result<()> {
-        let path = self.path(kind);
-        if let Some(dir) = path.parent() {
-            fs::create_dir_all(dir)?;
-        }
-        let tmp = temporary(&path);
-        let written = fs::File::create(&tmp).and_then(|mut f| {
-            f.write_all(data)?;
-            f.sync_all()
-        });
-        if let Err(e) = written.and_then(|()| fs::rename(&tmp, &path)) {
-            let _ = fs::remove_file(&tmp);
-            return Err(e);
-        }
-        // The rename is a change to the folder, so the folder is flushed too;
-        // otherwise a power cut can bring back the old Save.
-        if let Some(dir) = path.parent() {
-            fs::File::open(dir)?.sync_all()?;
-        }
-        Ok(())
+        fsutil::replace(&self.path(kind), data)
     }
-}
-
-/// The temporary file of a write to `path`: `.kiln-<name>` beside it.
-fn temporary(path: &Path) -> PathBuf {
-    let name = path.file_name().unwrap_or_default().to_string_lossy();
-    path.with_file_name(format!(".kiln-{name}"))
 }
 
 /// The Saves of `rom` on this console. `None` when a RetroArch core does
 /// not start it, or Kiln does not know where this console keeps them.
-pub fn of(paths: &Paths, rom: &Rom) -> Option<GameSaves> {
+#[cfg(all(test, feature = "miyoo"))]
+pub fn of(paths: &crate::paths::Paths, rom: &crate::library::games::Rom) -> Option<GameSaves> {
     crate::os::game_files(paths, rom).map(GameSaves::new)
 }
 
 #[cfg(test)]
 mod tests {
+    use std::path::Path;
+
     use super::*;
 
     fn saves(dir: &Path) -> GameSaves {
         GameSaves::new(GameFiles {
-            library_name: "Gambatte".into(),
+            core: crate::library::retroarch::Core::named("Gambatte"),
             saves: dir.join("Gambatte"),
             states: dir.join("states"),
             stem: "Pokemon - Gold Version (USA, Europe)".into(),
@@ -141,7 +116,7 @@ mod tests {
             cores: ra.join(".retroarch/cores"),
             app: ra.clone(),
         };
-        let core = "Gambatte";
+        let core = crate::library::retroarch::Core::named("Gambatte");
         let rom = Path::new("/mnt/SDCARD/Roms/GB/Star Ocean - Blue Sphere.gbc");
         let saves = GameSaves::new(install.game_files(core, rom));
         // The stock firmware keeps every core's Saves in one folder.

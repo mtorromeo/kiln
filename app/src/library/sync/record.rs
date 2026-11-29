@@ -13,13 +13,16 @@
 //! finds its record again. A record that cannot be read is empty, and the
 //! next Sync follows the rules of a first Sync, which copy nothing over a
 //! file that differs.
+//!
+//! A Savestate that the user deleted from this console only, and left on
+//! the storage, is declined: the record keeps the version deleted, and no
+//! Sync downloads that version again.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
-use sha2::Digest as _;
 
 use super::layout::Game;
 
@@ -63,14 +66,6 @@ impl Stamp {
     }
 }
 
-/// The SHA-256 of `data`, in hex.
-pub fn hash(data: &[u8]) -> String {
-    sha2::Sha256::digest(data)
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect()
-}
-
 /// A file at its last Sync.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Entry {
@@ -91,6 +86,9 @@ struct Data {
     files: BTreeMap<String, Entry>,
     #[serde(default)]
     conflicts: BTreeSet<String>,
+    /// The versions this console declined, by path.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    declined: BTreeMap<String, String>,
     /// The games with a Game sync on this console, by their path in
     /// MainUI's form. The scan at start looks at their Saves.
     #[serde(default)]
@@ -108,7 +106,7 @@ impl Record {
     /// The record of the storage at `url`, in `dir`. It is empty when the
     /// file is missing or cannot be read.
     pub fn open(dir: &Path, url: &str) -> Record {
-        let key = &hash(url.as_bytes())[..16];
+        let key = &crate::fsutil::sha256(url.as_bytes())[..16];
         let file = dir.join(format!("{key}.json"));
         let data = match std::fs::read(&file) {
             Ok(bytes) => serde_json::from_slice(&bytes).unwrap_or_else(|e| {
@@ -145,7 +143,34 @@ impl Record {
     /// Records the file at `path` as in step, out of Conflict.
     pub fn set(&mut self, path: &str, entry: Entry) {
         self.data.conflicts.remove(path);
+        self.data.declined.remove(path);
         self.data.files.insert(path.to_owned(), entry);
+    }
+
+    /// The paths of the record's files that start with `prefix`.
+    pub fn paths_under<'a>(&'a self, prefix: &'a str) -> impl Iterator<Item = &'a str> + 'a {
+        self.data
+            .files
+            .range::<str, _>((
+                std::ops::Bound::Included(prefix),
+                std::ops::Bound::Unbounded,
+            ))
+            .map(|(p, _)| p.as_str())
+            .take_while(move |p| p.starts_with(prefix))
+    }
+
+    /// Forgets the file at `path`, whose copy on this console the user
+    /// deleted, and declines the version the record had of it.
+    pub fn decline(&mut self, path: &str) {
+        if let Some(e) = self.data.files.remove(path) {
+            self.data.declined.insert(path.to_owned(), e.version);
+        }
+        self.data.conflicts.remove(path);
+    }
+
+    /// The version of the file at `path` that this console declined.
+    pub fn declined(&self, path: &str) -> Option<&str> {
+        self.data.declined.get(path).map(String::as_str)
     }
 
     /// Keeps a new stamp of a local file whose bytes did not change. The
@@ -160,6 +185,7 @@ impl Record {
     pub fn forget(&mut self, path: &str) {
         self.data.files.remove(path);
         self.data.conflicts.remove(path);
+        self.data.declined.remove(path);
     }
 
     pub fn in_conflict(&self, path: &str) -> bool {
@@ -183,6 +209,7 @@ impl Record {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::fsutil::sha256 as hash;
 
     #[test]
     fn a_record_comes_back_from_its_file() {
@@ -227,10 +254,35 @@ mod tests {
     }
 
     #[test]
-    fn hashes_in_hex() {
+    fn declines_a_deleted_file_and_lists_paths_by_prefix() {
+        let dir = std::env::temp_dir().join(format!("kiln-test-decline-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let mut r = Record::open(&dir, "memory://");
+        let entry = |version: &str| Entry {
+            stamp: Stamp { size: 1, mtime: 1 },
+            hash: hash(b"x"),
+            version: version.into(),
+            racy: false,
+        };
+        r.set("Savestates/gba/gpSP/Game.state1", entry("v1"));
+        r.set("Savestates/gba/gpSP/Game.state1.png", entry("v2"));
+        r.set("Savestates/gba/mGBA/Game.state1", entry("v3"));
+        let under: Vec<_> = r.paths_under("Savestates/gba/gpSP/").collect();
         assert_eq!(
-            hash(b""),
-            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            under,
+            [
+                "Savestates/gba/gpSP/Game.state1",
+                "Savestates/gba/gpSP/Game.state1.png"
+            ]
         );
+        r.decline("Savestates/gba/gpSP/Game.state1");
+        assert!(r.get("Savestates/gba/gpSP/Game.state1").is_none());
+        assert_eq!(r.declined("Savestates/gba/gpSP/Game.state1"), Some("v1"));
+        r.save().expect("save");
+        let mut r = Record::open(&dir, "memory://");
+        assert_eq!(r.declined("Savestates/gba/gpSP/Game.state1"), Some("v1"));
+        r.set("Savestates/gba/gpSP/Game.state1", entry("v4"));
+        assert_eq!(r.declined("Savestates/gba/gpSP/Game.state1"), None);
+        std::fs::remove_dir_all(&dir).expect("clean up");
     }
 }

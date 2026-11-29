@@ -179,7 +179,7 @@ msgstr "Tidak disertakan dalam game yang bisa diunduh; X menampilkannya"
 msgid "Hide {category}"
 msgstr "Sembunyikan {category}"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "Tidak dapat menyimpan pengaturan"
 
@@ -616,7 +616,7 @@ msgstr "Ambil gambar yang kurang"
 msgid "Fetch game information"
 msgstr "Ambil informasi game"
 
-#: src/app/info.rs src/app/update.rs
+#: src/app/info.rs src/app/sync.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "Sambungkan ke Wi-Fi dulu"
 
@@ -778,6 +778,10 @@ msgid "Save sync failed"
 msgstr "Sinkronisasi save gagal"
 
 #: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Savestate {label} dihapus"
+
+#: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Sinkronisasi save gagal: {error}"
 
@@ -811,6 +815,52 @@ msgid "Console name"
 msgstr "Nama konsol"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Sinkronkan save game"
+
+msgid "Sync emulator savestates"
+msgstr "Sinkronkan savestate emulator"
+
+
+#: src/app/sync.rs
+msgid "Delete savestates"
+msgstr "Hapus savestate"
+
+#: src/app/sync.rs
+msgid "Delete on this console only"
+msgstr "Hapus hanya di konsol ini"
+
+#: src/app/sync.rs
+msgid "Delete here and on the Sync storage"
+msgstr "Hapus di sini dan di penyimpanan sinkronisasi"
+
+#: src/app/sync.rs
+msgid ""
+"Deletes the savestates of {core} for this game. Those left on the Sync "
+"storage do not come back to this console."
+msgstr "Menghapus savestate {core} untuk game ini. Yang tersisa di penyimpanan sinkronisasi tidak akan kembali ke konsol ini."
+
+#: src/app/sync.rs src/app.rs
+msgid "Delete"
+msgstr "Hapus"
+
+#: src/app/sync.rs
+msgid "Deletes the savestates of {core} for this game."
+msgstr "Menghapus savestate {core} untuk game ini."
+
+#: src/app/sync.rs
+msgid "Delete the savestates of {game}?"
+msgstr "Hapus savestate dari {game}?"
+
+#: src/app/sync.rs
+msgid "Could not delete the savestates"
+msgstr "Savestate tidak dapat dihapus"
+
+#: src/app/sync.rs
+msgid "Deleting the savestates from the Sync storage…"
+msgstr "Menghapus savestate dari penyimpanan sinkronisasi…"
+
+#: src/app/sync.rs
 msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
 msgstr "Folder WebDAV atau SMB, misalnya webdav://nas.local/saves/"
 
@@ -833,6 +883,18 @@ msgstr "Kata sandi tidak dapat disimpan"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "Sinkronisasi save mati"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from {console}: "
+"starting from the save"
+msgstr "Savestate otomatis konsol ini lebih lama daripada save dari {console}: mulai dari save"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from another "
+"console: starting from the save"
+msgstr "Savestate otomatis konsol ini lebih lama daripada save dari konsol lain: mulai dari save"
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1353,10 +1415,6 @@ msgstr ""
 "Menghapus {files}: hanya game, beserta trek atau disknya jika ada, dan "
 "menghapusnya dari favorit dan game terbaru. Simpanan, state, gambar, dan "
 "tangkapan layar tetap ada."
-
-#: src/app.rs
-msgid "Delete"
-msgstr "Hapus"
 
 #: src/app.rs
 msgid "{label} purged"

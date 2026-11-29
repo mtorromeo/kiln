@@ -185,7 +185,7 @@ msgstr "Excluídas dos xogos para descargar; X móstraas"
 msgid "Hide {category}"
 msgstr "Agochar {category}"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "Non se puido gardar a configuración"
 
@@ -640,7 +640,7 @@ msgstr "Obter as imaxes que faltan"
 msgid "Fetch game information"
 msgstr "Obter a información dos xogos"
 
-#: src/app/info.rs src/app/update.rs
+#: src/app/info.rs src/app/sync.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "Primeiro conéctate á wifi"
 
@@ -805,6 +805,10 @@ msgid "Save sync failed"
 msgstr "Fallou a sincronización"
 
 #: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Estados gardados de {label} borrados"
+
+#: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Fallou a sincronización: {error}"
 
@@ -839,6 +843,52 @@ msgid "Console name"
 msgstr "Nome da consola"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Sincronizar os gardados dos xogos"
+
+msgid "Sync emulator savestates"
+msgstr "Sincronizar os estados gardados do emulador"
+
+
+#: src/app/sync.rs
+msgid "Delete savestates"
+msgstr "Borrar estados gardados"
+
+#: src/app/sync.rs
+msgid "Delete on this console only"
+msgstr "Borrar só nesta consola"
+
+#: src/app/sync.rs
+msgid "Delete here and on the Sync storage"
+msgstr "Borrar aquí e no almacenamento de sincronización"
+
+#: src/app/sync.rs
+msgid ""
+"Deletes the savestates of {core} for this game. Those left on the Sync "
+"storage do not come back to this console."
+msgstr "Borra os estados gardados de {core} para este xogo. Os que quedan no almacenamento de sincronización non volven a esta consola."
+
+#: src/app/sync.rs src/app.rs
+msgid "Delete"
+msgstr "Eliminar"
+
+#: src/app/sync.rs
+msgid "Deletes the savestates of {core} for this game."
+msgstr "Borra os estados gardados de {core} para este xogo."
+
+#: src/app/sync.rs
+msgid "Delete the savestates of {game}?"
+msgstr "Borrar os estados gardados de {game}?"
+
+#: src/app/sync.rs
+msgid "Could not delete the savestates"
+msgstr "Non se puideron borrar os estados gardados"
+
+#: src/app/sync.rs
+msgid "Deleting the savestates from the Sync storage…"
+msgstr "Borrando os estados gardados do almacenamento de sincronización…"
+
+#: src/app/sync.rs
 msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
 msgstr "Cartafol WebDAV ou SMB, por exemplo webdav://nas.local/saves/"
 
@@ -861,6 +911,18 @@ msgstr "Non se puido gardar o contrasinal"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "A sincronización está desactivada"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from {console}: "
+"starting from the save"
+msgstr "O estado gardado automático desta consola é máis antigo que o gardado de {console}: iníciase desde o gardado"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from another "
+"console: starting from the save"
+msgstr "O estado gardado automático desta consola é máis antigo que o gardado doutra consola: iníciase desde o gardado"
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1384,10 +1446,6 @@ msgstr ""
 "Elimina {files}: só o xogo, coas súas pistas ou discos se os ten, e quítao "
 "dos favoritos e dos xogos recentes. As partidas gardadas, os estados, a "
 "imaxe e as capturas de pantalla quedan."
-
-#: src/app.rs
-msgid "Delete"
-msgstr "Eliminar"
 
 #: src/app.rs
 msgid "{label} purged"

@@ -1,5 +1,6 @@
 //! Save sync in the app: the Sync tab of Settings, the scan at start, the
-//! Game sync before a game starts, and the Sync window. The work is in
+//! Game sync before a game starts, the Sync window, and "Delete
+//! savestates" in a game's SELECT menu. The work is in
 //! [`crate::library::sync`].
 //!
 //! A Sync runs only with Wi-Fi connected, and never turns Wi-Fi on. The
@@ -8,12 +9,15 @@
 //! start. A Sync has no time limit. Its window shows which game it is at,
 //! and stops it on request.
 
+use std::borrow::Cow;
+
 use super::osk::Osk;
-use super::{Action, App, Confirm, Dialog, Item, Typing};
+use super::{Action, App, Confirm, Dialog, Item, Typing, opts};
 use crate::finder::model::credentials::{self, Credentials};
 use crate::library::games::Rom;
-use crate::library::sync::layout::Game;
-use crate::library::sync::thread::{Event, Report, SyncHandle};
+use crate::library::savestates;
+use crate::library::sync::layout::{self, Game};
+use crate::library::sync::thread::{Event, Options, Report, SetAside, SyncHandle};
 use crate::os::CAPS;
 use crate::settings::Change;
 
@@ -23,6 +27,8 @@ enum Window {
     Start,
     /// The Game sync before `Rom` starts.
     Launch(Rom),
+    /// "Delete savestates" of the game `String`, on the storage too.
+    DeleteStates(String),
 }
 
 #[derive(Default)]
@@ -51,15 +57,27 @@ impl App {
             let name = format!("{} {:04x}", crate::os::model(), random_u16());
             self.change_setting(Change::ConsoleName(name));
         }
-        if let Some(url) = self.sync_url() {
-            self.sync_handle().inspect(|h| h.scan(&url));
+        self.scan_storage();
+    }
+
+    /// Starts the scan of the Sync storage, when save sync has one.
+    fn scan_storage(&mut self) {
+        if let Some(options) = self.sync_options() {
+            self.sync_handle().inspect(|h| h.scan(&options));
         }
     }
 
-    fn sync_url(&self) -> Option<String> {
-        CAPS.save_sync
-            .then(|| self.settings().sync_storage().map(str::to_owned))
-            .flatten()
+    /// The settings of a Sync, `None` while save sync is off.
+    fn sync_options(&self) -> Option<Options> {
+        if !CAPS.save_sync {
+            return None;
+        }
+        let prefs = self.settings();
+        Some(Options {
+            url: prefs.sync_storage()?.to_owned(),
+            console: prefs.console_name().to_owned(),
+            states: prefs.sync_states_on(),
+        })
     }
 
     fn sync_handle(&mut self) -> Option<&mut SyncHandle> {
@@ -86,8 +104,10 @@ impl App {
         if games.is_empty() || self.sync.window.is_some() || !self.status.wifi.connected() {
             return;
         }
-        let Some(url) = self.sync_url() else { return };
-        let Some(seq) = self.sync_handle().map(|h| h.sync(&url, games)) else {
+        let Some(options) = self.sync_options() else {
+            return;
+        };
+        let Some(seq) = self.sync_handle().map(|h| h.sync(&options, games)) else {
             return;
         };
         self.sync.seq = seq;
@@ -101,7 +121,7 @@ impl App {
         if !self.status.wifi.connected() {
             return false;
         }
-        let Some(url) = self.sync_url() else {
+        let Some(options) = self.sync_options() else {
             return false;
         };
         let Some(h) = self.sync_handle() else {
@@ -109,7 +129,7 @@ impl App {
         };
         // Every other Sync stops. The record keeps what they did.
         h.stop();
-        let seq = h.sync(&url, vec![Game::of(rom)]);
+        let seq = h.sync(&options, vec![Game::of(rom)]);
         self.sync.seq = seq;
         self.sync.window = Some(Window::Launch(rom.clone()));
         self.show_sync_window(tr!("Connecting to the Sync storage…"));
@@ -125,7 +145,9 @@ impl App {
                 ),
                 (tr!("Cancel").into(), Some(Confirm::StopSync)),
             ],
-            Some(Window::Start) => vec![(tr!("Stop").into(), Some(Confirm::StopSync))],
+            Some(Window::Start | Window::DeleteStates(_)) => {
+                vec![(tr!("Stop").into(), Some(Confirm::StopSync))]
+            }
             None => return,
         };
         let selected = self.dialog.as_ref().map_or(0, |d| d.selected);
@@ -161,6 +183,8 @@ impl App {
                 Event::Changed(games) if self.sync.status_seen => self.sync_found(games),
                 Event::Changed(games) => self.sync.pending = games,
                 Event::Progress { seq, .. } if seq != self.sync.seq => {}
+                Event::Progress { .. }
+                    if matches!(self.sync.window, Some(Window::DeleteStates(_))) => {}
                 Event::Progress {
                     label, done, total, ..
                 } => {
@@ -186,7 +210,17 @@ impl App {
     /// Closes the Sync window. Gives the game to start, after a Game sync
     /// at launch that went well.
     fn sync_finished(&mut self, report: Report) -> Option<Rom> {
-        let window = self.sync.window.take()?;
+        for e in &report.errors {
+            tracing::warn!("save sync: {e}");
+        }
+        let Some(window) = self.sync.window.take() else {
+            // The delete of unsynced Savestates runs without a window, and
+            // its error is said here.
+            if let (false, Some(error)) = (report.stopped, report.errors.first()) {
+                self.toast(tr!("Save sync failed: {error}", error));
+            }
+            return None;
+        };
         self.dialog = None;
         if report.stopped {
             return None;
@@ -194,7 +228,17 @@ impl App {
         let failed = report.errors.first().cloned();
         match window {
             Window::Launch(rom) => match failed {
-                None => return Some(rom),
+                None if report.set_aside.is_empty() => return Some(rom),
+                // The game starts once the user has read why it starts
+                // from its Save.
+                None => {
+                    self.dialog = Some(Dialog {
+                        title: rom.label.clone(),
+                        text: set_aside_text(&report.set_aside[0]),
+                        options: vec![(tr!("Play").into(), Some(Confirm::PlayUnsynced(rom)))],
+                        selected: 0,
+                    });
+                }
                 Some(error) => {
                     self.dialog = Some(Dialog {
                         title: tr!("Save sync failed").into(),
@@ -207,10 +251,16 @@ impl App {
                     });
                 }
             },
+            Window::DeleteStates(label) => match failed {
+                None => self.toast(tr!("Savestates of {label} deleted", label)),
+                Some(error) => self.toast(tr!("Save sync failed: {error}", error)),
+            },
             Window::Start => {
                 let n = report.conflicts.len();
                 if let Some(error) = failed {
                     self.toast(tr!("Save sync failed: {error}", error));
+                } else if let Some(aside) = report.set_aside.first() {
+                    self.toast(set_aside_text(aside));
                 } else if n > 0 {
                     self.toast(trn!(
                         "A game has a save in conflict: both copies are kept",
@@ -231,8 +281,18 @@ impl App {
         let url = prefs.sync_storage();
         let mut items = vec![
             Item::header(tr!("Save sync")),
-            Item::link(tr!("Sync storage"), Action::SyncStorage).value(url.unwrap_or(tr!("Off"))),
+            Item::toggle(
+                tr!("Sync game saves"),
+                prefs.save_sync_on(),
+                Action::SaveSync,
+            ),
         ];
+        if !prefs.save_sync_on() {
+            return items;
+        }
+        items.push(
+            Item::link(tr!("Sync storage"), Action::SyncStorage).value(url.unwrap_or(tr!("Off"))),
+        );
         if let Some(url) = url {
             let finder = crate::finder::model::paths::Paths::new(&self.paths.app_dir);
             let set = Credentials::load(&finder.credentials)
@@ -248,7 +308,117 @@ impl App {
         }
         items
             .push(Item::link(tr!("Console name"), Action::ConsoleName).value(prefs.console_name()));
+        items.push(Item::toggle(
+            tr!("Sync emulator savestates"),
+            prefs.sync_states_on(),
+            Action::SyncStates,
+        ));
         items
+    }
+
+    pub(super) fn toggle_save_sync(&mut self) {
+        let on = !self.settings().save_sync_on();
+        if !self.change_setting(Change::SaveSync(on)) {
+            self.toast(tr!("Could not save the settings"));
+        }
+        if on {
+            self.scan_storage();
+        }
+    }
+
+    pub(super) fn toggle_sync_states(&mut self) {
+        let on = !self.settings().sync_states_on();
+        if !self.change_setting(Change::SyncStates(on)) {
+            self.toast(tr!("Could not save the settings"));
+        }
+    }
+
+    /// "Delete savestates" for the context menu of `rom`, when the game
+    /// has Savestates on this console.
+    pub(super) fn delete_states_option(
+        &self,
+        rom: &Rom,
+    ) -> Option<(Cow<'static, str>, Option<Confirm>)> {
+        let states = savestates::of(&self.paths, rom)?;
+        if states.names().ok()?.is_empty() {
+            return None;
+        }
+        Some((
+            tr!("Delete savestates").into(),
+            Some(Confirm::AskDeleteStates(rom.clone())),
+        ))
+    }
+
+    /// Asks before deleting the Savestates of `rom`, and whether to delete
+    /// them from the Sync storage too.
+    pub(super) fn ask_delete_states(&mut self, rom: &Rom) {
+        let core = crate::os::game_files(&self.paths, rom)
+            .map(|f| f.core.library_name)
+            .unwrap_or_default();
+        // A game whose files Kiln does not synchronise has none on the storage.
+        let on_storage = layout::game_files(&self.paths, rom).is_some();
+        let synced = on_storage && self.sync_options().is_some_and(|o| o.states);
+        let mut options = opts(vec![(tr!("Cancel"), None)]);
+        let text = if synced {
+            options.extend(opts(vec![
+                (
+                    tr!("Delete on this console only"),
+                    Some(Confirm::DeleteStates(rom.clone(), false)),
+                ),
+                (
+                    tr!("Delete here and on the Sync storage"),
+                    Some(Confirm::DeleteStates(rom.clone(), true)),
+                ),
+            ]));
+            tr!(
+                "Deletes the savestates of {core} for this game. Those left on the Sync \
+                 storage do not come back to this console.",
+                core = core.as_str()
+            )
+        } else {
+            options.extend(opts(vec![(
+                tr!("Delete"),
+                Some(Confirm::DeleteStates(rom.clone(), false)),
+            )]));
+            tr!(
+                "Deletes the savestates of {core} for this game.",
+                core = core.as_str()
+            )
+        };
+        self.dialog = Some(Dialog {
+            title: tr!("Delete the savestates of {game}?", game = rom.label),
+            text,
+            options,
+            selected: 0,
+        });
+    }
+
+    /// Deletes the Savestates of `rom`, and with `remote` this console's
+    /// copies of them on the Sync storage. With a Sync storage the Sync
+    /// thread does it, because it keeps the record.
+    pub(super) fn delete_states(&mut self, rom: &Rom, remote: bool) {
+        let Some(options) = self.sync_options() else {
+            let deleted = savestates::of(&self.paths, rom).map(|s| s.delete_all());
+            match deleted {
+                Some(Ok(_)) => self.toast(tr!("Savestates of {label} deleted", label = rom.label)),
+                _ => self.toast(tr!("Could not delete the savestates")),
+            }
+            return;
+        };
+        if remote && !self.status.wifi.connected() {
+            self.toast(tr!("Connect to Wi-Fi first"));
+            return;
+        }
+        let Some(h) = self.sync_handle() else {
+            return;
+        };
+        self.sync.seq = h.delete_states(&options, Game::of(rom), remote);
+        if remote {
+            self.sync.window = Some(Window::DeleteStates(rom.label.clone()));
+            self.show_sync_window(tr!("Deleting the savestates from the Sync storage…"));
+        } else {
+            self.toast(tr!("Savestates of {label} deleted", label = rom.label));
+        }
     }
 
     /// Opens the keyboard for a row of the Sync tab.
@@ -322,6 +492,22 @@ impl App {
         self.change_setting(Change::SyncStorage(url.clone()));
         let prompt = tr!("Password for {url}, empty for none", url = url.as_str());
         self.osk = Some((Osk::new(prompt, ""), Typing::SyncPassword { url }));
+    }
+}
+
+/// What the user reads when a Sync set the auto state of a game aside.
+fn set_aside_text(aside: &SetAside) -> String {
+    match &aside.console {
+        Some(console) => tr!(
+            "This console's automatic savestate is older than the save from {console}: \
+             starting from the save",
+            console = console.as_str()
+        ),
+        None => tr!(
+            "This console's automatic savestate is older than the save from another \
+             console: starting from the save"
+        )
+        .to_owned(),
     }
 }
 

@@ -121,11 +121,57 @@ pub struct Install {
     pub cores: PathBuf,
 }
 
+/// A libretro core of this console.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Core {
+    /// The core's `library_name`, the folder RetroArch sorts the files by.
+    pub library_name: String,
+    /// The core's `.so` file.
+    pub so: PathBuf,
+    /// The `display_version` of the core's `.info` file, which is not
+    /// always the core's version: only to show.
+    pub display_version: Option<String>,
+}
+
+impl Core {
+    /// The SHA-256 of the core's `.so` file, in hex. Two consoles load
+    /// each other's Savestates only when their cores have the same hash,
+    /// because Kiln cannot ask a core its version. A core is a few MB, so
+    /// the hash is kept for each file, its size and its time.
+    pub fn build(&self) -> std::io::Result<String> {
+        type Key = (PathBuf, u64, Option<std::time::SystemTime>);
+        static HASHED: std::sync::Mutex<Vec<(Key, String)>> = std::sync::Mutex::new(Vec::new());
+        let meta = fs::metadata(&self.so)?;
+        let key: Key = (self.so.clone(), meta.len(), meta.modified().ok());
+        let mut hashed = HASHED
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if let Some((_, hash)) = hashed.iter().find(|(k, _)| *k == key) {
+            return Ok(hash.clone());
+        }
+        let hash = crate::fsutil::sha256(&fs::read(&self.so)?);
+        hashed.push((key, hash.clone()));
+        Ok(hash)
+    }
+}
+
+#[cfg(test)]
+impl Core {
+    /// A core of this name, for the tests that need no `.so` file.
+    pub fn named(library_name: &str) -> Core {
+        Core {
+            library_name: library_name.to_owned(),
+            so: PathBuf::from(format!("/cores/{library_name}.so")),
+            display_version: None,
+        }
+    }
+}
+
 /// The files of one game as RetroArch places them.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GameFiles {
-    /// The core's `library_name`, the folder RetroArch sorts the files by.
-    pub library_name: String,
+    /// The core that writes them.
+    pub core: Core,
     /// The folder of the Saves.
     pub saves: PathBuf,
     /// The folder of the Savestates.
@@ -184,15 +230,30 @@ impl Install {
             .map(|v| self.expand(v))
     }
 
-    /// The `library_name` of the libretro core `core` (the file name of its
-    /// `.so` without the extension, such as `gambatte_libretro`), which only
-    /// the core gives: `kiln-coreinfo` loads the `.so` in [`Install::cores`]
-    /// and prints it. `None` when the core is not installed or the program
-    /// fails: files in a folder of the wrong name would be files RetroArch
-    /// never reads.
-    pub fn library_name(&self, core: &str) -> Option<String> {
+    /// The libretro core `core` (the file name of its `.so` without the
+    /// extension, such as `gambatte_libretro`) in [`Install::cores`].
+    ///
+    /// Its `library_name` is the one `kiln-coreinfo` prints for the `.so`
+    /// (see [`coreinfo`]), and its `display_version` the one of the core's
+    /// `.info` file in `libretro_info_path`. `None` when the core is not
+    /// installed or the program fails: files in a folder of the wrong name
+    /// would be files RetroArch never reads.
+    pub fn core(&self, core: &str) -> Option<Core> {
+        let config = Config::read(&self.config);
         let so = self.cores.join(format!("{core}.so"));
-        coreinfo(&so).map(|info| info.library_name)
+        let info = self
+            .dir(&config, "libretro_info_path")
+            .map(|dir| Config::read(&dir.join(format!("{core}.info"))))
+            .unwrap_or_default();
+        let library_name = coreinfo(&so)?.library_name;
+        Some(Core {
+            library_name,
+            display_version: info
+                .get("display_version")
+                .filter(|v| !v.is_empty())
+                .map(str::to_owned),
+            so,
+        })
     }
 
     /// The configuration RetroArch uses to run `content` with the core
@@ -219,16 +280,17 @@ impl Install {
         config
     }
 
-    /// Where RetroArch puts the Saves and Savestates of `content` when the
-    /// core named `library_name` runs it. `content` is the path RetroArch
-    /// gets, after the links in it are resolved.
-    pub fn game_files(&self, library_name: &str, content: &Path) -> GameFiles {
-        let config = self.game_config(library_name, content);
+    /// Where RetroArch puts the Saves and Savestates of `content` when
+    /// `core` runs it. `content` is the path RetroArch gets, after the
+    /// links in it are resolved.
+    pub fn game_files(&self, core: Core, content: &Path) -> GameFiles {
+        let name = &core.library_name;
+        let config = self.game_config(name, content);
         GameFiles {
-            library_name: library_name.to_owned(),
-            saves: self.placed(&config, Placed::Saves, library_name, content),
-            states: self.placed(&config, Placed::States, library_name, content),
+            saves: self.placed(&config, Placed::Saves, name, content),
+            states: self.placed(&config, Placed::States, name, content),
             stem: stem(content),
+            core,
         }
     }
 
@@ -473,7 +535,10 @@ mod tests {
              sort_savefiles_enable = \"true\"\n\
              sort_savestates_enable = \"true\"\n",
         );
-        let files = ra.game_files("Gambatte", Path::new("/sd/Roms/GB/Tetris (World).gb"));
+        let files = ra.game_files(
+            Core::named("Gambatte"),
+            Path::new("/sd/Roms/GB/Tetris (World).gb"),
+        );
         assert_eq!(
             files.saves,
             Path::new("/sd/Saves/CurrentProfile/saves/Gambatte")
@@ -493,7 +558,7 @@ mod tests {
              savefiles_in_content_dir = \"true\"\n\
              sort_savefiles_enable = \"true\"\n",
         );
-        let files = ra.game_files("mGBA", rom);
+        let files = ra.game_files(Core::named("mGBA"), rom);
         assert_eq!(files.saves, Path::new("/mnt/sdcard/Roms/GBA/mGBA"));
         assert_eq!(files.stem, "Game.v2");
         // "default" and an empty folder are the content folder too, and
@@ -504,7 +569,7 @@ mod tests {
              savestate_directory = \"\"\n\
              sort_savefiles_by_content_enable = \"true\"\n",
         );
-        let files = ra.game_files("mGBA", rom);
+        let files = ra.game_files(Core::named("mGBA"), rom);
         assert_eq!(files.saves, Path::new("/mnt/sdcard/Roms/GBA/GBA"));
         assert_eq!(files.states, Path::new("/mnt/sdcard/Roms/GBA"));
     }
@@ -522,14 +587,23 @@ mod tests {
         fs::create_dir_all(&dir).expect("mkdir");
         let rom = Path::new("/sd/Roms/GBA/Game.gba");
         fs::write(dir.join("gpSP.cfg"), "savefile_directory = \"/sd/core\"\n").expect("cfg");
-        assert_eq!(ra.game_files("gpSP", rom).saves, Path::new("/sd/core/gpSP"));
+        assert_eq!(
+            ra.game_files(Core::named("gpSP"), rom).saves,
+            Path::new("/sd/core/gpSP")
+        );
         fs::write(dir.join("GBA.cfg"), "sort_savefiles_enable = \"false\"\n").expect("cfg");
-        assert_eq!(ra.game_files("gpSP", rom).saves, Path::new("/sd/core"));
+        assert_eq!(
+            ra.game_files(Core::named("gpSP"), rom).saves,
+            Path::new("/sd/core")
+        );
         fs::write(dir.join("Game.cfg"), "savefile_directory = \"/sd/game\"\n").expect("cfg");
-        assert_eq!(ra.game_files("gpSP", rom).saves, Path::new("/sd/game"));
+        assert_eq!(
+            ra.game_files(Core::named("gpSP"), rom).saves,
+            Path::new("/sd/game")
+        );
         // Another core has none of them.
         assert_eq!(
-            ra.game_files("mGBA", rom).saves,
+            ra.game_files(Core::named("mGBA"), rom).saves,
             Path::new("/sd/saves/mGBA")
         );
         // Without auto_overrides_enable RetroArch reads none.
@@ -540,7 +614,24 @@ mod tests {
              auto_overrides_enable = \"false\"\n",
         )
         .expect("cfg");
-        assert_eq!(ra.game_files("gpSP", rom).saves, Path::new("/sd/saves"));
+        assert_eq!(
+            ra.game_files(Core::named("gpSP"), rom).saves,
+            Path::new("/sd/saves")
+        );
+    }
+
+    #[test]
+    fn hashes_a_core_build() {
+        let t = TempDir::new("build");
+        let mut core = Core::named("gpSP");
+        core.so = t.0.join("gpsp_libretro.so");
+        fs::write(&core.so, b"").expect("so");
+        assert_eq!(core.build().expect("hash"), crate::fsutil::sha256(b""));
+        fs::write(&core.so, b"another build").expect("so");
+        assert_eq!(
+            core.build().expect("hash"),
+            crate::fsutil::sha256(b"another build")
+        );
     }
 
     #[test]
@@ -564,13 +655,15 @@ mod tests {
         .expect("info");
         fs::write(cores.join("mednafen_supafaust_libretro.so"), b"\x7fELF").expect("so");
         assert_eq!(
-            ra.library_name("mednafen_supafaust_libretro").as_deref(),
+            ra.core("mednafen_supafaust_libretro")
+                .map(|c| c.library_name)
+                .as_deref(),
             Some("Supafaust")
         );
     }
 
     #[test]
-    fn no_library_name_when_coreinfo_fails_or_the_core_is_missing() {
+    fn no_core_when_coreinfo_fails_or_the_core_is_missing() {
         let t = TempDir::new("info-fails");
         let ra = install(&t.0, "");
         let cores = t.0.join("RetroArch/.retroarch/cores");
@@ -578,13 +671,9 @@ mod tests {
         // The stand-in fails for a core it does not know, and prints no name
         // for `silent_libretro`.
         fs::write(cores.join("unknown_libretro.so"), b"\x7fELF").expect("so");
-        assert_eq!(
-            ra.library_name("unknown_libretro"),
-            None,
-            "the program fails"
-        );
+        assert_eq!(ra.core("unknown_libretro"), None, "the program fails");
         fs::write(cores.join("silent_libretro.so"), b"\x7fELF").expect("so");
-        assert_eq!(ra.library_name("silent_libretro"), None, "no name");
-        assert_eq!(ra.library_name("mgba_libretro"), None, "not installed");
+        assert_eq!(ra.core("silent_libretro"), None, "no name");
+        assert_eq!(ra.core("mgba_libretro"), None, "not installed");
     }
 }

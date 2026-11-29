@@ -6,18 +6,22 @@
 //! [`LocalFile`]. A write to the share expects the version it read just
 //! before. When another console wrote in between, the share refuses the
 //! write, and Kiln reads both sides and decides again, once.
+//!
+//! The caller says which remote versions this console can load: a
+//! Savestate of another core is [`Remote::Unusable`]. A version that the
+//! record declined is [`Remote::Declined`].
 
 use std::io;
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+use std::path::Path;
 
 use anyhow::{Context as _, Result};
 
-use super::decide::{self, Plan, Side};
+use super::decide::{self, Plan, Remote, Side};
 use super::record::{self, Entry, Record, Stamp};
-use crate::finder::transport::share::{Changed, Expect, Share};
-use crate::finder::transport::{Control, Progress, RemoteFile, Resume};
+use crate::finder::transport::share::{Changed, Expect, Share, fetch};
+use crate::fsutil::sha256;
 use crate::library::saves::{GameSaves, Kind};
+use crate::library::savestates::GameStates;
 
 /// A file on this console, as a Sync sees it.
 pub trait LocalFile {
@@ -55,6 +59,35 @@ impl LocalFile for Save<'_> {
     }
 }
 
+/// A Savestate of a game, or its thumbnail, kept as RetroArch wrote it.
+pub struct State<'a> {
+    pub states: &'a GameStates,
+    pub name: &'a str,
+}
+
+impl LocalFile for State<'_> {
+    fn stamp(&self) -> io::Result<Option<Stamp>> {
+        match std::fs::metadata(self.states.path(self.name)) {
+            Ok(meta) => Ok(Some(Stamp::of(&meta))),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(None),
+            Err(e) => Err(e),
+        }
+    }
+
+    fn read(&self) -> io::Result<Vec<u8>> {
+        self.states.read(self.name)
+    }
+
+    fn write(&self, data: &[u8]) -> io::Result<()> {
+        self.states.write(self.name, data)
+    }
+}
+
+/// Every remote version is one this console can load, as for Saves.
+pub fn any_version(_: &str) -> bool {
+    true
+}
+
 /// What a Sync did with a file.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Outcome {
@@ -68,19 +101,26 @@ pub enum Outcome {
     Gone,
 }
 
-/// Brings `local` in step with the file at `remote` on `share`, and keeps
-/// the result in `record`. Downloads go through a file in `tmp`.
+/// A file of a Sync: its path on the storage, the file on this console,
+/// and whether this console can load a remote version.
+pub struct Pair<'a> {
+    pub remote: &'a str,
+    pub local: &'a dyn LocalFile,
+    pub usable: &'a dyn Fn(&str) -> bool,
+}
+
+/// Brings the two sides of `pair` in step, on `share`, and keeps the
+/// result in `record`. Downloads go through a file in `tmp`.
 pub async fn sync(
     share: &dyn Share,
-    remote: &str,
-    local: &dyn LocalFile,
+    pair: &Pair<'_>,
     record: &mut Record,
     tmp: &Path,
 ) -> Result<Outcome> {
-    match attempt(share, remote, local, record, tmp).await {
+    match attempt(share, pair, record, tmp).await {
         Err(e) if e.is::<Changed>() => {
-            tracing::info!("{remote} changed during the Sync: reading it again");
-            attempt(share, remote, local, record, tmp).await
+            tracing::info!("{} changed during the Sync: reading it again", pair.remote);
+            attempt(share, pair, record, tmp).await
         }
         other => other,
     }
@@ -89,11 +129,15 @@ pub async fn sync(
 /// One pass of [`sync`].
 async fn attempt(
     share: &dyn Share,
-    remote: &str,
-    local: &dyn LocalFile,
+    pair: &Pair<'_>,
     record: &mut Record,
     tmp: &Path,
 ) -> Result<Outcome> {
+    let Pair {
+        remote,
+        local,
+        usable,
+    } = *pair;
     let now = record::now();
     let known = record.get(remote).cloned();
     let stamp = local.stamp()?;
@@ -105,7 +149,7 @@ async fn attempt(
         (Some(s), Some(e)) => {
             // A stamp that is racy may hide a rewrite in the same time step.
             let data = local.read()?;
-            let same = record::hash(&data) == e.hash;
+            let same = sha256(&data) == e.hash;
             bytes = Some(data);
             if same {
                 record.restamp(remote, s);
@@ -118,9 +162,11 @@ async fn attempt(
     };
     let version = share.version(remote).await?;
     let remote_side = match (&version, &known) {
-        (None, _) => Side::Missing,
-        (Some(v), Some(e)) if *v == e.version => Side::Same,
-        (Some(_), _) => Side::Changed,
+        (None, _) => Remote::Missing,
+        (Some(v), Some(e)) if *v == e.version => Remote::Same,
+        (Some(v), _) if record.declined(remote) == Some(v.as_str()) => Remote::Declined,
+        (Some(v), _) if !usable(v) => Remote::Unusable,
+        (Some(_), _) => Remote::Changed,
     };
     let plan = decide::plan(local_side, remote_side, record.in_conflict(remote));
     let local_bytes = |bytes: Option<Vec<u8>>| match bytes {
@@ -138,7 +184,7 @@ async fn attempt(
             let data = local_bytes(bytes)?;
             let expect = version.map_or(Expect::Absent, Expect::Version);
             let version = share.put(remote, &data, expect).await?;
-            let entry = entry(stamp, record::hash(&data), version, now);
+            let entry = entry(stamp, sha256(&data), version, now);
             record.set(remote, entry);
             Ok(Outcome::Uploaded)
         }
@@ -146,19 +192,23 @@ async fn attempt(
             let (data, version) = fetch(share, remote, tmp).await?;
             local.write(&data)?;
             let stamp = local.stamp()?.context("the file just written is missing")?;
-            let entry = entry(stamp, record::hash(&data), version, now);
+            let entry = entry(stamp, sha256(&data), version, now);
             record.set(remote, entry);
             // The record follows the file at once: a stop before the save
             // at the end of the Sync would leave the record behind the Save.
             record.save()?;
             Ok(Outcome::Downloaded)
         }
+        Plan::Conflict => {
+            record.mark_conflict(remote);
+            Ok(Outcome::Conflict)
+        }
         Plan::Compare => {
             let stamp = stamp.context("no local file to compare")?;
             let mine = local_bytes(bytes)?;
             let (theirs, version) = fetch(share, remote, tmp).await?;
-            let hash = record::hash(&mine);
-            if hash == record::hash(&theirs) {
+            let hash = sha256(&mine);
+            if hash == sha256(&theirs) {
                 record.set(remote, entry(stamp, hash, version, now));
                 Ok(Outcome::InStep)
             } else {
@@ -179,42 +229,10 @@ fn entry(stamp: Stamp, hash: String, version: String, now: u64) -> Entry {
     }
 }
 
-/// The bytes and version of the file at `path` on `share`, read through a
-/// temporary file in `tmp`.
-async fn fetch(share: &dyn Share, path: &str, tmp: &Path) -> Result<(Vec<u8>, String)> {
-    std::fs::create_dir_all(tmp).with_context(|| format!("making {}", tmp.display()))?;
-    let dest = temp_file(tmp);
-    let progress = Progress::default();
-    let stop = AtomicBool::new(false);
-    let ctl = Control {
-        progress: &progress,
-        stop: &stop,
-    };
-    let read = async {
-        let got = share
-            .download(&RemoteFile::at(path), &dest, Resume::default(), ctl)
-            .await?;
-        let version = got
-            .version
-            .with_context(|| format!("{path}: the server gives no version of the file"))?;
-        let data = std::fs::read(&dest).with_context(|| format!("reading {}", dest.display()))?;
-        Ok((data, version))
-    }
-    .await;
-    let _ = std::fs::remove_file(&dest);
-    read
-}
-
-/// A file name in `tmp` that no other download of this process uses.
-fn temp_file(tmp: &Path) -> PathBuf {
-    static COUNT: AtomicU32 = AtomicU32::new(0);
-    let n = COUNT.fetch_add(1, Ordering::Relaxed);
-    tmp.join(format!("sync-{}-{n}", std::process::id()))
-}
-
 #[cfg(test)]
 mod tests {
     use std::cell::RefCell;
+    use std::path::PathBuf;
 
     use super::*;
     use crate::finder::transport::test::memory::Memory;
@@ -268,6 +286,14 @@ mod tests {
 
     const PATH: &str = "Saves/gba/Game.srm";
 
+    fn pair<'a>(local: &'a dyn LocalFile, usable: &'a dyn Fn(&str) -> bool) -> Pair<'a> {
+        Pair {
+            remote: PATH,
+            local,
+            usable,
+        }
+    }
+
     struct Setup {
         dir: PathBuf,
         share: Memory,
@@ -288,8 +314,18 @@ mod tests {
         }
 
         fn sync(&mut self, local: &Mem) -> Outcome {
+            self.sync_with(local, &any_version)
+        }
+
+        fn sync_with(&mut self, local: &Mem, usable: &dyn Fn(&str) -> bool) -> Outcome {
             let tmp = self.dir.join("tmp");
-            run(sync(&self.share, PATH, local, &mut self.record, &tmp)).expect("sync")
+            run(sync(
+                &self.share,
+                &pair(local, usable),
+                &mut self.record,
+                &tmp,
+            ))
+            .expect("sync")
         }
     }
 
@@ -319,7 +355,13 @@ mod tests {
         let mut other = Record::open(&s.dir.join("other"), "memory://");
         let there = Mem::default();
         let tmp = s.dir.join("tmp");
-        let got = run(sync(&s.share, PATH, &there, &mut other, &tmp)).expect("sync");
+        let got = run(sync(
+            &s.share,
+            &pair(&there, &any_version),
+            &mut other,
+            &tmp,
+        ))
+        .expect("sync");
         assert_eq!(got, Outcome::Downloaded);
         assert_eq!(there.data().as_deref(), Some(&b"mine"[..]));
         let left: Vec<_> = std::fs::read_dir(&tmp).expect("tmp").collect();
@@ -429,6 +471,47 @@ mod tests {
     }
 
     #[test]
+    fn a_file_this_console_cannot_load_stays_on_the_storage() {
+        let mut s = Setup::new("unusable");
+        let here = Mem::default();
+        s.share.add(PATH, b"another core");
+        let v1 = s.share.version_now(PATH).expect("version");
+        let not_v1 = |v: &str| v != v1;
+        assert_eq!(s.sync_with(&here, &not_v1), Outcome::InStep);
+        assert_eq!(here.data(), None, "not downloaded");
+        here.set(b"mine");
+        assert_eq!(s.sync_with(&here, &not_v1), Outcome::Conflict);
+        assert_eq!(s.share.data(PATH).as_deref(), Some(&b"another core"[..]));
+        // A file of this console's core comes down.
+        let mut s = Setup::new("usable");
+        s.share.add(PATH, b"same core");
+        let there = Mem::default();
+        assert_eq!(s.sync(&there), Outcome::Downloaded);
+    }
+
+    #[test]
+    fn a_declined_file_is_not_downloaded_again() {
+        let mut s = Setup::new("declined");
+        let here = Mem::default();
+        here.set(b"state");
+        s.sync(&here);
+        *here.file.borrow_mut() = None;
+        s.record.decline(PATH);
+        assert_eq!(s.sync(&here), Outcome::InStep);
+        assert_eq!(here.data(), None);
+        // A new file of this console replaces it.
+        here.set(b"new state");
+        assert_eq!(s.sync(&here), Outcome::Uploaded);
+        assert_eq!(s.share.data(PATH).as_deref(), Some(&b"new state"[..]));
+        assert_eq!(s.record.declined(PATH), None);
+        // Another console's newer file comes down as usual.
+        s.record.decline(PATH);
+        *here.file.borrow_mut() = None;
+        s.share.add(PATH, b"from another console");
+        assert_eq!(s.sync(&here), Outcome::Downloaded);
+    }
+
+    #[test]
     fn the_record_keeps_what_the_sync_did() {
         let mut s = Setup::new("saved");
         let here = Mem::default();
@@ -437,7 +520,7 @@ mod tests {
         s.record.save().expect("save");
         let mut again = Record::open(&s.dir, "memory://");
         let tmp = s.dir.join("tmp");
-        let got = run(sync(&s.share, PATH, &here, &mut again, &tmp)).expect("sync");
+        let got = run(sync(&s.share, &pair(&here, &any_version), &mut again, &tmp)).expect("sync");
         assert_eq!(got, Outcome::InStep);
     }
 
@@ -445,7 +528,7 @@ mod tests {
     fn syncs_a_save_on_the_card() {
         let mut s = Setup::new("card");
         let saves = GameSaves::new(crate::library::retroarch::GameFiles {
-            library_name: "gpSP".into(),
+            core: crate::library::retroarch::Core::named("gpSP"),
             saves: s.dir.join("saves/gpSP"),
             states: s.dir.join("states/gpSP"),
             stem: "Game".into(),
@@ -455,14 +538,32 @@ mod tests {
             kind: Kind::Srm,
         };
         let tmp = s.dir.join("tmp");
-        let got = run(sync(&s.share, PATH, &save, &mut s.record, &tmp)).expect("sync");
+        let got = run(sync(
+            &s.share,
+            &pair(&save, &any_version),
+            &mut s.record,
+            &tmp,
+        ))
+        .expect("sync");
         assert_eq!(got, Outcome::Gone, "no Save on either side");
         s.share.add(PATH, b"from another console");
-        let got = run(sync(&s.share, PATH, &save, &mut s.record, &tmp)).expect("sync");
+        let got = run(sync(
+            &s.share,
+            &pair(&save, &any_version),
+            &mut s.record,
+            &tmp,
+        ))
+        .expect("sync");
         assert_eq!(got, Outcome::Downloaded);
         let file = s.dir.join("saves/gpSP/Game.srm");
         assert_eq!(std::fs::read(&file).expect("save"), b"from another console");
-        let got = run(sync(&s.share, PATH, &save, &mut s.record, &tmp)).expect("sync");
+        let got = run(sync(
+            &s.share,
+            &pair(&save, &any_version),
+            &mut s.record,
+            &tmp,
+        ))
+        .expect("sync");
         assert_eq!(got, Outcome::InStep, "the stamp of the written file");
     }
 }

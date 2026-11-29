@@ -1,4 +1,4 @@
-//! Where a game's Saves go on a Sync storage.
+//! Where a game's Saves and Savestates go on a Sync storage.
 //!
 //! A Save is `Saves/<system>/<stem>.srm`, with its `.rtc` beside it.
 //! `<system>` is the slug of the game's system in [`SYSTEMS`], a fixed
@@ -7,13 +7,22 @@
 //! too, `Saves/<system>/<core>/<stem>.srm`, so a core never gets a Save
 //! that another core wrote. A game whose system is not in [`SYSTEMS`] has
 //! no Saves on the storage.
+//!
+//! A Savestate is always tied to its core:
+//! `Savestates/<system>/<core>/<stem>.state1`, with its thumbnail beside
+//! it. Each folder of a game's files has the game's [`Writers`] file in
+//! `.kiln/`, under the same path: `.kiln/Saves/<system>/<stem>.json`.
+//!
+//! [`Writers`]: super::writers::Writers
 
 use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
 use crate::library::games::Rom;
-use crate::library::saves::{self, GameSaves, Kind};
+use crate::library::retroarch::Core;
+use crate::library::saves::{GameSaves, Kind};
+use crate::library::savestates::GameStates;
 use crate::paths::Paths;
 use crate::systems::SystemId;
 
@@ -77,40 +86,83 @@ pub struct Placed {
     pub remote: String,
 }
 
-/// A game's Saves on this console and on the Sync storage.
+/// A folder of a game's files on the Sync storage.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Folder {
+    /// The folder, ending with `/`.
+    pub dir: String,
+    /// The game's [`Writers`](super::writers::Writers) file.
+    pub writers: String,
+}
+
+impl Folder {
+    fn new(dir: String, stem: &str) -> Folder {
+        let writers = format!(".kiln/{dir}{stem}.json");
+        Folder { dir, writers }
+    }
+
+    /// The path of the file `name` in the folder.
+    pub fn file(&self, name: &str) -> String {
+        format!("{}{name}", self.dir)
+    }
+}
+
+/// A game's Saves and Savestates on this console and on the Sync storage.
 #[derive(Debug, Clone)]
 pub struct GameFiles {
     pub saves: GameSaves,
     pub files: Vec<Placed>,
+    /// The folder of the Saves.
+    pub saves_folder: Folder,
+    pub states: GameStates,
+    /// The folder of the Savestates.
+    pub states_folder: Folder,
+    /// The core that writes them all.
+    pub core: Core,
 }
 
-/// The Saves of `rom`, here and on the storage. `None` when Kiln does not
-/// synchronise them: a game that RetroArch does not start, or whose
-/// system has no slug.
+/// The Saves and Savestates of `rom`, here and on the storage. `None`
+/// when Kiln does not synchronise them: a game that RetroArch does not
+/// start, or whose system has no slug.
 pub fn game_files(paths: &Paths, rom: &Rom) -> Option<GameFiles> {
     let system = *crate::library::emulators::systems_of_path(&rom.rompath).first()?;
-    let saves = saves::of(paths, rom)?;
-    let files = remote_paths(system, &saves)?;
-    Some(GameFiles { saves, files })
+    let files = crate::os::game_files(paths, rom)?;
+    placed(system, files)
 }
 
-/// The paths on the storage of the Saves in `saves` of a game of `system`.
-fn remote_paths(system: SystemId, saves: &GameSaves) -> Option<Vec<Placed>> {
+/// Places the files of a game of `system` on the storage.
+pub(super) fn placed(
+    system: SystemId,
+    files: crate::library::retroarch::GameFiles,
+) -> Option<GameFiles> {
     let &(_, slug, shared) = SYSTEMS.iter().find(|(id, _, _)| *id == system)?;
+    let stem = files.stem.clone();
+    let core = files.core.clone();
+    let states = GameStates::new(&files);
+    let saves = GameSaves::new(files);
+    let name = &core.library_name;
     let dir = if shared {
-        format!("Saves/{slug}")
+        format!("Saves/{slug}/")
     } else {
-        format!("Saves/{slug}/{}", saves.core())
+        format!("Saves/{slug}/{name}/")
     };
-    Some(
-        [Kind::Srm, Kind::Rtc]
-            .into_iter()
-            .map(|kind| Placed {
-                kind,
-                remote: format!("{dir}/{}", saves.file_name(kind)),
-            })
-            .collect(),
-    )
+    let saves_folder = Folder::new(dir, &stem);
+    let states_folder = Folder::new(format!("Savestates/{slug}/{name}/"), &stem);
+    let placed = [Kind::Srm, Kind::Rtc]
+        .into_iter()
+        .map(|kind| Placed {
+            kind,
+            remote: saves_folder.file(&saves.file_name(kind)),
+        })
+        .collect();
+    Some(GameFiles {
+        saves,
+        files: placed,
+        saves_folder,
+        states,
+        states_folder,
+        core,
+    })
 }
 
 #[cfg(test)]
@@ -118,13 +170,13 @@ mod tests {
     use super::*;
     use crate::library::retroarch::GameFiles as Files;
 
-    fn saves(core: &str, stem: &str) -> GameSaves {
-        GameSaves::new(Files {
-            library_name: core.into(),
+    fn files(core: &str, stem: &str) -> Files {
+        Files {
+            core: crate::library::retroarch::Core::named(core),
             saves: PathBuf::from("/sd/Saves/CurrentProfile/saves").join(core),
-            states: PathBuf::new(),
+            states: PathBuf::from("/sd/Saves/CurrentProfile/states").join(core),
             stem: stem.into(),
-        })
+        }
     }
 
     #[test]
@@ -149,14 +201,34 @@ mod tests {
 
     #[test]
     fn a_save_tied_to_its_core_has_the_core_in_its_path() {
-        let gba = remote_paths(12, &saves("gpSP", "Pokemon Ruby")).expect("gba");
-        assert_eq!(gba[0].remote, "Saves/gba/Pokemon Ruby.srm");
-        assert_eq!(gba[1].remote, "Saves/gba/Pokemon Ruby.rtc");
-        let snes = remote_paths(4, &saves("Supafaust", "Bahamut Lagoon")).expect("snes");
-        assert_eq!(snes[0].remote, "Saves/snes/Supafaust/Bahamut Lagoon.srm");
+        let gba = placed(12, files("gpSP", "Pokemon Ruby")).expect("gba");
+        assert_eq!(gba.files[0].remote, "Saves/gba/Pokemon Ruby.srm");
+        assert_eq!(gba.files[1].remote, "Saves/gba/Pokemon Ruby.rtc");
+        assert_eq!(
+            gba.saves_folder.writers,
+            ".kiln/Saves/gba/Pokemon Ruby.json"
+        );
+        let snes = placed(4, files("Supafaust", "Bahamut Lagoon")).expect("snes");
+        assert_eq!(
+            snes.files[0].remote,
+            "Saves/snes/Supafaust/Bahamut Lagoon.srm"
+        );
         assert!(
-            remote_paths(75, &saves("FinalBurn Neo", "mslug")).is_none(),
+            placed(75, files("FinalBurn Neo", "mslug")).is_none(),
             "arcade"
+        );
+    }
+
+    #[test]
+    fn a_savestate_always_has_its_core_in_its_path() {
+        let gba = placed(12, files("gpSP", "Pokemon Ruby")).expect("gba");
+        assert_eq!(
+            gba.states_folder.file("Pokemon Ruby.state1"),
+            "Savestates/gba/gpSP/Pokemon Ruby.state1"
+        );
+        assert_eq!(
+            gba.states_folder.writers,
+            ".kiln/Savestates/gba/gpSP/Pokemon Ruby.json"
         );
     }
 }

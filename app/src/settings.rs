@@ -267,13 +267,19 @@ pub struct Settings {
     #[serde(default = "default_max_downloads")]
     max_downloads: u32,
     /// The folder of the Sync storage, a WebDAV or SMB URL ending with
-    /// `/` and without a password. Empty: save sync is off.
+    /// `/` and without a password. Empty: no Sync storage.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     sync_url: String,
+    /// Whether save sync is on. Off keeps the Sync storage's URL.
+    #[serde(default = "yes")]
+    save_sync: bool,
     /// The name this console goes by on the Sync storage. Empty until
     /// Kiln makes one ([`Settings::console_name`]).
     #[serde(default, skip_serializing_if = "String::is_empty")]
     console_name: String,
+    /// Whether save sync synchronises Savestates too.
+    #[serde(default = "yes")]
+    sync_states: bool,
 }
 
 /// The number of downloads at once when the user has not chosen one.
@@ -325,7 +331,9 @@ impl Default for Settings {
             levels: None,
             max_downloads: DEFAULT_MAX_DOWNLOADS,
             sync_url: String::new(),
+            save_sync: true,
             console_name: String::new(),
+            sync_states: true,
         }
     }
 }
@@ -415,6 +423,10 @@ pub enum Change {
     /// The Sync storage's URL, empty to turn save sync off.
     SyncStorage(String),
     ConsoleName(String),
+    /// Savestates synchronised, or not.
+    SyncStates(bool),
+    /// Save sync on, or off.
+    SaveSync(bool),
 }
 
 impl Settings {
@@ -454,6 +466,8 @@ impl Settings {
             Change::Levels(levels) => self.levels = levels,
             Change::SyncStorage(url) => self.sync_url = url,
             Change::ConsoleName(name) => self.console_name = name,
+            Change::SyncStates(on) => self.sync_states = on,
+            Change::SaveSync(on) => self.save_sync = on,
         }
     }
 
@@ -564,14 +578,28 @@ impl Settings {
         clamp_downloads(self.max_downloads as usize)
     }
 
-    /// The Sync storage's URL, `None` while save sync is off.
+    /// The Sync storage's URL, `None` while save sync is off or no Sync
+    /// storage is set.
     pub fn sync_storage(&self) -> Option<&str> {
+        if !self.save_sync {
+            return None;
+        }
         Some(self.sync_url.as_str()).filter(|u| !u.is_empty())
+    }
+
+    /// Whether save sync is on.
+    pub fn save_sync_on(&self) -> bool {
+        self.save_sync
     }
 
     /// The Console name, empty until one is made.
     pub fn console_name(&self) -> &str {
         &self.console_name
+    }
+
+    /// Whether save sync synchronises Savestates too.
+    pub fn sync_states_on(&self) -> bool {
+        self.sync_states
     }
 
     /// Reads `path`, or gives the defaults without one.
@@ -696,6 +724,18 @@ mod tests {
         let theme = "/mnt/SDCARD/Themes/T/Poppins-Regular.ttf";
         fs::write(&path, format!(r#"{{"font":"{theme}"}}"#)).expect("write");
         assert_eq!(main_font(&path, app), Some(PathBuf::from(theme)));
+    }
+
+    #[test]
+    fn save_sync_off_keeps_the_storage() {
+        let mut s = Settings::default();
+        s.apply(Change::SyncStorage("webdav://nas/".into()));
+        assert_eq!(s.sync_storage(), Some("webdav://nas/"));
+        s.apply(Change::SaveSync(false));
+        assert_eq!(s.sync_storage(), None);
+        assert!(!s.save_sync_on());
+        s.apply(Change::SaveSync(true));
+        assert_eq!(s.sync_storage(), Some("webdav://nas/"));
     }
 
     #[test]

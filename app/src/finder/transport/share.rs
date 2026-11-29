@@ -37,12 +37,13 @@
 //! [`RemoteFile::version`]: super::RemoteFile::version
 
 use std::future::Future;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use anyhow::{Context as _, Result};
 
-use super::{BoxFuture, Transport};
+use super::{BoxFuture, Control, Progress, RemoteFile, Resume, Transport};
 
 /// What a write expects to find at its path.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -80,11 +81,40 @@ pub trait Share: Transport {
     ) -> BoxFuture<'a, Result<String>>;
 
     /// Deletes the file at `path`. A file that is not there is no error.
-    #[cfg_attr(
-        not(test),
-        expect(dead_code, reason = "only deleting Savestates will use it")
-    )]
     fn delete<'a>(&'a self, path: &'a str) -> BoxFuture<'a, Result<()>>;
+}
+
+/// The bytes and version of the file at `path` on `share`, read through a
+/// temporary file in `tmp`.
+pub async fn fetch(share: &dyn Share, path: &str, tmp: &Path) -> Result<(Vec<u8>, String)> {
+    std::fs::create_dir_all(tmp).with_context(|| format!("making {}", tmp.display()))?;
+    let dest = temp_file(tmp);
+    let progress = Progress::default();
+    let stop = AtomicBool::new(false);
+    let ctl = Control {
+        progress: &progress,
+        stop: &stop,
+    };
+    let read = async {
+        let got = share
+            .download(&RemoteFile::at(path), &dest, Resume::default(), ctl)
+            .await?;
+        let version = got
+            .version
+            .with_context(|| format!("{path}: the server gives no version of the file"))?;
+        let data = std::fs::read(&dest).with_context(|| format!("reading {}", dest.display()))?;
+        Ok((data, version))
+    }
+    .await;
+    let _ = std::fs::remove_file(&dest);
+    read
+}
+
+/// A file name in `tmp` that no other download of this process uses.
+fn temp_file(tmp: &Path) -> PathBuf {
+    static COUNT: AtomicU32 = AtomicU32::new(0);
+    let n = COUNT.fetch_add(1, Ordering::Relaxed);
+    tmp.join(format!("sync-{}-{n}", std::process::id()))
 }
 
 /// The operations on a share's server that [`Share`] is made of. Paths

@@ -192,7 +192,7 @@ msgstr "Excluse din jocurile de descărcat; X le afișează"
 msgid "Hide {category}"
 msgstr "Ascunde {category}"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "Setările nu au putut fi salvate"
 
@@ -671,7 +671,7 @@ msgstr "Obține imaginile lipsă"
 msgid "Fetch game information"
 msgstr "Obține informațiile jocurilor"
 
-#: src/app/info.rs src/app/update.rs
+#: src/app/info.rs src/app/sync.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "Conectează-te mai întâi la Wi-Fi"
 
@@ -840,6 +840,10 @@ msgid "Save sync failed"
 msgstr "Sincronizarea a eșuat"
 
 #: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Stările salvate ale {label} au fost șterse"
+
+#: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Sincronizarea a eșuat: {error}"
 
@@ -875,6 +879,52 @@ msgid "Console name"
 msgstr "Numele consolei"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Sincronizează salvările jocurilor"
+
+msgid "Sync emulator savestates"
+msgstr "Sincronizează stările salvate ale emulatorului"
+
+
+#: src/app/sync.rs
+msgid "Delete savestates"
+msgstr "Șterge stările salvate"
+
+#: src/app/sync.rs
+msgid "Delete on this console only"
+msgstr "Șterge doar de pe această consolă"
+
+#: src/app/sync.rs
+msgid "Delete here and on the Sync storage"
+msgstr "Șterge aici și din spațiul de sincronizare"
+
+#: src/app/sync.rs
+msgid ""
+"Deletes the savestates of {core} for this game. Those left on the Sync "
+"storage do not come back to this console."
+msgstr "Șterge stările salvate {core} pentru acest joc. Cele rămase în spațiul de sincronizare nu revin pe această consolă."
+
+#: src/app/sync.rs src/app.rs
+msgid "Delete"
+msgstr "Șterge"
+
+#: src/app/sync.rs
+msgid "Deletes the savestates of {core} for this game."
+msgstr "Șterge stările salvate {core} pentru acest joc."
+
+#: src/app/sync.rs
+msgid "Delete the savestates of {game}?"
+msgstr "Ștergi stările salvate ale jocului {game}?"
+
+#: src/app/sync.rs
+msgid "Could not delete the savestates"
+msgstr "Nu s-au putut șterge stările salvate"
+
+#: src/app/sync.rs
+msgid "Deleting the savestates from the Sync storage…"
+msgstr "Se șterg stările salvate din spațiul de sincronizare…"
+
+#: src/app/sync.rs
 msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
 msgstr "Dosar WebDAV sau SMB, de exemplu webdav://nas.local/saves/"
 
@@ -897,6 +947,18 @@ msgstr "Nu s-a putut salva parola"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "Sincronizarea salvărilor este dezactivată"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from {console}: "
+"starting from the save"
+msgstr "Starea salvată automat a acestei console este mai veche decât salvarea de pe {console}: pornește din salvare"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from another "
+"console: starting from the save"
+msgstr "Starea salvată automat a acestei console este mai veche decât salvarea de pe altă consolă: pornește din salvare"
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1423,10 +1485,6 @@ msgstr ""
 "Șterge {files}: doar jocul, cu pistele sau discurile lui dacă le are, și îl "
 "scoate din favorite și din jocurile recente. Salvările, stările, imaginea și "
 "capturile de ecran rămân."
-
-#: src/app.rs
-msgid "Delete"
-msgstr "Șterge"
 
 #: src/app.rs
 msgid "{label} purged"

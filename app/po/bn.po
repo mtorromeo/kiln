@@ -184,7 +184,7 @@ msgstr "ডাউনলোডযোগ্য গেম থেকে বাদ; X
 msgid "Hide {category}"
 msgstr "{category} লুকান"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "সেটিংস সংরক্ষণ করা যায়নি"
 
@@ -630,7 +630,7 @@ msgstr "অনুপস্থিত ছবি আনুন"
 msgid "Fetch game information"
 msgstr "গেমের তথ্য আনুন"
 
-#: src/app/info.rs src/app/update.rs
+#: src/app/info.rs src/app/sync.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "আগে Wi-Fi-তে সংযুক্ত হন"
 
@@ -793,6 +793,10 @@ msgid "Save sync failed"
 msgstr "সেভ সিঙ্ক ব্যর্থ হয়েছে"
 
 #: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "{label}-এর সেভস্টেট মুছে ফেলা হয়েছে"
+
+#: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "সেভ সিঙ্ক ব্যর্থ হয়েছে: {error}"
 
@@ -827,6 +831,52 @@ msgid "Console name"
 msgstr "কনসোলের নাম"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "গেমের সেভ সিঙ্ক করুন"
+
+msgid "Sync emulator savestates"
+msgstr "এমুলেটরের সেভস্টেট সিঙ্ক করুন"
+
+
+#: src/app/sync.rs
+msgid "Delete savestates"
+msgstr "সেভস্টেট মুছুন"
+
+#: src/app/sync.rs
+msgid "Delete on this console only"
+msgstr "শুধু এই কনসোল থেকে মুছুন"
+
+#: src/app/sync.rs
+msgid "Delete here and on the Sync storage"
+msgstr "এখানে ও সিঙ্ক স্টোরেজে মুছুন"
+
+#: src/app/sync.rs
+msgid ""
+"Deletes the savestates of {core} for this game. Those left on the Sync "
+"storage do not come back to this console."
+msgstr "এই গেমের {core} সেভস্টেট মুছে দেয়। সিঙ্ক স্টোরেজে যা থাকবে তা এই কনসোলে ফিরবে না।"
+
+#: src/app/sync.rs src/app.rs
+msgid "Delete"
+msgstr "মুছুন"
+
+#: src/app/sync.rs
+msgid "Deletes the savestates of {core} for this game."
+msgstr "এই গেমের {core} সেভস্টেট মুছে দেয়।"
+
+#: src/app/sync.rs
+msgid "Delete the savestates of {game}?"
+msgstr "{game}-এর সেভস্টেট মুছবেন?"
+
+#: src/app/sync.rs
+msgid "Could not delete the savestates"
+msgstr "সেভস্টেট মুছে ফেলা যায়নি"
+
+#: src/app/sync.rs
+msgid "Deleting the savestates from the Sync storage…"
+msgstr "সিঙ্ক স্টোরেজ থেকে সেভস্টেট মোছা হচ্ছে…"
+
+#: src/app/sync.rs
 msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
 msgstr "WebDAV বা SMB ফোল্ডার, যেমন webdav://nas.local/saves/"
 
@@ -849,6 +899,18 @@ msgstr "পাসওয়ার্ড সংরক্ষণ করা যায
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "সেভ সিঙ্ক বন্ধ আছে"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from {console}: "
+"starting from the save"
+msgstr "এই কনসোলের স্বয়ংক্রিয় সেভস্টেট {console}-এর সেভের চেয়ে পুরনো: সেভ থেকে শুরু হচ্ছে"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from another "
+"console: starting from the save"
+msgstr "এই কনসোলের স্বয়ংক্রিয় সেভস্টেট অন্য কনসোলের সেভের চেয়ে পুরনো: সেভ থেকে শুরু হচ্ছে"
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1370,10 +1432,6 @@ msgid ""
 msgstr ""
 "{files} মোছে: শুধু গেমটি, ট্র্যাক বা ডিস্ক থাকলে সেগুলোসহ, এবং প্রিয় ও সাম্প্রতিক গেম "
 "থেকে সরিয়ে দেয়। সেভ, স্টেট, ছবি ও স্ক্রিনশট থেকে যায়।"
-
-#: src/app.rs
-msgid "Delete"
-msgstr "মুছুন"
 
 #: src/app.rs
 msgid "{label} purged"

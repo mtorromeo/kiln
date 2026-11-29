@@ -184,7 +184,7 @@ msgstr "Utelämnas från spelen att ladda ner; X visar dem"
 msgid "Hide {category}"
 msgstr "Dölj {category}"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "Kunde inte spara inställningarna"
 
@@ -634,7 +634,7 @@ msgstr "Hämta saknade bilder"
 msgid "Fetch game information"
 msgstr "Hämta spelinformation"
 
-#: src/app/info.rs src/app/update.rs
+#: src/app/info.rs src/app/sync.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "Anslut till wifi först"
 
@@ -799,6 +799,10 @@ msgid "Save sync failed"
 msgstr "Synkroniseringen misslyckades"
 
 #: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Sparade tillstånd för {label} borttagna"
+
+#: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Synkroniseringen misslyckades: {error}"
 
@@ -833,6 +837,52 @@ msgid "Console name"
 msgstr "Konsolens namn"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Synkronisera spelens sparfiler"
+
+msgid "Sync emulator savestates"
+msgstr "Synkronisera emulatorns sparade tillstånd"
+
+
+#: src/app/sync.rs
+msgid "Delete savestates"
+msgstr "Ta bort sparade tillstånd"
+
+#: src/app/sync.rs
+msgid "Delete on this console only"
+msgstr "Ta bort endast på denna konsol"
+
+#: src/app/sync.rs
+msgid "Delete here and on the Sync storage"
+msgstr "Ta bort här och i synkroniseringslagringen"
+
+#: src/app/sync.rs
+msgid ""
+"Deletes the savestates of {core} for this game. Those left on the Sync "
+"storage do not come back to this console."
+msgstr "Tar bort de sparade tillstånden för {core} för detta spel. De som finns kvar i synkroniseringslagringen kommer inte tillbaka till denna konsol."
+
+#: src/app/sync.rs src/app.rs
+msgid "Delete"
+msgstr "Ta bort"
+
+#: src/app/sync.rs
+msgid "Deletes the savestates of {core} for this game."
+msgstr "Tar bort de sparade tillstånden för {core} för detta spel."
+
+#: src/app/sync.rs
+msgid "Delete the savestates of {game}?"
+msgstr "Ta bort de sparade tillstånden för {game}?"
+
+#: src/app/sync.rs
+msgid "Could not delete the savestates"
+msgstr "Kunde inte ta bort de sparade tillstånden"
+
+#: src/app/sync.rs
+msgid "Deleting the savestates from the Sync storage…"
+msgstr "Tar bort de sparade tillstånden från synkroniseringslagringen…"
+
+#: src/app/sync.rs
 msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
 msgstr "WebDAV- eller SMB-mapp, till exempel webdav://nas.local/saves/"
 
@@ -855,6 +905,18 @@ msgstr "Kunde inte spara lösenordet"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "Synkronisering av sparfiler är av"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from {console}: "
+"starting from the save"
+msgstr "Denna konsols automatiska sparade tillstånd är äldre än sparfilen från {console}: startar från sparfilen"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from another "
+"console: starting from the save"
+msgstr "Denna konsols automatiska sparade tillstånd är äldre än sparfilen från en annan konsol: startar från sparfilen"
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1378,10 +1440,6 @@ msgstr ""
 "Tar bort {files}: bara spelet, med dess spår eller skivor om det har sådana, "
 "och tar bort det från favoriterna och de senaste spelen. Sparfiler, states, "
 "bilden och skärmbilder finns kvar."
-
-#: src/app.rs
-msgid "Delete"
-msgstr "Ta bort"
 
 #: src/app.rs
 msgid "{label} purged"

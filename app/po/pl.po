@@ -192,7 +192,7 @@ msgstr "Pomijane w grach do pobrania; X je pokazuje"
 msgid "Hide {category}"
 msgstr "Ukryj: {category}"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "Nie udało się zapisać ustawień"
 
@@ -668,7 +668,7 @@ msgstr "Pobierz brakujące obrazy"
 msgid "Fetch game information"
 msgstr "Pobierz informacje o grach"
 
-#: src/app/info.rs src/app/update.rs
+#: src/app/info.rs src/app/sync.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "Najpierw połącz się z Wi-Fi"
 
@@ -837,6 +837,10 @@ msgid "Save sync failed"
 msgstr "Synchronizacja nie powiodła się"
 
 #: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Usunięto zapisy stanu: {label}"
+
+#: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Synchronizacja nie powiodła się: {error}"
 
@@ -872,6 +876,52 @@ msgid "Console name"
 msgstr "Nazwa konsoli"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Synchronizuj zapisy gier"
+
+msgid "Sync emulator savestates"
+msgstr "Synchronizuj zapisy stanu emulatora"
+
+
+#: src/app/sync.rs
+msgid "Delete savestates"
+msgstr "Usuń zapisy stanu"
+
+#: src/app/sync.rs
+msgid "Delete on this console only"
+msgstr "Usuń tylko na tej konsoli"
+
+#: src/app/sync.rs
+msgid "Delete here and on the Sync storage"
+msgstr "Usuń tutaj i w magazynie synchronizacji"
+
+#: src/app/sync.rs
+msgid ""
+"Deletes the savestates of {core} for this game. Those left on the Sync "
+"storage do not come back to this console."
+msgstr "Usuwa zapisy stanu {core} dla tej gry. Te, które zostały w magazynie synchronizacji, nie wrócą na tę konsolę."
+
+#: src/app/sync.rs src/app.rs
+msgid "Delete"
+msgstr "Usuń"
+
+#: src/app/sync.rs
+msgid "Deletes the savestates of {core} for this game."
+msgstr "Usuwa zapisy stanu {core} dla tej gry."
+
+#: src/app/sync.rs
+msgid "Delete the savestates of {game}?"
+msgstr "Usunąć zapisy stanu gry {game}?"
+
+#: src/app/sync.rs
+msgid "Could not delete the savestates"
+msgstr "Nie udało się usunąć zapisów stanu"
+
+#: src/app/sync.rs
+msgid "Deleting the savestates from the Sync storage…"
+msgstr "Usuwanie zapisów stanu z magazynu synchronizacji…"
+
+#: src/app/sync.rs
 msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
 msgstr "Folder WebDAV lub SMB, na przykład webdav://nas.local/saves/"
 
@@ -894,6 +944,18 @@ msgstr "Nie udało się zapisać hasła"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "Synchronizacja zapisów jest wyłączona"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from {console}: "
+"starting from the save"
+msgstr "Automatyczny zapis stanu tej konsoli jest starszy niż zapis z konsoli {console}: start od zapisu"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from another "
+"console: starting from the save"
+msgstr "Automatyczny zapis stanu tej konsoli jest starszy niż zapis z innej konsoli: start od zapisu"
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1419,10 +1481,6 @@ msgstr ""
 "Usuwa {files}: tylko grę, z jej ścieżkami lub płytami, jeśli je ma, i usuwa "
 "ją z ulubionych i ostatnich gier. Zapisy, stany, obraz i zrzuty ekranu "
 "zostaną."
-
-#: src/app.rs
-msgid "Delete"
-msgstr "Usuń"
 
 #: src/app.rs
 msgid "{label} purged"

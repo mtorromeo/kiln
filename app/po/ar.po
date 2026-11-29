@@ -210,7 +210,7 @@ msgstr "مستبعدة من الألعاب المتاحة للتنزيل؛ X ي�
 msgid "Hide {category}"
 msgstr "إخفاء {category}"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "تعذّر حفظ الإعدادات"
 
@@ -713,7 +713,7 @@ msgstr "جلب الصور الناقصة"
 msgid "Fetch game information"
 msgstr "جلب معلومات الألعاب"
 
-#: src/app/info.rs src/app/update.rs
+#: src/app/info.rs src/app/sync.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "اتصل بشبكة Wi-Fi أولًا"
 
@@ -894,6 +894,10 @@ msgid "Save sync failed"
 msgstr "فشلت مزامنة الحفظ"
 
 #: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "تم حذف حالات الحفظ لـ {label}"
+
+#: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "فشلت مزامنة الحفظ: {error}"
 
@@ -932,6 +936,52 @@ msgid "Console name"
 msgstr "اسم الجهاز"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "مزامنة حفظ الألعاب"
+
+msgid "Sync emulator savestates"
+msgstr "مزامنة حالات حفظ المحاكي"
+
+
+#: src/app/sync.rs
+msgid "Delete savestates"
+msgstr "حذف حالات الحفظ"
+
+#: src/app/sync.rs
+msgid "Delete on this console only"
+msgstr "احذف على هذا الجهاز فقط"
+
+#: src/app/sync.rs
+msgid "Delete here and on the Sync storage"
+msgstr "احذف هنا وفي مخزن المزامنة"
+
+#: src/app/sync.rs
+msgid ""
+"Deletes the savestates of {core} for this game. Those left on the Sync "
+"storage do not come back to this console."
+msgstr "يحذف حالات الحفظ لـ {core} لهذه اللعبة. ما يبقى في مخزن المزامنة لا يعود إلى هذا الجهاز."
+
+#: src/app/sync.rs src/app.rs
+msgid "Delete"
+msgstr "حذف"
+
+#: src/app/sync.rs
+msgid "Deletes the savestates of {core} for this game."
+msgstr "يحذف حالات الحفظ لـ {core} لهذه اللعبة."
+
+#: src/app/sync.rs
+msgid "Delete the savestates of {game}?"
+msgstr "حذف حالات الحفظ للعبة {game}؟"
+
+#: src/app/sync.rs
+msgid "Could not delete the savestates"
+msgstr "تعذّر حذف حالات الحفظ"
+
+#: src/app/sync.rs
+msgid "Deleting the savestates from the Sync storage…"
+msgstr "جارٍ حذف حالات الحفظ من مخزن المزامنة…"
+
+#: src/app/sync.rs
 msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
 msgstr "مجلد WebDAV أو SMB، مثل webdav://nas.local/saves/"
 
@@ -954,6 +1004,18 @@ msgstr "تعذّر حفظ كلمة المرور"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "مزامنة الحفظ متوقفة"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from {console}: "
+"starting from the save"
+msgstr "حالة الحفظ التلقائية لهذا الجهاز أقدم من الحفظ من {console}: البدء من الحفظ"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from another "
+"console: starting from the save"
+msgstr "حالة الحفظ التلقائية لهذا الجهاز أقدم من الحفظ من جهاز آخر: البدء من الحفظ"
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1487,10 +1549,6 @@ msgid ""
 msgstr ""
 "يحذف {files}: اللعبة فقط، مع مساراتها أو أقراصها إن وُجدت، ويزيلها من المفضلة "
 "والألعاب الأخيرة. تبقى ملفات الحفظ والحالات والصورة ولقطات الشاشة."
-
-#: src/app.rs
-msgid "Delete"
-msgstr "حذف"
 
 #: src/app.rs
 msgid "{label} purged"

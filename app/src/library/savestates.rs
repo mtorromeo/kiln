@@ -1,0 +1,184 @@
+//! The Savestates of a game on this console: the files that RetroArch
+//! writes for its slots, `<stem>.state` for slot 0, `<stem>.state<n>` for
+//! slot `n` and `<stem>.state.auto` for the auto state, each with its
+//! thumbnail, the same name with `.png` added.
+//!
+//! A Savestate is kept as RetroArch wrote it, compressed or not. Only the
+//! core that wrote it, at the same version, can load it
+//! ([`crate::library::retroarch::Core::build`]).
+
+use std::fs;
+use std::io;
+use std::path::PathBuf;
+
+use crate::fsutil;
+use crate::library::games::Rom;
+use crate::library::retroarch::GameFiles;
+use crate::paths::Paths;
+
+/// Where the Savestates of one game are on this console.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GameStates {
+    dir: PathBuf,
+    stem: String,
+}
+
+impl GameStates {
+    pub fn new(files: &GameFiles) -> Self {
+        Self {
+            dir: files.states.clone(),
+            stem: files.stem.clone(),
+        }
+    }
+
+    /// The file called `name` in the game's folder of Savestates.
+    pub fn path(&self, name: &str) -> PathBuf {
+        self.dir.join(name)
+    }
+
+    /// Whether `name` is the name of a Savestate of this game or of its
+    /// thumbnail.
+    pub fn owns(&self, name: &str) -> bool {
+        let Some(rest) = name
+            .strip_prefix(self.stem.as_str())
+            .and_then(|r| r.strip_prefix(".state"))
+        else {
+            return false;
+        };
+        let slot = rest.strip_suffix(".png").unwrap_or(rest);
+        slot.is_empty() || slot == ".auto" || slot.bytes().all(|b| b.is_ascii_digit())
+    }
+
+    /// The names of the game's Savestates and thumbnails on the card, in
+    /// name order.
+    pub fn names(&self) -> io::Result<Vec<String>> {
+        let entries = match fs::read_dir(&self.dir) {
+            Ok(entries) => entries,
+            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(Vec::new()),
+            Err(e) => return Err(e),
+        };
+        let mut names = Vec::new();
+        for entry in entries {
+            let entry = entry?;
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if self.owns(&name) && entry.file_type()?.is_file() {
+                names.push(name);
+            }
+        }
+        names.sort_unstable();
+        Ok(names)
+    }
+
+    /// The name of the auto state, which RetroArch loads when the game
+    /// starts.
+    pub fn auto_name(&self) -> String {
+        format!("{}.state.auto", self.stem)
+    }
+
+    /// Renames the auto state to `<name>.bak`, so RetroArch does not load
+    /// it. False when there is none.
+    pub fn set_aside_auto(&self) -> io::Result<bool> {
+        let auto = self.path(&self.auto_name());
+        let bak = self.path(&format!("{}.bak", self.auto_name()));
+        match fs::rename(&auto, bak) {
+            Ok(()) => Ok(true),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(false),
+            Err(e) => Err(e),
+        }
+    }
+
+    /// Deletes every Savestate of the game and their thumbnails, and gives
+    /// their names.
+    pub fn delete_all(&self) -> io::Result<Vec<String>> {
+        let names = self.names()?;
+        for name in &names {
+            match fs::remove_file(self.path(name)) {
+                Err(e) if e.kind() != io::ErrorKind::NotFound => return Err(e),
+                _ => {}
+            }
+        }
+        Ok(names)
+    }
+
+    /// The bytes of the file `name`, as RetroArch wrote them.
+    pub fn read(&self, name: &str) -> io::Result<Vec<u8>> {
+        fs::read(self.path(name))
+    }
+
+    /// Writes the file `name`, as [`fsutil::replace`] does.
+    pub fn write(&self, name: &str, data: &[u8]) -> io::Result<()> {
+        fsutil::replace(&self.path(name), data)
+    }
+}
+
+/// The Savestates of `rom` on this console. `None` when a RetroArch core
+/// does not start it, or Kiln does not know where this console keeps them.
+pub fn of(paths: &Paths, rom: &Rom) -> Option<GameStates> {
+    crate::os::game_files(paths, rom).map(|files| GameStates::new(&files))
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::Path;
+
+    use super::*;
+    use crate::library::retroarch::Core;
+
+    fn states(dir: &Path) -> GameStates {
+        GameStates::new(&GameFiles {
+            core: Core::named("gpSP"),
+            saves: dir.join("saves"),
+            states: dir.join("states"),
+            stem: "Game".into(),
+        })
+    }
+
+    #[test]
+    fn knows_the_names_of_its_files() {
+        let s = states(Path::new("/sd"));
+        for name in [
+            "Game.state",
+            "Game.state1",
+            "Game.state12",
+            "Game.state.auto",
+            "Game.state1.png",
+            "Game.state.auto.png",
+            "Game.state.png",
+        ] {
+            assert!(s.owns(name), "{name}");
+        }
+        for name in [
+            "Game 2.state",
+            "Game.srm",
+            "Game.state.auto.bak",
+            ".kiln-Game.state1",
+            "Game.state1a",
+            "Game.statex",
+        ] {
+            assert!(!s.owns(name), "{name}");
+        }
+    }
+
+    #[test]
+    fn lists_deletes_and_sets_aside() {
+        let dir = std::env::temp_dir().join(format!("kiln-test-states-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        let s = states(&dir);
+        assert!(s.names().expect("names").is_empty(), "no folder yet");
+        for name in ["Game.state1", "Game.state.auto", "Other.state1"] {
+            s.write(name, name.as_bytes()).expect("write");
+        }
+        assert_eq!(
+            s.names().expect("names"),
+            ["Game.state.auto", "Game.state1"]
+        );
+        assert_eq!(s.read("Game.state1").expect("read"), b"Game.state1");
+        assert!(s.set_aside_auto().expect("set aside"));
+        assert!(!s.set_aside_auto().expect("set aside"), "already done");
+        assert!(dir.join("states/Game.state.auto.bak").is_file());
+        assert_eq!(s.delete_all().expect("delete"), ["Game.state1"]);
+        assert!(s.names().expect("names").is_empty());
+        assert!(dir.join("states/Other.state1").is_file(), "another game's");
+        fs::remove_dir_all(&dir).expect("clean up");
+    }
+}

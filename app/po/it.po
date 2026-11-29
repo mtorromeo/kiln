@@ -185,7 +185,7 @@ msgstr "Escluse dai giochi da scaricare; X le mostra"
 msgid "Hide {category}"
 msgstr "Nascondi {category}"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "Impossibile salvare le impostazioni"
 
@@ -642,7 +642,7 @@ msgstr "Scarica le immagini mancanti"
 msgid "Fetch game information"
 msgstr "Scarica informazioni giochi"
 
-#: src/app/info.rs src/app/update.rs
+#: src/app/info.rs src/app/sync.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "Prima connettiti al Wi-Fi"
 
@@ -807,6 +807,10 @@ msgid "Save sync failed"
 msgstr "Sincronizzazione non riuscita"
 
 #: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Stati salvati di {label} eliminati"
+
+#: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Sincronizzazione non riuscita: {error}"
 
@@ -814,7 +818,8 @@ msgstr "Sincronizzazione non riuscita: {error}"
 msgid "A game has a save in conflict: both copies are kept"
 msgid_plural "{n} games have a save in conflict: both copies are kept"
 msgstr[0] "Un gioco ha un salvataggio in conflitto: restano entrambe le copie"
-msgstr[1] "{n} giochi hanno un salvataggio in conflitto: restano entrambe le copie"
+msgstr[1] ""
+"{n} giochi hanno un salvataggio in conflitto: restano entrambe le copie"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -841,6 +846,52 @@ msgid "Console name"
 msgstr "Nome della console"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Sincronizza i salvataggi di gioco"
+
+msgid "Sync emulator savestates"
+msgstr "Sincronizza i savestate dell'emulatore"
+
+
+#: src/app/sync.rs
+msgid "Delete savestates"
+msgstr "Elimina gli stati salvati"
+
+#: src/app/sync.rs
+msgid "Delete on this console only"
+msgstr "Elimina solo su questa console"
+
+#: src/app/sync.rs
+msgid "Delete here and on the Sync storage"
+msgstr "Elimina qui e nell'archivio di sincronizzazione"
+
+#: src/app/sync.rs
+msgid ""
+"Deletes the savestates of {core} for this game. Those left on the Sync "
+"storage do not come back to this console."
+msgstr "Elimina gli stati salvati di {core} per questo gioco. Quelli lasciati nell'archivio di sincronizzazione non tornano su questa console."
+
+#: src/app/sync.rs src/app.rs
+msgid "Delete"
+msgstr "Elimina"
+
+#: src/app/sync.rs
+msgid "Deletes the savestates of {core} for this game."
+msgstr "Elimina gli stati salvati di {core} per questo gioco."
+
+#: src/app/sync.rs
+msgid "Delete the savestates of {game}?"
+msgstr "Eliminare gli stati salvati di {game}?"
+
+#: src/app/sync.rs
+msgid "Could not delete the savestates"
+msgstr "Impossibile eliminare gli stati salvati"
+
+#: src/app/sync.rs
+msgid "Deleting the savestates from the Sync storage…"
+msgstr "Eliminazione degli stati salvati dall'archivio di sincronizzazione…"
+
+#: src/app/sync.rs
 msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
 msgstr "Cartella WebDAV o SMB, per esempio webdav://nas.local/saves/"
 
@@ -865,12 +916,26 @@ msgid "Save sync is off"
 msgstr "Sincronizzazione salvataggi disattivata"
 
 #: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from {console}: "
+"starting from the save"
+msgstr "Lo stato salvato automatico di questa console è più vecchio del salvataggio di {console}: si parte dal salvataggio"
+
+#: src/app/sync.rs
+msgid ""
+"This console's automatic savestate is older than the save from another "
+"console: starting from the save"
+msgstr "Lo stato salvato automatico di questa console è più vecchio del salvataggio di un'altra console: si parte dal salvataggio"
+
+#: src/app/sync.rs
 msgid "This is not a URL"
 msgstr "Questo non è un URL"
 
 #: src/app/sync.rs
 msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
-msgstr "L'archivio di sincronizzazione deve essere un URL webdav://, webdavs:// o smb://"
+msgstr ""
+"L'archivio di sincronizzazione deve essere un URL webdav://, webdavs:// o "
+"smb://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1386,10 +1451,6 @@ msgstr ""
 "Elimina {files}: solo il gioco, con le sue tracce o i suoi dischi se ne ha, "
 "e lo toglie dai preferiti e dai giochi recenti. Salvataggi, stati, immagine "
 "e screenshot restano."
-
-#: src/app.rs
-msgid "Delete"
-msgstr "Elimina"
 
 #: src/app.rs
 msgid "{label} purged"

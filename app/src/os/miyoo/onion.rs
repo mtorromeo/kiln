@@ -58,8 +58,8 @@ pub fn game_files(paths: &Paths, rom: &Rom) -> Option<GameFiles> {
         cores: dir.join(".retroarch/cores"),
         app: dir,
     };
-    let library_name = install.library_name(&core)?;
-    Some(install.game_files(&library_name, &content))
+    let core = install.core(&core)?;
+    Some(install.game_files(core, &content))
 }
 
 /// Kiln's scripts that put it in MainUI's place, on both firmwares.
@@ -286,7 +286,7 @@ mod tests {
         let kirby = rom(&paths, "GB", "Kirby's Block Ball (USA, Europe).gb");
         let other = rom(&paths, "GB", "Missing.gb");
         let mut record = record::Record::open(&t.0.join("sync"), "webdav://nas/saves/");
-        let found = scan::changed(&paths, &record, &[kirby.clone(), other]);
+        let found = scan::changed(&paths, &record, &[kirby.clone(), other], false);
         assert_eq!(found, [layout::Game::of(&kirby)], "a Save the record lacks");
         // The record has the Save as it is on the card.
         let files = layout::game_files(&paths, &kirby).expect("files");
@@ -303,11 +303,26 @@ mod tests {
             },
         );
         record.add_game(&layout::Game::of(&kirby));
-        assert!(scan::changed(&paths, &record, &[]).is_empty());
+        assert!(scan::changed(&paths, &record, &[], false).is_empty());
         // A new write changes the stamp.
         files.saves.write(srm.kind, b"new").expect("write");
         assert_eq!(
-            scan::changed(&paths, &record, &[]),
+            scan::changed(&paths, &record, &[], false),
+            [layout::Game::of(&kirby)]
+        );
+        // A new Savestate counts only with Savestates on.
+        let meta = fs::metadata(files.saves.path(srm.kind)).expect("save");
+        record.restamp(&srm.remote, record::Stamp::of(&meta));
+        let name = "Kirby's Block Ball (USA, Europe).state1";
+        files.states.write(name, b"state").expect("write");
+        assert!(
+            t.0.join("Saves/CurrentProfile/states/Gambatte")
+                .join(name)
+                .is_file()
+        );
+        assert!(scan::changed(&paths, &record, &[], false).is_empty());
+        assert_eq!(
+            scan::changed(&paths, &record, &[], true),
             [layout::Game::of(&kirby)]
         );
     }

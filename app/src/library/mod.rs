@@ -11,5 +11,6 @@ pub mod removal;
 )]
 pub mod retroarch;
 pub mod saves;
+pub mod savestates;
 #[cfg(any(feature = "webdav", feature = "smb"))]
 pub mod sync;

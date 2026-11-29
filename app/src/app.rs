@@ -284,6 +284,10 @@ pub enum Action {
     /// The password of the Sync storage, in `credentials.toml`.
     SyncPassword,
     ConsoleName,
+    /// Savestates synchronised, or not.
+    SyncStates,
+    /// Save sync on, or off.
+    SaveSync,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -472,6 +476,11 @@ enum Confirm {
     StopSync,
     /// Stops the Game sync of this game and starts it.
     PlayUnsynced(Rom),
+    /// Asks before deleting the Savestates of this game.
+    AskDeleteStates(Rom),
+    /// Deletes the Savestates of this game; `true` on the Sync storage
+    /// too.
+    DeleteStates(Rom, bool),
 }
 
 /// A confirmation or a context menu. Each option runs its [`Confirm`], or
@@ -1618,6 +1627,7 @@ impl App {
             | Action::ShowNetwork
             | Action::GamesFirst
             | Action::Downloads
+            | Action::SaveSync
             | Action::Service(_)
             | Action::ServiceAuth(_)
             | Action::Vnc
@@ -1865,6 +1875,8 @@ impl App {
             Action::SyncStorage | Action::SyncPassword | Action::ConsoleName => {
                 self.on_sync_action(&action);
             }
+            Action::SyncStates => self.toggle_sync_states(),
+            Action::SaveSync => self.toggle_save_sync(),
             Action::ImageBeside
             | Action::ImageBackground
             | Action::ShowNetwork
@@ -2366,6 +2378,7 @@ impl App {
                 options.extend(self.game_patches_option(&file));
                 options.extend(self.game_sbi_option(&rom.rompath));
                 options.extend(self.game_media_option());
+                options.extend(self.delete_states_option(&rom));
                 options.extend(opts(vec![
                     (tr!("Delete"), Some(Confirm::AskRemove(i, false))),
                     (tr!("Purge"), Some(Confirm::AskRemove(i, true))),
@@ -2723,6 +2736,8 @@ impl App {
             Confirm::Play(i) => self.launch(i),
             Confirm::AskRemove(i, purge) => self.ask_remove(i, purge),
             Confirm::Remove(label, plan, purge) => self.remove(&label, &plan, purge),
+            Confirm::AskDeleteStates(rom) => self.ask_delete_states(&rom),
+            Confirm::DeleteStates(rom, remote) => self.delete_states(&rom, remote),
             Confirm::PlayListed(i) => self.play_listed(i),
             Confirm::AddFavourite(rom) => match favourites::add(&self.paths.favourites, &rom) {
                 Ok(()) => self.toast(tr!("Added to favourites")),
