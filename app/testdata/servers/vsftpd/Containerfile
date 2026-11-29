@@ -1,0 +1,8 @@
+FROM docker.io/library/alpine:3.22
+RUN apk add --no-cache vsftpd busybox-extras \
+ && adduser -D -h /srv/files -H kiln && echo kiln:kilnpw | chpasswd
+COPY vsftpd.conf /etc/vsftpd/vsftpd.conf
+# vsftpd's own listening process crashes after a few dozen sessions in a
+# container, so tcpsvd starts one vsftpd per connection, as inetd would.
+# The passive ports come from the command line: -opasv_min_port=… -opasv_max_port=…
+ENTRYPOINT ["tcpsvd", "0.0.0.0", "21", "vsftpd", "/etc/vsftpd/vsftpd.conf"]

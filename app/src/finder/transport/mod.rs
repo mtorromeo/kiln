@@ -47,6 +47,8 @@ pub mod http;
 pub mod sftp;
 #[cfg(feature = "smb")]
 pub mod smb;
+#[cfg(test)]
+mod test;
 #[cfg(any(feature = "http", feature = "webdav", feature = "ftp"))]
 pub mod tls;
 

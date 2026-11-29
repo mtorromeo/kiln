@@ -1,0 +1,7 @@
+FROM docker.io/library/alpine:3.22
+RUN apk add --no-cache proftpd proftpd-mod_tls && mkdir -p /run/proftpd \
+ && adduser -D -h /srv/files -H kiln && echo kiln:kilnpw | chpasswd
+COPY --from=tls cert.pem key.pem /etc/proftpd/kiln/
+COPY proftpd.conf /etc/proftpd/proftpd.conf
+# The passive ports come from the environment: PASV_MIN and PASV_MAX.
+CMD ["proftpd", "--nodaemon", "--config", "/etc/proftpd/proftpd.conf"]

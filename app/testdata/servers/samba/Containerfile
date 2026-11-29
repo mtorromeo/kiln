@@ -1,0 +1,5 @@
+FROM docker.io/library/alpine:3.22
+RUN apk add --no-cache samba
+COPY smb.conf /etc/samba/smb.conf
+RUN adduser -D -H kiln && printf 'kilnpw\nkilnpw\n' | smbpasswd -a -s kiln
+CMD ["smbd", "--foreground", "--no-process-group", "--debug-stdout"]

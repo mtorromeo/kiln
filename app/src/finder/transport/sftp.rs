@@ -588,87 +588,15 @@ mod tests {
     const USER: &str = "games";
     const PASSWORD: &str = "secret";
 
-    // Made with `ssh-keygen -N '' -C ''`, for these tests only.
-    const CLIENT_ED25519: &str = r"-----BEGIN OPENSSH PRIVATE KEY-----
-b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
-QyNTUxOQAAACDo70uRzukzY9edpBhybROzI1zPSdJIw9FVb1F0rDD88wAAAIiN6S7fjeku
-3wAAAAtzc2gtZWQyNTUxOQAAACDo70uRzukzY9edpBhybROzI1zPSdJIw9FVb1F0rDD88w
-AAAEAv/YHUUU7NM17aBRKv60APAGtoILXE8UMkYhX/lYhJcujvS5HO6TNj152kGHJtE7Mj
-XM9J0kjD0VVvUXSsMPzzAAAAAAECAwQF
------END OPENSSH PRIVATE KEY-----
-";
-    const CLIENT_RSA: &str = r"-----BEGIN OPENSSH PRIVATE KEY-----
-b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn
-NhAAAAAwEAAQAAAQEA3KaEfAboDR/YzWPHRXfjLXA2QsoWgYE1kULDwshB9AzVcvMX9eXC
-3QCXWpkVZzqgg6BTeR6AIKGoY4SPfS04a4EIM6S2SgkOEwOvdUIM0cxAWPaPOxF1ekxEsR
-bG86+odQwryysrhkH84OlSWl6Ri605yRYIYTSjKt4VIM0m1EEAV2aEjhi/q4FXMG7b1Gn2
-BWYvhdkxHJxMs0doGEbyLjUbIj37e3jbPRwU9V+21GG5L6kDdPFgBwweRjPgUuE3/FXrab
-Qqh5fXK0OIfeLboLKkS7TAINgNDP1NvINAejW5+AK9YlvOeUyn0iEsn2xf7lAiGLrxT5og
-YjEVQiMZVQAAA7gwq6bNMKumzQAAAAdzc2gtcnNhAAABAQDcpoR8BugNH9jNY8dFd+MtcD
-ZCyhaBgTWRQsPCyEH0DNVy8xf15cLdAJdamRVnOqCDoFN5HoAgoahjhI99LThrgQgzpLZK
-CQ4TA691QgzRzEBY9o87EXV6TESxFsbzr6h1DCvLKyuGQfzg6VJaXpGLrTnJFghhNKMq3h
-UgzSbUQQBXZoSOGL+rgVcwbtvUafYFZi+F2TEcnEyzR2gYRvIuNRsiPft7eNs9HBT1X7bU
-YbkvqQN08WAHDB5GM+BS4Tf8VetptCqHl9crQ4h94tugsqRLtMAg2A0M/U28g0B6Nbn4Ar
-1iW855TKfSISyfbF/uUCIYuvFPmiBiMRVCIxlVAAAAAwEAAQAAAQAI46N8PKn+F12cXqvx
-QkRyeO4SsEIKWxp9nOc2kmtHyfmSbTU2qJg6X5L5aSfp1fyP+PZL75zhU6ntQnKmbBs1B4
-h9TiIy5tz8ip43tt692ADypJI+IrStJePxj3WZ7SZ3+rLL91QET2XA6N1yuxMZgbPNhFf3
-lI+LQ1GuFd292MJfzoD7zGYYpgrJ7cal/mfjqBgAxe8Bypq0D2saNVMTApWZFJf/oli+Gs
-KA8OWHa326f2Df7r7RM5NrZtteB6vjldUSmlD4DSi5QI4Kn6aBYj/NqVNzsi2RKD0cnMAk
-j7W3OMpl/cgQw/pGHx+D6vY7XGa99Yl6feAX1j2B0s/RAAAAgBNjZWQzmvTKOfqhabkq49
-FW4+OSxl+RVcwS3jhBHf8lPUGPgq9pRya7HCR/bw6vAP6VnW5j3COLUK5C6telXmd2cDDi
-zVE+H3JbGM4ln9lcK27hHNhEAenKkDJGrrXXw3dv/np4j5t45a5YNBKon9/W31KsJ3mqff
-lR36qm1SgcAAAAgQD4cZb9ewNjbHsfc5RZnnE0Q2IAEU4JLFuPrpgUazdBHEqdAakX+TOf
-+ak9kf3D5Myq7p4SOsIfOVlCaIvqUlciEdfvxTKMtjQzsnOBmt5ipSsBv7oNLNk9ntU8rm
-BKa6UqP8omhgPWpzxCGXv6rR0gdxgBzr9IlpgbkrlmQAI3RQAAAIEA41yGwT7rxkSWClzt
-2ELpIiFtWQo7hjX06m2oNW+xP7061pZ3jOzeibvGwAy728e0ja9+oOnwJ/ZogK04xQYWLV
-sEgBjSO3Con6BYcjRr5IhdUVncxpXh8GN8RmXf/DU3vjHPFahhLH1jnCF4N2WGbZyiEdr8
-E8Op2WZnGCGustEAAAAAAQID
------END OPENSSH PRIVATE KEY-----
-";
-    const HOST_A: &str = r"-----BEGIN OPENSSH PRIVATE KEY-----
-b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
-QyNTUxOQAAACD6rB7llvfen34Kho1fNiFbXk8z7E/oPGZrswaRhNxIPAAAAIjZJWqm2SVq
-pgAAAAtzc2gtZWQyNTUxOQAAACD6rB7llvfen34Kho1fNiFbXk8z7E/oPGZrswaRhNxIPA
-AAAECvG/3GLs3Qmq6QPvscTqDio1wspapDBj7ryV74d8yUS/qsHuWW996ffgqGjV82IVte
-TzPsT+g8ZmuzBpGE3Eg8AAAAAAECAwQF
------END OPENSSH PRIVATE KEY-----
-";
-    const HOST_B: &str = r"-----BEGIN OPENSSH PRIVATE KEY-----
-b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
-QyNTUxOQAAACBxyHE/HUPl44n3lcaUW/0r74e8ZYPsYIbHjvGIRm7Z5AAAAIgj7dKrI+3S
-qwAAAAtzc2gtZWQyNTUxOQAAACBxyHE/HUPl44n3lcaUW/0r74e8ZYPsYIbHjvGIRm7Z5A
-AAAEBd/9w/PkEKfn0J0om85z1IiDattiAecgERbrc/NV8eanHIcT8dQ+XjifeVxpRb/Svv
-h7xlg+xghseO8YhGbtnkAAAAAAECAwQF
------END OPENSSH PRIVATE KEY-----
-";
-    const HOST_RSA: &str = r"-----BEGIN OPENSSH PRIVATE KEY-----
-b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAABFwAAAAdzc2gtcn
-NhAAAAAwEAAQAAAQEA0uqSAeK+i6c02jXJHxamqDzubdcJKJ3/dVWhFzGVLPPC6/+SVUPB
-vRU2gAEUKop1+4jqVhjMYLhVPHxI89JRdTUPdfxmm4BCTmqzGc/9kzZqTWVSxhN9EyC3x4
-HfgEGgUXWfYahWBp6JEKQag8kGP1WAcJtjYWcmHgjYEYl4siDroVDvApB8JPBgkkYL/A10
-kBrTy7lUfiSsitfUTbMKCYtYOZCldAIsKzCyjgCgU3OzAbXkI8GSEFAM2mZn+QiqivDoDv
-6G9yAwP68+GHqBTuPH+aAb0D6zJXM5rNK1gyQyqjOxSJwHy7tk74TYI3Jxqn15rrQ+GNmq
-qq1Pa9Bz/QAAA7jtat+V7WrflQAAAAdzc2gtcnNhAAABAQDS6pIB4r6LpzTaNckfFqaoPO
-5t1wkonf91VaEXMZUs88Lr/5JVQ8G9FTaAARQqinX7iOpWGMxguFU8fEjz0lF1NQ91/Gab
-gEJOarMZz/2TNmpNZVLGE30TILfHgd+AQaBRdZ9hqFYGnokQpBqDyQY/VYBwm2NhZyYeCN
-gRiXiyIOuhUO8CkHwk8GCSRgv8DXSQGtPLuVR+JKyK19RNswoJi1g5kKV0AiwrMLKOAKBT
-c7MBteQjwZIQUAzaZmf5CKqK8OgO/ob3IDA/rz4YeoFO48f5oBvQPrMlczms0rWDJDKqM7
-FInAfLu2TvhNgjcnGqfXmutD4Y2aqqrU9r0HP9AAAAAwEAAQAAAQAFUFyiXdyazHkpQEP+
-G7DSOfVwi1jojuaB8HOGZTzoF4d4hlq2TuaMMC3MgXpzwe5MCpHg3m9pG8EmAiRHuauiDi
-wCtyZnUjluxq3Bf5CDdietJdmKh7DV27QAUPYubI4wpIvXRt73/A7hqPN0EOCulXsOxejL
-P5vhviuiHCUQKSFsrNRzgQo8/nnIsMdRtY4m0sTlyr8VkpkmpJo8CPpYRFgCHv/oT8+r6C
-MWZGOagzTCNpyxqfNSfAjVJ4PseB9GBFErgEwofvzMOqwRgrRtGqfeXeEsn/JJUH/6Us7i
-eYanOJiMnJCxP/ExXLawjfxQXvrujjH6Uuvd1U7KOrvxAAAAgBOu5G9NBhIH1zrZxGLrJR
-CGNp763Ud95YYfUWskydo0jbjayagDNREuj233R+2z3i15ocKvQ24kaXlOfXHRVZsX+hww
-4TCoN+lqqfywNndFEGrmwctjQ5TpHR2yKQE+PDYeC/jSVg99eMLz1fmUfGBFTONYyiXGrC
-JLf22Hip1zAAAAgQD795FJyT3ryvM4l3hM2ER9qpQnkeDdEdflFeebUrq4932eEcdI9tyj
-3lRyR2GkTA1XEbc4i0H8p5FqyCfvZOXhMzhX4GSpSCVlbew6b37YD2MWQNbXLKbs/fu92d
-U5V13iX0YG0RF9lj8Z1UbVMuVJLBPD1Up+E0lfeMerdL04OQAAAIEA1krMNcZIZZs6dT4H
-zu4bugke1oRfX0O6aSdnasd2kLP90YvdaLBaowl4/9NZ3MBk8pK7NzGoSMbglvt5+BpehH
-uFhoUlMrROVxKmxsCBztl48kR3X7FzTSEeB+f0Ok/V8/qGwPEThiEGZJXnE53jC8F5gOWd
-qHpt3ukNT+acceUAAAAAAQID
------END OPENSSH PRIVATE KEY-----
-";
+    // The keys are files of testdata/servers/ssh/, made with
+    // `ssh-keygen -N '' -C ''` for these tests. The OpenSSH server of
+    // `tools/test-servers.sh` accepts client_ed25519 and presents
+    // host_ed25519; the other keys serve these tests only.
+    const CLIENT_ED25519: &str = include_str!("../../../testdata/servers/ssh/client_ed25519");
+    const CLIENT_RSA: &str = include_str!("../../../testdata/servers/ssh/client_rsa");
+    const HOST_A: &str = include_str!("../../../testdata/servers/ssh/host_ed25519");
+    const HOST_B: &str = include_str!("../../../testdata/servers/ssh/other_host_ed25519");
+    const HOST_RSA: &str = include_str!("../../../testdata/servers/ssh/host_rsa");
 
     fn key(text: &str) -> PrivateKey {
         decode_secret_key(text, None).expect("test key")

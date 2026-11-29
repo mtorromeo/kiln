@@ -155,24 +155,10 @@ pub(crate) mod tests {
     use super::*;
 
     /// A self-signed certificate for 127.0.0.1 and localhost, made with
-    /// `openssl req -x509 -newkey ec`, valid until 2126.
-    pub(crate) const CERT: &str = "-----BEGIN CERTIFICATE-----
-MIIBejCCASCgAwIBAgIUGH4XCcfUGyPFSPRm10KrHsqQBPowCgYIKoZIzj0EAwIw
-FDESMBAGA1UEAwwJbG9jYWxob3N0MCAXDTI2MTExODE1MjgwM1oYDzIxMjYxMDI1
-MTUyODAzWjAUMRIwEAYDVQQDDAlsb2NhbGhvc3QwWTATBgcqhkjOPQIBBggqhkjO
-PQMBBwNCAASNYzqLEHa8k73VD+vDiArKYJur6ZXeBAjTCpiOyAzIJL/yP54L23RI
-HuTxXFORks8HWVQaqYky3DFliIhKGEMoo04wTDAdBgNVHQ4EFgQUHmYwJcSSIy8f
-J+RJf9YeColxnIYwDwYDVR0TAQH/BAUwAwEB/zAaBgNVHREEEzARhwR/AAABggls
-b2NhbGhvc3QwCgYIKoZIzj0EAwIDSAAwRQIhAMtFxmzXHWz7yhwKHyWHQw5VNVdV
-M1jrdsL4nqbC1xN9AiBJZWEMLwnXs0714Hm6en4gLyhQjt0NQUYjw/U/nWS18Q==
------END CERTIFICATE-----
-";
-    pub(crate) const KEY: &str = "-----BEGIN PRIVATE KEY-----
-MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgER3Swm6UmZ0EwrAy
-iqfV5TGB6vMltmDAGgRAupvGnrOhRANCAASNYzqLEHa8k73VD+vDiArKYJur6ZXe
-BAjTCpiOyAzIJL/yP54L23RIHuTxXFORks8HWVQaqYky3DFliIhKGEMo
------END PRIVATE KEY-----
-";
+    /// `openssl req -x509 -newkey ec`, valid until 2126. The servers of
+    /// `tools/test-servers.sh` use it too.
+    pub(crate) const CERT: &str = include_str!("../../../testdata/servers/tls/cert.pem");
+    pub(crate) const KEY: &str = include_str!("../../../testdata/servers/tls/key.pem");
     /// `openssl x509 -fingerprint -sha256` of [`CERT`].
     pub(crate) const FINGERPRINT: &str = "sha256:57:56:B1:34:5D:8D:05:3D:8D:B4:96:39:73:9D:CF:5D:01:31:08:34:53:45:C2:4D:E6:C1:B9:2B:E5:39:2E:FF";
 

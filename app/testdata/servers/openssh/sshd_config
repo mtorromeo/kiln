@@ -1,0 +1,9 @@
+# The host key is ssh/host_ed25519, and ssh/client_ed25519 logs in as kiln,
+# as does the password kilnpw.
+Port 22
+HostKey /etc/ssh/kiln/host_ed25519
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AuthorizedKeysFile /etc/ssh/kiln/authorized_keys
+Subsystem sftp internal-sftp

@@ -1,0 +1,5 @@
+FROM docker.io/library/alpine:3.22
+RUN apk add --no-cache rclone
+# rclone writes the body of a PUT in place and ignores If-Match, which the
+# writes of Kiln's shares work around.
+CMD ["rclone", "serve", "webdav", "/srv/rw", "--addr", ":80", "--dir-cache-time", "0s"]

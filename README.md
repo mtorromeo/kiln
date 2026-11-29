@@ -154,6 +154,11 @@ cargo fmt --check
 
 The `release` workflow runs the same tests before each release.
 
+The tests against real servers are ignored, because they need podman or
+docker. `app/tools/test-servers.sh` starts the servers in containers and
+runs the tests named `test::server::` with `--ignored`; `--help` lists its
+options. The `servers` job of `.github/workflows/ci.yml` runs them.
+
 ## Translations
 
 Every user-visible text in the code goes through `tr!`, or `trn!` for

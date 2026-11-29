@@ -1,0 +1,70 @@
+# Tests every push and pull request: the unit tests and clippy for each
+# console, and the transports against real servers in containers
+# (app/tools/test-servers.sh).
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        features:
+          - ""
+          - "-p kiln --no-default-features --features rg35xxsp"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-gnu
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.features }}
+
+      # .cargo/config.toml links every build with mold.
+      - name: Install mold
+        run: sudo apt-get update && sudo apt-get install -y mold
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Test
+        run: cargo test --locked --target x86_64-unknown-linux-gnu ${{ matrix.features }}
+
+      - name: Clippy
+        run: cargo clippy --locked --target x86_64-unknown-linux-gnu --all-targets ${{ matrix.features }} -- -D warnings
+
+  # The rg35xxsp build has every transport, SFTP included.
+  servers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-gnu
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install mold
+        run: sudo apt-get update && sudo apt-get install -y mold
+
+      - name: Build the tests
+        run: |
+          cargo test --locked --no-run -p kiln --target x86_64-unknown-linux-gnu \
+            --no-default-features --features rg35xxsp
+
+      - name: Test against the servers
+        env:
+          CONTAINER_RUNTIME: docker
+        run: |
+          app/tools/test-servers.sh cargo test --locked -p kiln --target x86_64-unknown-linux-gnu \
+            --no-default-features --features rg35xxsp -- --ignored test::server::
