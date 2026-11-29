@@ -152,7 +152,7 @@ msgstr[0] "{n} în coadă"
 msgstr[1] "{n} în coadă"
 msgstr[2] "{n} în coadă"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Niciuna"
 
@@ -220,7 +220,7 @@ msgstr "Descarcă"
 msgid "Hacks & translations ({n})"
 msgstr "Hack-uri și traduceri ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Anulează"
 
@@ -504,7 +504,7 @@ msgstr[2] ""
 "{n} de descărcări se pun pe pauză cât timp joci și continuă data viitoare "
 "când se deschide Kiln."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Joacă"
 
@@ -811,6 +811,105 @@ msgstr "Del"
 msgid "Done"
 msgstr "Gata"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Se conectează la spațiul de sincronizare…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Pornește fără sincronizare"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Oprește"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Sincronizarea salvărilor"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "Se sincronizează salvările jocului {game}…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "Se sincronizează salvările jocului {game} ({n} din {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "Sincronizarea a eșuat"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Sincronizarea a eșuat: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Un joc are o salvare în conflict: ambele copii sunt păstrate"
+msgstr[1] "{n} jocuri au o salvare în conflict: ambele copii sunt păstrate"
+msgstr[2] "{n} jocuri au o salvare în conflict: ambele copii sunt păstrate"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Salvările au fost sincronizate"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Spațiu de sincronizare"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "Dezactivat"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Parolă"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Setat"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Numele consolei"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "Dosar WebDAV sau SMB, de exemplu webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Parola pentru {url}, goală dacă nu există"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "Numele acestei console în spațiul de sincronizare"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Parola a fost salvată"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "Nu s-a putut salva parola"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "Sincronizarea salvărilor este dezactivată"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Nu este un URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "Spațiul de sincronizare trebuie să fie un URL webdav://, webdavs:// sau smb://"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Scrie parola pe rândul ei, nu în URL"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Sunet"
@@ -906,10 +1005,6 @@ msgstr "Culoare de accent"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln ca interfață principală"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "Dezactivat"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

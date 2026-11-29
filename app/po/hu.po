@@ -146,7 +146,7 @@ msgid_plural "{n} queued"
 msgstr[0] "{n} sorban áll"
 msgstr[1] "{n} sorban áll"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Nincs"
 
@@ -214,7 +214,7 @@ msgstr "Letöltés"
 msgid "Hacks & translations ({n})"
 msgstr "Hackek és fordítások ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -477,7 +477,7 @@ msgstr[1] ""
 "{n} letöltés szünetel, amíg játszol, és a Kiln következő megnyitásakor "
 "folytatódik."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Játék"
 
@@ -778,6 +778,104 @@ msgstr "Del"
 msgid "Done"
 msgstr "Kész"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Csatlakozás a szinkronizálási tárhelyhez…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Indítás szinkronizálás nélkül"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Leállítás"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Mentések szinkronizálása"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "A(z) {game} mentéseinek szinkronizálása…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "A(z) {game} mentéseinek szinkronizálása ({n} / {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "A szinkronizálás sikertelen"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "A szinkronizálás sikertelen: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Egy játéknak ütköző mentése van: mindkét példány megmarad"
+msgstr[1] "{n} játéknak ütköző mentése van: mindkét példány megmarad"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Mentések szinkronizálva"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Szinkronizálási tárhely"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "Ki"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Jelszó"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Beállítva"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Konzol neve"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "WebDAV- vagy SMB-mappa, például webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Jelszó ehhez: {url}, üresen ha nincs"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "Ennek a konzolnak a neve a szinkronizálási tárhelyen"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Jelszó mentve"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "A jelszót nem sikerült menteni"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "A mentések szinkronizálása ki van kapcsolva"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Ez nem URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "A szinkronizálási tárhelynek webdav://, webdavs:// vagy smb:// URL-nek kell lennie"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "A jelszót a saját sorába írd, ne az URL-be"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Hang"
@@ -873,10 +971,6 @@ msgstr "Kiemelőszín"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln mint fő felület"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "Ki"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

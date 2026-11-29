@@ -146,7 +146,7 @@ msgid_plural "{n} queued"
 msgstr[0] "{n} στην ουρά"
 msgstr[1] "{n} στην ουρά"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Καμία"
 
@@ -214,7 +214,7 @@ msgstr "Λήψη"
 msgid "Hacks & translations ({n})"
 msgstr "Hacks και μεταφράσεις ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Ακύρωση"
 
@@ -482,7 +482,7 @@ msgstr[1] ""
 "{n} λήψεις μπαίνουν σε παύση όσο παίζετε και συνεχίζουν την επόμενη φορά που "
 "θα ανοίξει το Kiln."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Παιχνίδι"
 
@@ -784,6 +784,104 @@ msgstr "Del"
 msgid "Done"
 msgstr "Τέλος"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Σύνδεση με τον χώρο συγχρονισμού…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Εκκίνηση χωρίς συγχρονισμό"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Διακοπή"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Συγχρονισμός αποθηκεύσεων"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "Συγχρονισμός των αποθηκεύσεων του {game}…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "Συγχρονισμός των αποθηκεύσεων του {game} ({n} από {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "Ο συγχρονισμός απέτυχε"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Ο συγχρονισμός απέτυχε: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Ένα παιχνίδι έχει αποθήκευση σε σύγκρουση: και τα δύο αντίγραφα διατηρούνται"
+msgstr[1] "{n} παιχνίδια έχουν αποθήκευση σε σύγκρουση: και τα δύο αντίγραφα διατηρούνται"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Οι αποθηκεύσεις συγχρονίστηκαν"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Χώρος συγχρονισμού"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "Ανενεργό"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Κωδικός"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Ορισμένο"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Όνομα κονσόλας"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "Φάκελος WebDAV ή SMB, για παράδειγμα webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Κωδικός για το {url}, κενός αν δεν υπάρχει"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "Το όνομα αυτής της κονσόλας στον χώρο συγχρονισμού"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Ο κωδικός αποθηκεύτηκε"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του κωδικού"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "Ο συγχρονισμός αποθηκεύσεων είναι κλειστός"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Δεν είναι διεύθυνση URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "Ο χώρος συγχρονισμού πρέπει να είναι διεύθυνση webdav://, webdavs:// ή smb://"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Πληκτρολογήστε τον κωδικό στη δική του γραμμή, όχι στη διεύθυνση URL"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Ήχος"
@@ -879,10 +977,6 @@ msgstr "Χρώμα έμφασης"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Το Kiln ως κύρια διεπαφή"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "Ανενεργό"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

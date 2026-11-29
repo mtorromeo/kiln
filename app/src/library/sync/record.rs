@@ -21,6 +21,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use serde::{Deserialize, Serialize};
 use sha2::Digest as _;
 
+use super::layout::Game;
+
 /// The time step of a FAT card, the storage of the consoles' Saves: a file
 /// written within one step keeps the same modification time.
 const TIME_STEP_NS: u64 = 2_000_000_000;
@@ -87,7 +89,12 @@ pub struct Entry {
 struct Data {
     /// The files by their path on the Sync storage.
     files: BTreeMap<String, Entry>,
+    #[serde(default)]
     conflicts: BTreeSet<String>,
+    /// The games with a Game sync on this console, by their path in
+    /// MainUI's form. The scan at start looks at their Saves.
+    #[serde(default)]
+    games: BTreeMap<PathBuf, Game>,
 }
 
 /// The record of one Sync storage.
@@ -161,6 +168,15 @@ impl Record {
 
     pub fn mark_conflict(&mut self, path: &str) {
         self.data.conflicts.insert(path.to_owned());
+    }
+
+    /// Keeps `game` among the games whose Saves the scan at start reads.
+    pub fn add_game(&mut self, game: &Game) {
+        self.data.games.insert(game.rompath.clone(), game.clone());
+    }
+
+    pub fn games(&self) -> impl Iterator<Item = &Game> {
+        self.data.games.values()
     }
 }
 

@@ -167,7 +167,6 @@ pub fn open(url: &str, ctx: &Context) -> Result<Box<dyn Transport>> {
 
 /// Opens a [`Share`] on the folder `url`, its root, which ends with `/`.
 /// It connects on the first operation.
-#[cfg_attr(not(test), expect(dead_code, reason = "nothing writes to a share yet"))]
 pub fn open_share(url: &str, ctx: &Context) -> Result<Box<dyn Share>> {
     Ok(Box::new(SmbTransport::new(url, ctx)?))
 }

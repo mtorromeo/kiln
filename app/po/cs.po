@@ -152,7 +152,7 @@ msgstr[0] "{n} ve frontě"
 msgstr[1] "{n} ve frontě"
 msgstr[2] "{n} ve frontě"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Žádná"
 
@@ -220,7 +220,7 @@ msgstr "Stáhnout"
 msgid "Hacks & translations ({n})"
 msgstr "Hacky a překlady ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -497,7 +497,7 @@ msgstr[2] ""
 "{n} stahování se během hraní pozastaví a bude pokračovat při příštím "
 "otevření Kilnu."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Hrát"
 
@@ -804,6 +804,105 @@ msgstr "Del"
 msgid "Done"
 msgstr "Hotovo"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Připojování k úložišti synchronizace…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Spustit bez synchronizace"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Zastavit"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Synchronizace uložení"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "Synchronizace uložení hry {game}…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "Synchronizace uložení hry {game} ({n} z {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "Synchronizace selhala"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Synchronizace selhala: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Jedna hra má uložení v konfliktu: obě kopie se zachovají"
+msgstr[1] "{n} hry mají uložení v konfliktu: obě kopie se zachovají"
+msgstr[2] "{n} her má uložení v konfliktu: obě kopie se zachovají"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Uložení synchronizována"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Úložiště synchronizace"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "Vyp."
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Heslo"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Nastaveno"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Název konzole"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "Složka WebDAV nebo SMB, například webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Heslo pro {url}, prázdné, pokud žádné není"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "Název této konzole v úložišti synchronizace"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Heslo uloženo"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "Heslo se nepodařilo uložit"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "Synchronizace uložení je vypnutá"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Toto není URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "Úložiště synchronizace musí být URL webdav://, webdavs:// nebo smb://"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Heslo napište na vlastní řádek, ne do URL"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Zvuk"
@@ -899,10 +998,6 @@ msgstr "Barva zvýraznění"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln jako hlavní rozhraní"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "Vyp."
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

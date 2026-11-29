@@ -144,7 +144,7 @@ msgid_plural "{n} queued"
 msgstr[0] "{n}টি অপেক্ষায়"
 msgstr[1] "{n}টি অপেক্ষায়"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "কোনোটি নয়"
 
@@ -212,7 +212,7 @@ msgstr "ডাউনলোড"
 msgid "Hacks & translations ({n})"
 msgstr "হ্যাক ও অনুবাদ ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "বাতিল"
 
@@ -466,7 +466,7 @@ msgstr[0] "খেলার সময় ডাউনলোডটি থেমে
 msgstr[1] ""
 "খেলার সময় {n}টি ডাউনলোড থেমে থাকবে এবং পরের বার Kiln খুললে আবার চলবে।"
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "খেলুন"
 
@@ -764,6 +764,104 @@ msgstr "Del"
 msgid "Done"
 msgstr "হয়ে গেছে"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "সিঙ্ক স্টোরেজের সঙ্গে সংযোগ করা হচ্ছে…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "সিঙ্ক ছাড়া শুরু করুন"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "থামান"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "সেভ সিঙ্ক"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "{game}-এর সেভ সিঙ্ক হচ্ছে…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "{game}-এর সেভ সিঙ্ক হচ্ছে ({n}/{total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "সেভ সিঙ্ক ব্যর্থ হয়েছে"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "সেভ সিঙ্ক ব্যর্থ হয়েছে: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "একটি গেমের সেভ সংঘর্ষে আছে: দুটি কপিই রাখা হবে"
+msgstr[1] "{n}টি গেমের সেভ সংঘর্ষে আছে: দুটি কপিই রাখা হবে"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "সেভ সিঙ্ক হয়েছে"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "সিঙ্ক স্টোরেজ"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "বন্ধ"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "নির্ধারিত"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "কনসোলের নাম"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "WebDAV বা SMB ফোল্ডার, যেমন webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "{url}-এর পাসওয়ার্ড, না থাকলে ফাঁকা রাখুন"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "সিঙ্ক স্টোরেজে এই কনসোলের নাম"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "পাসওয়ার্ড সংরক্ষিত হয়েছে"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "পাসওয়ার্ড সংরক্ষণ করা যায়নি"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "সেভ সিঙ্ক বন্ধ আছে"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "এটি একটি URL নয়"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "সিঙ্ক স্টোরেজ অবশ্যই webdav://, webdavs:// বা smb:// URL হতে হবে"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "পাসওয়ার্ড আলাদা লাইনে লিখুন, URL-এ নয়"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "শব্দ"
@@ -859,10 +957,6 @@ msgstr "অ্যাকসেন্ট রং"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "প্রধান ইন্টারফেস হিসেবে Kiln"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "বন্ধ"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

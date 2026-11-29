@@ -152,7 +152,7 @@ msgstr[0] "{n} eilėje"
 msgstr[1] "{n} eilėje"
 msgstr[2] "{n} eilėje"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Nėra"
 
@@ -220,7 +220,7 @@ msgstr "Atsisiųsti"
 msgid "Hacks & translations ({n})"
 msgstr "Modifikacijos ir vertimai ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Atšaukti"
 
@@ -497,7 +497,7 @@ msgstr[2] ""
 "{n} atsisiuntimų pristabdoma, kol žaidžiate, ir tęsiama kitą kartą atidarius "
 "Kiln."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Žaisti"
 
@@ -804,6 +804,105 @@ msgstr "Del"
 msgid "Done"
 msgstr "Atlikta"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Jungiamasi prie sinchronizavimo saugyklos…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Paleisti be sinchronizavimo"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Sustabdyti"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Išsaugojimų sinchronizavimas"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "Sinchronizuojami žaidimo {game} išsaugojimai…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "Sinchronizuojami žaidimo {game} išsaugojimai ({n} iš {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "Sinchronizavimas nepavyko"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Sinchronizavimas nepavyko: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Vieno žaidimo išsaugojimas konfliktuoja: abi kopijos išliekamos"
+msgstr[1] "{n} žaidimų išsaugojimai konfliktuoja: abi kopijos išliekamos"
+msgstr[2] "{n} žaidimų išsaugojimų konfliktuoja: abi kopijos išliekamos"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Išsaugojimai sinchronizuoti"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Sinchronizavimo saugykla"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "Išj."
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Slaptažodis"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Nustatyta"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Konsolės pavadinimas"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "WebDAV arba SMB aplankas, pavyzdžiui webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Slaptažodis {url}, tuščias, jei nėra"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "Šios konsolės pavadinimas sinchronizavimo saugykloje"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Slaptažodis išsaugotas"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "Nepavyko išsaugoti slaptažodžio"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "Išsaugojimų sinchronizavimas išjungtas"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Tai nėra URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "Sinchronizavimo saugykla turi būti webdav://, webdavs:// arba smb:// URL"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Įveskite slaptažodį atskiroje eilutėje, o ne URL"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Garsas"
@@ -899,10 +998,6 @@ msgstr "Akcento spalva"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln kaip pagrindinė sąsaja"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "Išj."
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

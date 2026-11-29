@@ -31,16 +31,18 @@ pub(super) enum Tab {
     Network,
     System,
     Downloads,
+    Sync,
 }
 
 impl Tab {
-    const ALL: [Tab; 6] = [
+    const ALL: [Tab; 7] = [
         Tab::Sound,
         Tab::Display,
         Tab::Interface,
         Tab::Network,
         Tab::System,
         Tab::Downloads,
+        Tab::Sync,
     ];
 
     pub(super) fn label(self) -> &'static str {
@@ -51,6 +53,7 @@ impl Tab {
             Tab::Network => tr!("Network"),
             Tab::System => tr!("System"),
             Tab::Downloads => tr!("Downloads"),
+            Tab::Sync => tr!("Save sync"),
         }
     }
 
@@ -60,6 +63,7 @@ impl Tab {
             Tab::Sound | Tab::Display => CAPS.system_settings != SystemSettings::None || levels(),
             Tab::Network => CAPS.wifi != WifiControl::None || CAPS.services,
             Tab::Interface | Tab::System | Tab::Downloads => true,
+            Tab::Sync => CAPS.save_sync,
         }
     }
 }
@@ -220,6 +224,7 @@ impl App {
             Tab::Network => self.network_items(),
             Tab::System => self.system_items(),
             Tab::Downloads => self.download_settings_items(),
+            Tab::Sync => self.sync_items(),
         };
         // The strip already names the tab.
         if items.first().is_some_and(|it| it.kind == Kind::Header) {

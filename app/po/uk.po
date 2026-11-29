@@ -152,7 +152,7 @@ msgstr[0] "{n} у черзі"
 msgstr[1] "{n} у черзі"
 msgstr[2] "{n} у черзі"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Немає"
 
@@ -220,7 +220,7 @@ msgstr "Завантажити"
 msgid "Hacks & translations ({n})"
 msgstr "Хаки й переклади ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -502,7 +502,7 @@ msgstr[2] ""
 "{n} завантажень стануть на паузу під час гри й продовжаться під час "
 "наступного відкриття Kiln."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Грати"
 
@@ -809,6 +809,105 @@ msgstr "Del"
 msgid "Done"
 msgstr "Готово"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Підключення до сховища синхронізації…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Запустити без синхронізації"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Зупинити"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Синхронізація збережень"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "Синхронізація збережень гри {game}…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "Синхронізація збережень гри {game} ({n} з {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "Помилка синхронізації"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Помилка синхронізації: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "В одній грі конфлікт збережень: обидві копії зберігаються"
+msgstr[1] "У {n} іграх конфлікт збережень: обидві копії зберігаються"
+msgstr[2] "У {n} іграх конфлікт збережень: обидві копії зберігаються"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Збереження синхронізовано"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Сховище синхронізації"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "Вимк."
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Пароль"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Задано"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Назва консолі"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "Папка WebDAV або SMB, наприклад webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Пароль для {url}, порожньо, якщо його немає"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "Назва цієї консолі у сховищі синхронізації"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Пароль збережено"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "Не вдалося зберегти пароль"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "Синхронізацію збережень вимкнено"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Це не URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "Сховище синхронізації має бути URL webdav://, webdavs:// або smb://"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Введіть пароль у окремому рядку, а не в URL"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Звук"
@@ -904,10 +1003,6 @@ msgstr "Колір акценту"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln як основний інтерфейс"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "Вимк."
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

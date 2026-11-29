@@ -144,7 +144,7 @@ msgid_plural "{n} queued"
 msgstr[0] "{n} sırada"
 msgstr[1] "{n} sırada"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Yok"
 
@@ -212,7 +212,7 @@ msgstr "İndir"
 msgid "Hacks & translations ({n})"
 msgstr "Hack'ler ve çeviriler ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "İptal"
 
@@ -472,7 +472,7 @@ msgstr[1] ""
 "{n} indirme siz oynarken duraklatılır ve Kiln bir sonraki açılışta devam "
 "eder."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Oyna"
 
@@ -772,6 +772,104 @@ msgstr "Del"
 msgid "Done"
 msgstr "Bitti"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Eşitleme depolamasına bağlanılıyor…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Eşitlemeden başlat"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Durdur"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Kayıt eşitlemesi"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "{game} kayıtları eşitleniyor…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "{game} kayıtları eşitleniyor ({n} / {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "Eşitleme başarısız"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Eşitleme başarısız: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Bir oyunun kaydı çakışmada: iki kopya da saklanır"
+msgstr[1] "{n} oyunun kaydı çakışmada: iki kopya da saklanır"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Kayıtlar eşitlendi"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Eşitleme depolaması"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "Kapalı"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Parola"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Ayarlandı"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Konsol adı"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "WebDAV veya SMB klasörü, örneğin webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "{url} için parola, yoksa boş bırakın"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "Bu konsolun eşitleme depolamasındaki adı"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Parola kaydedildi"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "Parola kaydedilemedi"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "Kayıt eşitlemesi kapalı"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Bu bir URL değil"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "Eşitleme depolaması bir webdav://, webdavs:// veya smb:// URL'si olmalı"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Parolayı URL'ye değil, kendi satırına yazın"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Ses"
@@ -867,10 +965,6 @@ msgstr "Vurgu rengi"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Ana arayüz olarak Kiln"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "Kapalı"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

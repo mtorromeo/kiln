@@ -139,7 +139,7 @@ msgid "{n} queued"
 msgid_plural "{n} queued"
 msgstr[0] "{n}개 대기 중"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "없음"
 
@@ -207,7 +207,7 @@ msgstr "다운로드"
 msgid "Hacks & translations ({n})"
 msgstr "핵과 번역({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "취소"
 
@@ -455,7 +455,7 @@ msgstr[0] ""
 "다운로드 {n}개가 플레이하는 동안 일시 정지되고 다음에 Kiln을 열 때 계속됩니"
 "다."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "플레이"
 
@@ -748,6 +748,103 @@ msgstr "Del"
 msgid "Done"
 msgstr "완료"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "동기화 저장소에 연결하는 중…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "동기화 없이 시작"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "중지"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "세이브 데이터 동기화"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "{game}의 세이브 데이터를 동기화하는 중…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "{game}의 세이브 데이터를 동기화하는 중 ({n}/{total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "동기화에 실패했습니다"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "동기화에 실패했습니다: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "충돌한 세이브 데이터가 있는 게임이 1개 있습니다: 두 사본을 모두 보관합니다"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "세이브 데이터를 동기화했습니다"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "동기화 저장소"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "끔"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "비밀번호"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "설정됨"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "본체 이름"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "WebDAV 또는 SMB 폴더 (예: webdav://nas.local/saves/)"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "{url}의 비밀번호 (없으면 비워 두기)"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "동기화 저장소에서 이 본체의 이름"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "비밀번호를 저장했습니다"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "비밀번호를 저장할 수 없습니다"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "세이브 데이터 동기화가 꺼져 있습니다"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "URL이 아닙니다"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "동기화 저장소는 webdav://, webdavs:// 또는 smb:// URL이어야 합니다"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "비밀번호는 URL이 아니라 별도의 줄에 입력하세요"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "소리"
@@ -843,10 +940,6 @@ msgstr "강조 색상"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln을 기본 화면으로"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "끔"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

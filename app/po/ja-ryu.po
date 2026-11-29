@@ -140,7 +140,7 @@ msgid "{n} queued"
 msgid_plural "{n} queued"
 msgstr[0] "{n}まちゅん"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "ねーん"
 
@@ -208,7 +208,7 @@ msgstr "ダウンロード"
 msgid "Hacks & translations ({n})"
 msgstr "ハックとぅほんやく（{n}）"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -461,7 +461,7 @@ msgstr[0] ""
 "あしぶうぇーだ{n}ぬダウンロードーとぅまてぃ、ちぎぬKilnあきーるばすいちぢちゃ"
 "びーん。"
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "あしぶん"
 
@@ -757,6 +757,103 @@ msgstr "さくじょ"
 msgid "Done"
 msgstr "かんりょう"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "どうきストレージぬつながいゆーくまちゅーん…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "どうきしぇーらんち、はじみ"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "とぅまい"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "セーブデータぬどうき"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "{game}ぬセーブデータどうきゆーん…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "{game}ぬセーブデータどうきゆーん（{n}/{total}）…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "どうきぬしっぱいさびーん"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "どうきぬしっぱいさびーん：{error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "セーブデータがゆーひちゅくるゲームー1ほんあい：りゃーいくちぃむくまんじりーん"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "セーブデータぬどうきしみしぇーん"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "どうきストレージ"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "オフ"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "パスワード"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "せってぃんぐ済み"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "ほんたいぬなー"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "WebDAVまたはSMBぬふぉるだー（webdav://nas.local/saves/なー）"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "{url}ぬパスワード（ねーらんやー、からぬまま）"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "どうきストレージーでぃーぬほんたいぬなー"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "パスワードほじみしぇーん"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "パスワードぬほじぇーらんたん"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "セーブデータぬどうきやうさ"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "URLやあらん"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "どうきストレージーや、webdav://、webdavs://、smb://ぬURLぬなーぬ"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "パスワードや、URLぬなかやあらん、べちぇーぬぎょうかい打ちみそーれー"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "うとぅ"
@@ -852,10 +949,6 @@ msgstr "アクセントカラー"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kilnメインがみん"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "オフ"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

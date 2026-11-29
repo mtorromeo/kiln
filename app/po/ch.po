@@ -138,7 +138,7 @@ msgid "{n} queued"
 msgid_plural "{n} queued"
 msgstr[0] "{n} 个排队中"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "无"
 
@@ -206,7 +206,7 @@ msgstr "下载"
 msgid "Hacks & translations ({n})"
 msgstr "修改版和翻译（{n}）"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "取消"
 
@@ -449,7 +449,7 @@ msgid_plural ""
 "{n} downloads pause while you play and go on the next time Kiln opens."
 msgstr[0] "{n} 个下载将在游戏期间暂停，并在下次打开 Kiln 时继续。"
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "开始游戏"
 
@@ -738,6 +738,103 @@ msgstr "Del"
 msgid "Done"
 msgstr "完成"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "正在连接同步存储…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "不同步直接开始"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "停止"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "存档同步"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "正在同步 {game} 的存档…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "正在同步 {game} 的存档（{n}/{total}）…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "存档同步失败"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "存档同步失败：{error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "有 1 个游戏的存档存在冲突：两个副本都会保留"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "存档已同步"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "同步存储"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "关闭"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "密码"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "已设置"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "主机名称"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "WebDAV 或 SMB 文件夹，例如 webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "{url} 的密码，无则留空"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "本机在同步存储中的名称"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "密码已保存"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "无法保存密码"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "存档同步已关闭"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "这不是 URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "同步存储必须是 webdav://、webdavs:// 或 smb:// 地址"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "请在单独一行输入密码，不要写在 URL 中"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "声音"
@@ -833,10 +930,6 @@ msgstr "强调色"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "将 Kiln 作为主界面"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "关闭"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

@@ -12,5 +12,4 @@ pub mod removal;
 pub mod retroarch;
 pub mod saves;
 #[cfg(any(feature = "webdav", feature = "smb"))]
-#[cfg_attr(not(test), expect(dead_code, reason = "nothing synchronises yet"))]
 pub mod sync;

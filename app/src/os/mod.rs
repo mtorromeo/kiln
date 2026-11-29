@@ -58,6 +58,9 @@ pub struct Caps {
     /// The time zone in Settings (`os::timezone`). Onion's is set in
     /// Tweaks.
     pub time_zone: bool,
+    /// Save sync: Kiln knows where RetroArch keeps the Saves
+    /// ([`game_files`]). Only Onion so far.
+    pub save_sync: bool,
     /// Volume and brightness in Settings and on the keys, which Kiln
     /// handles itself (`rg35xxsp::levels`). On the Miyoo they are part of
     /// `system_settings`, and keymon handles the keys.
@@ -112,6 +115,14 @@ pub const SYSTEM: &str = active::SYSTEM;
 
 /// Kiln's folder in the release zip, which has the folders of the SD card.
 pub const APP_IN_ZIP: &str = active::APP_IN_ZIP;
+
+/// The console's model, the start of its default Console name.
+pub fn model() -> &'static str {
+    #[cfg(feature = "miyoo")]
+    return miyoo::model();
+    #[cfg(feature = "rg35xxsp")]
+    return "Anbernic RG35XXSP";
+}
 
 /// The CA store to give `SSL_CERT_FILE` when it is not set.
 pub const CA_FILE: Option<&str> = active::CA_FILE;

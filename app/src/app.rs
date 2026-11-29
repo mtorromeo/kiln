@@ -12,6 +12,7 @@ mod interface;
 #[cfg(feature = "rg35xxsp")]
 mod levels;
 pub mod osk;
+mod sync;
 mod tabs;
 mod timezone;
 pub mod update;
@@ -278,6 +279,11 @@ pub enum Action {
     /// The emulator of the folder of a [`Page::FolderEmulator`], or the
     /// default one.
     FolderEmulator(Option<String>),
+    /// The URL of the Sync storage.
+    SyncStorage,
+    /// The password of the Sync storage, in `credentials.toml`.
+    SyncPassword,
+    ConsoleName,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -391,6 +397,12 @@ enum Typing {
     ScreenScraperPassword {
         user: String,
     },
+    /// The URL of the Sync storage, then its password.
+    SyncUrl,
+    SyncPassword {
+        url: String,
+    },
+    ConsoleName,
 }
 
 #[derive(Debug, Clone)]
@@ -456,6 +468,10 @@ enum Confirm {
     DisableDownloads,
     /// Downloads and installs this release, then starts Kiln again.
     InstallUpdate(crate::net::update::Release),
+    /// Stops the Sync on screen.
+    StopSync,
+    /// Stops the Game sync of this game and starts it.
+    PlayUnsynced(Rom),
 }
 
 /// A confirmation or a context menu. Each option runs its [`Confirm`], or
@@ -626,6 +642,8 @@ pub struct App {
     folders: folders::Folders,
     /// Kiln's own updates.
     updates: update::Updates,
+    /// Save sync: its thread and its window.
+    sync: sync::SaveSync,
     osk: Option<(Osk, Typing)>,
     dialog: Option<Dialog>,
     toast: Option<(String, Instant)>,
@@ -679,6 +697,7 @@ impl App {
             job: None,
             games_stale: false,
             updates: update::Updates::new(&paths.app_dir),
+            sync: sync::SaveSync::default(),
             finder: Finder::new(
                 crate::finder::model::paths::Paths::new(&paths.app_dir),
                 net.waker(),
@@ -710,6 +729,7 @@ impl App {
         };
         app.init_system();
         app.init_time_zone();
+        app.init_sync();
         i18n::set_language(app.finder.prefs().language_file());
         #[cfg(feature = "rg35xxsp")]
         if CAPS.levels {
@@ -806,6 +826,17 @@ impl App {
                 .last()
                 .map_or("", |f| self.remote_label(f, i - self.items.len())),
         }
+    }
+
+    /// The settings of `settings.json`.
+    fn settings(&self) -> &crate::settings::Settings {
+        self.finder.prefs()
+    }
+
+    /// Applies a change to the settings and saves them. False when the file
+    /// could not be written.
+    fn change_setting(&mut self, change: Change) -> bool {
+        self.finder.apply_setting(change)
     }
 
     fn toast(&mut self, text: impl Into<String>) {
@@ -1806,6 +1837,9 @@ impl App {
             Action::Update => self.activate_update(),
             Action::UpdateCheck => self.toggle_update_check(),
             Action::ScreenScraper => self.ask_screenscraper_user(),
+            Action::SyncStorage | Action::SyncPassword | Action::ConsoleName => {
+                self.on_sync_action(&action);
+            }
             Action::ImageBeside
             | Action::ImageBackground
             | Action::ShowNetwork
@@ -2637,6 +2671,9 @@ impl App {
             Typing::Search { .. } => self.set_query(text),
             Typing::ScreenScraperUser => self.ask_screenscraper_password(text),
             Typing::ScreenScraperPassword { user } => self.set_screenscraper_account(user, text),
+            Typing::SyncUrl | Typing::SyncPassword { .. } | Typing::ConsoleName => {
+                self.on_sync_typed(typing, text);
+            }
             Typing::Password { ref ssid } | Typing::HiddenPassword { ref ssid } => {
                 let hidden = matches!(typing, Typing::HiddenPassword { .. });
                 if wpa::valid_passphrase(&text) {
@@ -3210,7 +3247,10 @@ impl App {
 
     fn on_event(&mut self, e: Event) {
         match e {
-            Event::Status(s) => self.status = s,
+            Event::Status(s) => {
+                self.status = s;
+                self.on_sync_status();
+            }
             Event::Saved(v) => self.saved = v,
             Event::Scan(v) => {
                 self.scanning = false;
@@ -3535,6 +3575,11 @@ impl Driver for App {
         self.check_quit();
         changed |= self.check_job();
         changed |= self.check_updates();
+        let (synced, start) = self.check_sync();
+        changed |= synced;
+        if let Some(rom) = start {
+            self.hand_over_game(&rom);
+        }
         self.auto_check_update();
         self.request_art();
         changed |= self.check_art();

@@ -144,7 +144,7 @@ msgid_plural "{n} queued"
 msgstr[0] "{n} en cola"
 msgstr[1] "{n} en cola"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Ninguna"
 
@@ -212,7 +212,7 @@ msgstr "Descargar"
 msgid "Hacks & translations ({n})"
 msgstr "Hacks y traducciones ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -476,7 +476,7 @@ msgstr[1] ""
 "Las {n} descargas se pausan mientras juegas y continúan la próxima vez que "
 "se abra Kiln."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Jugar"
 
@@ -777,6 +777,104 @@ msgstr "Borr"
 msgid "Done"
 msgstr "Listo"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Conectando con el almacenamiento de sincronización…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Iniciar sin sincronizar"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Parar"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Sincronización de partidas guardadas"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "Sincronizando las partidas guardadas de {game}…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "Sincronizando las partidas guardadas de {game} ({n} de {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "Error de sincronización"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Error de sincronización: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Un juego tiene una partida guardada en conflicto: se conservan ambas copias"
+msgstr[1] "{n} juegos tienen una partida guardada en conflicto: se conservan ambas copias"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Partidas guardadas sincronizadas"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Almacenamiento de sincronización"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "No"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Contraseña"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Establecida"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Nombre de la consola"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "Carpeta WebDAV o SMB, por ejemplo webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Contraseña para {url}, vacía si no hay"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "El nombre de esta consola en el almacenamiento de sincronización"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Contraseña guardada"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "No se pudo guardar la contraseña"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "La sincronización está desactivada"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Esto no es una URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "El almacenamiento de sincronización debe ser una URL webdav://, webdavs:// o smb://"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Escribe la contraseña en su propia fila, no en la URL"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Sonido"
@@ -872,10 +970,6 @@ msgstr "Color de acento"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln como interfaz principal"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "No"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

@@ -144,7 +144,7 @@ msgid_plural "{n} queued"
 msgstr[0] "{n} a la cua"
 msgstr[1] "{n} a la cua"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Cap"
 
@@ -212,7 +212,7 @@ msgstr "Baixa"
 msgid "Hacks & translations ({n})"
 msgstr "Hacks i traduccions ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Cancel·la"
 
@@ -476,7 +476,7 @@ msgstr[1] ""
 "{n} baixades es posen en pausa mentre jugues i continuen la propera vegada "
 "que s'obri Kiln."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Juga"
 
@@ -777,6 +777,104 @@ msgstr "Supr"
 msgid "Done"
 msgstr "Fet"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Connectant amb l'emmagatzematge de sincronització…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Inicia sense sincronitzar"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Atura"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Sincronització de partides desades"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "Sincronitzant les partides desades de {game}…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "Sincronitzant les partides desades de {game} ({n} de {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "La sincronització ha fallat"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "La sincronització ha fallat: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Un joc té una partida desada en conflicte: es conserven les dues còpies"
+msgstr[1] "{n} jocs tenen una partida desada en conflicte: es conserven les dues còpies"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Partides desades sincronitzades"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Emmagatzematge de sincronització"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "No"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Contrasenya"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Definida"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Nom de la consola"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "Carpeta WebDAV o SMB, per exemple webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Contrasenya per a {url}, buida si no n'hi ha"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "El nom d'aquesta consola a l'emmagatzematge de sincronització"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Contrasenya desada"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "No s'ha pogut desar la contrasenya"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "La sincronització està desactivada"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Això no és un URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "L'emmagatzematge de sincronització ha de ser un URL webdav://, webdavs:// o smb://"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Escriviu la contrasenya a la seva pròpia fila, no a l'URL"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "So"
@@ -872,10 +970,6 @@ msgstr "Color d'accent"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln com a interfície principal"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "No"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

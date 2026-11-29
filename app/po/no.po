@@ -144,7 +144,7 @@ msgid_plural "{n} queued"
 msgstr[0] "{n} i kø"
 msgstr[1] "{n} i kø"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Ingen"
 
@@ -212,7 +212,7 @@ msgstr "Last ned"
 msgid "Hacks & translations ({n})"
 msgstr "Hacker og oversettelser ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -473,7 +473,7 @@ msgstr[1] ""
 "{n} nedlastinger settes på pause mens du spiller og fortsetter neste gang "
 "Kiln åpnes."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Spill"
 
@@ -773,6 +773,104 @@ msgstr "Del"
 msgid "Done"
 msgstr "Ferdig"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Kobler til synkroniseringslageret…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Start uten synkronisering"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Stopp"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Synkronisering av lagringer"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "Synkroniserer lagringene til {game}…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "Synkroniserer lagringene til {game} ({n} av {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "Synkroniseringen mislyktes"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Synkroniseringen mislyktes: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Et spill har en lagring i konflikt: begge kopiene beholdes"
+msgstr[1] "{n} spill har en lagring i konflikt: begge kopiene beholdes"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Lagringer synkronisert"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Synkroniseringslager"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "Av"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Passord"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Satt"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Konsollnavn"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "WebDAV- eller SMB-mappe, for eksempel webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Passord for {url}, tomt hvis ingen"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "Navnet på denne konsollen på synkroniseringslageret"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Passord lagret"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "Kunne ikke lagre passordet"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "Synkronisering av lagringer er av"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Dette er ikke en URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "Synkroniseringslageret må være en URL på formen webdav://, webdavs:// eller smb://"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Skriv passordet på sin egen rad, ikke i URL-en"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Lyd"
@@ -868,10 +966,6 @@ msgstr "Aksentfarge"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln som hovedgrensesnitt"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "Av"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

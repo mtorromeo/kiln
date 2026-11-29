@@ -266,6 +266,14 @@ pub struct Settings {
     /// [`Settings::max_downloads`], which applies the console's limit.
     #[serde(default = "default_max_downloads")]
     max_downloads: u32,
+    /// The folder of the Sync storage, a WebDAV or SMB URL ending with
+    /// `/` and without a password. Empty: save sync is off.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    sync_url: String,
+    /// The name this console goes by on the Sync storage. Empty until
+    /// Kiln makes one ([`Settings::console_name`]).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    console_name: String,
 }
 
 /// The number of downloads at once when the user has not chosen one.
@@ -316,6 +324,8 @@ impl Default for Settings {
             #[cfg(feature = "rg35xxsp")]
             levels: None,
             max_downloads: DEFAULT_MAX_DOWNLOADS,
+            sync_url: String::new(),
+            console_name: String::new(),
         }
     }
 }
@@ -402,6 +412,9 @@ pub enum Change {
     ResetSystem,
     #[cfg(feature = "rg35xxsp")]
     Levels(Option<crate::os::rg35xxsp::levels::Levels>),
+    /// The Sync storage's URL, empty to turn save sync off.
+    SyncStorage(String),
+    ConsoleName(String),
 }
 
 impl Settings {
@@ -439,6 +452,8 @@ impl Settings {
             Change::ResetSystem => self.system.get_or_insert_default().reset(),
             #[cfg(feature = "rg35xxsp")]
             Change::Levels(levels) => self.levels = levels,
+            Change::SyncStorage(url) => self.sync_url = url,
+            Change::ConsoleName(name) => self.console_name = name,
         }
     }
 
@@ -547,6 +562,16 @@ impl Settings {
     /// most the console allows ([`crate::os::Caps::max_downloads`]).
     pub fn download_slots(&self) -> usize {
         clamp_downloads(self.max_downloads as usize)
+    }
+
+    /// The Sync storage's URL, `None` while save sync is off.
+    pub fn sync_storage(&self) -> Option<&str> {
+        Some(self.sync_url.as_str()).filter(|u| !u.is_empty())
+    }
+
+    /// The Console name, empty until one is made.
+    pub fn console_name(&self) -> &str {
+        &self.console_name
     }
 
     /// Reads `path`, or gives the defaults without one.

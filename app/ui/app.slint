@@ -1092,6 +1092,9 @@ export component AppWindow inherits Window {
             height: 34px;
             background: root.art-behind ? Palette.bar-over-art : Palette.bar;
             HorizontalLayout {
+                // Fixed size, so that the tabs' widths do not feed back into it.
+                x: 0px;
+                width: parent.width;
                 padding-left: 10px;
                 padding-right: 10px;
                 padding-bottom: 6px;
@@ -1100,16 +1103,18 @@ export component AppWindow inherits Window {
                     text: "L1";
                     y: (parent.height - parent.padding-bottom - self.height) / 2;
                 }
-                // Each tab is as wide as its label, plus a share of what is
-                // left; long labels shrink with an ellipsis.
+                // Each tab is at least as wide as its label, so that a short
+                // one never shrinks; a label longer than a quarter of the bar
+                // is cut with an ellipsis. The tabs share what is left.
                 for tab[i] in root.tabs: Rectangle {
+                    min-width: min(label.preferred-width + 12px, (root.width - 100px) / 4);
                     horizontal-stretch: 1;
                     border-radius: 6px;
                     background: i == root.tab-selected ? Palette.selected : transparent;
                     HorizontalLayout {
                         padding-left: 4px;
                         padding-right: 4px;
-                        Text {
+                        label := Text {
                             text: tab;
                             font-size: 14px;
                             color: i == root.tab-selected ? Palette.text : Palette.dim;

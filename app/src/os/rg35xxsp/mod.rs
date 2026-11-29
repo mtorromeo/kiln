@@ -41,6 +41,7 @@ pub const CAPS: Caps = Caps {
     max_downloads: 4,
     time_zone: true,
     levels: true,
+    save_sync: false,
 };
 
 pub fn caps() -> Caps {

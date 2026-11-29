@@ -48,7 +48,6 @@ pub mod http;
 #[cfg(feature = "sftp")]
 pub mod sftp;
 #[cfg(any(feature = "webdav", feature = "smb"))]
-#[cfg_attr(not(test), expect(dead_code, reason = "nothing writes to a share yet"))]
 pub mod share;
 #[cfg(feature = "smb")]
 pub mod smb;

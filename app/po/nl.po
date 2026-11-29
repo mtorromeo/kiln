@@ -144,7 +144,7 @@ msgid_plural "{n} queued"
 msgstr[0] "{n} in de wachtrij"
 msgstr[1] "{n} in de wachtrij"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Geen"
 
@@ -212,7 +212,7 @@ msgstr "Downloaden"
 msgid "Hacks & translations ({n})"
 msgstr "Hacks en vertalingen ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -473,7 +473,7 @@ msgstr[0] ""
 msgstr[1] ""
 "{n} downloads pauzeren terwijl je speelt en gaan verder als Kiln weer opent."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Spelen"
 
@@ -775,6 +775,104 @@ msgstr "Del"
 msgid "Done"
 msgstr "Klaar"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Verbinden met de synchronisatieopslag…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Starten zonder synchroniseren"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Stoppen"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Saves synchroniseren"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "Saves van {game} synchroniseren…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "Saves van {game} synchroniseren ({n} van {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "Synchronisatie mislukt"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Synchronisatie mislukt: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Een game heeft een save in conflict: beide kopieën blijven bewaard"
+msgstr[1] "{n} games hebben een save in conflict: beide kopieën blijven bewaard"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Saves gesynchroniseerd"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Synchronisatieopslag"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "Uit"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Wachtwoord"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Ingesteld"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Naam van de console"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "WebDAV- of SMB-map, bijvoorbeeld webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Wachtwoord voor {url}, leeg als er geen is"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "De naam van deze console op de synchronisatieopslag"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Wachtwoord opgeslagen"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "Het wachtwoord kon niet worden opgeslagen"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "Synchronisatie van saves is uit"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Dit is geen URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "De synchronisatieopslag moet een webdav://, webdavs:// of smb:// URL zijn"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Typ het wachtwoord op de eigen regel, niet in de URL"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Geluid"
@@ -870,10 +968,6 @@ msgstr "Accentkleur"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln als hoofdinterface"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "Uit"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

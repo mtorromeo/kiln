@@ -30,6 +30,7 @@ pub fn caps(paths: &Paths) -> Caps {
         game_switcher: sysdir.join("bin/gameSwitcher").is_file(),
         home_toggle: sysdir.join("runtime.sh").is_file() && home_scripts(&paths.app_dir),
         game_core_override: true,
+        save_sync: true,
         ..BASE
     }
 }
@@ -276,5 +277,38 @@ mod tests {
         assert!(saves::of(&paths, &kirby).is_some());
         fs::create_dir_all(t.0.join("Saves/MainProfile")).expect("mkdir");
         assert!(saves::of(&paths, &kirby).is_none());
+    }
+
+    #[test]
+    fn the_scan_finds_the_games_whose_saves_changed() {
+        use crate::library::sync::{layout, record, scan};
+        let (t, paths) = card("scan");
+        let kirby = rom(&paths, "GB", "Kirby's Block Ball (USA, Europe).gb");
+        let other = rom(&paths, "GB", "Missing.gb");
+        let mut record = record::Record::open(&t.0.join("sync"), "webdav://nas/saves/");
+        let found = scan::changed(&paths, &record, &[kirby.clone(), other]);
+        assert_eq!(found, [layout::Game::of(&kirby)], "a Save the record lacks");
+        // The record has the Save as it is on the card.
+        let files = layout::game_files(&paths, &kirby).expect("files");
+        let srm = &files.files[0];
+        assert_eq!(srm.remote, "Saves/gb/Kirby's Block Ball (USA, Europe).srm");
+        let meta = fs::metadata(files.saves.path(srm.kind)).expect("save");
+        record.set(
+            &srm.remote,
+            record::Entry {
+                stamp: record::Stamp::of(&meta),
+                hash: String::new(),
+                version: "v1".into(),
+                racy: false,
+            },
+        );
+        record.add_game(&layout::Game::of(&kirby));
+        assert!(scan::changed(&paths, &record, &[]).is_empty());
+        // A new write changes the stamp.
+        files.saves.write(srm.kind, b"new").expect("write");
+        assert_eq!(
+            scan::changed(&paths, &record, &[]),
+            [layout::Game::of(&kirby)]
+        );
     }
 }

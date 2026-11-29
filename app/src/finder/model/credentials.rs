@@ -15,8 +15,9 @@
 //!
 //! A table is named `scheme://[user@]host[:port]`. [`Credentials::login`]
 //! takes the URL's own user and password first, then the table that names
-//! the user, then the table without a user. Settings has no row for this
-//! file.
+//! the user, then the table without a user. Settings sets only the
+//! password of the Sync storage ([`set_password`]); Kiln writes nothing
+//! else here.
 
 use std::path::{Path, PathBuf};
 
@@ -51,6 +52,10 @@ pub struct Login {
 }
 
 impl Login {
+    pub fn has_password(&self) -> bool {
+        self.password.is_some()
+    }
+
     /// The SSH key's file: a relative `key` is under `app_dir`.
     #[cfg_attr(not(feature = "sftp"), allow(dead_code))]
     pub fn key_path(&self, app_dir: &Path) -> Option<PathBuf> {
@@ -124,6 +129,84 @@ fn decode(s: &str) -> String {
         i += 1;
     }
     String::from_utf8_lossy(&out).into_owned()
+}
+
+/// Sets the password of the server of `url` in the file `path`, or takes
+/// it out when `password` is empty. The table of that server keeps its
+/// other keys. The rest of the file stays as it is, byte for byte.
+pub fn set_password(path: &Path, url: &str, password: &str) -> Result<()> {
+    let url = Url::parse(url).with_context(|| format!("reading {url:?}"))?;
+    let server = Server::of(&url)?;
+    let mut name = format!("{}://", server.scheme);
+    if !url.username().is_empty() {
+        name.push_str(url.username());
+        name.push('@');
+    }
+    name.push_str(&server.host);
+    if let Some(port) = server.port {
+        name.push_str(&format!(":{port}"));
+    }
+    let text = match std::fs::read_to_string(path) {
+        Ok(text) => text,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
+        Err(e) => return Err(e).with_context(|| format!("reading {}", path.display())),
+    };
+    let header = format!("[{}]", quote(&name));
+    let mut kept = String::new();
+    let mut table = String::new();
+    let mut inside = false;
+    for line in text.split_inclusive('\n') {
+        let trimmed = line.trim();
+        if trimmed.starts_with('[') {
+            inside = trimmed == header;
+        }
+        if inside {
+            table.push_str(line);
+        } else {
+            kept.push_str(line);
+        }
+    }
+    let old: toml::Table = toml::from_str(&table).unwrap_or_default();
+    let mut lines: Vec<String> = Vec::new();
+    if let Some(toml::Value::Table(fields)) = old.get(&name) {
+        for (key, value) in fields {
+            let value = match value {
+                toml::Value::String(v) => quote(v),
+                toml::Value::Boolean(v) => v.to_string(),
+                toml::Value::Integer(v) => v.to_string(),
+                _ => continue,
+            };
+            if key != "password" {
+                lines.push(format!("{key} = {value}"));
+            }
+        }
+    }
+    if !password.is_empty() {
+        lines.push(format!("password = {}", quote(password)));
+    }
+    if !lines.is_empty() {
+        if !kept.is_empty() && !kept.ends_with('\n') {
+            kept.push('\n');
+        }
+        kept.push_str(&format!("{header}\n{}\n", lines.join("\n")));
+    }
+    Credentials::parse(&kept).context("the new credentials.toml does not read back")?;
+    crate::fsutil::write_atomic(path, kept.as_bytes())
+}
+
+/// `s` as a TOML basic string.
+fn quote(s: &str) -> String {
+    let mut out = String::from('"');
+    for c in s.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            c if c.is_control() => out.push_str(&format!("\\u{:04X}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
 }
 
 /// The parsed file.
@@ -302,5 +385,32 @@ mod tests {
             known_hosts(Path::new("/k")),
             PathBuf::from("/k/known_hosts")
         );
+    }
+
+    #[test]
+    fn sets_the_password_of_one_server() {
+        let dir = std::env::temp_dir().join(format!("kiln-test-cred-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join(FILE);
+        let other = "# my servers\n[\"sftp://nas.local\"]\nuser = \"games\"\n";
+        let mine =
+            "[\"webdav://kiln@nas.local:8080\"]\nfingerprint = \"sha256:00\"\npassword = \"old\"\n";
+        std::fs::write(&file, format!("{other}{mine}")).unwrap();
+        let url = "webdav://kiln@nas.local:8080/saves/";
+        set_password(&file, url, "new \"pass\"\\").unwrap();
+        let text = std::fs::read_to_string(&file).unwrap();
+        assert!(text.starts_with(other), "{text}");
+        let login = Credentials::parse(&text).unwrap().login(url).unwrap();
+        assert_eq!(login.password.as_deref(), Some("new \"pass\"\\"));
+        assert_eq!(login.fingerprint.as_deref(), Some("sha256:00"));
+        set_password(&file, url, "").unwrap();
+        let login = Credentials::load(&file).login(url).unwrap();
+        assert_eq!(login.password, None);
+        assert_eq!(login.fingerprint.as_deref(), Some("sha256:00"));
+        set_password(&file, "smb://box/share/", "pw").unwrap();
+        let login = Credentials::load(&file).login("smb://box/share/").unwrap();
+        assert_eq!(login.password.as_deref(), Some("pw"));
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

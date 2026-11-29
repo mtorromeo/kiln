@@ -116,6 +116,7 @@ pub const BASE: Caps = Caps {
     catalogue_rows: 20_000,
     max_downloads: 1,
     time_zone: false,
+    save_sync: false,
 };
 
 pub fn caps() -> Caps {
@@ -133,6 +134,17 @@ pub fn paths() -> Paths {
     match firmware() {
         Firmware::Onion => onion::paths(),
         Firmware::Stock | Firmware::Other => stock::paths(),
+    }
+}
+
+/// The Mini Flip or the Mini Plus. Only the Flip has the lid's sensor, an
+/// input device named "hall wake key".
+pub fn model() -> &'static str {
+    let devices = fs::read_to_string("/proc/bus/input/devices").unwrap_or_default();
+    if devices.contains("hall wake key") {
+        "Miyoo Mini Flip"
+    } else {
+        "Miyoo Mini Plus"
     }
 }
 

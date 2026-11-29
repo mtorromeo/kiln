@@ -144,7 +144,7 @@ msgid_plural "{n} queued"
 msgstr[0] "{n} jonossa"
 msgstr[1] "{n} jonossa"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Ei mitään"
 
@@ -212,7 +212,7 @@ msgstr "Lataa"
 msgid "Hacks & translations ({n})"
 msgstr "Hakkeroinnit ja käännökset ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Peruuta"
 
@@ -477,7 +477,7 @@ msgstr[1] ""
 "{n} latausta keskeytyy pelaamisen ajaksi ja jatkuu, kun Kiln avataan "
 "seuraavan kerran."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Pelaa"
 
@@ -777,6 +777,104 @@ msgstr "Del"
 msgid "Done"
 msgstr "Valmis"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Yhdistetään synkronointitallennustilaan…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Käynnistä ilman synkronointia"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Pysäytä"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Tallennusten synkronointi"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "Synkronoidaan pelin {game} tallennuksia…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "Synkronoidaan pelin {game} tallennuksia ({n} / {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "Synkronointi epäonnistui"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Synkronointi epäonnistui: {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Yhdellä pelillä on tallennus ristiriidassa: molemmat kopiot säilytetään"
+msgstr[1] "{n} pelillä on tallennus ristiriidassa: molemmat kopiot säilytetään"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Tallennukset synkronoitu"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Synkronointitallennustila"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "Pois"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Salasana"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Asetettu"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Konsolin nimi"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "WebDAV- tai SMB-kansio, esimerkiksi webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Salasana kohteelle {url}, tyhjä jos ei ole"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "Tämän konsolin nimi synkronointitallennustilassa"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Salasana tallennettu"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "Salasanaa ei voitu tallentaa"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "Tallennusten synkronointi on pois päältä"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Tämä ei ole URL-osoite"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "Synkronointitallennustilan on oltava webdav://-, webdavs:// tai smb://-URL"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Kirjoita salasana omalle rivilleen, älä URL-osoitteeseen"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Ääni"
@@ -872,10 +970,6 @@ msgstr "Korostusväri"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln pääkäyttöliittymänä"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "Pois"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

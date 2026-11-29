@@ -139,7 +139,7 @@ msgid "{n} queued"
 msgid_plural "{n} queued"
 msgstr[0] "{n}件待機中"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "なし"
 
@@ -207,7 +207,7 @@ msgstr "ダウンロード"
 msgid "Hacks & translations ({n})"
 msgstr "ハックと翻訳（{n}）"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -455,7 +455,7 @@ msgid_plural ""
 msgstr[0] ""
 "プレイ中は{n}件のダウンロードが一時停止し、次にKilnを開いたときに再開します。"
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "プレイ"
 
@@ -748,6 +748,103 @@ msgstr "削除"
 msgid "Done"
 msgstr "完了"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "同期ストレージに接続しています…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "同期せずに開始"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "停止"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "セーブデータの同期"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "{game}のセーブデータを同期しています…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "{game}のセーブデータを同期しています（{n}/{total}）…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "同期に失敗しました"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "同期に失敗しました：{error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "セーブデータが競合しているゲームが1本あります：両方のコピーを保持します"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "セーブデータを同期しました"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "同期ストレージ"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "オフ"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "パスワード"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "設定済み"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "本体の名前"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "WebDAVまたはSMBのフォルダー（例：webdav://nas.local/saves/）"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "{url}のパスワード（なければ空欄）"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "同期ストレージでのこの本体の名前"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "パスワードを保存しました"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "パスワードを保存できませんでした"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "セーブデータの同期はオフです"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "URLではありません"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "同期ストレージはwebdav://、webdavs://、smb://のURLにしてください"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "パスワードはURLではなく、別の行に入力してください"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "サウンド"
@@ -843,10 +940,6 @@ msgstr "アクセントカラー"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kilnをメイン画面にする"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "オフ"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"

@@ -140,7 +140,7 @@ msgid_plural "{n} queued"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr ""
 
@@ -208,7 +208,7 @@ msgstr ""
 msgid "Hacks & translations ({n})"
 msgstr ""
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr ""
 
@@ -452,7 +452,7 @@ msgid_plural "{n} downloads pause while you play and go on the next time Kiln op
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr ""
 
@@ -734,6 +734,104 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr ""
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr ""
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr ""
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr ""
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr ""
@@ -828,10 +926,6 @@ msgstr ""
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
-msgstr ""
-
-#: src/app/tabs.rs
-msgid "Off"
 msgstr ""
 
 #: src/app/tabs.rs src/app.rs

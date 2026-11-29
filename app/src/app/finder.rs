@@ -1675,6 +1675,11 @@ impl App {
             Confirm::RefreshFolder(rel) => self.refresh_folder(&rel),
             Confirm::ChoosePatchFile(key, choice) => self.confirm_patch_file(&key, &choice, true),
             Confirm::StartGame(rom) => self.launch_game(&rom),
+            Confirm::StopSync => self.stop_sync(),
+            Confirm::PlayUnsynced(rom) => {
+                self.stop_sync();
+                self.hand_over_game(&rom);
+            }
             Confirm::StartApp(app) => self.launch_app(&app),
             Confirm::ChooseApp(app) => self.start_app(app),
             Confirm::Exit => self.exit(),
@@ -1962,8 +1967,15 @@ impl App {
         });
     }
 
-    /// Hands `rom` to runtime.sh and exits.
+    /// Starts `rom` after its Game sync, when it has one.
     fn launch_game(&mut self, rom: &Rom) {
+        if !self.sync_before_launch(rom) {
+            self.hand_over_game(rom);
+        }
+    }
+
+    /// Hands `rom` to runtime.sh and exits.
+    pub(super) fn hand_over_game(&mut self, rom: &Rom) {
         match games::launch(&self.paths, rom) {
             Ok(()) => {
                 self.save_pages();

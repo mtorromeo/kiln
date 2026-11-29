@@ -80,6 +80,10 @@ pub trait Share: Transport {
     ) -> BoxFuture<'a, Result<String>>;
 
     /// Deletes the file at `path`. A file that is not there is no error.
+    #[cfg_attr(
+        not(test),
+        expect(dead_code, reason = "only deleting Savestates will use it")
+    )]
     fn delete<'a>(&'a self, path: &'a str) -> BoxFuture<'a, Result<()>>;
 }
 

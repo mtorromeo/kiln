@@ -19,7 +19,6 @@ use crate::library::retroarch::{GameFiles, rzip};
 use crate::paths::Paths;
 
 /// The kinds of a game's Saves.
-#[cfg_attr(not(test), expect(dead_code, reason = "nothing synchronises yet"))]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
     /// The battery RAM.
@@ -43,10 +42,6 @@ pub struct GameSaves {
     files: GameFiles,
 }
 
-#[cfg_attr(
-    any(not(test), feature = "rg35xxsp"),
-    expect(dead_code, reason = "nothing synchronises yet")
-)]
 impl GameSaves {
     pub fn new(files: GameFiles) -> Self {
         Self { files }
@@ -58,11 +53,15 @@ impl GameSaves {
         &self.files.library_name
     }
 
+    /// The name of one kind of Save's file: the game's stem and the
+    /// kind's extension.
+    pub fn file_name(&self, kind: Kind) -> String {
+        format!("{}.{}", self.files.stem, kind.extension())
+    }
+
     /// The file of one kind of Save, whether it exists or not.
     pub fn path(&self, kind: Kind) -> PathBuf {
-        self.files
-            .saves
-            .join(format!("{}.{}", self.files.stem, kind.extension()))
+        self.files.saves.join(self.file_name(kind))
     }
 
     /// The uncompressed bytes of one kind of Save, `None` when it does not
@@ -111,10 +110,6 @@ fn temporary(path: &Path) -> PathBuf {
 
 /// The Saves of `rom` on this console. `None` when a RetroArch core does
 /// not start it, or Kiln does not know where this console keeps them.
-#[cfg_attr(
-    any(not(test), feature = "rg35xxsp"),
-    expect(dead_code, reason = "nothing synchronises yet")
-)]
 pub fn of(paths: &Paths, rom: &Rom) -> Option<GameSaves> {
     crate::os::game_files(paths, rom).map(GameSaves::new)
 }

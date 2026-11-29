@@ -145,7 +145,7 @@ msgid_plural "{n} queued"
 msgstr[0] "{n} en espèra"
 msgstr[1] "{n} en espèra"
 
-#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/sync.rs src/settings.rs
 msgid "None"
 msgstr "Cap"
 
@@ -213,7 +213,7 @@ msgstr "Telecargar"
 msgid "Hacks & translations ({n})"
 msgstr "Hacks e traduccions ({n})"
 
-#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app/sync.rs src/app.rs
 msgid "Cancel"
 msgstr "Anullar"
 
@@ -480,7 +480,7 @@ msgstr[1] ""
 "{n} telecargaments se meton en pausa pendent que jogatz e reprenon la "
 "pròxima còp que Kiln se dobrís."
 
-#: src/app/finder.rs src/app.rs
+#: src/app/finder.rs src/app/sync.rs src/app.rs
 msgid "Play"
 msgstr "Jogar"
 
@@ -782,6 +782,104 @@ msgstr "Supr"
 msgid "Done"
 msgstr "Acabat"
 
+#: src/app/sync.rs
+msgid "Connecting to the Sync storage…"
+msgstr "Connexion al magasin de sincronizacion…"
+
+#: src/app/sync.rs
+msgid "Start without sync"
+msgstr "Lançar sens sincronizar"
+
+#: src/app/sync.rs
+msgid "Stop"
+msgstr "Arrestar"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Save sync"
+msgstr "Sincronizacion de las salvagardas"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game}…"
+msgstr "Sincronizacion de las salvagardas de {game}…"
+
+#: src/app/sync.rs
+msgid "Synchronising the saves of {game} ({n} of {total})…"
+msgstr "Sincronizacion de las salvagardas de {game} ({n} de {total})…"
+
+#: src/app/sync.rs
+msgid "Save sync failed"
+msgstr "La sincronizacion a fracassat"
+
+#: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "La sincronizacion a fracassat : {error}"
+
+#: src/app/sync.rs
+msgid "A game has a save in conflict: both copies are kept"
+msgid_plural "{n} games have a save in conflict: both copies are kept"
+msgstr[0] "Un jòc a una salvagarda en conflicte : las doas còpias son conservadas"
+msgstr[1] "{n} jòcs an una salvagarda en conflicte : las doas còpias son conservadas"
+
+#: src/app/sync.rs
+msgid "Saves synchronised"
+msgstr "Salvagardas sincronizadas"
+
+#: src/app/sync.rs
+msgid "Sync storage"
+msgstr "Magasin de sincronizacion"
+
+#: src/app/sync.rs src/app/tabs.rs
+msgid "Off"
+msgstr "Non"
+
+#: src/app/sync.rs
+msgid "Password"
+msgstr "Senhal"
+
+#: src/app/sync.rs
+msgid "Set"
+msgstr "Definit"
+
+#: src/app/sync.rs
+msgid "Console name"
+msgstr "Nom de la consòla"
+
+#: src/app/sync.rs
+msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
+msgstr "Dossièr WebDAV o SMB, per exemple webdav://nas.local/saves/"
+
+#: src/app/sync.rs
+msgid "Password for {url}, empty for none"
+msgstr "Senhal per {url}, void s'i a pas"
+
+#: src/app/sync.rs
+msgid "The name of this console on the Sync storage"
+msgstr "Lo nom d'aquesta consòla sul magasin de sincronizacion"
+
+#: src/app/sync.rs
+msgid "Password saved"
+msgstr "Senhal salvat"
+
+#: src/app/sync.rs
+msgid "Could not save the password"
+msgstr "Impossible de salvar lo senhal"
+
+#: src/app/sync.rs
+msgid "Save sync is off"
+msgstr "La sincronizacion es desactivada"
+
+#: src/app/sync.rs
+msgid "This is not a URL"
+msgstr "Aquò es pas un URL"
+
+#: src/app/sync.rs
+msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
+msgstr "Lo magasin de sincronizacion deu èsser un URL webdav://, webdavs:// o smb://"
+
+#: src/app/sync.rs
+msgid "Type the password in its own row, not in the URL"
+msgstr "Escrivètz lo senhal sa pròpria linha, pas dins l'URL"
+
 #: src/app/tabs.rs
 msgid "Sound"
 msgstr "Son"
@@ -877,10 +975,6 @@ msgstr "Color d'accent"
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln coma interfàcia principala"
-
-#: src/app/tabs.rs
-msgid "Off"
-msgstr "Non"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
