@@ -62,6 +62,9 @@ pub const SDCARD2: &str = "/mnt/sdcard";
 /// Ubuntu's CA store.
 pub const CA_FILE: Option<&str> = Some("/etc/ssl/certs/ca-certificates.crt");
 
+/// The libraries of the 32-bit RetroArch and its cores.
+pub const CORE_LIBRARY_PATH: &str = "/usr/lib32:/usr/lib:/mnt/vendor/lib";
+
 const BATTERY: &str = "/sys/class/power_supply/axp2202-battery";
 
 pub fn paths() -> Paths {

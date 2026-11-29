@@ -4,6 +4,8 @@ use std::path::{Path, PathBuf};
 
 use super::{BASE, Caps, WifiControl};
 use crate::console::system::SystemPaths;
+use crate::library::games::Rom;
+use crate::library::retroarch::{GameFiles, Install};
 use crate::os::SystemSettings;
 use crate::paths::Paths;
 
@@ -30,6 +32,33 @@ pub fn caps(paths: &Paths) -> Caps {
         game_core_override: true,
         ..BASE
     }
+}
+
+/// Where the RetroArch core that starts `rom` keeps its Saves and
+/// Savestates (see [`crate::library::retroarch`]). The emulators'
+/// `launch.sh` run `RetroArch/retroarch` with `HOME` set to that folder
+/// and no `-c`, so RetroArch reads `RetroArch/.retroarch/retroarch.cfg`.
+/// runtime.sh hands it the game's path with its links resolved.
+///
+/// `None` while Onion's Guest Mode is on. The Guest Mode app renames
+/// `Saves/CurrentProfile` to `Saves/MainProfile` and the guest's
+/// `Saves/GuestProfile` to `Saves/CurrentProfile`, so `CurrentProfile` is
+/// then the guest's.
+pub fn game_files(paths: &Paths, rom: &Rom) -> Option<GameFiles> {
+    if paths.saves.join("MainProfile").is_dir() {
+        return None;
+    }
+    let content = std::fs::canonicalize(&rom.rompath).ok()?;
+    let core = super::cores::game_core(paths, rom, &content)?;
+    let dir = paths.sdcard.join("RetroArch");
+    let install = Install {
+        config: dir.join(".retroarch/retroarch.cfg"),
+        home: dir.clone(),
+        cores: dir.join(".retroarch/cores"),
+        app: dir,
+    };
+    let library_name = install.library_name(&core)?;
+    Some(install.game_files(&library_name, &content))
 }
 
 /// Kiln's scripts that put it in MainUI's place, on both firmwares.
@@ -96,5 +125,156 @@ pub fn paths() -> Paths {
         active_icon_pack: config.join("active_icon_pack"),
         default_icon_pack: sdcard.join("Icons/Default"),
         sdcard,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::fs;
+
+    use super::*;
+    use crate::library::saves::{self, Kind};
+
+    struct TempDir(PathBuf);
+
+    impl Drop for TempDir {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    fn write(path: &Path, data: &[u8]) {
+        fs::create_dir_all(path.parent().expect("parent")).expect("mkdir");
+        fs::write(path, data).expect("write");
+    }
+
+    /// Copies the files of `from` into `to`, with `/mnt/SDCARD` in the
+    /// text files replaced by `card`.
+    fn copy_tree(from: &Path, to: &Path, card: &str) {
+        for e in fs::read_dir(from).expect("fixture dir").flatten() {
+            let dest = to.join(e.file_name());
+            if e.file_type().expect("type").is_dir() {
+                copy_tree(&e.path(), &dest, card);
+                continue;
+            }
+            let data = fs::read(e.path()).expect("fixture");
+            let data = match String::from_utf8(data) {
+                Ok(text) => text.replace("/mnt/SDCARD", card).into_bytes(),
+                Err(e) => e.into_bytes(),
+            };
+            write(&dest, &data);
+        }
+    }
+
+    /// An SD card with the files copied from a Miyoo Mini Flip with Onion
+    /// 4.4 (`testdata/saves/onion/`), the games of the Saves there, stand-ins
+    /// for the cores' `.so` files, which `testdata/coreinfo` names.
+    fn card(name: &str) -> (TempDir, Paths) {
+        let root =
+            std::env::temp_dir().join(format!("kiln-test-onion-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/saves/onion");
+        copy_tree(&fixture, &root, &root.to_string_lossy());
+        let cores = root.join("RetroArch/.retroarch/cores");
+        for core in ["gambatte", "gpsp", "mgba", "mednafen_supafaust"] {
+            write(&cores.join(format!("{core}_libretro.so")), b"\x7fELF");
+        }
+        for rom in [
+            "GB/Kirby's Block Ball (USA, Europe).gb",
+            "GBA/Crash Nitro Kart (USA).gba",
+            "SFC/ActRaiser (USA).sfc",
+        ] {
+            write(&root.join("Roms").join(rom), b"");
+        }
+        let mut paths = paths();
+        paths.saves = root.join("Saves");
+        paths.sdcard = root.clone();
+        (TempDir(root), paths)
+    }
+
+    /// `file` of `Roms/<emu>` as MainUI gives it to `Emu/<emu>`.
+    fn rom(paths: &Paths, emu: &str, file: &str) -> Rom {
+        let dir = paths.sdcard.join("Emu").join(emu);
+        Rom {
+            label: file.to_owned(),
+            launch: dir.join("launch.sh"),
+            rompath: dir.join("../../Roms").join(emu).join(file),
+            imgpath: PathBuf::new(),
+            script: None,
+        }
+    }
+
+    #[test]
+    fn reads_the_saves_of_onion() {
+        let (_t, paths) = card("read");
+        for (emu, file, core, size, crc) in [
+            (
+                "GB",
+                "Kirby's Block Ball (USA, Europe).gb",
+                "Gambatte",
+                8192,
+                0xeb5c_532f,
+            ),
+            (
+                "GBA",
+                "Crash Nitro Kart (USA).gba",
+                "gpSP",
+                512,
+                0xc6c4_551d,
+            ),
+            ("SFC", "ActRaiser (USA).sfc", "Supafaust", 8192, 0x0b99_eb85),
+        ] {
+            let found = saves::of(&paths, &rom(&paths, emu, file)).expect(file);
+            assert_eq!(found.core(), core);
+            // RetroArch compressed them: the bytes are the uncompressed ones.
+            let data = found.read(Kind::Srm).expect("read").expect(file);
+            assert_eq!((data.len(), crc32fast::hash(&data)), (size, crc), "{file}");
+            assert_eq!(found.read(Kind::Rtc).expect("read"), None);
+        }
+    }
+
+    #[test]
+    fn a_save_goes_to_the_folder_of_the_core_that_starts_the_game() {
+        let (t, paths) = card("write");
+        let game = rom(&paths, "GBA", "Crash Nitro Kart (USA).gba");
+        let saves_dir = t.0.join("Saves/CurrentProfile/saves");
+        // A game's own core comes first, when it is installed.
+        write(
+            &t.0.join("Roms/GBA/.game_config/Crash Nitro Kart (USA).cfg"),
+            b"core = \"mgba_libretro\"\n",
+        );
+        let found = saves::of(&paths, &game).expect("game");
+        assert_eq!(found.core(), "mGBA");
+        assert!(!saves_dir.join("mGBA").exists(), "RetroArch makes it later");
+        let missing = saves::of(&paths, &rom(&paths, "GBA", "Missing.gba"));
+        assert!(missing.is_none(), "no such game");
+        let plain = vec![0xa5; 512];
+        found.write(Kind::Srm, &plain).expect("write");
+        assert_eq!(
+            fs::read(saves_dir.join("mGBA/Crash Nitro Kart (USA).srm")).expect("save"),
+            plain
+        );
+        assert_eq!(found.read(Kind::Srm).expect("read"), Some(plain));
+        write(
+            &t.0.join("Roms/GBA/.game_config/Crash Nitro Kart (USA).cfg"),
+            b"core = \"vba_next_libretro\"\n",
+        );
+        let found = saves::of(&paths, &game).expect("game");
+        assert_eq!(found.core(), "gpSP", "VBA Next is not installed");
+    }
+
+    #[test]
+    fn no_saves_without_retroarch_or_in_guest_mode() {
+        let (t, paths) = card("none");
+        write(
+            &t.0.join("Emu/NATIVE/launch.sh"),
+            b"#!/bin/sh\n./native \"$1\"\n",
+        );
+        write(&t.0.join("Roms/NATIVE/Game.bin"), b"");
+        assert!(saves::of(&paths, &rom(&paths, "NATIVE", "Game.bin")).is_none());
+        let kirby = rom(&paths, "GB", "Kirby's Block Ball (USA, Europe).gb");
+        assert!(saves::of(&paths, &kirby).is_some());
+        fs::create_dir_all(t.0.join("Saves/MainProfile")).expect("mkdir");
+        assert!(saves::of(&paths, &kirby).is_none());
     }
 }

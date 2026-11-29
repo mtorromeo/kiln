@@ -62,13 +62,30 @@ impl EmulatorDef {
 }
 
 /// The libretro core that `launch.sh` starts with `-L …/<core>_libretro.so`.
+/// A variable in place of the core, as in Onion's `Emu/GBA` (`-L
+/// .retroarch/cores/${default_core}_libretro.so`), gives the value of the
+/// script's first line that sets it.
 #[cfg(feature = "miyoo")]
 pub fn core_of_script(script: &str) -> Option<&str> {
     let end = script.find("_libretro.so")?;
     let start = script[..end]
         .rfind(['/', ' ', '"', '\''])
         .map_or(0, |i| i + 1);
-    Some(&script[start..end]).filter(|c| !c.is_empty())
+    let core = &script[start..end];
+    let core = match core.strip_prefix('$') {
+        Some(var) => {
+            let var = var
+                .strip_prefix('{')
+                .and_then(|v| v.strip_suffix('}'))
+                .unwrap_or(var);
+            script.lines().find_map(|line| {
+                let value = line.trim().strip_prefix(var)?.strip_prefix('=')?;
+                Some(value.trim().trim_matches(['"', '\'']))
+            })?
+        }
+        None => core,
+    };
+    Some(core).filter(|c| !c.is_empty() && !c.contains(['$', ' ']))
 }
 
 /// The systems of the libretro core `core`.
@@ -424,6 +441,9 @@ mod tests {
                       $progdir/../../RetroArch/.retroarch/cores/tgbdual_libretro.so \"$1\"";
         assert_eq!(core_of_script(script), Some("tgbdual"));
         assert_eq!(core_of_script("./drastic \"$1\""), None);
+        let gba = "default_core=gpsp\n./retroarch -v -L .retroarch/cores/${default_core}_libretro.so \"$1\"";
+        assert_eq!(core_of_script(gba), Some("gpsp"));
+        assert_eq!(core_of_script("-L cores/$core_libretro.so"), None);
         assert_eq!(core_systems("gambatte"), [9, 10]);
         assert_eq!(core_systems("fbalpha2012_neogeo"), [142]);
         assert!(core_systems("nothing").is_empty());

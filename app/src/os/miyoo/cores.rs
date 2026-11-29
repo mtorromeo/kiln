@@ -27,26 +27,9 @@ use crate::paths::Paths;
 /// written under `App/Kiln/cores/` when it is missing or old. `None` when
 /// the emulator's own core is right for the game.
 pub fn script(paths: &Paths, rom: &Rom) -> Option<PathBuf> {
-    // runtime.sh splits the game at the first colon.
-    if rom.rompath.to_string_lossy().contains(':') {
-        return None;
-    }
-    let launch = fs::read_to_string(&rom.launch).ok()?;
-    let own = emulators::core_of_script(&launch)?;
-    let core = folder_core(&rom.rompath)?;
-    if core.strip_suffix("_libretro") == Some(own) {
-        return None;
-    }
-    let retroarch = paths.sdcard.join("RetroArch");
-    if !retroarch
-        .join(format!(".retroarch/cores/{core}.so"))
-        .exists()
-    {
-        tracing::warn!("core {core} is not installed");
-        return None;
-    }
+    let core = folder_override(paths, rom)?;
     let file = paths.app_dir.join("cores").join(format!("{core}.sh"));
-    let text = script_text(&retroarch, &core);
+    let text = script_text(&retroarch(paths), &core);
     // runtime.sh adds `--appendconfig` to the script to reset a game or
     // load its state, and leaves it there. Writing the script again at
     // every start takes it out.
@@ -59,6 +42,71 @@ pub fn script(paths: &Paths, rom: &Rom) -> Option<PathBuf> {
         }
     }
     Some(file)
+}
+
+/// The core that starts `rom` on Onion, as `<name>_libretro`: the one its
+/// `.game_config/<stem>.cfg` names when it is installed, else the one its
+/// folder's sources name, else the core of its emulator's `launch.sh`.
+/// runtime.sh reads `.game_config` only for a RetroArch emulator. `content`
+/// is the game's path with its links resolved, which runtime.sh looks
+/// for `.game_config` beside. `None` when RetroArch does not start it.
+pub fn game_core(paths: &Paths, rom: &Rom, content: &Path) -> Option<String> {
+    let launch = fs::read_to_string(&rom.launch).ok()?;
+    if !launch.contains(".retroarch/cores") {
+        return None;
+    }
+    let own = format!("{}_libretro", emulators::core_of_script(&launch)?);
+    game_config_core(content)
+        .filter(|core| installed(paths, core))
+        .or_else(|| folder_override(paths, rom))
+        .or(Some(own))
+}
+
+/// The `core` of the game's `.game_config/<stem>.cfg`, beside `content`.
+fn game_config_core(content: &Path) -> Option<String> {
+    let name = content.file_name()?.to_string_lossy();
+    let stem = crate::library::games::stem(&name);
+    let cfg = content
+        .parent()?
+        .join(".game_config")
+        .join(format!("{stem}.cfg"));
+    let config = crate::library::retroarch::Config::read(&cfg);
+    config
+        .get("core")
+        .filter(|c| !c.is_empty())
+        .map(str::to_owned)
+}
+
+/// The core that the sources of `rom`'s folder name, when it is not the
+/// core of the emulator's `launch.sh` and is installed.
+fn folder_override(paths: &Paths, rom: &Rom) -> Option<String> {
+    // runtime.sh splits the game at the first colon.
+    if rom.rompath.to_string_lossy().contains(':') {
+        return None;
+    }
+    let launch = fs::read_to_string(&rom.launch).ok()?;
+    let own = emulators::core_of_script(&launch)?;
+    let core = folder_core(&rom.rompath)?;
+    if core.strip_suffix("_libretro") == Some(own) {
+        return None;
+    }
+    if !installed(paths, &core) {
+        tracing::warn!("core {core} is not installed");
+        return None;
+    }
+    Some(core)
+}
+
+/// Onion's RetroArch folder.
+fn retroarch(paths: &Paths) -> PathBuf {
+    paths.sdcard.join("RetroArch")
+}
+
+/// Whether the core `core` (`<name>_libretro`) is in RetroArch's cores.
+fn installed(paths: &Paths, core: &str) -> bool {
+    retroarch(paths)
+        .join(format!(".retroarch/cores/{core}.so"))
+        .is_file()
 }
 
 /// The text of the script that runs `core` from `retroarch`, as the

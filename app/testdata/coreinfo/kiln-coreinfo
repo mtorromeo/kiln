@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stands in for kiln-coreinfo in the tests: it names a core by the file name
+# of its .so, prints no name for silent_libretro, and fails for any other
+# core it does not know.
+case "$(basename "$1")" in
+    gambatte_libretro.so) printf 'Gambatte\n\n' ;;
+    gpsp_libretro.so) printf 'gpSP\n\n' ;;
+    mgba_libretro.so) printf 'mGBA\n\n' ;;
+    mednafen_supafaust_libretro.so) printf 'Supafaust\n\n' ;;
+    silent_libretro.so) printf '\n' ;;
+    *) exit 1 ;;
+esac

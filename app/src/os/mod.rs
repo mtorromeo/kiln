@@ -116,6 +116,9 @@ pub const APP_IN_ZIP: &str = active::APP_IN_ZIP;
 /// The CA store to give `SSL_CERT_FILE` when it is not set.
 pub const CA_FILE: Option<&str> = active::CA_FILE;
 
+/// The `LD_LIBRARY_PATH` that RetroArch's cores need to load.
+pub const CORE_LIBRARY_PATH: &str = active::CORE_LIBRARY_PATH;
+
 /// The boot SD card. In tests, `KILN_SDCARD` can name another folder.
 pub fn sdcard() -> PathBuf {
     #[cfg(test)]
@@ -176,6 +179,19 @@ pub fn command(rom: &Rom) -> String {
 pub fn game_script(paths: &Paths, rom: &Rom) -> Option<std::path::PathBuf> {
     #[cfg(feature = "miyoo")]
     return miyoo::game_script(paths, rom);
+    #[cfg(feature = "rg35xxsp")]
+    {
+        let _ = (paths, rom);
+        None
+    }
+}
+
+/// Where the RetroArch core that starts `rom` keeps its Saves and
+/// Savestates. `None` for a game that RetroArch does not start, and on a
+/// system whose layout Kiln does not know.
+pub fn game_files(paths: &Paths, rom: &Rom) -> Option<crate::library::retroarch::GameFiles> {
+    #[cfg(feature = "miyoo")]
+    return miyoo::game_files(paths, rom);
     #[cfg(feature = "rg35xxsp")]
     {
         let _ = (paths, rom);

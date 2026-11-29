@@ -43,6 +43,11 @@ pub const SDCARD: &str = "/mnt/SDCARD";
 /// `SSL_CERT_FILE` to the `cacert.pem` that Kiln ships.
 pub const CA_FILE: Option<&str> = None;
 
+/// The libraries RetroArch's cores load: the firmware's, and Onion's on
+/// Onion. A folder that does not exist is skipped.
+pub const CORE_LIBRARY_PATH: &str =
+    "/lib:/config/lib:/customer/lib:/mnt/SDCARD/miyoo/lib:/mnt/SDCARD/.tmp_update/lib";
+
 /// The stock boot loop. It is in flash, so Onion keeps it too.
 pub const CUSTOMER_MAIN: &str = "/customer/main";
 
@@ -170,6 +175,15 @@ pub fn game_script(paths: &Paths, rom: &Rom) -> Option<std::path::PathBuf> {
         return None;
     }
     cores::script(paths, rom)
+}
+
+/// Where the RetroArch core that starts `rom` keeps its files. Kiln knows
+/// only Onion's layout.
+pub fn game_files(paths: &Paths, rom: &Rom) -> Option<crate::library::retroarch::GameFiles> {
+    match firmware() {
+        Firmware::Onion => onion::game_files(paths, rom),
+        Firmware::Stock | Firmware::Other => None,
+    }
 }
 
 /// Does what the stock MainUI does before it starts `rom`: its emulators

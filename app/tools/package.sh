@@ -65,13 +65,16 @@ esac
 [ ! -f "$script" ] || cp "$script" "$stage/kiln-update.sh"
 cp "$here"/../LICENSE "$app/"
 cp "$bin" "$app/kiln"
+# Prints the version of a RetroArch core, which save sync reads
+# (src/library/retroarch.rs, Core::identity).
+make -s -C "$here"/coreinfo OUT="$(realpath -m "$app/kiln-coreinfo")"
 mkdir -p "$app/fonts" "$app/meta"
 # Kiln loads the fonts at run time (src/main.rs).
 cp "$here"/../kiln-slintui/ui/fonts/{*.ttf,OFL.txt} "$app/fonts/"
 # Release year, genre and developer of each game, from libretro-database
 # (tools/gen-meta.py). The info panel reads them (src/meta/offline.rs).
 cp "$here"/meta/*.tsv "$app/meta/"
-find "$stage" -type f \( -name kiln -o -name '*.sh' -o -name dmenu.bin -o -path '*/home/*' \) \
+find "$stage" -type f \( -name kiln -o -name kiln-coreinfo -o -name '*.sh' -o -name dmenu.bin -o -path '*/home/*' \) \
     -exec chmod 755 {} +
 
 if [ -n "$zip" ]; then

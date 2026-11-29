@@ -2,6 +2,8 @@
 !.git*
 !.cargo/
 !.cargo/config.toml
+# RetroArch's folder in the fixtures of the Saves.
+!/app/testdata/saves/*/RetroArch/.retroarch/
 *.zip
 *.gz
 *.bz2
