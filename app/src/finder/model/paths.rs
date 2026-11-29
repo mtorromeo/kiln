@@ -17,8 +17,6 @@ pub struct Paths {
     pub card_slots: Vec<PathBuf>,
     /// `Emu/`: Onion's installed emulators.
     pub emu: PathBuf,
-    /// App settings (image types and their order).
-    pub settings: PathBuf,
     /// Onion's Scraper settings, read for the default image type.
     pub onion_scraper: PathBuf,
     /// The firmware's full names of arcade sets
@@ -50,7 +48,6 @@ impl Paths {
             tmp: app_dir.join("tmp"),
             queue: app_dir.join("queue.json"),
             emu: sd.join("Emu"),
-            settings: app_dir.join("settings.json"),
             onion_scraper: sd.join(".tmp_update/config/scraper.json"),
             arcade_names: crate::os::paths().arcade_names,
             seven_zip: sd.join(".tmp_update/bin/7z"),

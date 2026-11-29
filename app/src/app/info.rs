@@ -189,9 +189,9 @@ impl App {
 
     /// START on a game row.
     pub(super) fn toggle_info(&mut self) {
-        let open = !self.finder.prefs().info_panel_open();
+        let open = !self.settings().info_panel_open();
         self.info.scroll = 0;
-        if !self.finder.apply_setting(Change::InfoPanel(open)) {
+        if !self.change_setting(Change::InfoPanel(open)) {
             self.toast(tr!("Could not save the settings"));
         }
     }
@@ -206,7 +206,7 @@ impl App {
     }
 
     pub(super) fn info_open(&self) -> bool {
-        self.finder.prefs().info_panel_open()
+        self.settings().info_panel_open()
     }
 
     /// LEFT or RIGHT with the panel open: scrolls all of it.
@@ -360,7 +360,7 @@ impl App {
 
     /// Sends `msg` to the worker after the account and language it needs.
     fn send_info(&mut self, msg: InfoMsg) {
-        let (user, password) = self.finder.prefs().screenscraper_set();
+        let (user, password) = self.settings().screenscraper_set();
         let account = screenscraper_account(user, password, &self.finder.paths.onion_scraper);
         let lang = screenscraper::lang_for(i18n::code()).to_owned();
         self.finder
@@ -370,7 +370,7 @@ impl App {
 
     /// The Settings row of the ScreenScraper account.
     pub(super) fn screenscraper_item(&self) -> Item {
-        let (user, password) = self.finder.prefs().screenscraper_set();
+        let (user, password) = self.settings().screenscraper_set();
         let value = if !user.is_empty() {
             user.to_owned()
         } else {
@@ -385,7 +385,7 @@ impl App {
     }
 
     pub(super) fn ask_screenscraper_user(&mut self) {
-        let user = self.finder.prefs().screenscraper_set().0.to_owned();
+        let user = self.settings().screenscraper_set().0.to_owned();
         self.osk = Some((
             Osk::new(
                 tr!("ScreenScraper user name, empty to use Onion's Scraper account"),
@@ -412,10 +412,7 @@ impl App {
     pub(super) fn set_screenscraper_account(&mut self, user: String, password: String) {
         // Games ScreenScraper did not find may be found with the account's quota.
         self.info.asked.clear();
-        if !self
-            .finder
-            .apply_setting(Change::ScreenScraper { user, password })
-        {
+        if !self.change_setting(Change::ScreenScraper { user, password }) {
             self.toast(tr!("Could not save the settings"));
         }
     }
@@ -440,7 +437,7 @@ impl App {
         let sel = self.selected_game()?;
         let file = sel.file?;
         let system = RomFolder::by_id(&sel.system)?;
-        let kinds = self.finder.prefs().art_kinds();
+        let kinds = self.settings().art_kinds();
         let images = !system.thumbs().is_empty()
             && !kinds.is_empty()
             && kinds.iter().any(|&kind| {

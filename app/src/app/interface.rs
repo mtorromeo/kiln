@@ -196,7 +196,7 @@ impl App {
                     }
                 }
                 SavedPage::Settings => Page::Settings,
-                SavedPage::Downloads if self.finder.prefs().downloads_offered() => Page::Downloads,
+                SavedPage::Downloads if self.settings().downloads_offered() => Page::Downloads,
                 SavedPage::Downloads => break,
             };
             self.open(page);

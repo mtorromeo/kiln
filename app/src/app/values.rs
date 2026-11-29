@@ -18,18 +18,17 @@ const APPLIED: &str = "/tmp/kiln_system_applied";
 impl App {
     /// The value of a `system.json` key, from `settings.json`.
     pub(super) fn value(&self, key: &str) -> i64 {
-        self.finder.prefs().system_values().get(key)
+        self.settings().system_values().get(key)
     }
 
     /// Sets the value of a `system.json` key. A change goes to the stock
     /// keymon at once and to `system.json` at the next save. Returns
     /// whether the value changed.
     pub(super) fn set_value(&mut self, key: &'static str, value: i64) -> bool {
-        if self.finder.prefs().system_values().get(key) == value {
+        if self.settings().system_values().get(key) == value {
             return false;
         }
-        self.finder
-            .stage_setting(Change::SystemValue { key, value });
+        self.stage_setting(Change::SystemValue { key, value });
         if !self.pushed.contains(&key) {
             self.pushed.push(key);
         }
@@ -39,10 +38,10 @@ impl App {
 
     /// The language's file name, `en.lang` for English.
     pub(super) fn language_file(&self) -> String {
-        if self.finder.prefs().language_file().is_empty() {
+        if self.settings().language_file().is_empty() {
             "en.lang".to_owned()
         } else {
-            self.finder.prefs().language_file().to_owned()
+            self.settings().language_file().to_owned()
         }
     }
 
@@ -53,19 +52,19 @@ impl App {
         if CAPS.system_settings == SystemSettings::None {
             return;
         }
-        if !self.finder.prefs().system_imported() {
+        if !self.settings().system_imported() {
             let mute_flag = (CAPS.system_settings == SystemSettings::Onion)
                 .then_some(self.paths.mute_flag.as_path());
             let (values, language) = Values::import(&self.paths.system, mute_flag);
             tracing::info!(?values, "system values taken from system.json");
             // Onion's language was Kiln's until Kiln kept its own.
             let keep_language = CAPS.system_settings == SystemSettings::Onion
-                && self.finder.prefs().language_file().is_empty();
-            self.finder.stage_setting(Change::ImportSystem(values));
+                && self.settings().language_file().is_empty();
+            self.stage_setting(Change::ImportSystem(values));
             if let Some(language) = language.filter(|_| keep_language) {
-                self.finder.stage_setting(Change::Language(language));
+                self.stage_setting(Change::Language(language));
             }
-            self.finder.save_settings();
+            self.save_settings();
         } else if !std::path::Path::new(APPLIED).exists() {
             self.apply_system();
         }
@@ -98,7 +97,7 @@ impl App {
     /// Puts the values back to their defaults, except Wi-Fi, and applies
     /// them.
     pub(super) fn reset_system(&mut self) {
-        self.finder.stage_setting(Change::ResetSystem);
+        self.stage_setting(Change::ResetSystem);
         self.apply_system();
     }
 
@@ -107,7 +106,7 @@ impl App {
         if CAPS.system_settings == SystemSettings::None || self.pushed.is_empty() {
             return;
         }
-        let values = self.finder.prefs().system_values();
+        let values = self.settings().system_values();
         match system::push(&self.paths.system, &values, &self.pushed) {
             Ok(()) => self.pushed.clear(),
             Err(e) => tracing::warn!("{}: {e}", self.paths.system.file.display()),

@@ -98,7 +98,7 @@ impl App {
             row,
             Item::toggle(
                 tr!("Check for updates automatically"),
-                self.finder.prefs().update_check_on(),
+                self.settings().update_check_on(),
                 Action::UpdateCheck,
             ),
         ]
@@ -121,8 +121,8 @@ impl App {
     }
 
     pub(super) fn toggle_update_check(&mut self) {
-        let on = !self.finder.prefs().update_check_on();
-        if !self.finder.apply_setting(Change::UpdateCheck(on)) {
+        let on = !self.settings().update_check_on();
+        if !self.change_setting(Change::UpdateCheck(on)) {
             self.toast(tr!("Could not save the settings"));
         }
     }
@@ -160,12 +160,9 @@ impl App {
     /// The check by itself: once per start of Kiln, with Wi-Fi connected,
     /// a day after the last one.
     pub(super) fn auto_check_update(&mut self) {
+        let on = self.settings().update_check_on();
         let u = &mut self.updates;
-        if u.auto_tried
-            || !self.finder.prefs().update_check_on()
-            || !self.status.wifi.connected()
-            || !matches!(u.state, State::Idle)
-        {
+        if u.auto_tried || !on || !self.status.wifi.connected() || !matches!(u.state, State::Idle) {
             return;
         }
         u.auto_tried = true;

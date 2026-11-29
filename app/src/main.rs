@@ -32,8 +32,7 @@ fn main() -> anyhow::Result<()> {
     }
     kiln_slintui::init_logging("kiln");
     let paths = os::paths();
-    let settings_file = finder::model::paths::Paths::new(&paths.app_dir).settings;
-    os::timezone::init(&paths, &settings::time_zone(&settings_file));
+    os::timezone::init(&paths, &settings::time_zone(&paths.settings()));
     init_ca_file();
 
     let mut screen = Screen::open()?;
@@ -107,8 +106,7 @@ fn init_ca_file() {
 fn load_fonts(paths: &paths::Paths) -> anyhow::Result<String> {
     use kiln_slintui::fonts;
     use std::path::{Path, PathBuf};
-    let settings = finder::model::paths::Paths::new(&paths.app_dir).settings;
-    let configured = settings::main_font(&settings, &paths.app_dir);
+    let configured = settings::main_font(&paths.settings(), &paths.app_dir);
     let mains: Vec<&Path> = configured
         .iter()
         .chain([&paths.font, &paths.fallback_font])

@@ -103,6 +103,11 @@ impl Paths {
         self.home || self.frontend
     }
 
+    /// `settings.json`, the user's settings (`crate::settings`).
+    pub fn settings(&self) -> PathBuf {
+        self.app_dir.join("settings.json")
+    }
+
     /// The card slots with a card in them. The first slot is always
     /// listed: the system boots from it.
     #[cfg(feature = "rg35xxsp")]

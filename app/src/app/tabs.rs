@@ -268,7 +268,7 @@ impl App {
     }
 
     fn interface_items(&self) -> Vec<Item> {
-        let s = self.finder.prefs();
+        let s = self.settings();
         let mut items = vec![
             Item::new(
                 Kind::Choice,
@@ -342,7 +342,7 @@ impl App {
             items
                 .push(Item::new(Kind::Choice, tr!("Sleep timer"), Action::SleepTimer).value(sleep));
         }
-        let language = self.finder.prefs().language_file();
+        let language = self.settings().language_file();
         let language = self
             .languages
             .iter()

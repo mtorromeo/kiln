@@ -48,13 +48,13 @@ use crate::library::removal;
 use crate::net::{self, Available, Command, Event, NetHandle, Saved, Status};
 use crate::os::{CAPS, SystemSettings, WifiControl};
 use crate::paths::Paths;
-use crate::settings::{BatteryStyle, Change, ImageChoice};
+use crate::settings::{BatteryStyle, Change, ImageChoice, Settings};
 use crate::systems::folders::RomFolder;
 use crate::{AppWindow, Hint, Key, Row};
 
 use info::InfoPanel;
 
-use finder::{Finder, Remote};
+use finder::{Finder, Remote, WorkerSettings};
 
 /// A decoded image file of a game; `None` when it does not decode.
 type DecodedArt = (PathBuf, Option<slint::Image>);
@@ -636,7 +636,10 @@ pub struct App {
     /// An install finished while a system's folder was open: Games reads
     /// the lists again when it is back on top.
     games_stale: bool,
-    /// Games to download, their queue and settings.
+    /// The user's settings, from `settings.json`. Read through
+    /// [`App::settings`], changed through [`App::change_setting`].
+    settings: Settings,
+    /// Games to download and their queue.
     finder: Finder,
     /// The content folders that are not ROM folders, and their pages.
     folders: folders::Folders,
@@ -673,6 +676,7 @@ impl App {
             services: Services::read(&paths.config_dir),
             ..Status::default()
         };
+        let settings = Settings::load(&paths.settings());
         let mut app = Self {
             ui,
             languages: device::builtin_languages(),
@@ -701,7 +705,9 @@ impl App {
             finder: Finder::new(
                 crate::finder::model::paths::Paths::new(&paths.app_dir),
                 net.waker(),
+                WorkerSettings::of(&settings),
             ),
+            settings,
             folders: folders::Folders::default(),
             paths,
             pushed: Vec::new(),
@@ -730,7 +736,7 @@ impl App {
         app.init_system();
         app.init_time_zone();
         app.init_sync();
-        i18n::set_language(app.finder.prefs().language_file());
+        i18n::set_language(app.settings().language_file());
         #[cfg(feature = "rg35xxsp")]
         if CAPS.levels {
             app.init_levels();
@@ -829,14 +835,33 @@ impl App {
     }
 
     /// The settings of `settings.json`.
-    fn settings(&self) -> &crate::settings::Settings {
-        self.finder.prefs()
+    fn settings(&self) -> &Settings {
+        &self.settings
     }
 
     /// Applies a change to the settings and saves them. False when the file
     /// could not be written.
     fn change_setting(&mut self, change: Change) -> bool {
-        self.finder.apply_setting(change)
+        self.settings.apply(change);
+        self.save_settings()
+    }
+
+    /// Applies a change without saving it. The next save writes it.
+    fn stage_setting(&mut self, change: Change) {
+        self.settings.apply(change);
+    }
+
+    /// Writes the settings, and hands the download worker the ones it
+    /// follows. False when the file could not be written.
+    fn save_settings(&mut self) -> bool {
+        self.finder.follow(WorkerSettings::of(&self.settings));
+        match self.settings.save(&self.paths.settings()) {
+            Ok(()) => true,
+            Err(e) => {
+                tracing::warn!("saving the settings: {e:#}");
+                false
+            }
+        }
     }
 
     fn toast(&mut self, text: impl Into<String>) {
@@ -856,7 +881,7 @@ impl App {
                 if CAPS.apps {
                     items.push(Item::link(tr!("Apps"), Action::Open(Page::Apps)));
                 }
-                if self.finder.prefs().downloads_offered() {
+                if self.settings().downloads_offered() {
                     items.push(
                         Item::link(tr!("Downloads"), Action::Open(Page::Downloads))
                             .value(self.queue_summary()),
@@ -1305,7 +1330,7 @@ impl App {
         crate::library::emulators::forget();
         self.emulator_defs = crate::library::emulators::all().to_vec();
         self.emulators = crate::library::emulators::folders(&self.paths, &self.emulator_defs);
-        if self.finder.prefs().lists_games_first() {
+        if self.settings().lists_games_first() {
             games_first(&mut self.emulators);
         }
         // The pages of a folder name it by its place, which a new order
@@ -1429,7 +1454,7 @@ impl App {
 
     /// Whether X on the current page shows the hidden ROM categories.
     fn filterable(&self) -> bool {
-        (self.page() == Page::Search && self.finder.prefs().downloads_offered())
+        (self.page() == Page::Search && self.settings().downloads_offered())
             || self
                 .stack
                 .last()
@@ -1487,7 +1512,7 @@ impl App {
 
     fn save_now(&mut self) {
         self.save_at = None;
-        if !self.finder.save_settings() {
+        if !self.save_settings() {
             self.toast(tr!("Could not save the settings"));
         }
         self.push_system();
@@ -1764,8 +1789,8 @@ impl App {
             }
             Action::SetTimeZone(zone) => self.set_time_zone(&zone),
             Action::SetLanguage(file) => {
-                if self.finder.prefs().language_file() != file {
-                    self.finder.apply_setting(Change::Language(file.clone()));
+                if self.settings().language_file() != file {
+                    self.change_setting(Change::Language(file.clone()));
                     i18n::set_language(&file);
                     self.rebuild();
                 }
@@ -1832,7 +1857,7 @@ impl App {
             Action::LocalFile(i) => self.local_file_menu(i),
             Action::Job(id) => self.job_menu(id),
             Action::FetchLists => self.fetch_lists(),
-            Action::Downloads => self.set_downloads(!self.finder.prefs().downloads_offered()),
+            Action::Downloads => self.set_downloads(!self.settings().downloads_offered()),
             Action::MainInterface => self.ask_main_interface(),
             Action::Update => self.activate_update(),
             Action::UpdateCheck => self.toggle_update_check(),
@@ -1945,20 +1970,19 @@ impl App {
                 self.art_requested = None;
                 self.art_shown = None;
                 if matches!(action, Action::ImageBeside) {
-                    self.finder.apply_setting(Change::BesideImage { forward })
+                    self.change_setting(Change::BesideImage { forward })
                 } else {
-                    self.finder
-                        .apply_setting(Change::BackgroundImage { forward })
+                    self.change_setting(Change::BackgroundImage { forward })
                 }
             }
-            Action::ShowNetwork => self.finder.apply_setting(Change::ShowNetwork),
+            Action::ShowNetwork => self.change_setting(Change::ShowNetwork),
             Action::GamesFirst => {
                 self.games_stale = true;
-                self.finder.apply_setting(Change::GamesFirst)
+                self.change_setting(Change::GamesFirst)
             }
-            Action::BatteryStyle => self.finder.apply_setting(Change::Battery { forward }),
-            Action::Theme => self.finder.apply_setting(Change::Theme),
-            Action::Accent => self.finder.apply_setting(Change::Accent { forward }),
+            Action::BatteryStyle => self.change_setting(Change::Battery { forward }),
+            Action::Theme => self.change_setting(Change::Theme),
+            Action::Accent => self.change_setting(Change::Accent { forward }),
             _ => return,
         };
         if !saved {
@@ -2013,7 +2037,7 @@ impl App {
                 .find(|(p, _)| *p == path)
                 .and_then(|(_, image)| image.clone())
         };
-        let settings = self.finder.prefs();
+        let settings = self.settings();
         let beside = image(settings.beside_image());
         let back = image(settings.background_image());
         // The placeholder stands for the image of the beside choice, or of
@@ -2120,8 +2144,7 @@ impl App {
             return;
         }
         let images: Vec<art::Request> = self
-            .finder
-            .prefs()
+            .settings()
             .art_kinds()
             .into_iter()
             .map(|kind| {
@@ -2145,12 +2168,11 @@ impl App {
     /// the cache yet.
     fn remote_art_fetch(&self, path: &std::path::Path) -> bool {
         self.art_remote.is_some()
-            && self.finder.prefs().remote_art_wanted()
+            && self.settings().remote_art_wanted()
             && !self.art_remote_asked.contains(path)
             && self.online()
             && self
-                .finder
-                .prefs()
+                .settings()
                 .art_kinds()
                 .into_iter()
                 .any(|kind| !thumbs::in_kind_dir(path, kind).is_file())
@@ -2454,7 +2476,7 @@ impl App {
                             Some(Confirm::AskFetchInfo(system)),
                         ),
                     ]));
-                    if self.finder.prefs().downloads_offered() {
+                    if self.settings().downloads_offered() {
                         options.extend(opts(vec![(
                             tr!("Refresh download list"),
                             Some(Confirm::RefreshIndex(system)),
@@ -2691,7 +2713,7 @@ impl App {
         match confirm {
             Confirm::Reset => {
                 self.reset_system();
-                self.finder.stage_setting(Change::Language(String::new()));
+                self.stage_setting(Change::Language(String::new()));
                 i18n::set_language("");
                 self.save_now();
                 self.toast(tr!("Settings reset"));
@@ -3176,15 +3198,15 @@ impl App {
 
         let s = &self.status;
         ui.set_battery(s.battery.map_or(-1, i32::from));
-        ui.set_battery_style(match self.finder.prefs().battery_style() {
+        ui.set_battery_style(match self.settings().battery_style() {
             BatteryStyle::Icon => 0,
             BatteryStyle::PercentAndIcon => 1,
             BatteryStyle::PercentInIcon => 2,
         });
         let palette = ui.global::<crate::Palette>();
-        palette.set_light(self.finder.prefs().light_theme());
+        palette.set_light(self.settings().light_theme());
         palette.set_accent(slint::Color::from_argb_encoded(
-            0xff00_0000 | self.finder.prefs().accent_rgb(),
+            0xff00_0000 | self.settings().accent_rgb(),
         ));
         ui.set_charging(s.charging);
         let wifi_on = self.wifi_on();
@@ -3193,7 +3215,7 @@ impl App {
         } else {
             s.wifi.rssi.map_or(3, wpa::bars)
         });
-        let network = if !self.finder.prefs().shows_network_name() {
+        let network = if !self.settings().shows_network_name() {
             String::new()
         } else if s.hotspot {
             tr!("Hotspot").to_owned()

@@ -60,10 +60,33 @@ impl Remote {
     }
 }
 
+/// What the download worker follows of the settings: given to it when it
+/// starts, and again at each save.
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct WorkerSettings {
+    /// Downloads are off: the queue waits.
+    paused: bool,
+    /// How many downloads run at once.
+    slots: usize,
+    /// The image types to fetch.
+    art_kinds: Vec<thumbs::ArtKind>,
+}
+
+impl WorkerSettings {
+    pub fn of(settings: &Settings) -> Self {
+        Self {
+            paused: !settings.downloads_offered(),
+            slots: settings.download_slots(),
+            art_kinds: settings.art_kinds(),
+        }
+    }
+}
+
 /// The download state shared by the pages.
 pub(super) struct Finder {
     pub paths: FinderPaths,
-    settings: Settings,
+    /// What the worker is told of the settings.
+    wanted: WorkerSettings,
     waker: Arc<Waker>,
     worker: Option<WorkerHandle>,
     /// Indexes of the systems the open pages show.
@@ -88,12 +111,11 @@ pub(super) struct Finder {
 }
 
 impl Finder {
-    pub fn new(paths: FinderPaths, waker: Arc<Waker>) -> Self {
-        let settings = Settings::load(&paths.settings);
-        let resume = settings.downloads_offered() && !worker::load_queue(&paths.queue).is_empty();
+    pub fn new(paths: FinderPaths, waker: Arc<Waker>, wanted: WorkerSettings) -> Self {
+        let resume = !wanted.paused && !worker::load_queue(&paths.queue).is_empty();
         let mut f = Self {
             paths,
-            settings,
+            wanted,
             waker,
             worker: None,
             indexes: HashMap::new(),
@@ -117,11 +139,10 @@ impl Finder {
     /// Starts the worker unless it runs. False if it could not start.
     fn start(&mut self) -> bool {
         if self.worker.is_none() && self.quitting.is_none() {
-            let paused = !self.settings.downloads_offered();
-            let most = self.settings.download_slots();
-            match worker::spawn(self.paths.clone(), self.waker.clone(), paused, most) {
+            let WorkerSettings { paused, slots, .. } = self.wanted;
+            match worker::spawn(self.paths.clone(), self.waker.clone(), paused, slots) {
                 Ok(w) => {
-                    w.send(Command::SetArtKinds(self.settings.art_kinds()));
+                    w.send(Command::SetArtKinds(self.wanted.art_kinds.clone()));
                     self.worker = Some(w);
                 }
                 Err(e) => tracing::warn!("download worker: {e:#}"),
@@ -211,34 +232,21 @@ impl Finder {
             .map_or(&[], Vec::as_slice)
     }
 
-    pub(super) fn prefs(&self) -> &Settings {
-        &self.settings
-    }
-
-    /// Applies a change and saves the settings. False when the file could
-    /// not be written.
-    pub(super) fn apply_setting(&mut self, change: Change) -> bool {
-        self.settings.apply(change);
-        self.save_settings()
-    }
-
-    /// Applies a change without saving it. The next save writes it.
-    pub(super) fn stage_setting(&mut self, change: Change) {
-        self.settings.apply(change);
-    }
-
-    /// Writes the settings and hands the image types to the worker.
-    pub(super) fn save_settings(&mut self) -> bool {
+    /// Gives the worker the settings it follows. Each save of the settings
+    /// calls this. Turning downloads off pauses the queue. Turning them on
+    /// resumes it, and starts the worker when the saved queue has jobs.
+    pub(super) fn follow(&mut self, wanted: WorkerSettings) {
+        let resumed = self.wanted.paused && !wanted.paused;
+        let paused_changed = self.wanted.paused != wanted.paused;
+        self.wanted = wanted;
         if let Some(w) = &self.worker {
-            w.send(Command::SetArtKinds(self.settings.art_kinds()));
-            w.send(Command::SetMaxDownloads(self.settings.download_slots()));
-        }
-        match self.settings.save(&self.paths.settings) {
-            Ok(()) => true,
-            Err(e) => {
-                tracing::warn!("saving the download settings: {e:#}");
-                false
+            w.send(Command::SetArtKinds(self.wanted.art_kinds.clone()));
+            w.send(Command::SetMaxDownloads(self.wanted.slots));
+            if paused_changed {
+                w.send(Command::SetPaused(self.wanted.paused));
             }
+        } else if resumed && !worker::load_queue(&self.paths.queue).is_empty() {
+            self.start();
         }
     }
 }
@@ -298,7 +306,7 @@ fn entry_detail(e: &IndexEntry) -> String {
 impl App {
     /// Downloads are offered when they are on.
     fn downloads_offered(&self) -> bool {
-        self.finder.prefs().downloads_offered()
+        self.settings().downloads_offered()
     }
 
     /// Whether `system`'s ROM folder has download sources, or a source
@@ -470,11 +478,11 @@ impl App {
 
     fn filter_frame(&self, frame: &Frame, norm: &mut String) -> (Remote, Option<Vec<Rom>>) {
         let f = &self.finder;
-        let grouped = f.prefs().variants_grouped();
+        let grouped = self.settings().variants_grouped();
         let hidden = if frame.show_all {
             Flags::default()
         } else {
-            f.prefs().left_out_flags()
+            self.settings().left_out_flags()
         };
         let query = Query::new(&frame.query);
         let present =
@@ -663,7 +671,7 @@ impl App {
         if with_system {
             value = tr!("{system} · {value}", system = system.id, value);
         }
-        let hidden = self.finder.prefs().left_out_flags();
+        let hidden = self.settings().left_out_flags();
         let all_hidden = entries.iter().all(|(_, e)| e.flags.intersects(hidden));
         let item = Item::new(Kind::Plain, title, Action::Remote(n))
             .value(value)
@@ -759,7 +767,7 @@ impl App {
         if items.is_empty() {
             items.push(Item::info(tr!("No game on the SD card matches"), ""));
         }
-        if !self.finder.prefs().downloads_offered() {
+        if !self.settings().downloads_offered() {
             return items;
         }
         items
@@ -887,7 +895,7 @@ impl App {
     /// are queued.
     pub(super) fn system_badge(&self, id: &str) -> Option<(String, i32, f32)> {
         // The queue is paused and out of sight while downloads are off.
-        if !self.finder.prefs().downloads_offered() {
+        if !self.settings().downloads_offered() {
             return None;
         }
         self.queue_badge(|j| j.system().is_some_and(|s| s.id.eq_ignore_ascii_case(id)))
@@ -909,7 +917,7 @@ impl App {
 
     /// The "Downloads" rows of Settings.
     pub(super) fn download_settings_items(&self) -> Vec<Item> {
-        let s = self.finder.prefs();
+        let s = self.settings();
         let hidden = match s.left_out_count() {
             0 => tr!("None").to_owned(),
             n => tr!("{n} of {total}", n, total = Category::ALL.len()),
@@ -958,7 +966,7 @@ impl App {
         items.extend(Category::ALL.map(|c| {
             Item::toggle(
                 &tr!("Hide {category}", category = c.label()),
-                self.finder.prefs().leaves_out(c),
+                self.settings().leaves_out(c),
                 Action::HideCategory(c),
             )
         }));
@@ -971,7 +979,7 @@ impl App {
     pub(super) fn change_download_setting(&mut self, action: &Action, delta: i64) {
         let saved = match *action {
             Action::MaxDownloads => {
-                let n = self.finder.prefs().download_slots();
+                let n = self.settings().download_slots();
                 let next = match delta {
                     0 if n >= crate::os::CAPS.max_downloads => 1,
                     0 => n + 1,
@@ -980,11 +988,11 @@ impl App {
                 if settings::clamp_downloads(next) == n {
                     return;
                 }
-                self.finder.apply_setting(Change::MaxDownloads(next))
+                self.change_setting(Change::MaxDownloads(next))
             }
-            Action::GroupVariants => self.finder.apply_setting(Change::GroupVariants),
-            Action::RemoteArt => self.finder.apply_setting(Change::RemoteArt),
-            Action::HideCategory(c) => self.finder.apply_setting(Change::HideCategory(c)),
+            Action::GroupVariants => self.change_setting(Change::GroupVariants),
+            Action::RemoteArt => self.change_setting(Change::RemoteArt),
+            Action::HideCategory(c) => self.change_setting(Change::HideCategory(c)),
             _ => return,
         };
         if !saved {
@@ -1449,7 +1457,7 @@ impl App {
             self.toast(tr!("No image source for {system}", system = system.name()));
             return;
         }
-        let kinds = self.finder.prefs().art_kinds();
+        let kinds = self.settings().art_kinds();
         if kinds.is_empty() {
             self.toast(tr!("Both game images are set to None in Settings"));
             return;
@@ -1861,7 +1869,7 @@ impl App {
     /// The queued downloads that exiting would pause. None while downloads
     /// are off, because the queue is paused already.
     fn paused_on_exit(&self) -> usize {
-        if self.finder.prefs().downloads_offered() {
+        if self.settings().downloads_offered() {
             self.finder.queue.len()
         } else {
             0
@@ -1871,7 +1879,7 @@ impl App {
     /// A or LEFT/RIGHT on "Download games". Turning downloads off asks
     /// first when the queue has jobs.
     pub(super) fn set_downloads(&mut self, on: bool) {
-        if on == self.finder.prefs().downloads_offered() {
+        if on == self.settings().downloads_offered() {
             return;
         }
         let n = self.finder.queue.len();
@@ -1898,13 +1906,8 @@ impl App {
     /// Turns downloads on or off: pauses or resumes the queue, and frees or
     /// loads what the pages show.
     pub(super) fn apply_downloads(&mut self, on: bool) {
-        if !self.finder.apply_setting(Change::Downloads(on)) {
+        if !self.change_setting(Change::Downloads(on)) {
             self.toast(tr!("Could not save the settings"));
-        }
-        if let Some(w) = &self.finder.worker {
-            w.send(Command::SetPaused(!on));
-        } else if on && !worker::load_queue(&self.finder.paths.queue).is_empty() {
-            self.finder.start();
         }
         self.release_indexes();
         self.refilter();

@@ -111,7 +111,7 @@ impl App {
     /// are off.
     pub(super) fn frame_folder<'a>(&self, frame: &'a Frame) -> Option<&'a str> {
         match &frame.page {
-            Page::Content(rel) if self.finder.prefs().downloads_offered() => Some(rel),
+            Page::Content(rel) if self.settings().downloads_offered() => Some(rel),
             _ => None,
         }
     }

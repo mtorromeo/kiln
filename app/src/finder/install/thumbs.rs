@@ -1001,7 +1001,6 @@ mod tests {
             queue: dir.join("queue.json"),
             card_slots: vec![dir.clone()],
             emu: dir.join("Emu"),
-            settings: dir.join("settings.json"),
             onion_scraper: dir.join("scraper.json"),
             seven_zip: dir.join("7z"),
             states: dir.join("states"),

@@ -18,20 +18,20 @@ fn label(zone: &str) -> String {
 impl App {
     /// The zone of `settings.json`, UTC when it has none.
     fn time_zone(&self) -> String {
-        if self.finder.prefs().time_zone_name().is_empty() {
+        if self.settings().time_zone_name().is_empty() {
             UTC.to_owned()
         } else {
-            self.finder.prefs().time_zone_name().to_owned()
+            self.settings().time_zone_name().to_owned()
         }
     }
 
     /// Fills an empty `time_zone` key from the firmware's zone, once.
     pub(super) fn init_time_zone(&mut self) {
-        if !crate::os::CAPS.time_zone || !self.finder.prefs().time_zone_name().is_empty() {
+        if !crate::os::CAPS.time_zone || !self.settings().time_zone_name().is_empty() {
             return;
         }
         if let Some(zone) = timezone::import(&self.paths) {
-            self.finder.apply_setting(Change::TimeZone(zone));
+            self.change_setting(Change::TimeZone(zone));
         }
     }
 
@@ -106,7 +106,7 @@ impl App {
             self.toast(tr!("Could not save the settings"));
             return;
         }
-        if !self.finder.apply_setting(Change::TimeZone(zone.to_owned())) {
+        if !self.change_setting(Change::TimeZone(zone.to_owned())) {
             self.toast(tr!("Could not save the settings"));
         }
         self.clock = crate::console::device::clock();

@@ -18,10 +18,10 @@ impl App {
     /// Applies the saved levels after a boot and keeps what the hardware
     /// is at.
     pub(super) fn init_levels(&mut self) {
-        let saved = self.finder.prefs().saved_levels();
+        let saved = self.settings().saved_levels();
         let now = levels::start(saved);
         if now != saved {
-            self.finder.apply_setting(Change::Levels(now));
+            self.change_setting(Change::Levels(now));
         }
     }
 
@@ -30,8 +30,8 @@ impl App {
     pub(super) fn refresh_levels(&mut self) {
         match levels::current() {
             Ok(now) => {
-                if self.finder.prefs().saved_levels() != Some(now) {
-                    self.finder.stage_setting(Change::Levels(Some(now)));
+                if self.settings().saved_levels() != Some(now) {
+                    self.stage_setting(Change::Levels(Some(now)));
                     self.changed();
                 }
             }
@@ -41,7 +41,7 @@ impl App {
 
     /// The level of a slider, or `None` for one this console lacks.
     pub(super) fn firmware_level(&self, level: Level) -> Option<i64> {
-        let l = self.finder.prefs().saved_levels()?;
+        let l = self.settings().saved_levels()?;
         match level {
             Level::Volume => Some(l.volume),
             Level::Brightness => Some(l.brightness),
@@ -52,7 +52,7 @@ impl App {
     /// Moves the volume or the brightness by `delta` levels and applies
     /// it. Returns the new level, `None` when it did not change.
     pub(super) fn step_level(&mut self, level: Level, delta: i64) -> Option<i64> {
-        let mut l = self.finder.prefs().saved_levels().unwrap_or(Levels {
+        let mut l = self.settings().saved_levels().unwrap_or(Levels {
             volume: 0,
             brightness: 0,
         });
@@ -62,7 +62,7 @@ impl App {
             _ => return None,
         };
         let v = (*value + delta).clamp(0, max);
-        if v == *value && self.finder.prefs().saved_levels().is_some() {
+        if v == *value && self.settings().saved_levels().is_some() {
             return None;
         }
         *value = v;
@@ -73,7 +73,7 @@ impl App {
         if let Err(e) = r {
             tracing::warn!("{level:?}: {e}");
         }
-        self.finder.stage_setting(Change::Levels(Some(l)));
+        self.stage_setting(Change::Levels(Some(l)));
         self.changed();
         Some(v)
     }
