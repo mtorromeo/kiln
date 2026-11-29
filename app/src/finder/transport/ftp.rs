@@ -17,7 +17,9 @@
 //! sends its private address.
 //!
 //! A listing uses `MLSD` when `FEAT` lists `MLST`, else `LIST` in the Unix
-//! or the Windows format. A file's version is its modification time,
+//! or the Windows format. `LIST` runs with no argument after a `CWD` into
+//! the folder, because some servers read a folder name with spaces as
+//! several paths. A file's version is its modification time,
 //! `YYYYMMDDHHMMSS`, from the `modify` fact of `MLSD` or from `MDTM`.
 //! Times from `LIST` are not used, because their format changes after six
 //! months and a resume would start again for nothing.
@@ -508,15 +510,46 @@ impl FtpTransport {
         let mut ftp = self.take().await?;
         let features = self.features_of(&mut ftp).await?;
         let what = format!("listing {}/{full}", self.what());
+        let mut home = true;
         let files: Vec<RemoteFile> = if features.mlsd {
             let lines = control(&what, ftp.mlsd(arg)).await?;
             lines.iter().filter_map(|l| parse_mlsd(dir, l)).collect()
         } else {
-            let lines = control(&what, ftp.list(arg)).await?;
+            let lines = match arg {
+                None => control(&what, ftp.list(None)).await?,
+                Some(folder) => {
+                    let (lines, back) = Self::list_inside(&mut ftp, folder, &what).await?;
+                    home = back;
+                    lines
+                }
+            };
             lines.iter().filter_map(|l| parse_list(dir, l)).collect()
         };
-        self.put(ftp).await;
+        // The other commands use paths from the login folder, so a
+        // connection left in another folder is dropped.
+        if home {
+            self.put(ftp).await;
+        }
         Ok(files)
+    }
+
+    /// The `LIST` lines of `folder`, read with a `LIST` with no argument
+    /// after a `CWD` into it, and whether the connection is back in the
+    /// folder it started in. Some servers, such as Pure-FTPd, read the
+    /// words of a `LIST` argument as several paths, so `LIST Odd Names`
+    /// lists nothing there.
+    async fn list_inside(ftp: &mut Ftp, folder: &str, what: &str) -> Result<(Vec<String>, bool)> {
+        let start = control("PWD", ftp.pwd()).await.ok();
+        control(what, ftp.cwd(folder)).await?;
+        let lines = control(what, ftp.list(None)).await?;
+        let back = match start {
+            // `PWD` doubles each `"` in the folder's name.
+            Some(dir) => control("CWD", ftp.cwd(dir.replace("\"\"", "\"")))
+                .await
+                .is_ok(),
+            None => false,
+        };
+        Ok((lines, back))
     }
 
     async fn run_read_range(
@@ -756,6 +789,9 @@ mod tests {
         rest: bool,
         epsv: bool,
         windows: bool,
+        /// Splits a `LIST` argument on spaces and lists each word as a
+        /// folder, as Pure-FTPd does.
+        split_list: bool,
         /// The password every user needs; any password works without it.
         password: Option<&'static str>,
         tls: Option<TlsAcceptor>,
@@ -768,6 +804,7 @@ mod tests {
                 rest: true,
                 epsv: true,
                 windows: false,
+                split_list: false,
                 password: None,
                 tls: None,
             }
@@ -856,6 +893,9 @@ mod tests {
             let mut user = String::new();
             let mut logged_in = false;
             let mut private = false;
+            // The working folder from the login folder: empty, or a path
+            // without a `/` at either end.
+            let mut cwd = String::new();
             send(&mut ctl, "220 test server").await?;
             loop {
                 let mut line = String::new();
@@ -865,7 +905,7 @@ mod tests {
                 let line = line.trim_end();
                 let (cmd, arg) = line.split_once(' ').unwrap_or((line, ""));
                 let cmd = cmd.to_ascii_uppercase();
-                let path = arg.trim_start_matches('/').trim_end_matches('/').to_owned();
+                let path = resolve(&cwd, arg);
                 if !logged_in
                     && !matches!(
                         cmd.as_str(),
@@ -922,6 +962,18 @@ mod tests {
                         send(&mut ctl, &text).await?;
                     }
                     "OPTS" | "TYPE" | "NOOP" => send(&mut ctl, "200 ok").await?,
+                    "PWD" => {
+                        let quoted = cwd.replace('"', "\"\"");
+                        send(&mut ctl, &format!("257 \"/{quoted}\" is the folder")).await?;
+                    }
+                    "CWD" => {
+                        if self.file(&path).is_none() && self.children(&path).is_some() {
+                            cwd = path;
+                            send(&mut ctl, "250 ok").await?;
+                        } else {
+                            send(&mut ctl, "550 No such folder").await?;
+                        }
+                    }
                     "EPSV" if self.opts.epsv => {
                         let l = TcpListener::bind("127.0.0.1:0").await?;
                         let port = l.local_addr()?.port();
@@ -963,7 +1015,18 @@ mod tests {
                             send(&mut ctl, "500 Unknown command").await?;
                             continue;
                         }
-                        let Some(children) = self.children(&path) else {
+                        let children = if cmd == "LIST" && self.opts.split_list {
+                            // Words that are not folders list nothing.
+                            Some(
+                                arg.split(' ')
+                                    .filter_map(|w| self.children(&resolve(&cwd, w)))
+                                    .flatten()
+                                    .collect(),
+                            )
+                        } else {
+                            self.children(&path)
+                        };
+                        let Some(children) = children else {
                             send(&mut ctl, "550 No such folder").await?;
                             continue;
                         };
@@ -1045,6 +1108,20 @@ mod tests {
             } else {
                 send(ctl, "426 Connection closed").await
             }
+        }
+    }
+
+    /// The path of a command's argument from the login folder, without a
+    /// `/` at either end: an argument starting with `/` is from the login
+    /// folder, any other from `cwd`.
+    fn resolve(cwd: &str, arg: &str) -> String {
+        let path = arg.trim_matches('/');
+        if arg.starts_with('/') || cwd.is_empty() {
+            path.to_owned()
+        } else if path.is_empty() {
+            cwd.to_owned()
+        } else {
+            format!("{cwd}/{path}")
         }
     }
 
@@ -1194,6 +1271,41 @@ mod tests {
             ..Options::default()
         };
         check_listing(opts, "windows", false).await;
+    }
+
+    /// A server that reads the words of a `LIST` argument as several
+    /// folders still lists folders with spaces in their names, and the
+    /// connection goes back to the login folder after each listing.
+    #[tokio::test]
+    async fn lists_folders_with_spaces_without_mlsd() {
+        let opts = Options {
+            mlsd: false,
+            split_list: true,
+            ..Options::default()
+        };
+        let files = [
+            ("My Roms/Game A (World).zip", data(5)),
+            ("My Roms/Odd Names/100% done.gb", data(7)),
+        ];
+        let (server, port) = Server::start(opts, &files).await;
+        let fx = Fixture::new("spaces", "");
+        let t = open(&format!("ftp://127.0.0.1:{port}/My%20Roms/"), &fx.ctx).unwrap();
+        assert_eq!(
+            names(&t.list("").await.unwrap()),
+            [
+                ("Game A (World).zip", false, Some(5)),
+                ("Odd Names", true, None)
+            ]
+        );
+        let odd = t.list("Odd Names/").await.unwrap();
+        assert_eq!(names(&odd), [("Odd Names/100% done.gb", false, Some(7))]);
+        let dest = fx.dir.join("done.gb");
+        download(t.as_ref(), &odd[0], &dest, Resume::default())
+            .await
+            .unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), data(7));
+        assert_eq!(server.connections.load(Ordering::Relaxed), 1);
+        assert!(t.list("missing/").await.is_err());
     }
 
     #[test]
