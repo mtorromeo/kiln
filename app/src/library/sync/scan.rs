@@ -26,7 +26,7 @@ pub fn changed(paths: &Paths, record: &Record, recent: &[Rom], states: bool) -> 
         .filter(|game| seen.insert(game.rompath.clone()))
         .filter(|game| {
             layout::game_files(paths, &game.rom())
-                .is_some_and(|files| status::of(record, &files, states).needs_sync())
+                .is_ok_and(|files| status::of(record, &files, states).needs_sync())
         })
         .collect()
 }

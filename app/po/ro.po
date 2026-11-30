@@ -1149,6 +1149,12 @@ msgid "Save: synced"
 msgstr "Salvare: sincronizată"
 
 #: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr "Salvări: nu pot fi sincronizate. {game} ({system}) are același nume, iar RetroArch păstrează salvările ambelor în aceleași fișiere."
+
+#: src/app/sync.rs
 msgid "Savestates: in conflict"
 msgstr "Stări salvate: în conflict"
 

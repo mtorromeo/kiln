@@ -1077,6 +1077,12 @@ msgid "Save: synced"
 msgstr "Bản lưu: đã đồng bộ"
 
 #: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr "Bản lưu: không thể đồng bộ. {game} ({system}) có cùng tên, và RetroArch lưu bản lưu của cả hai trong cùng các tệp."
+
+#: src/app/sync.rs
 msgid "Savestates: in conflict"
 msgstr "Trạng thái đã lưu: xung đột"
 

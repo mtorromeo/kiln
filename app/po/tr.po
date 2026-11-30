@@ -1106,6 +1106,12 @@ msgid "Save: synced"
 msgstr "Kayıt: eşitlendi"
 
 #: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr "Kayıtlar: eşitlenemez. {game} ({system}) aynı adı taşıyor ve RetroArch ikisinin kayıtlarını aynı dosyalarda tutuyor."
+
+#: src/app/sync.rs
 msgid "Savestates: in conflict"
 msgstr "Kayıt durumları: çakışmada"
 

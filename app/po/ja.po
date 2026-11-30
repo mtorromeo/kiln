@@ -1078,6 +1078,12 @@ msgid "Save: synced"
 msgstr "セーブデータ：同期済み"
 
 #: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr "セーブデータ：同期できません。{game}（{system}）と同じ名前で、RetroArchは両方のセーブデータを同じファイルに保存します。"
+
+#: src/app/sync.rs
 msgid "Savestates: in conflict"
 msgstr "ステート：競合"
 

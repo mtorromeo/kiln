@@ -18,6 +18,8 @@ use std::time::{Duration, Instant};
 
 use super::{BASE, CUSTOMER_MAIN, Caps, SystemSettings, WifiControl};
 use crate::console::system::SystemPaths;
+use crate::library::games::Rom;
+use crate::library::retroarch::GameFiles;
 use crate::paths::Paths;
 
 /// The stock MainUI starts games and apps with this preload.
@@ -54,7 +56,70 @@ pub fn caps(paths: &Paths) -> Caps {
         home_toggle: customer_dir().is_some() && super::onion::home_scripts(&paths.app_dir),
         system_settings: SystemSettings::Stock,
         time_zone: true,
+        save_sync: true,
         ..BASE
+    }
+}
+
+/// Where the RetroArch core that starts `rom` keeps its Saves and
+/// Savestates (see [`crate::library::retroarch`]). The emulator's
+/// `launch.sh` names the core; the firmware has no other way to pick one.
+/// The firmware's `retroarch.cfg` sorts neither by core nor by folder, so
+/// every game's files share `RetroArch/.retroarch/saves` and `states`.
+pub fn game_files(paths: &Paths, rom: &Rom) -> Option<GameFiles> {
+    let launch = std::fs::read_to_string(&rom.launch).ok()?;
+    if !launch.contains(".retroarch/cores") {
+        return None;
+    }
+    let file = rom.rompath.file_name()?.to_string_lossy();
+    let core = launch_core(&launch, &file)?;
+    let install = super::retroarch(paths);
+    let core = install.core(&format!("{core}_libretro"))?;
+    let content = std::fs::canonicalize(&rom.rompath).ok()?;
+    Some(install.game_files(core, &content))
+}
+
+/// The core, without `_libretro`, that the stock `launch.sh` `script` runs
+/// for the game file `file`: the one its RetroArch line loads with `-L`.
+/// The FC script loads `$EMU`, which picks one of two cores by a second
+/// extension of the game: with `if [[ "${TMP1#*.}" == "pia" ]]`,
+/// `Game.pia.nes` runs the first core the script sets and every other
+/// game the second. The MD script sets `EMU` the same way but loads
+/// PicoDrive by name.
+fn launch_core<'a>(script: &'a str, file: &str) -> Option<&'a str> {
+    let loaded = script
+        .lines()
+        .find_map(|l| l.split_once(" -L ").map(|(_, rest)| rest))?
+        .split_whitespace()
+        .next()?
+        .trim_matches(['"', '\'']);
+    let name = loaded.rsplit('/').next()?;
+    let Some(var) = name.strip_prefix('$') else {
+        return crate::library::emulators::core_of_script(name);
+    };
+    let var = var.trim_matches(['{', '}']);
+    let set: Vec<&str> = script
+        .lines()
+        .filter_map(|l| l.trim().strip_prefix(var)?.strip_prefix('='))
+        .map(|value| value.trim().trim_matches(['"', '\'']))
+        .filter_map(|value| value.strip_suffix("_libretro.so"))
+        .collect();
+    let tag = script
+        .lines()
+        .find(|l| l.contains("#*.}"))
+        .and_then(|l| l.split("== \"").nth(1))
+        .and_then(|rest| rest.split('"').next());
+    match (tag, set.as_slice()) {
+        (_, [only]) => Some(only),
+        (Some(tag), [first, second]) => {
+            // `TMP1=${filename%.*}`, then `${TMP1#*.}`: what follows the
+            // first dot of the name without its last extension, or all of
+            // it.
+            let base = file.rsplit_once('.').map_or(file, |(base, _)| base);
+            let second_ext = base.split_once('.').map_or(base, |(_, rest)| rest);
+            Some(if second_ext == tag { first } else { second })
+        }
+        _ => None,
     }
 }
 
@@ -356,6 +421,170 @@ fn running(name: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The FC `launch.sh` of a Miyoo Mini Plus with the stock firmware. Its
+    /// MD script is the same with `pic`, PicoDrive and Genesis Plus GX, but
+    /// loads PicoDrive by name.
+    const FC: &str = "#!/bin/sh\n\
+        echo $0 $*\n\
+        progdir=`dirname \"$0\"`\n\
+        filename=${1##*/}\n\
+        TMP1=${filename%.*}\n\
+        if [[ \"${TMP1#*.}\" == \"pia\" ]]\n\
+        then\n EMU=\"nestopia_libretro.so\"\n\
+        else\n EMU=\"fceumm_libretro.so\"\nfi\n\n\
+        RA_DIR=/mnt/SDCARD/RetroArch\n\
+        cd $RA_DIR/\n\
+        HOME=$RA_DIR/ $RA_DIR/ra32.ss -v -L $RA_DIR/.retroarch/cores/$EMU \"$1\"";
+
+    #[test]
+    fn picks_the_core_of_the_launch_script() {
+        assert_eq!(launch_core(FC, "Zelda.nes"), Some("fceumm"));
+        assert_eq!(launch_core(FC, "Zelda.pia.nes"), Some("nestopia"));
+        assert_eq!(launch_core(FC, "Super Mario Bros. 3.nes"), Some("fceumm"));
+        assert_eq!(launch_core(FC, "pia.nes"), Some("nestopia"), "as the shell");
+        let gba = "RA_DIR=/mnt/SDCARD/RetroArch\ncd $RA_DIR/\n\
+            HOME=$RA_DIR/ $RA_DIR/retroarch -v -L $RA_DIR/.retroarch/cores/gpsp_libretro.so \"$1\"\n";
+        assert_eq!(launch_core(gba, "Game.pia.gba"), Some("gpsp"));
+        let md = FC
+            .replace("pia", "pic")
+            .replace("nestopia", "picodrive")
+            .replace("fceumm", "genesis_plus_gx")
+            .replace("cores/$EMU", "cores/picodrive_libretro.so");
+        assert_eq!(launch_core(&md, "Sonic.md"), Some("picodrive"));
+        assert_eq!(launch_core(&md, "Sonic.pic.md"), Some("picodrive"));
+    }
+
+    /// An SD card of the stock firmware with the GB and GBA emulators, their
+    /// cores and `retroarch.cfg` from `testdata/saves/miyoo-stock/`. The
+    /// cores' names come from `testdata/coreinfo`.
+    fn card(name: &str) -> (PathBuf, Paths) {
+        use std::fs;
+        let root =
+            std::env::temp_dir().join(format!("kiln-test-stock-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let write = |path: &str, data: &[u8]| {
+            let path = root.join(path);
+            fs::create_dir_all(path.parent().expect("parent")).expect("mkdir");
+            fs::write(path, data).expect("write");
+        };
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/saves/miyoo-stock");
+        for file in [
+            "RetroArch/.retroarch/retroarch.cfg",
+            "RetroArch/.retroarch/saves/Star Ocean - Blue Sphere.srm",
+        ] {
+            write(file, &fs::read(fixture.join(file)).expect("fixture"));
+        }
+        for (emu, core, name, ext) in [
+            ("GB", "gambatte", "Gambatte", "gb|gbc"),
+            ("GBA", "gpsp", "gpSP", "gba"),
+        ] {
+            write(
+                &format!("Emu/{emu}/config.json"),
+                format!(
+                    "{{\"label\":\"{emu}\",\"launch\":\"launch.sh\",\
+                     \"rompath\":\"../../Roms/{emu}\",\"extlist\":\"{ext}\"}}"
+                )
+                .as_bytes(),
+            );
+            write(
+                &format!("Emu/{emu}/launch.sh"),
+                format!(
+                    "RA_DIR=/mnt/SDCARD/RetroArch\ncd $RA_DIR/\nHOME=$RA_DIR/ $RA_DIR/retroarch \
+                     -v -L $RA_DIR/.retroarch/cores/{core}_libretro.so \"$1\"\n"
+                )
+                .as_bytes(),
+            );
+            let cores = "RetroArch/.retroarch";
+            write(&format!("{cores}/cores/{core}_libretro.so"), b"\x7fELF");
+            write(
+                &format!("{cores}/core_info/{core}_libretro.info"),
+                format!("corename = \"{name}\"\n").as_bytes(),
+            );
+        }
+        let mut paths = paths();
+        paths.sdcard = root.clone();
+        paths.emu = root.join("Emu");
+        paths.app_dir = root.clone();
+        (root, paths)
+    }
+
+    /// `file` of `Roms/<emu>` as MainUI gives it to `Emu/<emu>`.
+    fn rom(paths: &Paths, emu: &str, file: &str) -> Rom {
+        let dir = paths.emu.join(emu);
+        let rom = Rom {
+            label: file.to_owned(),
+            launch: dir.join("launch.sh"),
+            rompath: dir.join("../../Roms").join(emu).join(file),
+            imgpath: PathBuf::new(),
+            script: None,
+        };
+        let real = paths.sdcard.join("Roms").join(emu).join(file);
+        std::fs::create_dir_all(real.parent().expect("parent")).expect("mkdir");
+        std::fs::write(real, b"").expect("rom");
+        rom
+    }
+
+    #[test]
+    fn every_core_keeps_its_saves_in_one_folder() {
+        use crate::library::saves::Kind;
+        use crate::library::sync::layout;
+        let (root, paths) = card("saves");
+        let star_ocean = rom(&paths, "GB", "Star Ocean - Blue Sphere.gbc");
+        let files = layout::game_files(&paths, &star_ocean).expect("files");
+        assert_eq!(files.core.library_name, "Gambatte");
+        assert_eq!(
+            files.saves.path(Kind::Srm),
+            root.join("RetroArch/.retroarch/saves/Star Ocean - Blue Sphere.srm")
+        );
+        let data = files.saves.read(Kind::Srm).expect("read").expect("a Save");
+        assert_eq!(data.len(), 32 * 1024);
+        assert_eq!(
+            files.files[0].remote,
+            "Saves/gb/Star Ocean - Blue Sphere.srm"
+        );
+        assert_eq!(
+            files.states.path("Star Ocean - Blue Sphere.state1"),
+            root.join("RetroArch/.retroarch/states/Star Ocean - Blue Sphere.state1")
+        );
+        let gba = rom(&paths, "GBA", "Golden Sun.gba");
+        let files = layout::game_files(&paths, &gba).expect("files");
+        assert_eq!(files.core.library_name, "gpSP");
+        assert_eq!(
+            files.saves.path(Kind::Srm),
+            root.join("RetroArch/.retroarch/saves/Golden Sun.srm")
+        );
+        std::fs::remove_dir_all(&root).expect("clean up");
+    }
+
+    #[test]
+    fn games_of_two_systems_with_one_name_are_not_synchronised() {
+        use crate::library::sync::layout::{self, Unsynced};
+        let (root, paths) = card("shared");
+        let gb = rom(&paths, "GB", "Tetris.gb");
+        let gba = rom(&paths, "GBA", "Tetris.gba");
+        let shared_with = |rom: &Rom| match layout::game_files(&paths, rom) {
+            Err(Unsynced::SharedWith(other)) => Some(other.rompath),
+            Ok(_) => None,
+            Err(e) => panic!("{e:?}"),
+        };
+        let other = shared_with(&gb).expect("shared");
+        assert!(
+            other.ends_with("Roms/GBA/Tetris.gba"),
+            "{}",
+            other.display()
+        );
+        let other = shared_with(&gba).expect("shared");
+        assert!(other.ends_with("Roms/GB/Tetris.gb"), "{}", other.display());
+        // Two games of one system share their files on the storage too.
+        let a = rom(&paths, "GB", "Hacks/Pokemon.gb");
+        rom(&paths, "GB", "Favourites/Pokemon.gb");
+        assert_eq!(shared_with(&a), None);
+        // The other game deleted, the files are this one's.
+        std::fs::remove_file(root.join("Roms/GBA/Tetris.gba")).expect("rm");
+        assert_eq!(shared_with(&gb), None);
+        std::fs::remove_dir_all(&root).expect("clean up");
+    }
 
     #[test]
     fn reads_customer_dir() {

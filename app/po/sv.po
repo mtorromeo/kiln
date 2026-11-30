@@ -1104,6 +1104,12 @@ msgid "Save: synced"
 msgstr "Sparfil: synkroniserad"
 
 #: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr "Sparfiler: kan inte synkroniseras. {game} ({system}) har samma namn, och RetroArch sparar båda sparfilerna i samma filer."
+
+#: src/app/sync.rs
 msgid "Savestates: in conflict"
 msgstr "Sparade tillstånd: i konflikt"
 

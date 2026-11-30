@@ -1112,6 +1112,12 @@ msgid "Save: synced"
 msgstr "Mentés: szinkronizálva"
 
 #: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr "Mentések: nem szinkronizálhatók. A(z) {game} ({system}) neve ugyanaz, és a RetroArch mindkettő mentését ugyanabban a fájlban tárolja."
+
+#: src/app/sync.rs
 msgid "Savestates: in conflict"
 msgstr "Mentésállapotok: ütköznek"
 

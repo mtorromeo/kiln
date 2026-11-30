@@ -16,7 +16,7 @@
 //! whose stamp matches the record shows as a Conflict and gives none.
 
 use super::file::{LocalFile as _, Save, State};
-use super::layout::GameFiles;
+use super::layout::{Game, GameFiles};
 use super::record::{Entry, Record, Stamp};
 
 /// The status of one kind of file of a game, the worse of its files.
@@ -47,9 +47,21 @@ pub struct Part {
 pub struct GameStatus {
     pub saves: Option<Part>,
     pub states: Option<Part>,
+    /// Another game of another system that reads and writes the same
+    /// files on this console. Kiln synchronises the files of neither, and
+    /// the game has no other status.
+    pub shared_with: Option<Game>,
 }
 
 impl GameStatus {
+    /// The status of a game whose files are also `other`'s.
+    pub fn shared(other: Game) -> GameStatus {
+        GameStatus {
+            shared_with: Some(other),
+            ..GameStatus::default()
+        }
+    }
+
     /// The worse status of the two kinds, which the list shows.
     pub fn worse(&self) -> Option<Status> {
         let saves = self.saves.as_ref().map(|p| p.status);
@@ -78,6 +90,7 @@ pub fn of(record: &Record, files: &GameFiles, states: bool) -> GameStatus {
         } else {
             None
         },
+        shared_with: None,
     }
 }
 

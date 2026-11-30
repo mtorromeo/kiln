@@ -121,12 +121,41 @@ pub struct GameFiles {
     pub core: Core,
 }
 
-/// The Saves and Savestates of `rom`, here and on the storage. `None`
-/// when Kiln does not synchronise them: a game that RetroArch does not
-/// start, or whose system has no slug.
-pub fn game_files(paths: &Paths, rom: &Rom) -> Option<GameFiles> {
+/// Why Kiln does not synchronise the files of a game.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Unsynced {
+    /// RetroArch does not start the game, or its system has no slug.
+    Unknown,
+    /// This other game, of another system, reads and writes the same Save
+    /// or Savestates on this console (see [`super::shared`]).
+    SharedWith(Game),
+}
+
+/// The Saves and Savestates of `rom`, here and on the storage.
+pub fn game_files(paths: &Paths, rom: &Rom) -> Result<GameFiles, Unsynced> {
+    let files = crate::os::game_files(paths, rom).ok_or(Unsynced::Unknown)?;
+    let mine = place(rom, files.clone()).ok_or(Unsynced::Unknown)?;
+    let shared = super::shared::namesakes(paths, rom)
+        .into_iter()
+        .find(|other| {
+            let Some(theirs) = crate::os::game_files(paths, other) else {
+                return false;
+            };
+            let same_file = theirs.saves == files.saves || theirs.states == files.states;
+            same_file
+                && place(other, theirs).is_none_or(|t| {
+                    t.saves_folder != mine.saves_folder || t.states_folder != mine.states_folder
+                })
+        });
+    match shared {
+        Some(other) => Err(Unsynced::SharedWith(Game::of(&other))),
+        None => Ok(mine),
+    }
+}
+
+/// Places the files of `rom` on the storage, by its folder's main system.
+fn place(rom: &Rom, files: crate::library::retroarch::GameFiles) -> Option<GameFiles> {
     let system = *crate::library::emulators::systems_of_path(&rom.rompath).first()?;
-    let files = crate::os::game_files(paths, rom)?;
     placed(system, files)
 }
 

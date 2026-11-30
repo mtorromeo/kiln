@@ -1111,6 +1111,12 @@ msgid "Save: synced"
 msgstr "Partida desada: sincronitzada"
 
 #: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr "Partides desades: no es poden sincronitzar. {game} ({system}) té el mateix nom, i RetroArch guarda les partides de tots dos als mateixos fitxers."
+
+#: src/app/sync.rs
 msgid "Savestates: in conflict"
 msgstr "Desats d'estat: en conflicte"
 

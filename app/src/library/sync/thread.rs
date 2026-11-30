@@ -21,7 +21,7 @@ use anyhow::{Context as _, Result};
 use kiln_slintui::Waker;
 
 use super::file::{self, Keep, Load, LocalFile as _, Outcome, Pair, Save, State};
-use super::layout::{self, Folder, Game, GameFiles};
+use super::layout::{self, Folder, Game, GameFiles, Unsynced};
 use super::listings::Listings;
 use super::record::Record;
 use super::scan;
@@ -339,8 +339,11 @@ impl Worker {
                 let found: Vec<_> = games
                     .into_iter()
                     .map(|game| {
-                        let files = layout::game_files(&self.paths, &game.rom());
-                        let status = files.map(|f| status::of(&record, &f, options.states));
+                        let status = match layout::game_files(&self.paths, &game.rom()) {
+                            Ok(files) => Some(status::of(&record, &files, options.states)),
+                            Err(Unsynced::SharedWith(other)) => Some(GameStatus::shared(other)),
+                            Err(Unsynced::Unknown) => None,
+                        };
                         (game.rompath, status)
                     })
                     .collect();
@@ -461,7 +464,7 @@ impl Worker {
                     ..Report::default()
                 };
             }
-            if let Some(files) = layout::game_files(&self.paths, &game.rom()) {
+            if let Ok(files) = layout::game_files(&self.paths, &game.rom()) {
                 found.push((game, keep, files));
             }
         }
@@ -514,7 +517,7 @@ impl Worker {
         remote: bool,
         seq: u64,
     ) -> Report {
-        let Some(files) = layout::game_files(&self.paths, &game.rom()) else {
+        let Ok(files) = layout::game_files(&self.paths, &game.rom()) else {
             return delete_unsynced(&self.paths, game);
         };
         if !remote {
@@ -615,7 +618,7 @@ fn conflicts(paths: &Paths, record: &Record) -> Vec<Conflict> {
     record
         .games()
         .filter_map(|game| {
-            let files = layout::game_files(paths, &game.rom())?;
+            let files = layout::game_files(paths, &game.rom()).ok()?;
             conflict_of(record, game, &files)
         })
         .collect()

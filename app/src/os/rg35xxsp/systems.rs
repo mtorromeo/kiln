@@ -268,8 +268,14 @@ pub fn by_dir(dir: &str) -> Option<&'static System> {
     SYSTEMS.iter().find(|s| s.dir.eq_ignore_ascii_case(dir))
 }
 
-const RETROARCH_DIR: &str = "/mnt/vendor/deep/retro";
+pub const RETROARCH_DIR: &str = "/mnt/vendor/deep/retro";
 pub const RA_LAUNCH: &str = "/mnt/mod/ctrl/RA_launch.sh";
+/// RetroArch's main configuration. `RA_launch.sh` copies it from
+/// [`RETROARCH_FIRMWARE_CFG`] when it is missing.
+const RETROARCH_CFG: &str = "/.config/retroarch/retroarch.cfg";
+const RETROARCH_FIRMWARE_CFG: &str = "/mnt/vendor/deep/retro/retroarch.cfg";
+/// The `key=value` settings that `RA_launch.sh` reads, `ra.cfg` among them.
+pub const LAUNCH_SETTINGS: &str = "/mnt/mod/ctrl/configs/system.cfg";
 pub const OPENBOR_SCRIPT: &str = "/mnt/vendor/deep/openBOR/scripts/openbor.sh";
 
 /// The files [`command`] looks for, read once per game start.
@@ -333,12 +339,48 @@ pub fn command(system: &System, core: Option<&str>, rom: &str, installed: Instal
             format!("cd {RETROARCH_DIR}\n{RA_LAUNCH} {} {rom}", quote(core))
         }
         (_, Some(core)) => format!(
-            "cd {RETROARCH_DIR}\n./retroarch -c /.config/retroarch/retroarch.cfg -L {} {rom}",
+            "cd {RETROARCH_DIR}\n./retroarch -c {RETROARCH_CFG} -L {} {rom}",
             quote(&format!("{RETROARCH_DIR}/cores/{core}"))
         ),
         // A system without a core and without its own program: none in the
         // table, but RetroArch's menu is better than nothing.
         (_, None) => format!("cd {RETROARCH_DIR}\n./retroarch {rom}"),
+    }
+}
+
+/// The configuration file that RetroArch reads for the game at `rom` when
+/// [`command`] starts it. `settings` is the text of [`LAUNCH_SETTINGS`],
+/// and `exists` tells whether a file exists.
+///
+/// `RA_launch.sh` gives RetroArch `retroarch_<system>.cfg`, `<system>`
+/// being the fifth field of the ROM's path (`GBA` for
+/// `/mnt/mmc/Roms/GBA/x.gba`), and makes it from `retroarch.cfg` at the
+/// system's first game. It gives `retroarch.cfg` itself when `ra.cfg=1`
+/// is set, or for the `OEM_GAME` folder. Without `RA_launch.sh`,
+/// [`command`] passes `retroarch.cfg`.
+pub fn retroarch_config(
+    rom: &std::path::Path,
+    installed: Installed,
+    settings: &str,
+    exists: impl Fn(&std::path::Path) -> bool,
+) -> std::path::PathBuf {
+    let main = std::path::Path::new(RETROARCH_CFG);
+    if !installed.ra_launch {
+        return main.to_path_buf();
+    }
+    let rom = rom.to_string_lossy();
+    let system = rom.split('/').nth(4).unwrap_or_default();
+    // `grep -q 'ra.cfg=1'`, as the script reads it.
+    if !settings.contains("ra.cfg=1") && system != "OEM_GAME" {
+        let own = main.with_file_name(format!("retroarch_{system}.cfg"));
+        if exists(&own) {
+            return own;
+        }
+    }
+    if exists(main) {
+        main.to_path_buf()
+    } else {
+        std::path::PathBuf::from(RETROARCH_FIRMWARE_CFG)
     }
 }
 
@@ -354,6 +396,39 @@ mod tests {
     fn cmd(id: &str, rom: &str) -> String {
         let system = by_dir(id).expect("system");
         command(system, system.core, rom, ALL)
+    }
+
+    #[test]
+    fn retroarch_reads_the_configuration_of_the_system() {
+        use std::path::{Path, PathBuf};
+        let files = [
+            "/.config/retroarch/retroarch.cfg",
+            "/.config/retroarch/retroarch_GBA.cfg",
+            "/.config/retroarch/retroarch_OEM_GAME.cfg",
+        ];
+        let exists = |p: &Path| files.iter().any(|f| Path::new(f) == p);
+        let config = |rom: &str, settings: &str, installed: Installed| {
+            retroarch_config(Path::new(rom), installed, settings, exists)
+        };
+        let own = PathBuf::from("/.config/retroarch/retroarch_GBA.cfg");
+        let main = PathBuf::from("/.config/retroarch/retroarch.cfg");
+        assert_eq!(config("/mnt/mmc/Roms/GBA/Game.gba", "ra.cfg=0\n", ALL), own);
+        assert_eq!(config("/mnt/sdcard/Roms/GBA/RPG/Game.gba", "", ALL), own);
+        assert_eq!(
+            config("/mnt/mmc/Roms/GBA/Game.gba", "ra.cfg=1\n", ALL),
+            main
+        );
+        assert_eq!(config("/mnt/mmc/Roms/OEM_GAME/Game.gba", "", ALL), main);
+        // RA_launch.sh makes the system's file at its first game, from
+        // retroarch.cfg.
+        assert_eq!(config("/mnt/mmc/Roms/GB/Game.gb", "", ALL), main);
+        let none = Installed {
+            ra_launch: false,
+            openbor_script: false,
+        };
+        assert_eq!(config("/mnt/mmc/Roms/GBA/Game.gba", "", none), main);
+        let bare = retroarch_config(Path::new("/mnt/mmc/Roms/GB/Game.gb"), ALL, "", |_| false);
+        assert_eq!(bare, Path::new("/mnt/vendor/deep/retro/retroarch.cfg"));
     }
 
     #[test]

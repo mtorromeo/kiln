@@ -136,9 +136,55 @@ pub struct Install {
     pub home: PathBuf,
     /// The folder of the RetroArch binary, which a leading `:` stands for.
     pub app: PathBuf,
-    /// The folder the cores are loaded from, which the launch script names
-    /// with `-L`. `libretro_directory` plays no part there.
+    /// The folder the console's launch command loads the cores from, with
+    /// `-L`. RetroArch's own `libretro_directory` plays no part then.
     pub cores: PathBuf,
+    /// Where this build puts the files that go in the content's folder.
+    pub content_dir: ContentDir,
+}
+
+/// Where a build of RetroArch puts the Saves and Savestates that its
+/// configuration places in the content's folder.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ContentDir {
+    /// The content's own folder, as RetroArch's source does.
+    Beside,
+    /// The same path under a folder of the card, which the RG35XXSP's
+    /// RetroArch uses in place of the content's folder: the Saves of
+    /// `/mnt/mmc/Roms/GBA/Game.gba` go to `/mnt/mmc/saves_RA/Roms/GBA`,
+    /// its Savestates to `/mnt/mmc/states_RA/Roms/GBA`. The firmware's
+    /// `allen_set_saves_and_states` looks for `/mnt/sdcard`, then for
+    /// `/mnt/mmc`, anywhere in the content's path, and takes the folder
+    /// itself for content on neither card.
+    #[cfg_attr(not(feature = "rg35xxsp"), allow(dead_code))]
+    CardMirror,
+}
+
+impl ContentDir {
+    /// The folder of one kind of file for `content`.
+    fn of(self, kind: Placed, content: &Path) -> PathBuf {
+        let parent = || content.parent().map(Path::to_path_buf).unwrap_or_default();
+        if self == ContentDir::Beside {
+            return parent();
+        }
+        let folder = match kind {
+            Placed::Saves => "saves_RA",
+            Placed::States => "states_RA",
+        };
+        let path = content.to_string_lossy();
+        let found = ["/mnt/sdcard", "/mnt/mmc"]
+            .into_iter()
+            .find_map(|card| path.find(card).map(|i| (card, i + card.len() + 1)));
+        let Some((card, rest)) = found else {
+            return PathBuf::from(format!("/mnt/mmc/{folder}"));
+        };
+        let mut dir = format!("{card}/{folder}/{}", path.get(rest..).unwrap_or(""));
+        // The file's name goes, as the firmware cuts at the last slash.
+        if let Some(slash) = dir.rfind('/') {
+            dir.truncate(slash);
+        }
+        PathBuf::from(dir)
+    }
 }
 
 /// A libretro core of this console.
@@ -319,10 +365,9 @@ impl Install {
     /// content folder's name, then the core's name.
     fn placed(&self, config: &Config, kind: Placed, library_name: &str, content: &Path) -> PathBuf {
         let [dir_key, in_content, by_core, by_content] = kind.keys();
-        let content_dir = || content.parent().map(Path::to_path_buf).unwrap_or_default();
         let mut dir = match self.dir(config, dir_key) {
             Some(dir) if !config.flag(in_content, false) => dir,
-            _ => content_dir(),
+            _ => self.content_dir.of(kind, content),
         };
         if config.flag(by_content, false)
             && let Some(name) = parent_name(content)
@@ -487,6 +532,7 @@ mod tests {
             home: ra.clone(),
             cores: ra.join(".retroarch/cores"),
             app: ra,
+            content_dir: ContentDir::Beside,
         }
     }
 
@@ -637,6 +683,27 @@ mod tests {
         assert_eq!(
             ra.game_files(Core::named("gpSP"), rom).saves,
             Path::new("/sd/saves")
+        );
+    }
+
+    #[test]
+    fn the_rg35xxsp_build_mirrors_the_content_folder_on_its_card() {
+        let dir = |path: &str, kind| ContentDir::CardMirror.of(kind, Path::new(path));
+        assert_eq!(
+            dir("/mnt/mmc/Roms/GBA/Game.zip", Placed::Saves),
+            Path::new("/mnt/mmc/saves_RA/Roms/GBA")
+        );
+        assert_eq!(
+            dir("/mnt/sdcard/Roms/GBA/RPG/Game.gba", Placed::States),
+            Path::new("/mnt/sdcard/states_RA/Roms/GBA/RPG")
+        );
+        assert_eq!(
+            dir("/tmp/Game.gba", Placed::Saves),
+            Path::new("/mnt/mmc/saves_RA")
+        );
+        assert_eq!(
+            ContentDir::Beside.of(Placed::Saves, Path::new("/mnt/mmc/Roms/GBA/Game.gba")),
+            Path::new("/mnt/mmc/Roms/GBA")
         );
     }
 

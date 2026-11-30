@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use super::{BASE, Caps, WifiControl};
 use crate::console::system::SystemPaths;
 use crate::library::games::Rom;
-use crate::library::retroarch::{GameFiles, Install};
+use crate::library::retroarch::GameFiles;
 use crate::os::SystemSettings;
 use crate::paths::Paths;
 
@@ -51,13 +51,7 @@ pub fn game_files(paths: &Paths, rom: &Rom) -> Option<GameFiles> {
     }
     let content = std::fs::canonicalize(&rom.rompath).ok()?;
     let core = super::cores::game_core(paths, rom, &content)?;
-    let dir = paths.sdcard.join("RetroArch");
-    let install = Install {
-        config: dir.join(".retroarch/retroarch.cfg"),
-        home: dir.clone(),
-        cores: dir.join(".retroarch/cores"),
-        app: dir,
-    };
+    let install = super::retroarch(paths);
     let core = install.core(&core)?;
     Some(install.game_files(core, &content))
 }

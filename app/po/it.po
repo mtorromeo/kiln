@@ -881,8 +881,10 @@ msgstr "Stati salvati di {label} eliminati"
 #: src/app/sync.rs
 msgid "Saves synchronised. A game is in conflict: see Settings."
 msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
-msgstr[0] "Salvataggi sincronizzati. Un gioco è in conflitto: vedi Impostazioni."
-msgstr[1] "Salvataggi sincronizzati. {n} giochi sono in conflitto: vedi Impostazioni."
+msgstr[0] ""
+"Salvataggi sincronizzati. Un gioco è in conflitto: vedi Impostazioni."
+msgstr[1] ""
+"Salvataggi sincronizzati. {n} giochi sono in conflitto: vedi Impostazioni."
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -1125,6 +1127,14 @@ msgstr "Salvataggio: sincronizzato ({console})"
 #: src/app/sync.rs
 msgid "Save: synced"
 msgstr "Salvataggio: sincronizzato"
+
+#: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr ""
+"Salvataggi: non sincronizzabili. {game} ({system}) ha lo stesso nome, e "
+"RetroArch tiene i salvataggi di entrambi negli stessi file."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"

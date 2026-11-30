@@ -1111,6 +1111,12 @@ msgid "Save: synced"
 msgstr "Tallennus: synkronoitu"
 
 #: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr "Tallennuksia ei voi synkronoida. {game} ({system}) on samanniminen, ja RetroArch tallentaa molempien tallennukset samoihin tiedostoihin."
+
+#: src/app/sync.rs
 msgid "Savestates: in conflict"
 msgstr "Pikatallennukset: ristiriidassa"
 

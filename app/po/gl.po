@@ -1110,6 +1110,12 @@ msgid "Save: synced"
 msgstr "Gardado: sincronizado"
 
 #: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr "Gardados: non se poden sincronizar. {game} ({system}) ten o mesmo nome, e RetroArch garda os gardados dos dous nos mesmos ficheiros."
+
+#: src/app/sync.rs
 msgid "Savestates: in conflict"
 msgstr "Estados gardados: en conflito"
 

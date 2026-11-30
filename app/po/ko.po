@@ -1078,6 +1078,12 @@ msgid "Save: synced"
 msgstr "세이브 데이터: 동기화됨"
 
 #: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr "세이브 데이터: 동기화할 수 없습니다. {game} ({system})과(와) 이름이 같아서 RetroArch가 두 게임의 세이브 데이터를 같은 파일에 보관합니다."
+
+#: src/app/sync.rs
 msgid "Savestates: in conflict"
 msgstr "세이브 스테이트: 충돌"
 

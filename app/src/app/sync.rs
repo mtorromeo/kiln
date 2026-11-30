@@ -43,7 +43,7 @@ use crate::library::saves::Kind;
 use crate::library::savestates;
 use crate::library::savestates::Slot;
 use crate::library::sync::file::Keep;
-use crate::library::sync::layout::{self, Game};
+use crate::library::sync::layout::Game;
 use crate::library::sync::status::{GameStatus, Part, Status};
 use crate::library::sync::thread::{
     Conflict, ConflictFile, Event, GameFile, Options, Report, SetAside, SyncHandle,
@@ -815,6 +815,9 @@ impl App {
     /// for its Saves and one for its Savestates, for the info panel.
     pub(super) fn sync_info(&self, action: &Action) -> Option<String> {
         let status = self.row_sync_status(action)?;
+        if let Some(other) = &status.shared_with {
+            return Some(shared_line(other));
+        }
         let now = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(0, |d| d.as_secs());
@@ -850,9 +853,13 @@ impl App {
         let core = crate::os::game_files(&self.paths, rom)
             .map(|f| f.core.library_name)
             .unwrap_or_default();
-        // A game whose files Kiln does not synchronise has none on the storage.
-        let on_storage = layout::game_files(&self.paths, rom).is_some();
-        let synced = on_storage && self.sync_options().is_some_and(|o| o.states);
+        // A game whose files Kiln does not synchronise has none on the
+        // storage. The Sync thread told the status of the rows on screen.
+        let unsynced = match self.sync.statuses.get(&rom.rompath) {
+            Some(status) => status.as_ref().is_none_or(|s| s.shared_with.is_some()),
+            None => false,
+        };
+        let synced = !unsynced && self.sync_options().is_some_and(|o| o.states);
         let mut options = opts(vec![(tr!("Cancel"), None)]);
         let text = if synced {
             options.extend(opts(vec![
@@ -1157,6 +1164,20 @@ fn saves_line(part: &Part, now: u64) -> String {
         (Status::Synced, None, Some(console)) => tr!("Save: synced ({console})", console),
         (Status::Synced, None, None) => tr!("Save: synced").to_owned(),
     }
+}
+
+/// The line of the info panel about a game whose files are also those of
+/// `other`, a game of another system.
+fn shared_line(other: &Game) -> String {
+    let system = crate::library::emulators::systems_of_path(&other.rompath)
+        .first()
+        .map_or("", |&id| crate::systems::name(id));
+    tr!(
+        "Saves: cannot be synchronised. {game} ({system}) has the same name, and RetroArch \
+         keeps the saves of both in the same files.",
+        game = other.label.as_str(),
+        system
+    )
 }
 
 /// The line of the info panel about the Savestates of a game.

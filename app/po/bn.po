@@ -1098,6 +1098,12 @@ msgid "Save: synced"
 msgstr "সেভ: সিঙ্ক হয়েছে"
 
 #: src/app/sync.rs
+msgid ""
+"Saves: cannot be synchronised. {game} ({system}) has the same name, and "
+"RetroArch keeps the saves of both in the same files."
+msgstr "সেভ: সিঙ্ক করা যাবে না। {game} ({system})-এর নাম একই, এবং RetroArch দুটোর সেভ একই ফাইলে রাখে।"
+
+#: src/app/sync.rs
 msgid "Savestates: in conflict"
 msgstr "সেভস্টেট: সংঘর্ষ"
 

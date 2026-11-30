@@ -113,8 +113,9 @@ mod tests {
         let install = crate::library::retroarch::Install {
             config: ra.join(".retroarch/retroarch.cfg"),
             home: ra.clone(),
-            cores: ra.join(".retroarch/cores"),
             app: ra.clone(),
+            cores: ra.join(".retroarch/cores"),
+            content_dir: crate::library::retroarch::ContentDir::Beside,
         };
         let core = crate::library::retroarch::Core::named("Gambatte");
         let rom = Path::new("/mnt/SDCARD/Roms/GB/Star Ocean - Blue Sphere.gbc");

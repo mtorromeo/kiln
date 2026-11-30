@@ -20,6 +20,7 @@ use super::Caps;
 use crate::console::system::SystemPaths;
 use crate::library::emulators::{self, EmulatorDef, Kind};
 use crate::library::games::{self, Rom};
+use crate::library::retroarch::{ContentDir, GameFiles, Install};
 use crate::paths::Paths;
 use crate::systems::folders::RomFolder;
 
@@ -41,7 +42,7 @@ pub const CAPS: Caps = Caps {
     max_downloads: 4,
     time_zone: true,
     levels: true,
-    save_sync: false,
+    save_sync: true,
 };
 
 pub fn caps() -> Caps {
@@ -173,6 +174,46 @@ pub fn emulator_defs(paths: &Paths) -> Vec<EmulatorDef> {
         .collect()
 }
 
+/// Where the RetroArch core that starts `rom` keeps its Saves and
+/// Savestates (see [`crate::library::retroarch`]): the core of the
+/// system's row, which [`command`] starts with `-L` from RetroArch's
+/// `cores/`, and the configuration that [`systems::retroarch_config`]
+/// picks. The firmware's configuration keeps the files "in the content's
+/// folder", which its RetroArch takes as `saves_RA` and `states_RA` on the
+/// game's card, sorted by core (see [`ContentDir::CardMirror`]). `None`
+/// for a system that a program of its own starts.
+pub fn game_files(rom: &Rom) -> Option<GameFiles> {
+    let system = games::emu_id(rom).and_then(|id| systems::by_dir(&id))?;
+    let core = system.core?.strip_suffix(".so")?;
+    if !core.ends_with("_libretro") {
+        return None;
+    }
+    let settings = std::fs::read_to_string(systems::LAUNCH_SETTINGS).unwrap_or_default();
+    let config = systems::retroarch_config(
+        &rom.rompath,
+        systems::Installed::read(),
+        &settings,
+        std::path::Path::exists,
+    );
+    let install = retroarch(config);
+    let core = install.core(core)?;
+    Some(install.game_files(core, &rom.rompath))
+}
+
+/// RetroArch as [`command`] starts it, reading `config`. `dmenu_ln` runs
+/// it without `HOME`; the firmware's configuration names no folder with
+/// `~` that the Saves or Savestates use.
+fn retroarch(config: PathBuf) -> Install {
+    let dir = PathBuf::from(systems::RETROARCH_DIR);
+    Install {
+        config,
+        home: PathBuf::from("/"),
+        cores: dir.join("cores"),
+        app: dir,
+        content_dir: ContentDir::CardMirror,
+    }
+}
+
 /// The script for `/tmp/.next` that starts `rom`. Empty for a game whose
 /// system Kiln does not know.
 pub fn command(rom: &Rom) -> String {
@@ -214,6 +255,30 @@ mod tests {
     fn touch(path: &Path) {
         std::fs::create_dir_all(path.parent().expect("parent")).expect("dir");
         std::fs::write(path, b"").expect("file");
+    }
+
+    #[test]
+    fn saves_go_to_the_folders_of_the_card() {
+        use crate::library::retroarch::Core;
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/saves/rg35xxsp");
+        for cfg in ["retroarch.cfg", "retroarch_GBA.cfg"] {
+            let install = retroarch(fixture.join(cfg));
+            for (card, folder) in [("sdcard", "/mnt/sdcard"), ("mmc", "/mnt/mmc")] {
+                let rom = PathBuf::from(format!("{folder}/Roms/GBA/RPG/Golden Sun (USA).gba"));
+                let files = install.game_files(Core::named("mGBA"), &rom);
+                assert_eq!(
+                    files.saves,
+                    Path::new(&format!("{folder}/saves_RA/Roms/GBA/RPG/mGBA")),
+                    "{cfg} on {card}"
+                );
+                assert_eq!(
+                    files.states,
+                    Path::new(&format!("{folder}/states_RA/Roms/GBA/RPG/mGBA")),
+                    "{cfg} on {card}"
+                );
+                assert_eq!(files.stem, "Golden Sun (USA)");
+            }
+        }
     }
 
     #[test]

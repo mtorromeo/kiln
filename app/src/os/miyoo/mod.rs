@@ -189,12 +189,28 @@ pub fn game_script(paths: &Paths, rom: &Rom) -> Option<std::path::PathBuf> {
     cores::script(paths, rom)
 }
 
-/// Where the RetroArch core that starts `rom` keeps its files. Kiln knows
-/// only Onion's layout.
+/// Where the RetroArch core that starts `rom` keeps its files.
 pub fn game_files(paths: &Paths, rom: &Rom) -> Option<crate::library::retroarch::GameFiles> {
     match firmware() {
         Firmware::Onion => onion::game_files(paths, rom),
-        Firmware::Stock | Firmware::Other => None,
+        Firmware::Stock => stock::game_files(paths, rom),
+        Firmware::Other => None,
+    }
+}
+
+/// RetroArch as the emulators' `launch.sh` run it on both firmwares:
+/// `RetroArch/retroarch` (`ra32.ss` on the stock firmware) with `HOME` set
+/// to that folder and no `-c`, so it reads
+/// `RetroArch/.retroarch/retroarch.cfg`, and the core from
+/// `RetroArch/.retroarch/cores`.
+fn retroarch(paths: &Paths) -> crate::library::retroarch::Install {
+    let dir = paths.sdcard.join("RetroArch");
+    crate::library::retroarch::Install {
+        config: dir.join(".retroarch/retroarch.cfg"),
+        home: dir.clone(),
+        cores: dir.join(".retroarch/cores"),
+        app: dir,
+        content_dir: crate::library::retroarch::ContentDir::Beside,
     }
 }
 
