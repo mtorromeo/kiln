@@ -782,8 +782,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "Yhdistetään synkronointitallennustilaan…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "Kello on väärässä"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "Tämän konsolin kello näyttää vuotta ennen vuotta 2026. Asetetaanko se verkosta ennen tämän pelin tallennusten synkronointia?"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "Synkronoi kello"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "Käynnistä ilman synkronointia"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "Asetetaan kelloa…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "Synkronoi tallennukset"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "Etsitään pelejä…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -847,6 +873,12 @@ msgid "Savestates of {label} deleted"
 msgstr "Pelin {label} pikatallennukset poistettu"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "Tallennukset synkronoitu. Yksi peli on ristiriidassa: katso asetukset."
+msgstr[1] "Tallennukset synkronoitu. {n} peliä on ristiriidassa: katso asetukset."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "Tallennukset synkronoitu"
 
@@ -877,6 +909,10 @@ msgstr "Synkronoi pelien tallennukset"
 msgid "Sync emulator savestates"
 msgstr "Synkronoi emulaattorin pikatallennukset"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "Synkronoi kaikki"
 
 #: src/app/sync.rs
 msgid "Conflicts"

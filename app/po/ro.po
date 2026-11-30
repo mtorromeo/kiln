@@ -816,8 +816,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "Se conectează la spațiul de sincronizare…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "Ceasul este greșit"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "Ceasul acestei console arată un an dinaintea lui 2026. Să fie setat din rețea înainte de a sincroniza salvările acestui joc?"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "Sincronizează ceasul"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "Pornește fără sincronizare"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "Se setează ceasul…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "Sincronizează salvările"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "Se caută jocurile…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -883,6 +909,13 @@ msgid "Savestates of {label} deleted"
 msgstr "Stările salvate ale {label} au fost șterse"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "Salvările au fost sincronizate. Un joc este în conflict: vezi setările."
+msgstr[1] "Salvările au fost sincronizate. {n} jocuri sunt în conflict: vezi setările."
+msgstr[2] "Salvările au fost sincronizate. {n} jocuri sunt în conflict: vezi setările."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "Salvările au fost sincronizate"
 
@@ -913,6 +946,10 @@ msgstr "Sincronizează salvările jocurilor"
 msgid "Sync emulator savestates"
 msgstr "Sincronizează stările salvate ale emulatorului"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "Sincronizează tot"
 
 #: src/app/sync.rs
 msgid "Conflicts"

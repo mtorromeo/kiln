@@ -782,8 +782,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "Connectant amb l'emmagatzematge de sincronització…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "El rellotge és erroni"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "El rellotge d'aquesta consola marca un any abans del 2026. Voleu ajustar-lo des de la xarxa abans de sincronitzar les partides desades d'aquest joc?"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "Sincronitza el rellotge"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "Inicia sense sincronitzar"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "S'ajusta el rellotge…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "Sincronitza les partides desades"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "Buscant els jocs…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -847,6 +873,12 @@ msgid "Savestates of {label} deleted"
 msgstr "S'han esborrat els desats d'estat de {label}"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "Partides desades sincronitzades. Un joc està en conflicte: vegeu la configuració."
+msgstr[1] "Partides desades sincronitzades. {n} jocs estan en conflicte: vegeu la configuració."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "Partides desades sincronitzades"
 
@@ -877,6 +909,10 @@ msgstr "Sincronitza les partides desades dels jocs"
 msgid "Sync emulator savestates"
 msgstr "Sincronitza els desats d'estat de l'emulador"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "Sincronitza-ho tot"
 
 #: src/app/sync.rs
 msgid "Conflicts"

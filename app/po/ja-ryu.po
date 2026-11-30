@@ -762,8 +762,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "どうきストレージぬつながいゆーくまちゅーん…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "とぅきぬまーらん"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "このほんたいぬとぅきや2026ね前ぬ年ゆー指しゆん。このゲームーぬセーブデータどうきぬ前に、ねっとわーくかい設定しみすかい？"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "とぅきどうき"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "どうきしぇーらんち、はじみ"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "とぅきぬせってぃんぐゆーん…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "セーブデータどうき"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "ゲームーさがちゅーん…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -825,6 +851,11 @@ msgid "Savestates of {label} deleted"
 msgstr "{label}ぬステートぬけししぇーん"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "セーブデータぬどうきしみしぇーん。ちゅくるちゅーぬゲームーがー1ほんあい：せってぃんぐんかい、うぃちゃーびら。"
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "セーブデータぬどうきしみしぇーん"
 
@@ -855,6 +886,10 @@ msgstr "ゲームーぬセーブデータどうき"
 msgid "Sync emulator savestates"
 msgstr "えみゅれーたーぬステートどうき"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "ぜんぶどうき"
 
 #: src/app/sync.rs
 msgid "Conflicts"

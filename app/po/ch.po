@@ -743,8 +743,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "正在连接同步存储…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "时钟不正确"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "本机时钟显示的年份早于 2026 年。是否在同步本游戏存档前从网络校准？"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "同步时钟"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "不同步直接开始"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "正在设置时钟…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "同步存档"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "正在查找游戏…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -806,6 +832,11 @@ msgid "Savestates of {label} deleted"
 msgstr "已删除 {label} 的即时存档"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "存档已同步。有 1 个游戏存在冲突：请查看设置。"
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "存档已同步"
 
@@ -836,6 +867,10 @@ msgstr "同步游戏存档"
 msgid "Sync emulator savestates"
 msgstr "同步模拟器即时存档"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "全部同步"
 
 #: src/app/sync.rs
 msgid "Conflicts"

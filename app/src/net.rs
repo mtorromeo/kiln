@@ -507,9 +507,10 @@ impl Worker {
         #[cfg(feature = "rg35xxsp")]
         if CAPS.wifi == WifiControl::NetworkManager {
             self.poll_nm(&mut status);
+            self.check_clock(&status.wifi);
             if self.status.as_ref() != Some(&status) {
                 self.status = Some(status.clone());
-                self.send(Event::Status(status));
+                self.send(Event::Status(status.clone()));
             }
             return;
         }
@@ -534,16 +535,19 @@ impl Worker {
             };
             self.refresh_saved();
             self.check_pending(&status.wifi, s.get("id").cloned());
-            self.check_clock(&status.wifi);
         } else {
             self.refresh_saved();
             if let Some(p) = self.pending.take() {
                 self.notice(tr!("Could not connect to {ssid}", ssid = p.ssid));
             }
         }
+        // Before the status: the Game sync that a connection starts must
+        // not upload with a clock that still reads a year before 2026. The
+        // query costs at most a few seconds, once per boot.
+        self.check_clock(&status.wifi);
         if self.status.as_ref() != Some(&status) {
             self.status = Some(status.clone());
-            self.send(Event::Status(status));
+            self.send(Event::Status(status.clone()));
         }
     }
 
@@ -658,10 +662,10 @@ impl Worker {
         }
     }
 
-    /// Sets the clock from NTP the first time Wi-Fi is connected, when the
-    /// clock reads a time before Kiln existed (see [`crate::console::clock`]).
+    /// Sets the clock from NTP the first time Wi-Fi is connected after
+    /// the console booted (see [`crate::console::clock`]).
     fn check_clock(&mut self, wifi: &Wifi) {
-        if !wifi.connected() || self.clock_tried || !crate::console::clock::wrong() {
+        if !wifi.connected() || self.clock_tried || crate::console::clock::set_this_boot() {
             return;
         }
         self.clock_tried = true;

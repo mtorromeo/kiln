@@ -292,6 +292,8 @@ pub enum Action {
     SyncConflict(usize),
     /// Keeps the copies of one side for every game in Conflict.
     KeepAll(crate::library::sync::file::Keep),
+    /// A Bulk sync of every game.
+    SyncAll,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -489,6 +491,11 @@ enum Confirm {
     KeepCopy(crate::library::sync::file::Keep),
     /// Keeps the copies of one side for every game in Conflict.
     KeepAll(crate::library::sync::file::Keep),
+    /// A Bulk sync of the games of the Games entry at this index.
+    SyncSaves(usize),
+    /// Sets the clock from the network, then synchronises this game and
+    /// starts it.
+    SyncClock(Rom),
 }
 
 /// A confirmation or a context menu. Each option runs its [`Confirm`], or
@@ -1887,6 +1894,7 @@ impl App {
             Action::SaveSync => self.toggle_save_sync(),
             Action::SyncConflict(i) => self.ask_conflict(i),
             Action::KeepAll(keep) => self.ask_keep_all(keep),
+            Action::SyncAll => self.sync_all(),
             Action::ImageBeside
             | Action::ImageBackground
             | Action::ShowNetwork
@@ -2528,6 +2536,7 @@ impl App {
                 } else if let Some(i) = missing {
                     options.push((tr!("Enable").into(), Some(Confirm::AskEnable(i))));
                 }
+                options.extend(self.sync_saves_option(emu));
                 self.dialog = Some(Dialog {
                     title: e.label.clone(),
                     text: if installed.is_some() || missing.is_some() {
@@ -2764,6 +2773,12 @@ impl App {
                 }
             }
             Confirm::KeepAll(keep) => self.keep_all(keep),
+            Confirm::SyncSaves(emu) => self.sync_folder(emu),
+            Confirm::SyncClock(rom) => {
+                if !self.launch_sync(&rom, true) {
+                    self.hand_over_game(&rom);
+                }
+            }
             Confirm::PlayListed(i) => self.play_listed(i),
             Confirm::AddFavourite(rom) => match favourites::add(&self.paths.favourites, &rom) {
                 Ok(()) => self.toast(tr!("Added to favourites")),

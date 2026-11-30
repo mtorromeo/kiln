@@ -752,8 +752,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "Đang kết nối tới kho đồng bộ…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "Đồng hồ không đúng"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "Đồng hồ của máy này đang hiển thị năm trước 2026. Đặt đồng hồ từ mạng trước khi đồng bộ bản lưu của trò chơi này?"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "Đồng bộ đồng hồ"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "Bắt đầu không đồng bộ"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "Đang đặt đồng hồ…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "Đồng bộ bản lưu"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "Đang tìm trò chơi…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -815,6 +841,11 @@ msgid "Savestates of {label} deleted"
 msgstr "Đã xóa trạng thái đã lưu của {label}"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "Đã đồng bộ bản lưu. Có 1 trò chơi xung đột: xem phần Cài đặt."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "Đã đồng bộ bản lưu"
 
@@ -845,6 +876,10 @@ msgstr "Đồng bộ bản lưu trò chơi"
 msgid "Sync emulator savestates"
 msgstr "Đồng bộ trạng thái đã lưu của trình giả lập"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "Đồng bộ tất cả"
 
 #: src/app/sync.rs
 msgid "Conflicts"

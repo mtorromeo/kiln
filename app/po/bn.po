@@ -769,8 +769,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "সিঙ্ক স্টোরেজের সঙ্গে সংযোগ করা হচ্ছে…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "ঘড়ি ভুল সময় দেখাচ্ছে"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "এই কনসোলের ঘড়ি ২০২৬ সালের এক বছর আগের সময় দেখাচ্ছে। এই গেমের সেভ সিঙ্ক করার আগে নেটওয়ার্ক থেকে ঠিক করবেন?"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "ঘড়ি সিঙ্ক করুন"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "সিঙ্ক ছাড়া শুরু করুন"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "ঘড়ি ঠিক করা হচ্ছে…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "সেভ সিঙ্ক করুন"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "গেম খোঁজা হচ্ছে…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -834,6 +860,12 @@ msgid "Savestates of {label} deleted"
 msgstr "{label}-এর সেভস্টেট মুছে ফেলা হয়েছে"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "সেভ সিঙ্ক হয়েছে। একটি গেম সংঘর্ষে আছে: সেটিংস দেখুন।"
+msgstr[1] "সেভ সিঙ্ক হয়েছে। {n}টি গেম সংঘর্ষে আছে: সেটিংস দেখুন।"
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "সেভ সিঙ্ক হয়েছে"
 
@@ -864,6 +896,10 @@ msgstr "গেমের সেভ সিঙ্ক করুন"
 msgid "Sync emulator savestates"
 msgstr "এমুলেটরের সেভস্টেট সিঙ্ক করুন"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "সব সিঙ্ক করুন"
 
 #: src/app/sync.rs
 msgid "Conflicts"

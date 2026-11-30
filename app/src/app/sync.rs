@@ -1,13 +1,22 @@
-//! Save sync in the app: the Sync tab of Settings, the scan at start, the
-//! Game sync before a game starts, the Sync window, the dialogs of the
-//! Conflicts, and "Delete savestates" in a game's SELECT menu. The work is
-//! in [`crate::library::sync`].
+//! Save sync in the app: the Sync tab of Settings, the scan at start and
+//! when Wi-Fi connects, the Game sync before a game starts, the Bulk sync,
+//! the Sync window, the dialogs of the Conflicts, and "Delete savestates"
+//! in a game's SELECT menu. The work is in [`crate::library::sync`].
 //!
 //! A Sync runs only with Wi-Fi connected, and never turns Wi-Fi on. The
 //! games the scan at start finds wait for the first status of the network:
-//! connected, they get a Game sync; not connected, they wait for the next
-//! start. A Sync has no time limit. Its window shows which game it is at,
-//! and stops it on request.
+//! connected, they get a Game sync; not connected, Kiln scans again when
+//! Wi-Fi connects. They also wait while a dialog or the keyboard is open.
+//! A Sync has no time limit. Its window shows which game it is at, and
+//! stops it on request.
+//!
+//! Before a game starts, a clock that reads a year before 2026 gets a
+//! dialog: the Sync thread sets it from the network before the Game sync,
+//! or the game starts without one.
+//!
+//! "Sync all" in Settings and "Sync saves" in a system's SELECT menu start
+//! a Bulk sync. It shows no dialog of a Conflict: its Conflicts go to the
+//! list in Settings and to the games' rows.
 //!
 //! A game in Conflict after a Game sync, at launch or at start, gets a
 //! dialog that asks which copy to keep, one game at a time. B leaves the
@@ -48,6 +57,8 @@ enum Window {
     Start,
     /// The Game sync before `Rom` starts.
     Launch(Rom),
+    /// A Bulk sync.
+    Bulk,
     /// "Delete savestates" of the game `String`, on the storage too.
     DeleteStates(String),
     /// The dialog of a Conflict, while no Sync runs.
@@ -139,6 +150,8 @@ pub(super) struct SaveSync {
     pending: Vec<Game>,
     /// The network's first status came.
     status_seen: bool,
+    /// Wi-Fi was connected at the network's last status.
+    connected: bool,
     window: Option<Window>,
     /// The number of the Sync on screen. Events of any other Sync are
     /// left over from one that was stopped, and are ignored.
@@ -199,24 +212,36 @@ impl App {
         self.sync.handle.as_mut()
     }
 
-    /// The network sent a status.
+    /// The network sent a status. The first one starts the Game sync of
+    /// the games of the scan at start, and Wi-Fi that connects later a new
+    /// scan.
     pub(super) fn on_sync_status(&mut self) {
+        let connected = self.status.wifi.connected();
+        let connects = connected && !self.sync.connected;
+        self.sync.connected = connected;
         if !self.sync.status_seen {
             self.sync.status_seen = true;
             let games = std::mem::take(&mut self.sync.pending);
             self.sync_found(games);
+        } else if connects && let Some(options) = self.sync_options() {
+            self.sync_handle().inspect(|h| h.scan(&options));
         }
     }
 
-    /// The scan's games get their Game sync if Wi-Fi is connected.
+    /// The scan's games get their Game sync if Wi-Fi is connected. While a
+    /// dialog or the keyboard is open, they wait.
     fn sync_found(&mut self, games: Vec<Game>) {
-        if games.is_empty() || self.sync.window.is_some() || !self.status.wifi.connected() {
+        if games.is_empty() || !self.status.wifi.connected() {
+            return;
+        }
+        if self.sync.window.is_some() || self.dialog.is_some() || self.osk.is_some() {
+            self.sync.pending = games;
             return;
         }
         let Some(options) = self.sync_options() else {
             return;
         };
-        let Some(seq) = self.sync_handle().map(|h| h.sync(&options, games)) else {
+        let Some(seq) = self.sync_handle().map(|h| h.sync(&options, games, false)) else {
             return;
         };
         self.sync.seq = seq;
@@ -225,12 +250,39 @@ impl App {
         self.show_sync_window(tr!("Connecting to the Sync storage…"));
     }
 
-    /// The Game sync of `rom` before it starts. False when there is none
-    /// to do, and the game can start now.
+    /// The Game sync of `rom` before it starts, or the dialog that offers
+    /// to set a wrong clock first. False when there is none to do, and the
+    /// game can start now.
     pub(super) fn sync_before_launch(&mut self, rom: &Rom) -> bool {
-        if !self.status.wifi.connected() {
+        if !self.status.wifi.connected() || self.sync_options().is_none() {
             return false;
         }
+        if crate::console::clock::wrong() {
+            self.dialog = Some(Dialog {
+                title: tr!("The clock is wrong").into(),
+                text: tr!(
+                    "This console's clock reads a year before 2026. Set it from the network \
+                     before synchronising the saves of this game?"
+                )
+                .into(),
+                options: opts(vec![
+                    (tr!("Sync the clock"), Some(Confirm::SyncClock(rom.clone()))),
+                    (
+                        tr!("Start without sync"),
+                        Some(Confirm::PlayUnsynced(rom.clone())),
+                    ),
+                ]),
+                selected: 0,
+            });
+            return true;
+        }
+        self.launch_sync(rom, false)
+    }
+
+    /// Starts the Game sync of `rom` before it starts, with `clock` after
+    /// setting the clock. False when it cannot, and the game can start
+    /// now.
+    pub(super) fn launch_sync(&mut self, rom: &Rom, clock: bool) -> bool {
         let Some(options) = self.sync_options() else {
             return false;
         };
@@ -239,12 +291,56 @@ impl App {
         };
         // Every other Sync stops. The record keeps what they did.
         h.stop();
-        let seq = h.sync(&options, vec![Game::of(rom)]);
+        let seq = h.sync(&options, vec![Game::of(rom)], clock);
         self.sync.seq = seq;
         self.sync.running += 1;
         self.sync.window = Some(Window::Launch(rom.clone()));
-        self.show_sync_window(tr!("Connecting to the Sync storage…"));
+        self.show_sync_window(if clock {
+            tr!("Setting the clock…")
+        } else {
+            tr!("Connecting to the Sync storage…")
+        });
         true
+    }
+
+    /// "Sync all" in Settings: a Bulk sync of every game.
+    pub(super) fn sync_all(&mut self) {
+        self.bulk_sync(None);
+    }
+
+    /// "Sync saves" in the SELECT menu of the Games entry at `emu`: a Bulk
+    /// sync of its games.
+    pub(super) fn sync_folder(&mut self, emu: usize) {
+        if let Some((e, _)) = self.emulators.get(emu) {
+            self.bulk_sync(Some(e.clone()));
+        }
+    }
+
+    /// "Sync saves" for the SELECT menu of the Games entry at `emu`, while
+    /// a Sync storage is set.
+    pub(super) fn sync_saves_option(
+        &self,
+        emu: usize,
+    ) -> Option<(Cow<'static, str>, Option<Confirm>)> {
+        self.sync_options()?;
+        Some((tr!("Sync saves").into(), Some(Confirm::SyncSaves(emu))))
+    }
+
+    fn bulk_sync(&mut self, folder: Option<crate::library::games::Emulator>) {
+        if !self.status.wifi.connected() {
+            self.toast(tr!("Connect to Wi-Fi first"));
+            return;
+        }
+        let Some(options) = self.sync_options() else {
+            return;
+        };
+        let Some(h) = self.sync_handle() else {
+            return;
+        };
+        self.sync.seq = h.bulk(&options, folder);
+        self.sync.running += 1;
+        self.sync.window = Some(Window::Bulk);
+        self.show_sync_window(tr!("Looking for the games…"));
     }
 
     fn show_sync_window(&mut self, text: impl Into<String>) {
@@ -256,7 +352,7 @@ impl App {
                 ),
                 (tr!("Cancel").into(), Some(Confirm::StopSync)),
             ],
-            Some(Window::Start | Window::DeleteStates(_) | Window::Resolve(_)) => {
+            Some(Window::Start | Window::Bulk | Window::DeleteStates(_) | Window::Resolve(_)) => {
                 vec![(tr!("Stop").into(), Some(Confirm::StopSync))]
             }
             Some(Window::Ask(_)) | None => return,
@@ -290,6 +386,10 @@ impl App {
             } else {
                 self.stop_sync();
             }
+        }
+        if self.sync.status_seen && self.dialog.is_none() && self.osk.is_none() {
+            let games = std::mem::take(&mut self.sync.pending);
+            self.sync_found(games);
         }
         let events = self.sync.handle.as_ref().map(SyncHandle::drain);
         let events = events.unwrap_or_default();
@@ -545,6 +645,22 @@ impl App {
                 None => self.toast(tr!("Savestates of {label} deleted", label)),
                 Some(error) => self.toast(tr!("Save sync failed: {error}", error)),
             },
+            Window::Bulk => {
+                if let Some(error) = failed {
+                    self.toast(tr!("Save sync failed: {error}", error));
+                } else if !report.conflicts.is_empty() {
+                    let n = report.conflicts.len();
+                    self.toast(trn!(
+                        "Saves synchronised. A game is in conflict: see Settings.",
+                        "Saves synchronised. {n} games are in conflict: see Settings.",
+                        n
+                    ));
+                } else if let Some(aside) = report.set_aside.first() {
+                    self.toast(set_aside_text(aside));
+                } else {
+                    self.toast(tr!("Saves synchronised"));
+                }
+            }
             Window::Start => {
                 if let Some(error) = failed {
                     self.toast(tr!("Save sync failed: {error}", error));
@@ -601,6 +717,9 @@ impl App {
             prefs.sync_states_on(),
             Action::SyncStates,
         ));
+        if url.is_some() {
+            items.push(Item::link(tr!("Sync all"), Action::SyncAll));
+        }
         if url.is_some() && !self.sync.conflicts.is_empty() {
             items.push(Item::header(tr!("Conflicts")));
             for (i, c) in self.sync.conflicts.iter().enumerate() {

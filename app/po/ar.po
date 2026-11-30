@@ -870,8 +870,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "جارٍ الاتصال بمخزن المزامنة…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "الساعة غير صحيحة"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "ساعة هذا الجهاز تشير إلى سنة قبل 2026. هل تريد ضبطها من الشبكة قبل مزامنة حفظ هذه اللعبة؟"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "مزامنة الساعة"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "ابدأ دون مزامنة"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "جارٍ ضبط الساعة…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "مزامنة الحفظ"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "جارٍ البحث عن الألعاب…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -943,6 +969,16 @@ msgid "Savestates of {label} deleted"
 msgstr "تم حذف حالات الحفظ لـ {label}"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "تمت مزامنة الحفظ. توجد لعبة متعارضة: راجع الإعدادات."
+msgstr[1] "تمت مزامنة الحفظ. {n} لعبة متعارضة: راجع الإعدادات."
+msgstr[2] "تمت مزامنة الحفظ. {n} لعبتان متعارضتان: راجع الإعدادات."
+msgstr[3] "تمت مزامنة الحفظ. {n} ألعاب متعارضة: راجع الإعدادات."
+msgstr[4] "تمت مزامنة الحفظ. {n} لعبة متعارضة: راجع الإعدادات."
+msgstr[5] "تمت مزامنة الحفظ. {n} لعبة متعارضة: راجع الإعدادات."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "تمت مزامنة الحفظ"
 
@@ -973,6 +1009,10 @@ msgstr "مزامنة حفظ الألعاب"
 msgid "Sync emulator savestates"
 msgstr "مزامنة حالات حفظ المحاكي"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "مزامنة الكل"
 
 #: src/app/sync.rs
 msgid "Conflicts"

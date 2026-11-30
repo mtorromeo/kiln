@@ -814,8 +814,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "Підключення до сховища синхронізації…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "Годинник показує неправильний час"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "Годинник цієї консолі показує рік раніше 2026. Встановити його з мережі перед синхронізацією збережень цієї гри?"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "Синхронізувати час"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "Запустити без синхронізації"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "Встановлення часу…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "Синхронізувати збереження"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "Пошук ігор…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -881,6 +907,13 @@ msgid "Savestates of {label} deleted"
 msgstr "Збереження стану {label} видалено"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "Збереження синхронізовано. Конфлікт в одній грі: див. налаштування."
+msgstr[1] "Збереження синхронізовано. Конфлікт у {n} іграх: див. налаштування."
+msgstr[2] "Збереження синхронізовано. Конфлікт у {n} іграх: див. налаштування."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "Збереження синхронізовано"
 
@@ -911,6 +944,10 @@ msgstr "Синхронізувати збереження ігор"
 msgid "Sync emulator savestates"
 msgstr "Синхронізувати збереження стану емулятора"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "Синхронізувати все"
 
 #: src/app/sync.rs
 msgid "Conflicts"

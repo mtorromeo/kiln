@@ -22,6 +22,7 @@ use kiln_slintui::Waker;
 
 use super::file::{self, Keep, Load, LocalFile as _, Outcome, Pair, Save, State};
 use super::layout::{self, Folder, Game, GameFiles};
+use super::listings::Listings;
 use super::record::Record;
 use super::scan;
 use super::status::{self, GameStatus};
@@ -29,10 +30,12 @@ use super::writers::{self, CoreTag, Writer, Writers};
 use crate::finder::model::credentials::Credentials;
 use crate::finder::transport::share::Share;
 use crate::finder::transport::{self, USER_AGENT};
+use crate::library::emulators;
+use crate::library::favourites;
+use crate::library::games::{self, Emulator};
 use crate::library::saves::Kind;
 use crate::library::savestates;
 use crate::library::savestates::StateFile;
-use crate::library::{favourites, games};
 use crate::paths::Paths;
 
 /// What every Sync needs to know of the settings.
@@ -52,10 +55,19 @@ pub enum Command {
     Scan(Options),
     /// The Sync status of each of `games`, without the network.
     Status { options: Options, games: Vec<Game> },
-    /// A Game sync of each of `games`.
+    /// A Game sync of each of `games`, with `clock` after setting the
+    /// clock from the network.
     Sync {
         options: Options,
         games: Vec<Game>,
+        clock: bool,
+        seq: u64,
+    },
+    /// A Bulk sync: a Game sync of every game of `folder`, or of every
+    /// Games entry with `None`.
+    Bulk {
+        options: Options,
+        folder: Option<Emulator>,
         seq: u64,
     },
     /// Ends the Conflicts of each game with the copy chosen for it.
@@ -227,12 +239,30 @@ impl SyncHandle {
 
     /// Starts a Game sync of `games`, after the Syncs sent before it, and
     /// returns its number: its events carry it.
-    pub fn sync(&mut self, options: &Options, games: Vec<Game>) -> u64 {
+    /// With `clock` it sets the clock from the network first, and fails
+    /// when it cannot.
+    pub fn sync(&mut self, options: &Options, games: Vec<Game>, clock: bool) -> u64 {
         let seq = self.seq();
         let options = options.clone();
         let _ = self.tx.send(Command::Sync {
             options,
             games,
+            clock,
+            seq,
+        });
+        seq
+    }
+
+    /// Starts a Bulk sync of the games of `folder`, or of every Games entry
+    /// with `None`. The Syncs sent before it stop first: its window replaces
+    /// theirs, and their events carry an older number.
+    pub fn bulk(&mut self, options: &Options, folder: Option<Emulator>) -> u64 {
+        self.stop();
+        let seq = self.seq();
+        let options = options.clone();
+        let _ = self.tx.send(Command::Bulk {
+            options,
+            folder,
             seq,
         });
         seq
@@ -321,10 +351,41 @@ impl Worker {
             Command::Sync {
                 options,
                 games,
+                clock,
                 seq,
             } => {
-                let games: Vec<_> = games.into_iter().map(|g| (g, None)).collect();
-                let report = self.sync(&options, &games, seq).await;
+                let report = match clock.then(crate::console::clock::sync) {
+                    Some(Err(e)) => {
+                        Self::failed(&anyhow::Error::new(e).context("setting the clock"))
+                    }
+                    _ => {
+                        let games = games.into_iter().map(|g| (g, None)).collect();
+                        self.sync(&options, games, seq, Skip::None).await
+                    }
+                };
+                self.send(Event::Finished { seq, report });
+                options
+            }
+            Command::Bulk {
+                options,
+                folder,
+                seq,
+            } => {
+                // The Games entries are listed here, because the UI lists
+                // them only when the Games page opens.
+                let emulators = match folder {
+                    Some(emu) => vec![emu],
+                    None => emulators::folders(&self.paths, &emulators::all())
+                        .into_iter()
+                        .map(|(emu, _)| emu)
+                        .collect(),
+                };
+                let games = emulators
+                    .iter()
+                    .flat_map(games::all)
+                    .map(|rom| (Game::of(&rom), None))
+                    .collect();
+                let report = self.sync(&options, games, seq, Skip::Untouched).await;
                 self.send(Event::Finished { seq, report });
                 options
             }
@@ -333,8 +394,8 @@ impl Worker {
                 choices,
                 seq,
             } => {
-                let games: Vec<_> = choices.into_iter().map(|(g, k)| (g, Some(k))).collect();
-                let report = self.sync(&options, &games, seq).await;
+                let games = choices.into_iter().map(|(g, k)| (g, Some(k))).collect();
+                let report = self.sync(&options, games, seq, Skip::None).await;
                 self.send(Event::Finished { seq, report });
                 options
             }
@@ -381,15 +442,36 @@ impl Worker {
         }
     }
 
-    /// A Game sync of each game, or with a [`Keep`] the end of its
-    /// Conflicts.
-    async fn sync(&self, options: &Options, games: &[(Game, Option<Keep>)], seq: u64) -> Report {
+    /// A Game sync of each game that Kiln synchronises, or with a [`Keep`]
+    /// the end of its Conflicts. The record keeps the games it has files
+    /// of, for the scan at start: a Bulk sync would add every game.
+    async fn sync(
+        &self,
+        options: &Options,
+        games: Vec<(Game, Option<Keep>)>,
+        seq: u64,
+        skip: Skip,
+    ) -> Report {
+        let stop = self.stop(seq);
+        let mut found = Vec::new();
+        for (game, keep) in games {
+            if stop.cancelled() {
+                return Report {
+                    stopped: true,
+                    ..Report::default()
+                };
+            }
+            if let Some(files) = layout::game_files(&self.paths, &game.rom()) {
+                found.push((game, keep, files));
+            }
+        }
         let share = match self.open(&options.url) {
             Ok(share) => share,
             Err(e) => return Self::failed(&e),
         };
         let mut run = self.start(share.as_ref(), options, seq);
-        for (done, (game, keep)) in games.iter().enumerate() {
+        let mut listings = Listings::new(share.as_ref());
+        for (done, (game, keep, files)) in found.iter().enumerate() {
             if run.stop.cancelled() {
                 run.report.stopped = true;
                 break;
@@ -398,13 +480,23 @@ impl Worker {
                 seq,
                 label: game.label.clone(),
                 done,
-                total: games.len(),
+                total: found.len(),
             });
-            let Some(files) = layout::game_files(&self.paths, &game.rom()) else {
+            if skip == Skip::Untouched
+                && !recorded(&run.record, files)
+                && !listings.any_file(files).await
+            {
                 continue;
-            };
-            run.record.add_game(game);
-            run.game(game, &files, *keep).await;
+            }
+            // A game with a file here is kept before its Sync, so a first
+            // upload that fails is tried again by the scan at connect.
+            if on_console(files) {
+                run.record.add_game(game);
+            }
+            run.game(game, files, *keep).await;
+            if recorded(&run.record, files) {
+                run.record.add_game(game);
+            }
             if run.report.stopped {
                 break;
             }
@@ -463,6 +555,16 @@ impl Worker {
     }
 }
 
+/// The games a Sync passes over.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Skip {
+    /// None: each game was asked for.
+    None,
+    /// The games with no file on either side and none in the record. A
+    /// Bulk sync has thousands of them, and each would cost requests.
+    Untouched,
+}
+
 /// Whether the Sync `seq` was stopped.
 struct Stop<'a> {
     cancel: &'a AtomicU64,
@@ -480,6 +582,29 @@ impl Stop<'_> {
             tokio::time::sleep(Duration::from_millis(100)).await;
         }
     }
+}
+
+/// Whether the game has a Save or a Savestate on this console.
+fn on_console(files: &GameFiles) -> bool {
+    files
+        .files
+        .iter()
+        .any(|p| files.saves.path(p.kind).exists())
+        || files.states.names().is_ok_and(|names| !names.is_empty())
+}
+
+/// Whether the record has a file of the game, in step or in Conflict.
+fn recorded(record: &Record, files: &GameFiles) -> bool {
+    let dir = &files.states_folder.dir;
+    let saves = files
+        .files
+        .iter()
+        .any(|p| record.get(&p.remote).is_some() || record.in_conflict(&p.remote));
+    saves
+        || record
+            .paths_under(dir)
+            .chain(record.conflicts_under(dir))
+            .any(|p| files.states.owns(&p[dir.len()..]))
 }
 
 /// The games of the record with files in Conflict.
@@ -1331,6 +1456,48 @@ mod tests {
             a.state("Game.state.auto").as_deref(),
             Some(&b"auto day 3"[..])
         );
+    }
+
+    #[test]
+    fn a_bulk_stops_the_syncs_sent_before_it() {
+        let waker = Arc::new(Waker::new().expect("waker"));
+        let mut handle = SyncHandle::spawn(crate::os::paths(), waker).expect("sync thread");
+        let options = Options {
+            url: String::new(),
+            console: "console".into(),
+            states: false,
+        };
+        let running = handle.sync(&options, Vec::new(), false);
+        let bulk = handle.bulk(&options, None);
+        assert!(bulk > running, "the Bulk takes a newer number");
+        let stopped = |seq| {
+            Stop {
+                cancel: &handle.cancel_below,
+                seq,
+            }
+            .cancelled()
+        };
+        assert!(stopped(running), "the Sync before the Bulk is stopped");
+        assert!(!stopped(bulk), "the Bulk itself is not stopped");
+    }
+
+    #[test]
+    fn the_record_keeps_only_games_with_files() {
+        let share = Memory::default();
+        let mut a = Console::new("ra", b"core");
+        let mut b = Console::new("rb", b"core");
+        let mut c = Console::new("rc", b"other core");
+        a.sync(&share);
+        assert!(!recorded(a.record.as_ref().expect("record"), &a.files));
+        a.put_state("Game.state1", b"slot 1");
+        a.sync(&share);
+        assert!(recorded(a.record.as_ref().expect("record"), &a.files));
+        // A Savestate of another core does not come down.
+        c.sync(&share);
+        assert!(!recorded(c.record.as_ref().expect("record"), &c.files));
+        b.put_save(b"sram");
+        b.sync(&share);
+        assert!(recorded(b.record.as_ref().expect("record"), &b.files));
     }
 
     #[test]

@@ -1,16 +1,18 @@
-//! Sets the clock from the network when it is plainly wrong.
+//! Sets the clock from the network once per boot of the console.
 //!
 //! The RG35XXSP's firmware keeps time only through its own menu
 //! (`date -s` in `dmenu.bin`): it has no NTP client, and
 //! systemd-timesyncd is disabled. The stock Miyoo firmware has no time
 //! sync either, and the Mini Plus starts in 1970. A console whose clock
 //! reads a year in the past fails every TLS handshake ("certificate not
-//! valid yet"), so Kiln asks an NTP server once Wi-Fi is up, sets the clock
-//! and writes it to the RTC. Onion sets its own clock, which this check
-//! then finds right.
+//! valid yet"), and a clock that drifts gives wrong dates to save sync. So
+//! Kiln asks an NTP server when Wi-Fi is first up after a boot, sets the
+//! clock and writes it to the RTC. A marker in `/tmp` holds the boot's id,
+//! so Kiln's restarts between games do not ask again.
 
 use std::io;
 use std::net::{ToSocketAddrs, UdpSocket};
+use std::path::Path;
 use std::process::{Command, Stdio};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -19,6 +21,10 @@ const PLAUSIBLE_SINCE: u64 = 1_767_225_600;
 const SERVER: &str = "pool.ntp.org:123";
 /// Seconds from 1900-01-01 (NTP) to 1970-01-01 (Unix).
 const NTP_TO_UNIX: u64 = 2_208_988_800;
+/// Holds the id of the boot whose clock Kiln set.
+const MARKER: &str = "/tmp/kiln-clock-set";
+/// The kernel's random id of this boot.
+const BOOT_ID: &str = "/proc/sys/kernel/random/boot_id";
 
 /// Whether the clock reads a time before Kiln existed.
 pub fn wrong() -> bool {
@@ -27,9 +33,33 @@ pub fn wrong() -> bool {
         .map_or(true, |d| d.as_secs() < PLAUSIBLE_SINCE)
 }
 
-/// Asks the NTP server for the time, sets the clock and saves it to the
-/// RTC with `hwclock -w`. Returns the Unix time it set.
+/// Whether Kiln asked NTP since the console booted.
+pub fn set_this_boot() -> bool {
+    marked(Path::new(MARKER), &boot_id())
+}
+
+fn boot_id() -> String {
+    std::fs::read_to_string(BOOT_ID)
+        .map(|s| s.trim().to_owned())
+        .unwrap_or_default()
+}
+
+/// Whether `marker` holds the boot id `boot`.
+fn marked(marker: &Path, boot: &str) -> bool {
+    std::fs::read_to_string(marker).is_ok_and(|s| s.trim() == boot)
+}
+
+/// Marks the boot, asks the NTP server for the time, sets the clock and
+/// saves it to the RTC in UTC with `hwclock -w -u`. Returns the Unix time
+/// it set. The kernel reads the RTC as UTC at boot, and Kiln runs with
+/// the time zone in `TZ`, which busybox's `hwclock` would otherwise
+/// apply.
+/// The mark comes first, so a network that never answers costs one query
+/// per boot, not one at every start of Kiln.
 pub fn sync() -> io::Result<u64> {
+    if let Err(e) = std::fs::write(MARKER, boot_id()) {
+        tracing::warn!("{MARKER}: {e}");
+    }
     let now = query()?;
     let ts = libc::timespec {
         tv_sec: now
@@ -42,7 +72,7 @@ pub fn sync() -> io::Result<u64> {
         return Err(io::Error::last_os_error());
     }
     let _ = Command::new("hwclock")
-        .arg("-w")
+        .args(["-w", "-u"])
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
@@ -111,5 +141,16 @@ mod tests {
         reply[0] = 0x23;
         assert!(parse(&reply).is_err());
         assert!(parse(&reply[..20]).is_err());
+    }
+
+    #[test]
+    fn the_marker_is_of_one_boot() {
+        let marker = std::env::temp_dir().join(format!("kiln-clock-{}", std::process::id()));
+        let _ = std::fs::remove_file(&marker);
+        assert!(!marked(&marker, "boot a"));
+        std::fs::write(&marker, "boot a\n").expect("write");
+        assert!(marked(&marker, "boot a"));
+        assert!(!marked(&marker, "boot b"));
+        let _ = std::fs::remove_file(&marker);
     }
 }

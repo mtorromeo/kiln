@@ -780,8 +780,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "Verbinden met de synchronisatieopslag…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "De klok staat verkeerd"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "De klok van deze console staat een jaar vóór 2026. Hem via het netwerk instellen voordat de saves van deze game worden gesynchroniseerd?"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "De klok synchroniseren"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "Starten zonder synchroniseren"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "Klok instellen…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "Saves synchroniseren"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "Games zoeken…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -845,6 +871,12 @@ msgid "Savestates of {label} deleted"
 msgstr "Savestates van {label} verwijderd"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "Saves gesynchroniseerd. Een game is in conflict: zie Instellingen."
+msgstr[1] "Saves gesynchroniseerd. {n} games zijn in conflict: zie Instellingen."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "Saves gesynchroniseerd"
 
@@ -875,6 +907,10 @@ msgstr "Saves van games synchroniseren"
 msgid "Sync emulator savestates"
 msgstr "Savestates van de emulator synchroniseren"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "Alles synchroniseren"
 
 #: src/app/sync.rs
 msgid "Conflicts"

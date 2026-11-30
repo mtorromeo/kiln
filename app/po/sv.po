@@ -775,8 +775,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "Ansluter till synkroniseringslagringen…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "Klockan är fel"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "Denna konsols klocka visar ett år före 2026. Ställa den från nätverket innan sparfilerna för detta spel synkroniseras?"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "Synkronisera klockan"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "Starta utan synkronisering"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "Ställer klockan…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "Synkronisera sparfiler"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "Letar efter spelen…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -840,6 +866,12 @@ msgid "Savestates of {label} deleted"
 msgstr "Sparade tillstånd för {label} borttagna"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "Sparfiler synkroniserade. Ett spel är i konflikt: se inställningarna."
+msgstr[1] "Sparfiler synkroniserade. {n} spel är i konflikt: se inställningarna."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "Sparfiler synkroniserade"
 
@@ -870,6 +902,10 @@ msgstr "Synkronisera spelens sparfiler"
 msgid "Sync emulator savestates"
 msgstr "Synkronisera emulatorns sparade tillstånd"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "Synkronisera allt"
 
 #: src/app/sync.rs
 msgid "Conflicts"

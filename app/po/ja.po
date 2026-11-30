@@ -753,8 +753,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "同期ストレージに接続しています…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "時計が正しくありません"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "この本体の時計は2026年より前の年を示しています。このゲームのセーブデータを同期する前に、ネットワークから設定しますか？"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "時計を同期"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "同期せずに開始"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "時計を設定しています…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "セーブデータを同期"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "ゲームを探しています…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -816,6 +842,11 @@ msgid "Savestates of {label} deleted"
 msgstr "{label}のステートを削除しました"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "セーブデータを同期しました。競合しているゲームが1本あります：設定を確認してください。"
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "セーブデータを同期しました"
 
@@ -846,6 +877,10 @@ msgstr "ゲームのセーブデータを同期"
 msgid "Sync emulator savestates"
 msgstr "エミュレーターのステートを同期"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "すべて同期"
 
 #: src/app/sync.rs
 msgid "Conflicts"

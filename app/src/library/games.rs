@@ -238,6 +238,24 @@ pub fn list(emu: &Emulator, folder: &Path, arcade_names: Option<&Path>) -> Vec<E
     entries
 }
 
+/// Every game of `emu`, in its ROM folders and the folders below them, as
+/// [`list`] names them without the arcade names.
+pub fn all(emu: &Emulator) -> Vec<Rom> {
+    let mut roms = Vec::new();
+    let mut folders = vec![PathBuf::new()];
+    while let Some(folder) = folders.pop() {
+        for entry in list(emu, &folder, None) {
+            match entry {
+                Entry::Folder(name) => folders.push(folder.join(name)),
+                Entry::Game { file, title, root } => {
+                    roms.push(Rom::new(emu, root, &folder, &file, &title));
+                }
+            }
+        }
+    }
+    roms
+}
+
 /// A game as MainUI's recent and favourite lists store it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Rom {
@@ -500,6 +518,20 @@ mod tests {
             })
             .collect();
         assert_eq!(titles, ["[Other]", "azumanga"]);
+        let mut all: Vec<_> = all(&emu)
+            .into_iter()
+            .map(|rom| {
+                rom.rompath
+                    .strip_prefix(&emu.roots[0].rompath)
+                    .unwrap()
+                    .to_owned()
+            })
+            .collect();
+        all.sort();
+        assert_eq!(
+            all,
+            [Path::new("Other/mvsc2.zip"), Path::new("azumanga.zip")]
+        );
     }
 
     #[test]

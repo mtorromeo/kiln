@@ -809,8 +809,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "Падключэнне да сховішча сінхранізацыі…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "Гадзіннік паказвае няправільны час"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "Гадзіннік гэтай кансолі паказвае год да 2026. Усталяваць яго з сеткі перад сінхранізацыяй захаванняў гэтай гульні?"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "Сінхранізаваць час"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "Запусціць без сінхранізацыі"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "Устаноўка часу…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "Сінхранізаваць захаванні"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "Пошук гульняў…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -876,6 +902,13 @@ msgid "Savestates of {label} deleted"
 msgstr "Захаваныя стану {label} выдалены"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "Захаванні сінхранізаваны. Канфлікт у адной гульні: гл. налады."
+msgstr[1] "Захаванні сінхранізаваны. Канфлікт у {n} гульнях: гл. налады."
+msgstr[2] "Захаванні сінхранізаваны. Канфлікт у {n} гульнях: гл. налады."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "Захаванні сінхранізаваны"
 
@@ -906,6 +939,10 @@ msgstr "Сінхранізаваць захаванні гульняў"
 msgid "Sync emulator savestates"
 msgstr "Сінхранізаваць захаваныя стану эмулятара"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "Сінхранізаваць усё"
 
 #: src/app/sync.rs
 msgid "Conflicts"

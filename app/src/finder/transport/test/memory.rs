@@ -130,19 +130,25 @@ impl Transport for Memory {
 
     fn list<'a>(&'a self, dir: &'a str) -> BoxFuture<'a, Result<Vec<RemoteFile>>> {
         Box::pin(async move {
+            let inside =
+                |p: &str| format!("{}/", folder(p)) == dir || (dir.is_empty() && !p.contains('/'));
             let files = self.files.lock().unwrap();
-            Ok(files
+            let folders = self.folders.lock().unwrap();
+            let files = files
                 .iter()
-                .filter(|(p, _)| {
-                    format!("{}/", folder(p)) == dir || (dir.is_empty() && !p.contains('/'))
-                })
+                .filter(|(p, _)| inside(p))
                 .map(|(p, (data, v))| RemoteFile {
                     path: p.clone(),
                     size: Some(data.len() as u64),
                     version: Some(format!("v{v}")),
                     ..RemoteFile::default()
-                })
-                .collect())
+                });
+            let folders = folders.iter().filter(|p| inside(p)).map(|p| RemoteFile {
+                path: p.clone(),
+                dir: true,
+                ..RemoteFile::default()
+            });
+            Ok(files.chain(folders).collect())
         })
     }
 

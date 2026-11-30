@@ -781,8 +781,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "Conectando co almacenamento de sincronización…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "O reloxo está mal"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "O reloxo desta consola marca un ano antes de 2026. Axustalo desde a rede antes de sincronizar os gardados deste xogo?"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "Sincronizar o reloxo"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "Iniciar sen sincronizar"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "Axustando o reloxo…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "Sincronizar gardados"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "Buscando os xogos…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -846,6 +872,12 @@ msgid "Savestates of {label} deleted"
 msgstr "Estados gardados de {label} borrados"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "Gardados sincronizados. Un xogo está en conflito: ver os axustes."
+msgstr[1] "Gardados sincronizados. {n} xogos están en conflito: ver os axustes."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "Gardados sincronizados"
 
@@ -876,6 +908,10 @@ msgstr "Sincronizar os gardados dos xogos"
 msgid "Sync emulator savestates"
 msgstr "Sincronizar os estados gardados do emulador"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "Sincronizar todo"
 
 #: src/app/sync.rs
 msgid "Conflicts"

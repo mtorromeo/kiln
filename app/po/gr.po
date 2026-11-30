@@ -789,8 +789,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "Σύνδεση με τον χώρο συγχρονισμού…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "Το ρολόι είναι λάθος"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "Το ρολόι αυτής της κονσόλας δείχνει έτος πριν από το 2026. Να ρυθμιστεί από το δίκτυο πριν τον συγχρονισμό των αποθηκεύσεων αυτού του παιχνιδιού;"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "Συγχρονισμός ρολογιού"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "Εκκίνηση χωρίς συγχρονισμό"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "Ρύθμιση ρολογιού…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "Συγχρονισμός αποθηκεύσεων"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "Αναζήτηση παιχνιδιών…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -854,6 +880,12 @@ msgid "Savestates of {label} deleted"
 msgstr "Οι αποθηκεύσεις κατάστασης του {label} διαγράφηκαν"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "Οι αποθηκεύσεις συγχρονίστηκαν. Ένα παιχνίδι είναι σε σύγκρουση: δείτε τις ρυθμίσεις."
+msgstr[1] "Οι αποθηκεύσεις συγχρονίστηκαν. {n} παιχνίδια είναι σε σύγκρουση: δείτε τις ρυθμίσεις."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "Οι αποθηκεύσεις συγχρονίστηκαν"
 
@@ -884,6 +916,10 @@ msgstr "Συγχρονισμός αποθηκεύσεων παιχνιδιών"
 msgid "Sync emulator savestates"
 msgstr "Συγχρονισμός αποθηκεύσεων κατάστασης του εξομοιωτή"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "Συγχρονισμός όλων"
 
 #: src/app/sync.rs
 msgid "Conflicts"

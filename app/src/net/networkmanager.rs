@@ -212,7 +212,6 @@ impl Worker {
         }
         self.nm_check_pending();
         self.nm_refresh_saved();
-        self.check_clock(&status.wifi);
     }
 
     /// Reports a connection that ended. A new network that did not

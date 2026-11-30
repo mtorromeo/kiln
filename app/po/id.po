@@ -754,8 +754,34 @@ msgid "Connecting to the Sync storage…"
 msgstr "Menghubungkan ke penyimpanan sinkronisasi…"
 
 #: src/app/sync.rs
+msgid "The clock is wrong"
+msgstr "Jam tidak tepat"
+
+#: src/app/sync.rs
+msgid ""
+"This console's clock reads a year before 2026. Set it from the network "
+"before synchronising the saves of this game?"
+msgstr "Jam konsol ini menunjukkan tahun sebelum 2026. Atur dari jaringan sebelum menyinkronkan save game ini?"
+
+#: src/app/sync.rs
+msgid "Sync the clock"
+msgstr "Sinkronkan jam"
+
+#: src/app/sync.rs
 msgid "Start without sync"
 msgstr "Mulai tanpa sinkronisasi"
+
+#: src/app/sync.rs
+msgid "Setting the clock…"
+msgstr "Mengatur jam…"
+
+#: src/app/sync.rs
+msgid "Sync saves"
+msgstr "Sinkronkan save"
+
+#: src/app/sync.rs
+msgid "Looking for the games…"
+msgstr "Mencari game…"
 
 #: src/app/sync.rs
 msgid "Stop"
@@ -817,6 +843,11 @@ msgid "Savestates of {label} deleted"
 msgstr "Savestate {label} dihapus"
 
 #: src/app/sync.rs
+msgid "Saves synchronised. A game is in conflict: see Settings."
+msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
+msgstr[0] "Save tersinkron. Sebuah game berkonflik: lihat Pengaturan."
+
+#: src/app/sync.rs
 msgid "Saves synchronised"
 msgstr "Save tersinkron"
 
@@ -847,6 +878,10 @@ msgstr "Sinkronkan save game"
 msgid "Sync emulator savestates"
 msgstr "Sinkronkan savestate emulator"
 
+
+#: src/app/sync.rs
+msgid "Sync all"
+msgstr "Sinkronkan semua"
 
 #: src/app/sync.rs
 msgid "Conflicts"

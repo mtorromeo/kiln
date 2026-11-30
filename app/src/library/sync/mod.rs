@@ -7,11 +7,13 @@
 //! [`layout`] names a game's Saves and Savestates on the storage,
 //! [`writers`] keeps who wrote each file there, [`scan`] finds the games
 //! whose files changed, [`status`] tells the user where a game stands,
-//! and [`thread`] runs the Syncs.
+//! [`listings`] reads the storage's folders once for a Bulk sync, and
+//! [`thread`] runs the Syncs.
 
 pub mod decide;
 pub mod file;
 pub mod layout;
+pub mod listings;
 pub mod record;
 pub mod scan;
 pub mod status;

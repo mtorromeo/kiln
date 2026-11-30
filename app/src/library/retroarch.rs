@@ -72,10 +72,30 @@ impl Config {
         }
     }
 
-    /// The keys of the file `path`, or none when it cannot be read.
+    /// The keys of the file `path`, or none when it cannot be read. The
+    /// last files read are kept for their size and time: a Bulk sync
+    /// reads the same 100 KB `retroarch.cfg` for each of thousands of
+    /// games.
     pub fn read(path: &Path) -> Self {
+        type Key = (PathBuf, u64, Option<std::time::SystemTime>);
+        const KEPT: usize = 8;
+        static READ: std::sync::Mutex<Vec<(Key, Config)>> = std::sync::Mutex::new(Vec::new());
+        let Ok(meta) = fs::metadata(path) else {
+            return Self::default();
+        };
+        let key: Key = (path.to_path_buf(), meta.len(), meta.modified().ok());
+        let mut read = READ
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if let Some((_, config)) = read.iter().find(|(k, _)| *k == key) {
+            return config.clone();
+        }
         let mut config = Self::default();
         config.add_file(path, 0);
+        if read.len() == KEPT {
+            read.remove(0);
+        }
+        read.push((key, config.clone()));
         config
     }
 
