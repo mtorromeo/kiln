@@ -314,7 +314,7 @@ impl Worker {
                         (game.rompath, status)
                     })
                     .collect();
-                tracing::debug!("status of {} games in {:?}", found.len(), started.elapsed());
+                tracing::info!("status of {} games in {:?}", found.len(), started.elapsed());
                 self.send(Event::Status(found));
                 return;
             }
@@ -1356,6 +1356,28 @@ mod tests {
         let record = b.record.as_ref().expect("record");
         let entry = record.get(SRM).expect("entry");
         assert_eq!(entry.writer.as_deref(), Some("Console wb"));
+    }
+
+    #[test]
+    fn the_record_times_a_file_by_the_sync_that_brought_it_in_step() {
+        let share = Memory::default();
+        let mut a = Console::new("ta", b"core");
+        a.put_save(b"sram");
+        let seconds = || {
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .expect("clock")
+                .as_secs()
+        };
+        let before = seconds();
+        a.sync(&share);
+        let after = seconds();
+        let record = a.record.as_ref().expect("record");
+        let synced = record.get(SRM).and_then(|e| e.synced).expect("synced");
+        assert!(
+            before <= synced && synced <= after,
+            "{synced} is not between {before} and {after}"
+        );
     }
 
     /// Two consoles whose Save of the game changed on both since their
