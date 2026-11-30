@@ -777,18 +777,44 @@ msgstr "Menyinkronkan save {game} ({n} dari {total})…"
 msgid "Save sync failed"
 msgstr "Sinkronisasi save gagal"
 
+#: src/app/sync.rs src/app/update.rs
+msgid "Later"
+msgstr "Nanti"
+
 #: src/app/sync.rs
-msgid "Savestates of {label} deleted"
-msgstr "Savestate {label} dihapus"
+msgid "Keep all from this console?"
+msgstr "Simpan semua dari konsol ini?"
+
+#: src/app/sync.rs
+msgid "The copy on the Sync storage of the game in conflict is lost."
+msgid_plural ""
+"The copies on the Sync storage of the {n} games in conflict are lost."
+msgstr[0] "Salinan game yang berkonflik di penyimpanan sinkronisasi akan hilang."
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage?"
+msgstr "Simpan semua dari penyimpanan sinkronisasi?"
+
+#: src/app/sync.rs
+msgid "This console's copy of the game in conflict is lost."
+msgid_plural "This console's copies of the {n} games in conflict are lost."
+msgstr[0] "Salinan konsol ini dari game yang berkonflik akan hilang."
+
+#: src/app/sync.rs
+msgid "Keep all"
+msgstr "Simpan semua"
 
 #: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Sinkronisasi save gagal: {error}"
 
 #: src/app/sync.rs
-msgid "A game has a save in conflict: both copies are kept"
-msgid_plural "{n} games have a save in conflict: both copies are kept"
-msgstr[0] "Sebuah game memiliki save yang berkonflik: kedua salinan disimpan"
+msgid "Conflicts resolved"
+msgstr "Konflik diselesaikan"
+
+#: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Savestate {label} dihapus"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -821,6 +847,18 @@ msgstr "Sinkronkan save game"
 msgid "Sync emulator savestates"
 msgstr "Sinkronkan savestate emulator"
 
+
+#: src/app/sync.rs
+msgid "Conflicts"
+msgstr "Konflik"
+
+#: src/app/sync.rs
+msgid "Keep all from this console"
+msgstr "Simpan semua dari konsol ini"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage"
+msgstr "Simpan semua dari penyimpanan sinkronisasi"
 
 #: src/app/sync.rs
 msgid "Delete savestates"
@@ -883,6 +921,103 @@ msgstr "Kata sandi tidak dapat disimpan"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "Sinkronisasi save mati"
+
+#: src/app/sync.rs
+msgid "This console ({date})"
+msgstr "Konsol ini ({date})"
+
+#: src/app/sync.rs
+msgid "This console"
+msgstr "Konsol ini"
+
+#: src/app/sync.rs
+msgid "{console} ({date})"
+msgstr "{console} ({date})"
+
+#: src/app/sync.rs
+msgid ""
+"The save and the savestates of this game changed on this console and on the "
+"Sync storage since the last Sync:"
+msgstr "Save dan savestate game ini berubah di konsol ini dan di penyimpanan sinkronisasi sejak sinkronisasi terakhir:"
+
+#: src/app/sync.rs
+msgid ""
+"The save of this game changed on this console and on the Sync storage since "
+"the last Sync:"
+msgstr "Save game ini berubah di konsol ini dan di penyimpanan sinkronisasi sejak sinkronisasi terakhir:"
+
+#: src/app/sync.rs
+msgid ""
+"The savestates of this game changed on this console and on the Sync storage "
+"since the last Sync:"
+msgstr "Savestate game ini berubah di konsol ini dan di penyimpanan sinkronisasi sejak sinkronisasi terakhir:"
+
+#: src/app/sync.rs
+msgid "and {n} more file"
+msgid_plural "and {n} more files"
+msgstr[0] "dan {n} berkas lagi"
+
+#: src/app/sync.rs
+msgid "Keep one copy. The other one is lost."
+msgstr "Simpan satu salinan. Yang lain akan hilang."
+
+#: src/app/sync.rs
+msgid ""
+"This console cannot load some savestates on the Sync storage. Keeping them "
+"deletes this console's."
+msgstr "Konsol ini tidak dapat memuat sebagian savestate dari penyimpanan sinkronisasi. Menyimpannya akan menghapus savestate konsol ini."
+
+#: src/app/sync.rs
+msgid "B plays with this console's copy and keeps the conflict."
+msgstr "B bermain dengan salinan konsol ini dan konflik tetap ada."
+
+#: src/app/sync.rs
+msgid "B keeps the conflict for later."
+msgstr "B menunda konflik untuk nanti."
+
+#: src/app/sync.rs
+msgid "this console {date}"
+msgstr "konsol ini {date}"
+
+#: src/app/sync.rs
+msgid "not on this console"
+msgstr "tidak ada di konsol ini"
+
+#: src/app/sync.rs
+msgid "unknown writer"
+msgstr "penulis tidak dikenal"
+
+#: src/app/sync.rs
+msgid "not loadable here"
+msgstr "tidak dapat dimuat di sini"
+
+#: src/app/sync.rs
+msgid "{file}: {here}, {there}"
+msgstr "{file}: {here}, {there}"
+
+#: src/app/sync.rs
+msgid "Save"
+msgstr "Save"
+
+#: src/app/sync.rs
+msgid "Clock of the save"
+msgstr "Jam save"
+
+#: src/app/sync.rs
+msgid "Automatic savestate"
+msgstr "Savestate otomatis"
+
+#: src/app/sync.rs
+msgid "Image of the automatic savestate"
+msgstr "Gambar savestate otomatis"
+
+#: src/app/sync.rs
+msgid "Savestate {n}"
+msgstr "Savestate {n}"
+
+#: src/app/sync.rs
+msgid "Image of savestate {n}"
+msgstr "Gambar savestate {n}"
 
 #: src/app/sync.rs
 msgid ""
@@ -1092,10 +1227,6 @@ msgstr "Perbarui Kiln ke {version}?"
 #: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln mengunduh pembaruan ({size}) lalu memulai ulang."
-
-#: src/app/update.rs
-msgid "Later"
-msgstr "Nanti"
 
 #: src/app/update.rs src/app.rs
 msgid "Update"
@@ -1677,6 +1808,12 @@ msgstr "tanpa lisensi"
 #: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "pihak ketiga"
+
+#: src/library/sync/file.rs
+msgid ""
+"There is no copy on this console to keep. Choose the copy on the Sync "
+"storage."
+msgstr "Tidak ada salinan di konsol ini untuk disimpan. Pilih salinan di penyimpanan sinkronisasi."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"

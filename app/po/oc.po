@@ -810,19 +810,46 @@ msgstr "Sincronizacion de las salvagardas de {game} ({n} de {total})…"
 msgid "Save sync failed"
 msgstr "La sincronizacion a fracassat"
 
+#: src/app/sync.rs src/app/update.rs
+msgid "Later"
+msgstr "Pus tard"
+
 #: src/app/sync.rs
-msgid "Savestates of {label} deleted"
-msgstr "Estats salvats de {label} escafats"
+msgid "Keep all from this console?"
+msgstr "Tot gardar d'aquesta consòla ?"
+
+#: src/app/sync.rs
+msgid "The copy on the Sync storage of the game in conflict is lost."
+msgid_plural ""
+"The copies on the Sync storage of the {n} games in conflict are lost."
+msgstr[0] "La còpia sul magasin de sincronizacion del jòc en conflicte se pèrd."
+msgstr[1] "Las còpias sul magasin de sincronizacion dels {n} jòcs en conflicte se perdon."
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage?"
+msgstr "Tot gardar del magasin de sincronizacion ?"
+
+#: src/app/sync.rs
+msgid "This console's copy of the game in conflict is lost."
+msgid_plural "This console's copies of the {n} games in conflict are lost."
+msgstr[0] "La còpia d'aquesta consòla del jòc en conflicte se pèrd."
+msgstr[1] "Las còpias d'aquesta consòla dels {n} jòcs en conflicte se perdon."
+
+#: src/app/sync.rs
+msgid "Keep all"
+msgstr "Tot gardar"
 
 #: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "La sincronizacion a fracassat : {error}"
 
 #: src/app/sync.rs
-msgid "A game has a save in conflict: both copies are kept"
-msgid_plural "{n} games have a save in conflict: both copies are kept"
-msgstr[0] "Un jòc a una salvagarda en conflicte : las doas còpias son conservadas"
-msgstr[1] "{n} jòcs an una salvagarda en conflicte : las doas còpias son conservadas"
+msgid "Conflicts resolved"
+msgstr "Conflictes resolguts"
+
+#: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Estats salvats de {label} escafats"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -855,6 +882,18 @@ msgstr "Sincronizar las salvagardas dels jòcs"
 msgid "Sync emulator savestates"
 msgstr "Sincronizar los estats salvats de l'emulador"
 
+
+#: src/app/sync.rs
+msgid "Conflicts"
+msgstr "Conflictes"
+
+#: src/app/sync.rs
+msgid "Keep all from this console"
+msgstr "Tot gardar d'aquesta consòla"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage"
+msgstr "Tot gardar del magasin de sincronizacion"
 
 #: src/app/sync.rs
 msgid "Delete savestates"
@@ -917,6 +956,104 @@ msgstr "Impossible de salvar lo senhal"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "La sincronizacion es desactivada"
+
+#: src/app/sync.rs
+msgid "This console ({date})"
+msgstr "Aquesta consòla ({date})"
+
+#: src/app/sync.rs
+msgid "This console"
+msgstr "Aquesta consòla"
+
+#: src/app/sync.rs
+msgid "{console} ({date})"
+msgstr "{console} ({date})"
+
+#: src/app/sync.rs
+msgid ""
+"The save and the savestates of this game changed on this console and on the "
+"Sync storage since the last Sync:"
+msgstr "La salvagarda e los estats salvats d'aqueste jòc an cambiat sus aquesta consòla e sul magasin de sincronizacion dempuèi la darrièra sincronizacion :"
+
+#: src/app/sync.rs
+msgid ""
+"The save of this game changed on this console and on the Sync storage since "
+"the last Sync:"
+msgstr "La salvagarda d'aqueste jòc a cambiat sus aquesta consòla e sul magasin de sincronizacion dempuèi la darrièra sincronizacion :"
+
+#: src/app/sync.rs
+msgid ""
+"The savestates of this game changed on this console and on the Sync storage "
+"since the last Sync:"
+msgstr "Los estats salvats d'aqueste jòc an cambiat sus aquesta consòla e sul magasin de sincronizacion dempuèi la darrièra sincronizacion :"
+
+#: src/app/sync.rs
+msgid "and {n} more file"
+msgid_plural "and {n} more files"
+msgstr[0] "e {n} fichièr de mai"
+msgstr[1] "e {n} fichièrs de mai"
+
+#: src/app/sync.rs
+msgid "Keep one copy. The other one is lost."
+msgstr "Gardar una còpia. L'autra se pèrd."
+
+#: src/app/sync.rs
+msgid ""
+"This console cannot load some savestates on the Sync storage. Keeping them "
+"deletes this console's."
+msgstr "Aquesta consòla pòt pas cargar d'estats salvats del magasin de sincronizacion. Los gardar escafa los d'aquesta consòla."
+
+#: src/app/sync.rs
+msgid "B plays with this console's copy and keeps the conflict."
+msgstr "B jòga amb la còpia d'aquesta consòla e manten lo conflicte."
+
+#: src/app/sync.rs
+msgid "B keeps the conflict for later."
+msgstr "B laissa lo conflicte per mai tard."
+
+#: src/app/sync.rs
+msgid "this console {date}"
+msgstr "aquesta consòla {date}"
+
+#: src/app/sync.rs
+msgid "not on this console"
+msgstr "es pas sus aquesta consòla"
+
+#: src/app/sync.rs
+msgid "unknown writer"
+msgstr "autor desconegut"
+
+#: src/app/sync.rs
+msgid "not loadable here"
+msgstr "pas cargable aquí"
+
+#: src/app/sync.rs
+msgid "{file}: {here}, {there}"
+msgstr "{file} : {here}, {there}"
+
+#: src/app/sync.rs
+msgid "Save"
+msgstr "Salvagarda"
+
+#: src/app/sync.rs
+msgid "Clock of the save"
+msgstr "Orlòtge de la salvagarda"
+
+#: src/app/sync.rs
+msgid "Automatic savestate"
+msgstr "Estat salvat automatic"
+
+#: src/app/sync.rs
+msgid "Image of the automatic savestate"
+msgstr "Imatge de l'estat salvat automatic"
+
+#: src/app/sync.rs
+msgid "Savestate {n}"
+msgstr "Estat salvat {n}"
+
+#: src/app/sync.rs
+msgid "Image of savestate {n}"
+msgstr "Imatge de l'estat salvat {n}"
 
 #: src/app/sync.rs
 msgid ""
@@ -1127,10 +1264,6 @@ msgstr "Metre Kiln a jorn cap a {version}?"
 #: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln telecarga la mesa a jorn ({size}) e se reavia."
-
-#: src/app/update.rs
-msgid "Later"
-msgstr "Pus tard"
 
 #: src/app/update.rs src/app.rs
 msgid "Update"
@@ -1716,6 +1849,12 @@ msgstr "sens licéncia"
 #: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "de tèrç"
+
+#: src/library/sync/file.rs
+msgid ""
+"There is no copy on this console to keep. Choose the copy on the Sync "
+"storage."
+msgstr "I a pas de còpia sus aquesta consòla de gardar. Causissètz la còpia del magasin de sincronizacion."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"

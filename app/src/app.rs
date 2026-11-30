@@ -288,6 +288,10 @@ pub enum Action {
     SyncStates,
     /// Save sync on, or off.
     SaveSync,
+    /// The game in Conflict at this index of the list in Settings.
+    SyncConflict(usize),
+    /// Keeps the copies of one side for every game in Conflict.
+    KeepAll(crate::library::sync::file::Keep),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -481,6 +485,10 @@ enum Confirm {
     /// Deletes the Savestates of this game; `true` on the Sync storage
     /// too.
     DeleteStates(Rom, bool),
+    /// Keeps this copy of the files of the game in the Conflict dialog.
+    KeepCopy(crate::library::sync::file::Keep),
+    /// Keeps the copies of one side for every game in Conflict.
+    KeepAll(crate::library::sync::file::Keep),
 }
 
 /// A confirmation or a context menu. Each option runs its [`Confirm`], or
@@ -1877,6 +1885,8 @@ impl App {
             }
             Action::SyncStates => self.toggle_sync_states(),
             Action::SaveSync => self.toggle_save_sync(),
+            Action::SyncConflict(i) => self.ask_conflict(i),
+            Action::KeepAll(keep) => self.ask_keep_all(keep),
             Action::ImageBeside
             | Action::ImageBackground
             | Action::ShowNetwork
@@ -2738,6 +2748,12 @@ impl App {
             Confirm::Remove(label, plan, purge) => self.remove(&label, &plan, purge),
             Confirm::AskDeleteStates(rom) => self.ask_delete_states(&rom),
             Confirm::DeleteStates(rom, remote) => self.delete_states(&rom, remote),
+            Confirm::KeepCopy(keep) => {
+                if let Some(rom) = self.keep_copy(keep) {
+                    self.hand_over_game(&rom);
+                }
+            }
+            Confirm::KeepAll(keep) => self.keep_all(keep),
             Confirm::PlayListed(i) => self.play_listed(i),
             Confirm::AddFavourite(rom) => match favourites::add(&self.paths.favourites, &rom) {
                 Ok(()) => self.toast(tr!("Added to favourites")),
@@ -2976,7 +2992,7 @@ impl App {
             ];
         }
         if self.dialog.is_some() {
-            return vec![("A", tr!("Choose")), ("B", tr!("Cancel"))];
+            return vec![("A", tr!("Choose")), ("B", self.conflict_b_hint())];
         }
         let mut h = Vec::new();
         match self.current().map(|i| (i.action.clone(), i.kind)) {

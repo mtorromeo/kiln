@@ -7,9 +7,13 @@
 //! before. When another console wrote in between, the share refuses the
 //! write, and Kiln reads both sides and decides again, once.
 //!
-//! The caller says which remote versions this console can load: a
-//! Savestate of another core is [`Remote::Unusable`]. A version that the
-//! record declined is [`Remote::Declined`].
+//! The caller says which remote versions this console can load ([`Load`]):
+//! a Savestate of another core is [`Remote::Unusable`]. A copy that the
+//! writer file names by its bytes only is read and hashed first
+//! ([`loads`]). A version that the record declined is
+//! [`Remote::Declined`].
+//!
+//! [`resolve`] ends a Conflict with the copy the user chose to keep.
 
 use std::io;
 use std::path::Path;
@@ -31,6 +35,16 @@ pub trait LocalFile {
     fn read(&self) -> io::Result<Vec<u8>>;
     /// Writes `data` in place of the file.
     fn write(&self, data: &[u8]) -> io::Result<()>;
+    /// Deletes the file. A missing file is no error.
+    fn remove(&self) -> io::Result<()>;
+}
+
+/// Deletes `path`, unless it is already missing.
+fn remove_file(path: &Path) -> io::Result<()> {
+    match std::fs::remove_file(path) {
+        Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e),
+        _ => Ok(()),
+    }
 }
 
 /// One kind of Save of a game.
@@ -57,6 +71,10 @@ impl LocalFile for Save<'_> {
     fn write(&self, data: &[u8]) -> io::Result<()> {
         self.saves.write(self.kind, data)
     }
+
+    fn remove(&self) -> io::Result<()> {
+        remove_file(&self.saves.path(self.kind))
+    }
 }
 
 /// A Savestate of a game, or its thumbnail, kept as RetroArch wrote it.
@@ -81,11 +99,73 @@ impl LocalFile for State<'_> {
     fn write(&self, data: &[u8]) -> io::Result<()> {
         self.states.write(self.name, data)
     }
+
+    fn remove(&self) -> io::Result<()> {
+        remove_file(&self.states.path(self.name))
+    }
+}
+
+/// Whether this console loads a storage's copy, as the writer file says.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Load {
+    Yes,
+    /// It does not, or nothing says who wrote the copy.
+    No,
+    /// It does when the copy's bytes have this SHA-256. The writer file
+    /// names the file at another version, as another protocol gives it.
+    IfHash(String),
 }
 
 /// Every remote version is one this console can load, as for Saves.
-pub fn any_version(_: &str) -> bool {
-    true
+pub fn any_version(_: &str) -> Load {
+    Load::Yes
+}
+
+/// The bytes and the version of a storage's copy that a Sync read.
+type Fetched = (Vec<u8>, String);
+
+/// Whether this console loads the storage's copy of `remote` at
+/// `version`, by `usable`. A copy that the writer file names by its hash
+/// only is read and hashed, unless the record has its hash already. The
+/// bytes read come back with the answer, so that the Sync does not read
+/// them again.
+pub async fn loads(
+    share: &dyn Share,
+    remote: &str,
+    usable: &dyn Fn(&str) -> Load,
+    record: &mut Record,
+    tmp: &Path,
+    version: &str,
+) -> Result<(bool, Option<Fetched>)> {
+    let hash = match usable(version) {
+        Load::Yes => return Ok((true, None)),
+        Load::No => return Ok((false, None)),
+        Load::IfHash(hash) => hash,
+    };
+    if let Some(known) = record.remote_hash(remote, version) {
+        return Ok((known == hash, None));
+    }
+    let (data, read) = fetch(share, remote, tmp).await?;
+    if read != version {
+        return Err(Changed.into());
+    }
+    let got = sha256(&data);
+    let yes = got == hash;
+    record.keep_remote_hash(remote, version, got);
+    Ok((yes, Some((data, read))))
+}
+
+/// The storage's copy of `remote`: the one [`loads`] read, or a new read.
+async fn remote_copy(
+    share: &dyn Share,
+    remote: &str,
+    tmp: &Path,
+    read: Option<Fetched>,
+) -> Result<Fetched> {
+    match read {
+        Some(read) => Ok(read),
+        None => fetch(share, remote, tmp).await,
+    }
 }
 
 /// What a Sync did with a file.
@@ -99,6 +179,18 @@ pub enum Outcome {
     Conflict,
     /// The file is on neither side.
     Gone,
+    /// The user kept the storage's copy, which this console cannot load,
+    /// and the copy here was deleted.
+    Removed,
+}
+
+/// The copy of a file in Conflict that the user keeps.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Keep {
+    /// This console's.
+    Here,
+    /// The Sync storage's.
+    There,
 }
 
 /// A file of a Sync: its path on the storage, the file on this console,
@@ -106,7 +198,7 @@ pub enum Outcome {
 pub struct Pair<'a> {
     pub remote: &'a str,
     pub local: &'a dyn LocalFile,
-    pub usable: &'a dyn Fn(&str) -> bool,
+    pub usable: &'a dyn Fn(&str) -> Load,
 }
 
 /// Brings the two sides of `pair` in step, on `share`, and keeps the
@@ -161,12 +253,20 @@ async fn attempt(
         (Some(_), None) => Side::Changed,
     };
     let version = share.version(remote).await?;
+    let mut read = None;
     let remote_side = match (&version, &known) {
         (None, _) => Remote::Missing,
         (Some(v), Some(e)) if *v == e.version => Remote::Same,
         (Some(v), _) if record.declined(remote) == Some(v.as_str()) => Remote::Declined,
-        (Some(v), _) if !usable(v) => Remote::Unusable,
-        (Some(_), _) => Remote::Changed,
+        (Some(v), _) => {
+            let (yes, got) = loads(share, remote, usable, record, tmp, v).await?;
+            read = got;
+            if yes {
+                Remote::Changed
+            } else {
+                Remote::Unusable
+            }
+        }
     };
     let plan = decide::plan(local_side, remote_side, record.in_conflict(remote));
     let local_bytes = |bytes: Option<Vec<u8>>| match bytes {
@@ -189,7 +289,7 @@ async fn attempt(
             Ok(Outcome::Uploaded)
         }
         Plan::Download => {
-            let (data, version) = fetch(share, remote, tmp).await?;
+            let (data, version) = remote_copy(share, remote, tmp, read).await?;
             local.write(&data)?;
             let stamp = local.stamp()?.context("the file just written is missing")?;
             let entry = entry(stamp, sha256(&data), version, now);
@@ -200,19 +300,23 @@ async fn attempt(
             Ok(Outcome::Downloaded)
         }
         Plan::Conflict => {
-            record.mark_conflict(remote);
+            let version = version.context("no remote file in conflict")?;
+            record.mark_conflict(remote, &version, true);
             Ok(Outcome::Conflict)
         }
         Plan::Compare => {
             let stamp = stamp.context("no local file to compare")?;
             let mine = local_bytes(bytes)?;
-            let (theirs, version) = fetch(share, remote, tmp).await?;
+            let (theirs, version) = remote_copy(share, remote, tmp, read).await?;
             let hash = sha256(&mine);
-            if hash == sha256(&theirs) {
+            let their_hash = sha256(&theirs);
+            if hash == their_hash {
                 record.set(remote, entry(stamp, hash, version, now));
                 Ok(Outcome::InStep)
             } else {
-                record.mark_conflict(remote);
+                let unusable = remote_side == Remote::Unusable;
+                record.mark_conflict(remote, &version, unusable);
+                record.keep_remote_hash(remote, &version, their_hash);
                 Ok(Outcome::Conflict)
             }
         }
@@ -226,6 +330,70 @@ fn entry(stamp: Stamp, hash: String, version: String, now: u64) -> Entry {
         stamp,
         hash,
         version,
+    }
+}
+
+/// Ends the Conflict of `pair` with the copy `keep`, which takes the
+/// other's place. The storage's copy must still be the version that the
+/// Sync found in Conflict, the one the user chose from: a newer one is the
+/// error [`Changed`], and the file stays in Conflict until the next Sync
+/// shows it. When this console cannot load the storage's copy, keeping it
+/// deletes the copy here. A file no longer in Conflict, or missing on one
+/// side, gets a plain [`sync`], except that keeping this console's copy
+/// without one is an error: nothing is written and the Conflict stays.
+pub async fn resolve(
+    share: &dyn Share,
+    pair: &Pair<'_>,
+    record: &mut Record,
+    tmp: &Path,
+    keep: Keep,
+) -> Result<Outcome> {
+    let Pair {
+        remote,
+        local,
+        usable,
+    } = *pair;
+    let Some(seen) = record.conflict(remote).map(|t| t.version.clone()) else {
+        return sync(share, pair, record, tmp).await;
+    };
+    // Nothing here to keep: the storage's copy and the Conflict stay as they are.
+    if keep == Keep::Here && local.stamp()?.is_none() {
+        return Err(anyhow::anyhow!(tr!(
+            "There is no copy on this console to keep. Choose the copy on the Sync storage."
+        )));
+    }
+    let (Some(stamp), Some(version)) = (local.stamp()?, share.version(remote).await?) else {
+        record.forget(remote);
+        return sync(share, pair, record, tmp).await;
+    };
+    if version != seen {
+        return Err(Changed.into());
+    }
+    match keep {
+        Keep::Here => {
+            let data = local.read()?;
+            let version = share.put(remote, &data, Expect::Version(version)).await?;
+            let entry = entry(stamp, sha256(&data), version, record::now());
+            record.set(remote, entry);
+            Ok(Outcome::Uploaded)
+        }
+        Keep::There => {
+            let (yes, read) = loads(share, remote, usable, record, tmp, &version).await?;
+            if !yes {
+                local.remove()?;
+                record.forget(remote);
+                return Ok(Outcome::Removed);
+            }
+            let (data, version) = remote_copy(share, remote, tmp, read).await?;
+            if version != seen {
+                return Err(Changed.into());
+            }
+            local.write(&data)?;
+            let stamp = local.stamp()?.context("the file just written is missing")?;
+            let entry = entry(stamp, sha256(&data), version, record::now());
+            record.set(remote, entry);
+            Ok(Outcome::Downloaded)
+        }
     }
 }
 
@@ -282,11 +450,16 @@ mod tests {
             self.set(data);
             Ok(())
         }
+
+        fn remove(&self) -> io::Result<()> {
+            *self.file.borrow_mut() = None;
+            Ok(())
+        }
     }
 
     const PATH: &str = "Saves/gba/Game.srm";
 
-    fn pair<'a>(local: &'a dyn LocalFile, usable: &'a dyn Fn(&str) -> bool) -> Pair<'a> {
+    fn pair<'a>(local: &'a dyn LocalFile, usable: &'a dyn Fn(&str) -> Load) -> Pair<'a> {
         Pair {
             remote: PATH,
             local,
@@ -317,7 +490,22 @@ mod tests {
             self.sync_with(local, &any_version)
         }
 
-        fn sync_with(&mut self, local: &Mem, usable: &dyn Fn(&str) -> bool) -> Outcome {
+        fn resolve(&mut self, local: &Mem, keep: Keep) -> Result<Outcome> {
+            self.resolve_with(local, &any_version, keep)
+        }
+
+        fn resolve_with(
+            &mut self,
+            local: &Mem,
+            usable: &dyn Fn(&str) -> Load,
+            keep: Keep,
+        ) -> Result<Outcome> {
+            let tmp = self.dir.join("tmp");
+            let pair = pair(local, usable);
+            run(resolve(&self.share, &pair, &mut self.record, &tmp, keep))
+        }
+
+        fn sync_with(&mut self, local: &Mem, usable: &dyn Fn(&str) -> Load) -> Outcome {
             let tmp = self.dir.join("tmp");
             run(sync(
                 &self.share,
@@ -423,6 +611,112 @@ mod tests {
         assert_eq!(s.sync(&here), Outcome::InStep);
     }
 
+    /// A Setup with the file in Conflict: "mine" here, "theirs" there.
+    fn in_conflict(name: &str) -> (Setup, Mem) {
+        let mut s = Setup::new(name);
+        let here = Mem::default();
+        here.set(b"base");
+        s.sync(&here);
+        here.set(b"mine");
+        s.share.add(PATH, b"theirs");
+        assert_eq!(s.sync(&here), Outcome::Conflict);
+        (s, here)
+    }
+
+    #[test]
+    fn keeping_one_copy_overwrites_the_other() {
+        let (mut s, here) = in_conflict("keep-here");
+        assert_eq!(
+            s.resolve(&here, Keep::Here).expect("resolve"),
+            Outcome::Uploaded
+        );
+        assert_eq!(s.share.data(PATH).as_deref(), Some(&b"mine"[..]));
+        assert!(!s.record.in_conflict(PATH));
+        assert_eq!(s.sync(&here), Outcome::InStep);
+
+        let (mut s, here) = in_conflict("keep-there");
+        assert_eq!(
+            s.resolve(&here, Keep::There).expect("resolve"),
+            Outcome::Downloaded
+        );
+        assert_eq!(here.data().as_deref(), Some(&b"theirs"[..]));
+        assert!(!s.record.in_conflict(PATH));
+        assert_eq!(s.sync(&here), Outcome::InStep);
+    }
+
+    #[test]
+    fn a_copy_newer_than_the_one_chosen_from_is_not_overwritten() {
+        let (mut s, here) = in_conflict("newer");
+        s.share.add(PATH, b"third console");
+        let e = s.resolve(&here, Keep::Here).expect_err("changed");
+        assert!(e.is::<Changed>());
+        assert!(s.record.in_conflict(PATH));
+        assert_eq!(s.share.data(PATH).as_deref(), Some(&b"third console"[..]));
+        assert!(s.resolve(&here, Keep::There).is_err());
+        assert_eq!(here.data().as_deref(), Some(&b"mine"[..]));
+        // The next Sync shows the newer copy, which can be chosen.
+        assert_eq!(s.sync(&here), Outcome::Conflict);
+        assert_eq!(
+            s.resolve(&here, Keep::There).expect("resolve"),
+            Outcome::Downloaded
+        );
+        assert_eq!(here.data().as_deref(), Some(&b"third console"[..]));
+    }
+
+    #[test]
+    fn keeping_a_copy_this_console_cannot_load_deletes_the_one_here() {
+        let mut s = Setup::new("keep-unusable");
+        s.share.add(PATH, b"another core");
+        let v1 = s.share.version_now(PATH).expect("version");
+        let not_v1 = |v: &str| if v == v1 { Load::No } else { Load::Yes };
+        let here = Mem::default();
+        here.set(b"mine");
+        assert_eq!(s.sync_with(&here, &not_v1), Outcome::Conflict);
+        assert!(s.record.conflict(PATH).is_some_and(|t| t.unusable));
+        let got = s
+            .resolve_with(&here, &not_v1, Keep::There)
+            .expect("resolve");
+        assert_eq!(got, Outcome::Removed);
+        assert_eq!(here.data(), None);
+        assert_eq!(s.sync_with(&here, &not_v1), Outcome::InStep);
+        assert_eq!(here.data(), None, "still not downloaded");
+        assert_eq!(s.share.data(PATH).as_deref(), Some(&b"another core"[..]));
+    }
+
+    #[test]
+    fn a_file_out_of_conflict_gets_a_plain_sync() {
+        let mut s = Setup::new("resolve-plain");
+        let here = Mem::default();
+        here.set(b"mine");
+        assert_eq!(
+            s.resolve(&here, Keep::There).expect("resolve"),
+            Outcome::Uploaded
+        );
+    }
+
+    #[test]
+    fn keeping_this_console_without_a_local_copy_is_an_error() {
+        let (mut s, here) = in_conflict("keep-here-missing");
+        here.remove().expect("remove");
+        let e = s.resolve(&here, Keep::Here).expect_err("no copy to keep");
+        assert!(e.to_string().contains("no copy on this console"), "{e}");
+        assert!(s.record.in_conflict(PATH));
+        assert_eq!(s.share.data(PATH).as_deref(), Some(&b"theirs"[..]));
+        assert_eq!(here.data(), None, "nothing is created here");
+    }
+
+    #[test]
+    fn keeping_the_storage_copy_without_a_local_one_downloads_it() {
+        let (mut s, here) = in_conflict("keep-there-missing");
+        here.remove().expect("remove");
+        assert_eq!(
+            s.resolve(&here, Keep::There).expect("resolve"),
+            Outcome::Downloaded
+        );
+        assert_eq!(here.data().as_deref(), Some(&b"theirs"[..]));
+        assert!(!s.record.in_conflict(PATH));
+    }
+
     #[test]
     fn a_first_sync_records_a_file_that_is_the_same_on_both_sides() {
         let mut s = Setup::new("first");
@@ -476,7 +770,7 @@ mod tests {
         let here = Mem::default();
         s.share.add(PATH, b"another core");
         let v1 = s.share.version_now(PATH).expect("version");
-        let not_v1 = |v: &str| v != v1;
+        let not_v1 = |v: &str| if v == v1 { Load::No } else { Load::Yes };
         assert_eq!(s.sync_with(&here, &not_v1), Outcome::InStep);
         assert_eq!(here.data(), None, "not downloaded");
         here.set(b"mine");
@@ -487,6 +781,67 @@ mod tests {
         s.share.add(PATH, b"same core");
         let there = Mem::default();
         assert_eq!(s.sync(&there), Outcome::Downloaded);
+    }
+
+    fn reads(s: &Setup) -> u32 {
+        s.share.reads.load(std::sync::atomic::Ordering::Relaxed)
+    }
+
+    #[test]
+    fn a_copy_that_the_writer_names_by_its_bytes_comes_down() {
+        let mut s = Setup::new("by-hash");
+        s.share.add(PATH, b"state");
+        let hash = sha256(b"state");
+        let by_hash = |_: &str| Load::IfHash(hash.clone());
+        let here = Mem::default();
+        assert_eq!(s.sync_with(&here, &by_hash), Outcome::Downloaded);
+        assert_eq!(here.data().as_deref(), Some(&b"state"[..]));
+        assert_eq!(reads(&s), 1, "read once, to check it and to write it");
+    }
+
+    #[test]
+    fn keeping_a_copy_that_the_writer_names_by_its_bytes_downloads_it() {
+        let (mut s, here) = in_conflict("keep-by-hash");
+        let hash = sha256(b"theirs");
+        let by_hash = |_: &str| Load::IfHash(hash.clone());
+        let got = s
+            .resolve_with(&here, &by_hash, Keep::There)
+            .expect("resolve");
+        assert_eq!(got, Outcome::Downloaded);
+        assert_eq!(here.data().as_deref(), Some(&b"theirs"[..]));
+        assert!(!s.record.in_conflict(PATH));
+    }
+
+    #[test]
+    fn a_copy_with_other_bytes_is_read_once_and_stays_on_the_storage() {
+        let mut s = Setup::new("other-hash");
+        s.share.add(PATH, b"overwritten by a computer");
+        let by_hash = |_: &str| Load::IfHash(sha256(b"state"));
+        let here = Mem::default();
+        assert_eq!(s.sync_with(&here, &by_hash), Outcome::InStep);
+        assert_eq!(here.data(), None);
+        assert_eq!(s.sync_with(&here, &by_hash), Outcome::InStep);
+        assert_eq!(reads(&s), 1, "the record keeps the copy's hash");
+    }
+
+    #[test]
+    fn the_same_bytes_of_another_core_are_in_step() {
+        let mut s = Setup::new("unusable-same");
+        s.share.add(PATH, b"same");
+        let never = |_: &str| Load::No;
+        let here = Mem::default();
+        here.set(b"same");
+        assert_eq!(s.sync_with(&here, &never), Outcome::InStep);
+        assert!(s.record.get(PATH).is_some());
+        // Other bytes are a Conflict, compared once.
+        let mut s = Setup::new("unusable-other");
+        s.share.add(PATH, b"theirs");
+        here.set(b"mine");
+        assert_eq!(s.sync_with(&here, &never), Outcome::Conflict);
+        assert!(s.record.conflict(PATH).is_some_and(|t| t.unusable));
+        assert_eq!(s.sync_with(&here, &never), Outcome::Conflict);
+        assert_eq!(reads(&s), 1);
+        assert_eq!(s.share.data(PATH).as_deref(), Some(&b"theirs"[..]));
     }
 
     #[test]

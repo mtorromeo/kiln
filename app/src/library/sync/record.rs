@@ -6,7 +6,10 @@
 //! The size and time tell cheaply whether the local file may have changed.
 //! The hash tells whether it did. An entry whose time is too close to the
 //! Sync that wrote it is racy (see [`is_racy`]) and is checked by its
-//! hash. The record also has the files in Conflict.
+//! hash. The record also has the files in Conflict, each with a
+//! [`Theirs`]: the version of the storage's copy that a Sync saw, which
+//! the user's choice of a copy is about, and its writer, which the dialog
+//! names.
 //!
 //! Each Sync storage has its own file, `sync/<key>.json` in Kiln's folder,
 //! where `<key>` comes from the storage's URL. Going back to a storage
@@ -14,17 +17,24 @@
 //! next Sync follows the rules of a first Sync, which copy nothing over a
 //! file that differs.
 //!
+//! The record also keeps the SHA-256 of each storage's copy that a Sync
+//! read without bringing it in step, by its version: a copy that a
+//! Savestate's writer entry names by its bytes only, or the copy of a
+//! file in Conflict. A later Sync then knows the copy's bytes without
+//! reading it again.
+//!
 //! A Savestate that the user deleted from this console only, and left on
 //! the storage, is declined: the record keeps the version deleted, and no
 //! Sync downloads that version again.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 
 use super::layout::Game;
+use super::writers::Writer;
 
 /// The time step of a FAT card, the storage of the consoles' Saves: a file
 /// written within one step keeps the same modification time.
@@ -79,16 +89,39 @@ pub struct Entry {
     pub racy: bool,
 }
 
+/// The storage's copy of a file in Conflict, as the last Sync saw it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Theirs {
+    pub version: String,
+    /// This console cannot load it: a Savestate of another core.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub unusable: bool,
+    /// Who wrote it, when the writer file says.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub writer: Option<Writer>,
+}
+
+/// The bytes of one version of a storage's copy.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+struct Hashed {
+    version: String,
+    hash: String,
+}
+
 /// What the record file holds.
 #[derive(Debug, Default, Serialize, Deserialize)]
 struct Data {
     /// The files by their path on the Sync storage.
     files: BTreeMap<String, Entry>,
+    /// The files in Conflict, by path.
     #[serde(default)]
-    conflicts: BTreeSet<String>,
+    conflicts: BTreeMap<String, Theirs>,
     /// The versions this console declined, by path.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     declined: BTreeMap<String, String>,
+    /// The SHA-256 of storage's copies read and not in step, by path.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    hashes: BTreeMap<String, Hashed>,
     /// The games with a Game sync on this console, by their path in
     /// MainUI's form. The scan at start looks at their Saves.
     #[serde(default)]
@@ -144,6 +177,7 @@ impl Record {
     pub fn set(&mut self, path: &str, entry: Entry) {
         self.data.conflicts.remove(path);
         self.data.declined.remove(path);
+        self.data.hashes.remove(path);
         self.data.files.insert(path.to_owned(), entry);
     }
 
@@ -168,6 +202,36 @@ impl Record {
         self.data.conflicts.remove(path);
     }
 
+    /// Declines `version` of the storage's copy of the file at `path`,
+    /// which goes with a Save the user did not keep. The entry stays, so
+    /// the copy here counts as in step and replaces the declined one.
+    pub fn decline_version(&mut self, path: &str, version: &str) {
+        self.data.conflicts.remove(path);
+        self.data
+            .declined
+            .insert(path.to_owned(), version.to_owned());
+    }
+
+    /// The SHA-256 of the storage's copy of the file at `path` at
+    /// `version`, when a Sync read that copy.
+    pub fn remote_hash(&self, path: &str, version: &str) -> Option<&str> {
+        let in_step = self.data.files.get(path).filter(|e| e.version == version);
+        let read = self.data.hashes.get(path).filter(|h| h.version == version);
+        in_step
+            .map(|e| e.hash.as_str())
+            .or(read.map(|h| h.hash.as_str()))
+    }
+
+    /// Keeps the SHA-256 of the storage's copy of the file at `path` at
+    /// `version`, which a Sync read.
+    pub fn keep_remote_hash(&mut self, path: &str, version: &str, hash: String) {
+        let hashed = Hashed {
+            version: version.to_owned(),
+            hash,
+        };
+        self.data.hashes.insert(path.to_owned(), hashed);
+    }
+
     /// The version of the file at `path` that this console declined.
     pub fn declined(&self, path: &str) -> Option<&str> {
         self.data.declined.get(path).map(String::as_str)
@@ -186,14 +250,59 @@ impl Record {
         self.data.files.remove(path);
         self.data.conflicts.remove(path);
         self.data.declined.remove(path);
+        self.data.hashes.remove(path);
     }
 
     pub fn in_conflict(&self, path: &str) -> bool {
-        self.data.conflicts.contains(path)
+        self.data.conflicts.contains_key(path)
     }
 
-    pub fn mark_conflict(&mut self, path: &str) {
-        self.data.conflicts.insert(path.to_owned());
+    /// The storage's copy of the file at `path`, when it is in Conflict.
+    pub fn conflict(&self, path: &str) -> Option<&Theirs> {
+        self.data.conflicts.get(path)
+    }
+
+    /// Marks the file at `path` in Conflict with the storage's copy at
+    /// `version`. The writer of a version seen before stays.
+    pub fn mark_conflict(&mut self, path: &str, version: &str, unusable: bool) {
+        let theirs = self
+            .data
+            .conflicts
+            .entry(path.to_owned())
+            .or_insert_with(|| Theirs {
+                version: version.to_owned(),
+                unusable,
+                writer: None,
+            });
+        if theirs.version != version {
+            theirs.version = version.to_owned();
+            theirs.writer = None;
+        }
+        theirs.unusable = unusable;
+    }
+
+    /// Keeps the writer of the storage's copy of a file in Conflict.
+    pub fn describe_conflict(&mut self, path: &str, writer: Option<Writer>) {
+        if let Some(theirs) = self.data.conflicts.get_mut(path) {
+            theirs.writer = writer;
+        }
+    }
+
+    pub fn has_conflicts(&self) -> bool {
+        !self.data.conflicts.is_empty()
+    }
+
+    /// The paths in Conflict that start with `prefix`. A file of a first
+    /// Sync may be in Conflict and have no entry.
+    pub fn conflicts_under<'a>(&'a self, prefix: &'a str) -> impl Iterator<Item = &'a str> + 'a {
+        self.data
+            .conflicts
+            .range::<str, _>((
+                std::ops::Bound::Included(prefix),
+                std::ops::Bound::Unbounded,
+            ))
+            .map(|(p, _)| p.as_str())
+            .take_while(move |p| p.starts_with(prefix))
     }
 
     /// Keeps `game` among the games whose Saves the scan at start reads.
@@ -228,11 +337,15 @@ mod tests {
             racy: true,
         };
         r.set("Saves/gba/Game.srm", entry.clone());
-        r.mark_conflict("Saves/gb/Other.srm");
+        r.mark_conflict("Saves/gb/Other.srm", "v1", false);
         r.save().expect("save");
         let r = Record::open(&dir, url);
         assert_eq!(r.get("Saves/gba/Game.srm"), Some(&entry));
         assert!(r.in_conflict("Saves/gb/Other.srm"));
+        assert_eq!(
+            r.conflicts_under("Saves/gb/").collect::<Vec<_>>(),
+            ["Saves/gb/Other.srm"]
+        );
         // Another storage has its own record.
         assert!(
             Record::open(&dir, "smb://nas/saves/")
@@ -251,6 +364,39 @@ mod tests {
         assert!(is_racy(stamp, t));
         assert!(is_racy(stamp, t + TIME_STEP_NS - 1));
         assert!(!is_racy(stamp, t + TIME_STEP_NS));
+    }
+
+    #[test]
+    fn a_conflict_keeps_the_writer_of_the_version_it_saw() {
+        let dir = std::env::temp_dir().join(format!("kiln-test-theirs-{}", std::process::id()));
+        let mut r = Record::open(&dir, "memory://");
+        let path = "Saves/gba/Game.srm";
+        let writer = Writer {
+            version: "v1".into(),
+            hash: None,
+            console: "Miyoo Mini Flip 3fa2".into(),
+            core: None,
+            time: Some(1),
+        };
+        r.mark_conflict(path, "v1", false);
+        r.describe_conflict(path, Some(writer.clone()));
+        r.mark_conflict(path, "v1", false);
+        assert_eq!(
+            r.conflict(path).and_then(|t| t.writer.as_ref()),
+            Some(&writer)
+        );
+        // A newer copy on the storage has a writer still unknown.
+        r.mark_conflict(path, "v2", false);
+        let theirs = r.conflict(path).expect("conflict");
+        assert_eq!((theirs.version.as_str(), &theirs.writer), ("v2", &None));
+        let entry = Entry {
+            stamp: Stamp { size: 1, mtime: 1 },
+            hash: hash(b"x"),
+            version: "v2".into(),
+            racy: false,
+        };
+        r.set(path, entry);
+        assert!(!r.has_conflicts());
     }
 
     #[test]

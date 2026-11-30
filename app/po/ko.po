@@ -776,18 +776,44 @@ msgstr "{game}의 세이브 데이터를 동기화하는 중 ({n}/{total})…"
 msgid "Save sync failed"
 msgstr "동기화에 실패했습니다"
 
+#: src/app/sync.rs src/app/update.rs
+msgid "Later"
+msgstr "나중에"
+
 #: src/app/sync.rs
-msgid "Savestates of {label} deleted"
-msgstr "{label}의 세이브 스테이트를 삭제했습니다"
+msgid "Keep all from this console?"
+msgstr "이 본체의 것을 모두 유지하시겠습니까?"
+
+#: src/app/sync.rs
+msgid "The copy on the Sync storage of the game in conflict is lost."
+msgid_plural ""
+"The copies on the Sync storage of the {n} games in conflict are lost."
+msgstr[0] "충돌한 게임의 동기화 저장소 사본은 사라집니다."
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage?"
+msgstr "동기화 저장소의 것을 모두 유지하시겠습니까?"
+
+#: src/app/sync.rs
+msgid "This console's copy of the game in conflict is lost."
+msgid_plural "This console's copies of the {n} games in conflict are lost."
+msgstr[0] "충돌한 게임의 이 본체 사본은 사라집니다."
+
+#: src/app/sync.rs
+msgid "Keep all"
+msgstr "모두 유지"
 
 #: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "동기화에 실패했습니다: {error}"
 
 #: src/app/sync.rs
-msgid "A game has a save in conflict: both copies are kept"
-msgid_plural "{n} games have a save in conflict: both copies are kept"
-msgstr[0] "충돌한 세이브 데이터가 있는 게임이 1개 있습니다: 두 사본을 모두 보관합니다"
+msgid "Conflicts resolved"
+msgstr "충돌을 해결했습니다"
+
+#: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "{label}의 세이브 스테이트를 삭제했습니다"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -820,6 +846,18 @@ msgstr "게임 세이브 데이터 동기화"
 msgid "Sync emulator savestates"
 msgstr "에뮬레이터 세이브 스테이트 동기화"
 
+
+#: src/app/sync.rs
+msgid "Conflicts"
+msgstr "충돌"
+
+#: src/app/sync.rs
+msgid "Keep all from this console"
+msgstr "이 본체의 것을 모두 유지"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage"
+msgstr "동기화 저장소의 것을 모두 유지"
 
 #: src/app/sync.rs
 msgid "Delete savestates"
@@ -882,6 +920,103 @@ msgstr "비밀번호를 저장할 수 없습니다"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "세이브 데이터 동기화가 꺼져 있습니다"
+
+#: src/app/sync.rs
+msgid "This console ({date})"
+msgstr "이 본체 ({date})"
+
+#: src/app/sync.rs
+msgid "This console"
+msgstr "이 본체"
+
+#: src/app/sync.rs
+msgid "{console} ({date})"
+msgstr "{console} ({date})"
+
+#: src/app/sync.rs
+msgid ""
+"The save and the savestates of this game changed on this console and on the "
+"Sync storage since the last Sync:"
+msgstr "마지막 동기화 이후 이 게임의 세이브 데이터와 세이브 스테이트가 이 본체와 동기화 저장소에서 바뀌었습니다:"
+
+#: src/app/sync.rs
+msgid ""
+"The save of this game changed on this console and on the Sync storage since "
+"the last Sync:"
+msgstr "마지막 동기화 이후 이 게임의 세이브 데이터가 이 본체와 동기화 저장소에서 바뀌었습니다:"
+
+#: src/app/sync.rs
+msgid ""
+"The savestates of this game changed on this console and on the Sync storage "
+"since the last Sync:"
+msgstr "마지막 동기화 이후 이 게임의 세이브 스테이트가 이 본체와 동기화 저장소에서 바뀌었습니다:"
+
+#: src/app/sync.rs
+msgid "and {n} more file"
+msgid_plural "and {n} more files"
+msgstr[0] "외 {n}개 파일"
+
+#: src/app/sync.rs
+msgid "Keep one copy. The other one is lost."
+msgstr "한 사본을 유지합니다. 다른 사본은 사라집니다."
+
+#: src/app/sync.rs
+msgid ""
+"This console cannot load some savestates on the Sync storage. Keeping them "
+"deletes this console's."
+msgstr "이 본체는 동기화 저장소의 일부 세이브 스테이트를 불러올 수 없습니다. 이것들을 유지하면 이 본체의 세이브 스테이트가 삭제됩니다."
+
+#: src/app/sync.rs
+msgid "B plays with this console's copy and keeps the conflict."
+msgstr "B는 이 본체의 사본으로 플레이하고 충돌을 유지합니다."
+
+#: src/app/sync.rs
+msgid "B keeps the conflict for later."
+msgstr "B는 충돌을 나중으로 미룹니다."
+
+#: src/app/sync.rs
+msgid "this console {date}"
+msgstr "이 본체 {date}"
+
+#: src/app/sync.rs
+msgid "not on this console"
+msgstr "이 본체에 없음"
+
+#: src/app/sync.rs
+msgid "unknown writer"
+msgstr "알 수 없는 작성 본체"
+
+#: src/app/sync.rs
+msgid "not loadable here"
+msgstr "여기서는 불러올 수 없음"
+
+#: src/app/sync.rs
+msgid "{file}: {here}, {there}"
+msgstr "{file}: {here}, {there}"
+
+#: src/app/sync.rs
+msgid "Save"
+msgstr "세이브 데이터"
+
+#: src/app/sync.rs
+msgid "Clock of the save"
+msgstr "세이브 데이터의 시각"
+
+#: src/app/sync.rs
+msgid "Automatic savestate"
+msgstr "자동 세이브 스테이트"
+
+#: src/app/sync.rs
+msgid "Image of the automatic savestate"
+msgstr "자동 세이브 스테이트의 이미지"
+
+#: src/app/sync.rs
+msgid "Savestate {n}"
+msgstr "세이브 스테이트 {n}"
+
+#: src/app/sync.rs
+msgid "Image of savestate {n}"
+msgstr "세이브 스테이트 {n}의 이미지"
 
 #: src/app/sync.rs
 msgid ""
@@ -1091,10 +1226,6 @@ msgstr "Kiln을 {version}(으)로 업데이트할까요?"
 #: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln이 업데이트({size})를 다운로드하고 다시 시작합니다."
-
-#: src/app/update.rs
-msgid "Later"
-msgstr "나중에"
 
 #: src/app/update.rs src/app.rs
 msgid "Update"
@@ -1675,6 +1806,12 @@ msgstr "비라이선스"
 #: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "애프터마켓"
+
+#: src/library/sync/file.rs
+msgid ""
+"There is no copy on this console to keep. Choose the copy on the Sync "
+"storage."
+msgstr "이 본체에 유지할 사본이 없습니다. 동기화 저장소의 사본을 선택하세요."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"

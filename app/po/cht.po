@@ -766,18 +766,44 @@ msgstr "正在同步 {game} 的存檔（{n}/{total}）…"
 msgid "Save sync failed"
 msgstr "存檔同步失敗"
 
+#: src/app/sync.rs src/app/update.rs
+msgid "Later"
+msgstr "稍後"
+
 #: src/app/sync.rs
-msgid "Savestates of {label} deleted"
-msgstr "已刪除 {label} 的即時存檔"
+msgid "Keep all from this console?"
+msgstr "要全部保留本機的內容嗎？"
+
+#: src/app/sync.rs
+msgid "The copy on the Sync storage of the game in conflict is lost."
+msgid_plural ""
+"The copies on the Sync storage of the {n} games in conflict are lost."
+msgstr[0] "發生衝突的遊戲在同步儲存中的副本將遺失。"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage?"
+msgstr "要全部保留同步儲存中的內容嗎？"
+
+#: src/app/sync.rs
+msgid "This console's copy of the game in conflict is lost."
+msgid_plural "This console's copies of the {n} games in conflict are lost."
+msgstr[0] "本機上發生衝突遊戲的副本將遺失。"
+
+#: src/app/sync.rs
+msgid "Keep all"
+msgstr "全部保留"
 
 #: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "存檔同步失敗：{error}"
 
 #: src/app/sync.rs
-msgid "A game has a save in conflict: both copies are kept"
-msgid_plural "{n} games have a save in conflict: both copies are kept"
-msgstr[0] "有 1 個遊戲的存檔發生衝突：兩個副本都會保留"
+msgid "Conflicts resolved"
+msgstr "衝突已解決"
+
+#: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "已刪除 {label} 的即時存檔"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -810,6 +836,18 @@ msgstr "同步遊戲存檔"
 msgid "Sync emulator savestates"
 msgstr "同步模擬器即時存檔"
 
+
+#: src/app/sync.rs
+msgid "Conflicts"
+msgstr "衝突"
+
+#: src/app/sync.rs
+msgid "Keep all from this console"
+msgstr "全部保留本機的內容"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage"
+msgstr "全部保留同步儲存中的內容"
 
 #: src/app/sync.rs
 msgid "Delete savestates"
@@ -872,6 +910,103 @@ msgstr "無法儲存密碼"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "存檔同步已關閉"
+
+#: src/app/sync.rs
+msgid "This console ({date})"
+msgstr "本機（{date}）"
+
+#: src/app/sync.rs
+msgid "This console"
+msgstr "本機"
+
+#: src/app/sync.rs
+msgid "{console} ({date})"
+msgstr "{console}（{date}）"
+
+#: src/app/sync.rs
+msgid ""
+"The save and the savestates of this game changed on this console and on the "
+"Sync storage since the last Sync:"
+msgstr "自上次同步以來，本遊戲的存檔和即時存檔在本機與同步儲存中都有變動："
+
+#: src/app/sync.rs
+msgid ""
+"The save of this game changed on this console and on the Sync storage since "
+"the last Sync:"
+msgstr "自上次同步以來，本遊戲的存檔在本機與同步儲存中都有變動："
+
+#: src/app/sync.rs
+msgid ""
+"The savestates of this game changed on this console and on the Sync storage "
+"since the last Sync:"
+msgstr "自上次同步以來，本遊戲的即時存檔在本機與同步儲存中都有變動："
+
+#: src/app/sync.rs
+msgid "and {n} more file"
+msgid_plural "and {n} more files"
+msgstr[0] "另有 {n} 個檔案"
+
+#: src/app/sync.rs
+msgid "Keep one copy. The other one is lost."
+msgstr "保留一個副本，另一個將遺失。"
+
+#: src/app/sync.rs
+msgid ""
+"This console cannot load some savestates on the Sync storage. Keeping them "
+"deletes this console's."
+msgstr "本機無法讀取同步儲存中的部分即時存檔。保留它們會刪除本機的即時存檔。"
+
+#: src/app/sync.rs
+msgid "B plays with this console's copy and keeps the conflict."
+msgstr "B 使用本機副本遊玩，並保留衝突。"
+
+#: src/app/sync.rs
+msgid "B keeps the conflict for later."
+msgstr "B 暫時保留衝突。"
+
+#: src/app/sync.rs
+msgid "this console {date}"
+msgstr "本機 {date}"
+
+#: src/app/sync.rs
+msgid "not on this console"
+msgstr "本機沒有"
+
+#: src/app/sync.rs
+msgid "unknown writer"
+msgstr "未知來源"
+
+#: src/app/sync.rs
+msgid "not loadable here"
+msgstr "此處無法讀取"
+
+#: src/app/sync.rs
+msgid "{file}: {here}, {there}"
+msgstr "{file}：{here}，{there}"
+
+#: src/app/sync.rs
+msgid "Save"
+msgstr "存檔"
+
+#: src/app/sync.rs
+msgid "Clock of the save"
+msgstr "存檔的時間"
+
+#: src/app/sync.rs
+msgid "Automatic savestate"
+msgstr "自動即時存檔"
+
+#: src/app/sync.rs
+msgid "Image of the automatic savestate"
+msgstr "自動即時存檔的圖像"
+
+#: src/app/sync.rs
+msgid "Savestate {n}"
+msgstr "即時存檔 {n}"
+
+#: src/app/sync.rs
+msgid "Image of savestate {n}"
+msgstr "即時存檔 {n} 的圖像"
 
 #: src/app/sync.rs
 msgid ""
@@ -1081,10 +1216,6 @@ msgstr "將 Kiln 更新到 {version}？"
 #: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln 將下載更新（{size}）並重新啟動。"
-
-#: src/app/update.rs
-msgid "Later"
-msgstr "稍後"
 
 #: src/app/update.rs src/app.rs
 msgid "Update"
@@ -1659,6 +1790,12 @@ msgstr "未授權"
 #: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "後期發行"
+
+#: src/library/sync/file.rs
+msgid ""
+"There is no copy on this console to keep. Choose the copy on the Sync "
+"storage."
+msgstr "本機沒有可保留的副本。請選擇同步儲存中的副本。"
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"

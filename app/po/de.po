@@ -806,19 +806,46 @@ msgstr "Speicherstände von {game} werden synchronisiert ({n} von {total})…"
 msgid "Save sync failed"
 msgstr "Synchronisierung fehlgeschlagen"
 
+#: src/app/sync.rs src/app/update.rs
+msgid "Later"
+msgstr "Später"
+
 #: src/app/sync.rs
-msgid "Savestates of {label} deleted"
-msgstr "Savestates von {label} gelöscht"
+msgid "Keep all from this console?"
+msgstr "Alles von dieser Konsole behalten?"
+
+#: src/app/sync.rs
+msgid "The copy on the Sync storage of the game in conflict is lost."
+msgid_plural ""
+"The copies on the Sync storage of the {n} games in conflict are lost."
+msgstr[0] "Die Kopie auf dem Sync-Speicher des Spiels im Konflikt geht verloren."
+msgstr[1] "Die Kopien auf dem Sync-Speicher der {n} Spiele im Konflikt gehen verloren."
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage?"
+msgstr "Alles vom Sync-Speicher behalten?"
+
+#: src/app/sync.rs
+msgid "This console's copy of the game in conflict is lost."
+msgid_plural "This console's copies of the {n} games in conflict are lost."
+msgstr[0] "Die Kopie dieser Konsole vom Spiel im Konflikt geht verloren."
+msgstr[1] "Die Kopien dieser Konsole von den {n} Spielen im Konflikt gehen verloren."
+
+#: src/app/sync.rs
+msgid "Keep all"
+msgstr "Alle behalten"
 
 #: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Synchronisierung fehlgeschlagen: {error}"
 
 #: src/app/sync.rs
-msgid "A game has a save in conflict: both copies are kept"
-msgid_plural "{n} games have a save in conflict: both copies are kept"
-msgstr[0] "Ein Spiel hat einen Speicherstand im Konflikt: beide Kopien bleiben erhalten"
-msgstr[1] "{n} Spiele haben einen Speicherstand im Konflikt: beide Kopien bleiben erhalten"
+msgid "Conflicts resolved"
+msgstr "Konflikte gelöst"
+
+#: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Savestates von {label} gelöscht"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -851,6 +878,18 @@ msgstr "Speicherstände der Spiele synchronisieren"
 msgid "Sync emulator savestates"
 msgstr "Savestates des Emulators synchronisieren"
 
+
+#: src/app/sync.rs
+msgid "Conflicts"
+msgstr "Konflikte"
+
+#: src/app/sync.rs
+msgid "Keep all from this console"
+msgstr "Alles von dieser Konsole behalten"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage"
+msgstr "Alles vom Sync-Speicher behalten"
 
 #: src/app/sync.rs
 msgid "Delete savestates"
@@ -913,6 +952,104 @@ msgstr "Das Passwort konnte nicht gespeichert werden"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "Synchronisierung ist aus"
+
+#: src/app/sync.rs
+msgid "This console ({date})"
+msgstr "Diese Konsole ({date})"
+
+#: src/app/sync.rs
+msgid "This console"
+msgstr "Diese Konsole"
+
+#: src/app/sync.rs
+msgid "{console} ({date})"
+msgstr "{console} ({date})"
+
+#: src/app/sync.rs
+msgid ""
+"The save and the savestates of this game changed on this console and on the "
+"Sync storage since the last Sync:"
+msgstr "Speicherstand und Savestates dieses Spiels haben sich seit der letzten Synchronisierung auf dieser Konsole und auf dem Sync-Speicher geändert:"
+
+#: src/app/sync.rs
+msgid ""
+"The save of this game changed on this console and on the Sync storage since "
+"the last Sync:"
+msgstr "Der Speicherstand dieses Spiels hat sich seit der letzten Synchronisierung auf dieser Konsole und auf dem Sync-Speicher geändert:"
+
+#: src/app/sync.rs
+msgid ""
+"The savestates of this game changed on this console and on the Sync storage "
+"since the last Sync:"
+msgstr "Die Savestates dieses Spiels haben sich seit der letzten Synchronisierung auf dieser Konsole und auf dem Sync-Speicher geändert:"
+
+#: src/app/sync.rs
+msgid "and {n} more file"
+msgid_plural "and {n} more files"
+msgstr[0] "und {n} weitere Datei"
+msgstr[1] "und {n} weitere Dateien"
+
+#: src/app/sync.rs
+msgid "Keep one copy. The other one is lost."
+msgstr "Eine Kopie behalten. Die andere geht verloren."
+
+#: src/app/sync.rs
+msgid ""
+"This console cannot load some savestates on the Sync storage. Keeping them "
+"deletes this console's."
+msgstr "Diese Konsole kann einige Savestates auf dem Sync-Speicher nicht laden. Sie zu behalten löscht die Savestates dieser Konsole."
+
+#: src/app/sync.rs
+msgid "B plays with this console's copy and keeps the conflict."
+msgstr "B spielt mit der Kopie dieser Konsole und behält den Konflikt bei."
+
+#: src/app/sync.rs
+msgid "B keeps the conflict for later."
+msgstr "B hebt den Konflikt für später auf."
+
+#: src/app/sync.rs
+msgid "this console {date}"
+msgstr "diese Konsole {date}"
+
+#: src/app/sync.rs
+msgid "not on this console"
+msgstr "nicht auf dieser Konsole"
+
+#: src/app/sync.rs
+msgid "unknown writer"
+msgstr "unbekannter Schreiber"
+
+#: src/app/sync.rs
+msgid "not loadable here"
+msgstr "hier nicht ladbar"
+
+#: src/app/sync.rs
+msgid "{file}: {here}, {there}"
+msgstr "{file}: {here}, {there}"
+
+#: src/app/sync.rs
+msgid "Save"
+msgstr "Speicherstand"
+
+#: src/app/sync.rs
+msgid "Clock of the save"
+msgstr "Uhrzeit des Speicherstands"
+
+#: src/app/sync.rs
+msgid "Automatic savestate"
+msgstr "Automatischer Savestate"
+
+#: src/app/sync.rs
+msgid "Image of the automatic savestate"
+msgstr "Bild des automatischen Savestates"
+
+#: src/app/sync.rs
+msgid "Savestate {n}"
+msgstr "Savestate {n}"
+
+#: src/app/sync.rs
+msgid "Image of savestate {n}"
+msgstr "Bild des Savestates {n}"
 
 #: src/app/sync.rs
 msgid ""
@@ -1123,10 +1260,6 @@ msgstr "Kiln auf {version} aktualisieren?"
 #: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln lädt das Update ({size}) herunter und startet neu."
-
-#: src/app/update.rs
-msgid "Later"
-msgstr "Später"
 
 #: src/app/update.rs src/app.rs
 msgid "Update"
@@ -1711,6 +1844,12 @@ msgstr "Unlizenzierte"
 #: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "Drittanbieter"
+
+#: src/library/sync/file.rs
+msgid ""
+"There is no copy on this console to keep. Choose the copy on the Sync "
+"storage."
+msgstr "Auf dieser Konsole gibt es keine Kopie zum Behalten. Wähle die Kopie auf dem Sync-Speicher."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"

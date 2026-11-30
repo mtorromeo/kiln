@@ -21,6 +21,8 @@ pub struct Memory {
     folders: Mutex<BTreeSet<String>>,
     next: AtomicU32,
     pub coarse: AtomicBool,
+    /// How many downloads ran.
+    pub reads: AtomicU32,
     /// A file another client writes when the next rename comes.
     pub race: Mutex<Option<(String, Vec<u8>)>>,
 }
@@ -167,6 +169,7 @@ impl Transport for Memory {
         _: Control<'a>,
     ) -> BoxFuture<'a, Result<Downloaded>> {
         Box::pin(async move {
+            self.reads.fetch_add(1, Ordering::Relaxed);
             let (data, version) = {
                 let files = self.files.lock().unwrap();
                 let (data, v) = files.get(&file.path).context("no file")?;

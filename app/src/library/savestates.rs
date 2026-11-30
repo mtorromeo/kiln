@@ -16,6 +16,23 @@ use crate::library::games::Rom;
 use crate::library::retroarch::GameFiles;
 use crate::paths::Paths;
 
+/// The slot of a Savestate.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Slot {
+    /// The auto state, which RetroArch loads when the game starts.
+    Auto,
+    /// A numbered slot. `<stem>.state` is slot 0.
+    Number(u32),
+}
+
+/// A file of a game's Savestates: the Savestate of a slot, or its
+/// thumbnail.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct StateFile {
+    pub slot: Slot,
+    pub thumbnail: bool,
+}
+
 /// Where the Savestates of one game are on this console.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GameStates {
@@ -39,14 +56,26 @@ impl GameStates {
     /// Whether `name` is the name of a Savestate of this game or of its
     /// thumbnail.
     pub fn owns(&self, name: &str) -> bool {
-        let Some(rest) = name
-            .strip_prefix(self.stem.as_str())
-            .and_then(|r| r.strip_prefix(".state"))
-        else {
-            return false;
+        self.file(name).is_some()
+    }
+
+    /// Which Savestate of this game the file `name` is, or `None` for a
+    /// file that is not one.
+    pub fn file(&self, name: &str) -> Option<StateFile> {
+        let rest = name
+            .strip_prefix(self.stem.as_str())?
+            .strip_prefix(".state")?;
+        let (slot, thumbnail) = match rest.strip_suffix(".png") {
+            Some(slot) => (slot, true),
+            None => (rest, false),
         };
-        let slot = rest.strip_suffix(".png").unwrap_or(rest);
-        slot.is_empty() || slot == ".auto" || slot.bytes().all(|b| b.is_ascii_digit())
+        let slot = match slot {
+            "" => Slot::Number(0),
+            ".auto" => Slot::Auto,
+            n if n.bytes().all(|b| b.is_ascii_digit()) => Slot::Number(n.parse().ok()?),
+            _ => return None,
+        };
+        Some(StateFile { slot, thumbnail })
     }
 
     /// The names of the game's Savestates and thumbnails on the card, in
@@ -157,6 +186,11 @@ mod tests {
         ] {
             assert!(!s.owns(name), "{name}");
         }
+        let file = |slot, thumbnail| Some(StateFile { slot, thumbnail });
+        assert_eq!(s.file("Game.state"), file(Slot::Number(0), false));
+        assert_eq!(s.file("Game.state12"), file(Slot::Number(12), false));
+        assert_eq!(s.file("Game.state.auto"), file(Slot::Auto, false));
+        assert_eq!(s.file("Game.state3.png"), file(Slot::Number(3), true));
     }
 
     #[test]

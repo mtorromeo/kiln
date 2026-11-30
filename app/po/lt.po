@@ -832,20 +832,48 @@ msgstr "Sinchronizuojami žaidimo {game} išsaugojimai ({n} iš {total})…"
 msgid "Save sync failed"
 msgstr "Sinchronizavimas nepavyko"
 
+#: src/app/sync.rs src/app/update.rs
+msgid "Later"
+msgstr "Vėliau"
+
 #: src/app/sync.rs
-msgid "Savestates of {label} deleted"
-msgstr "Ištrinti žaidimo {label} būsenos įrašai"
+msgid "Keep all from this console?"
+msgstr "Palikti viską iš šios konsolės?"
+
+#: src/app/sync.rs
+msgid "The copy on the Sync storage of the game in conflict is lost."
+msgid_plural ""
+"The copies on the Sync storage of the {n} games in conflict are lost."
+msgstr[0] "Konfliktuojančio žaidimo kopija sinchronizavimo saugykloje bus prarasta."
+msgstr[1] "Konfliktuojančių {n} žaidimų kopijos sinchronizavimo saugykloje bus prarastos."
+msgstr[2] "Konfliktuojančių {n} žaidimų kopijos sinchronizavimo saugykloje bus prarastos."
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage?"
+msgstr "Palikti viską iš sinchronizavimo saugyklos?"
+
+#: src/app/sync.rs
+msgid "This console's copy of the game in conflict is lost."
+msgid_plural "This console's copies of the {n} games in conflict are lost."
+msgstr[0] "Šios konsolės konfliktuojančio žaidimo kopija bus prarasta."
+msgstr[1] "Šios konsolės konfliktuojančių {n} žaidimų kopijos bus prarastos."
+msgstr[2] "Šios konsolės konfliktuojančių {n} žaidimų kopijos bus prarastos."
+
+#: src/app/sync.rs
+msgid "Keep all"
+msgstr "Palikti viską"
 
 #: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Sinchronizavimas nepavyko: {error}"
 
 #: src/app/sync.rs
-msgid "A game has a save in conflict: both copies are kept"
-msgid_plural "{n} games have a save in conflict: both copies are kept"
-msgstr[0] "Vieno žaidimo išsaugojimas konfliktuoja: abi kopijos išliekamos"
-msgstr[1] "{n} žaidimų išsaugojimai konfliktuoja: abi kopijos išliekamos"
-msgstr[2] "{n} žaidimų išsaugojimų konfliktuoja: abi kopijos išliekamos"
+msgid "Conflicts resolved"
+msgstr "Konfliktai išspręsti"
+
+#: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Ištrinti žaidimo {label} būsenos įrašai"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -878,6 +906,18 @@ msgstr "Sinchronizuoti žaidimų išsaugojimus"
 msgid "Sync emulator savestates"
 msgstr "Sinchronizuoti emuliatoriaus būsenos įrašus"
 
+
+#: src/app/sync.rs
+msgid "Conflicts"
+msgstr "Konfliktai"
+
+#: src/app/sync.rs
+msgid "Keep all from this console"
+msgstr "Palikti viską iš šios konsolės"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage"
+msgstr "Palikti viską iš sinchronizavimo saugyklos"
 
 #: src/app/sync.rs
 msgid "Delete savestates"
@@ -940,6 +980,105 @@ msgstr "Nepavyko išsaugoti slaptažodžio"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "Išsaugojimų sinchronizavimas išjungtas"
+
+#: src/app/sync.rs
+msgid "This console ({date})"
+msgstr "Ši konsolė ({date})"
+
+#: src/app/sync.rs
+msgid "This console"
+msgstr "Ši konsolė"
+
+#: src/app/sync.rs
+msgid "{console} ({date})"
+msgstr "{console} ({date})"
+
+#: src/app/sync.rs
+msgid ""
+"The save and the savestates of this game changed on this console and on the "
+"Sync storage since the last Sync:"
+msgstr "Šio žaidimo išsaugojimas ir būsenos įrašai pakeisti šioje konsolėje ir sinchronizavimo saugykloje nuo paskutinio sinchronizavimo:"
+
+#: src/app/sync.rs
+msgid ""
+"The save of this game changed on this console and on the Sync storage since "
+"the last Sync:"
+msgstr "Šio žaidimo išsaugojimas pakeistas šioje konsolėje ir sinchronizavimo saugykloje nuo paskutinio sinchronizavimo:"
+
+#: src/app/sync.rs
+msgid ""
+"The savestates of this game changed on this console and on the Sync storage "
+"since the last Sync:"
+msgstr "Šio žaidimo būsenos įrašai pakeisti šioje konsolėje ir sinchronizavimo saugykloje nuo paskutinio sinchronizavimo:"
+
+#: src/app/sync.rs
+msgid "and {n} more file"
+msgid_plural "and {n} more files"
+msgstr[0] "ir dar {n} failas"
+msgstr[1] "ir dar {n} failai"
+msgstr[2] "ir dar {n} failų"
+
+#: src/app/sync.rs
+msgid "Keep one copy. The other one is lost."
+msgstr "Palikti vieną kopiją. Kita bus prarasta."
+
+#: src/app/sync.rs
+msgid ""
+"This console cannot load some savestates on the Sync storage. Keeping them "
+"deletes this console's."
+msgstr "Ši konsolė negali įkelti kai kurių būsenos įrašų iš sinchronizavimo saugyklos. Jų palikimas ištrins šios konsolės būsenos įrašus."
+
+#: src/app/sync.rs
+msgid "B plays with this console's copy and keeps the conflict."
+msgstr "B žaidžia su šios konsolės kopija ir palieka konfliktą."
+
+#: src/app/sync.rs
+msgid "B keeps the conflict for later."
+msgstr "B palieka konfliktą vėlesniam laikui."
+
+#: src/app/sync.rs
+msgid "this console {date}"
+msgstr "ši konsolė {date}"
+
+#: src/app/sync.rs
+msgid "not on this console"
+msgstr "šioje konsolėje nėra"
+
+#: src/app/sync.rs
+msgid "unknown writer"
+msgstr "nežinomas rašytojas"
+
+#: src/app/sync.rs
+msgid "not loadable here"
+msgstr "čia neįkeliama"
+
+#: src/app/sync.rs
+msgid "{file}: {here}, {there}"
+msgstr "{file}: {here}, {there}"
+
+#: src/app/sync.rs
+msgid "Save"
+msgstr "Išsaugojimas"
+
+#: src/app/sync.rs
+msgid "Clock of the save"
+msgstr "Išsaugojimo laikas"
+
+#: src/app/sync.rs
+msgid "Automatic savestate"
+msgstr "Automatinė būsenos įrašymo kopija"
+
+#: src/app/sync.rs
+msgid "Image of the automatic savestate"
+msgstr "Automatinės būsenos įrašo vaizdas"
+
+#: src/app/sync.rs
+msgid "Savestate {n}"
+msgstr "Būsenos įrašas {n}"
+
+#: src/app/sync.rs
+msgid "Image of savestate {n}"
+msgstr "Būsenos įrašo {n} vaizdas"
 
 #: src/app/sync.rs
 msgid ""
@@ -1151,10 +1290,6 @@ msgstr "Atnaujinti Kiln į {version}?"
 #: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln atsisiųs naujinį ({size}) ir pasileis iš naujo."
-
-#: src/app/update.rs
-msgid "Later"
-msgstr "Vėliau"
 
 #: src/app/update.rs src/app.rs
 msgid "Update"
@@ -1743,6 +1878,12 @@ msgstr "nelicencijuotos"
 #: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "trečiųjų šalių"
+
+#: src/library/sync/file.rs
+msgid ""
+"There is no copy on this console to keep. Choose the copy on the Sync "
+"storage."
+msgstr "Šioje konsolėje nėra kopijos, kurią būtų galima palikti. Pasirinkite kopiją sinchronizavimo saugykloje."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"

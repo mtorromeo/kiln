@@ -4,10 +4,13 @@
 //! Each folder of a game's files has one JSON file in `.kiln/`, under the
 //! same path ([`super::layout::Folder::writers`]). It maps each file's
 //! name to its [`Writer`]. An entry holds the version of the file it is
-//! about, and counts only while the file still has that version: a file
-//! that a computer or a console without Kiln overwrote has no writer. A
-//! Savestate without a writer, or whose core is not this console's, is
-//! never downloaded.
+//! about and the SHA-256 of its bytes, and counts only while the file
+//! still has that version or those bytes: a file that a computer or a
+//! console without Kiln overwrote has no writer. A version depends on the
+//! protocol that reads the file, so a console that reaches the storage
+//! over another protocol than the writer's finds the entry by the hash,
+//! after it read the file. A Savestate without a writer, or whose core is
+//! not this console's, is never written to this console.
 //!
 //! The console that uploads a file updates the entry after the upload,
 //! with a write that expects the version it read. When another console
@@ -39,10 +42,18 @@ pub struct CoreTag {
 pub struct Writer {
     /// The version of the file that this entry is about.
     pub version: String,
+    /// The SHA-256 of the file's bytes. An entry that an older Kiln wrote
+    /// has none, and counts only for its version.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hash: Option<String>,
     /// The Console name of the console that wrote it.
     pub console: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub core: Option<CoreTag>,
+    /// When it was written, in seconds since 1970, by the writer's clock.
+    /// Only shown to the user.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub time: Option<u64>,
 }
 
 /// The writers of the files of one folder of a game.
@@ -53,9 +64,17 @@ pub struct Writers {
 }
 
 impl Writers {
-    /// The writer of the file `name` at `version`.
-    pub fn of(&self, name: &str, version: &str) -> Option<&Writer> {
-        self.files.get(name).filter(|w| w.version == version)
+    /// The writer of the file `name` at `version`, or of the copy of it
+    /// whose bytes have the SHA-256 `hash`.
+    pub fn of(&self, name: &str, version: &str, hash: Option<&str>) -> Option<&Writer> {
+        self.files
+            .get(name)
+            .filter(|w| w.version == version || (hash.is_some() && w.hash.as_deref() == hash))
+    }
+
+    /// The entry of the file `name`, whatever version it is about.
+    pub fn entry(&self, name: &str) -> Option<&Writer> {
+        self.files.get(name)
     }
 
     /// The names of the files that have a writer.
@@ -129,22 +148,27 @@ mod tests {
     fn writer(version: &str) -> Writer {
         Writer {
             version: version.into(),
+            hash: Some(format!("hash-{version}")),
             console: "Miyoo Mini Flip 3fa2".into(),
             core: Some(CoreTag {
                 name: "gpSP".into(),
                 hash: "abc".into(),
                 version: None,
             }),
+            time: Some(1_764_500_000),
         }
     }
 
     #[test]
-    fn an_entry_counts_for_its_version_only() {
+    fn an_entry_counts_for_its_version_or_its_bytes() {
         let mut w = Writers::default();
         w.set("Game.state1", writer("v1"));
-        assert!(w.of("Game.state1", "v1").is_some());
-        assert!(w.of("Game.state1", "v2").is_none());
-        assert!(w.of("Game.state2", "v1").is_none());
+        assert!(w.of("Game.state1", "v1", None).is_some());
+        assert!(w.of("Game.state1", "v2", None).is_none());
+        assert!(w.of("Game.state2", "v1", None).is_none());
+        // Another protocol gives the same bytes another version.
+        assert!(w.of("Game.state1", "v2", Some("hash-v1")).is_some());
+        assert!(w.of("Game.state1", "v2", Some("other")).is_none());
     }
 
     #[test]

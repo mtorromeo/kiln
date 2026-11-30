@@ -7,7 +7,8 @@
 //! threads. The thread alone opens and writes the record, and it saves
 //! the record after each file, so a Sync that stops keeps what it did.
 //! [`SyncHandle::stop`] stops the running Sync and the ones sent before
-//! it, within a file.
+//! it, within a file. After each command the thread sends the games in
+//! Conflict, read from the record without the network.
 
 use std::collections::BTreeSet;
 use std::path::PathBuf;
@@ -18,16 +19,17 @@ use std::time::Duration;
 use anyhow::{Context as _, Result};
 use kiln_slintui::Waker;
 
-use super::file::{self, Outcome, Pair, Save, State};
-use super::layout::{self, Game, GameFiles};
+use super::file::{self, Keep, Load, LocalFile as _, Outcome, Pair, Save, State};
+use super::layout::{self, Folder, Game, GameFiles};
 use super::record::Record;
 use super::scan;
-use super::writers::{self, CoreTag, Writer};
+use super::writers::{self, CoreTag, Writer, Writers};
 use crate::finder::model::credentials::Credentials;
 use crate::finder::transport::share::Share;
 use crate::finder::transport::{self, USER_AGENT};
 use crate::library::saves::Kind;
 use crate::library::savestates;
+use crate::library::savestates::StateFile;
 use crate::library::{favourites, games};
 use crate::paths::Paths;
 
@@ -50,6 +52,12 @@ pub enum Command {
     Sync {
         options: Options,
         games: Vec<Game>,
+        seq: u64,
+    },
+    /// Ends the Conflicts of each game with the copy chosen for it.
+    Resolve {
+        options: Options,
+        choices: Vec<(Game, Keep)>,
         seq: u64,
     },
     /// Deletes the Savestates of `game` for this console's core, and with
@@ -76,6 +84,53 @@ pub enum Event {
     },
     /// The Sync `seq` is over.
     Finished { seq: u64, report: Report },
+    /// The games in Conflict, after each command.
+    Conflicts(Vec<Conflict>),
+}
+
+/// A game with files in Conflict, as the dialogs show it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Conflict {
+    pub game: Game,
+    /// Its files in Conflict: the Saves, then the Savestates.
+    pub files: Vec<ConflictFile>,
+}
+
+/// One file of a game in Conflict.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ConflictFile {
+    pub file: GameFile,
+    /// When this console's copy was written, in seconds since 1970.
+    pub here: Option<u64>,
+    /// Who wrote the storage's copy, when the writer file says.
+    pub there: Option<Writer>,
+    /// This console cannot load the storage's copy: a Savestate of
+    /// another core, or of a writer Kiln does not know.
+    pub unusable: bool,
+}
+
+/// Which file of a game.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GameFile {
+    Save(Kind),
+    State(StateFile),
+}
+
+impl Conflict {
+    /// When the newest of this console's copies was written.
+    pub fn here(&self) -> Option<u64> {
+        self.files.iter().filter_map(|f| f.here).max()
+    }
+
+    /// Who wrote the storage's copy of the Save, else of a Savestate.
+    pub fn there(&self) -> Option<&Writer> {
+        self.files.iter().find_map(|f| f.there.as_ref())
+    }
+
+    /// Whether this console cannot load a copy on the storage.
+    pub fn unusable(&self) -> bool {
+        self.files.iter().any(|f| f.unusable)
+    }
 }
 
 /// A game whose auto state a Sync set aside, because it was older than a
@@ -91,8 +146,8 @@ pub struct SetAside {
 /// What a Sync did.
 #[derive(Debug, Default)]
 pub struct Report {
-    /// The games with a Save or a Savestate in Conflict.
-    pub conflicts: Vec<String>,
+    /// The games of the Sync with a Save or a Savestate in Conflict.
+    pub conflicts: Vec<Conflict>,
     /// One line for each file that failed, and for a storage that could
     /// not be reached.
     pub errors: Vec<String>,
@@ -170,6 +225,19 @@ impl SyncHandle {
         seq
     }
 
+    /// Ends the Conflicts of the games of `choices`, after the Syncs sent
+    /// before.
+    pub fn resolve(&mut self, options: &Options, choices: Vec<(Game, Keep)>) -> u64 {
+        let seq = self.seq();
+        let options = options.clone();
+        let _ = self.tx.send(Command::Resolve {
+            options,
+            choices,
+            seq,
+        });
+        seq
+    }
+
     /// Deletes the Savestates of `game`, after the Syncs sent before it.
     pub fn delete_states(&mut self, options: &Options, game: Game, remote: bool) -> u64 {
         let seq = self.seq();
@@ -213,21 +281,34 @@ impl Worker {
     }
 
     async fn run(&self, command: Command) {
-        match command {
+        let options = match command {
             Command::Scan(options) => {
                 let record = Record::open(&self.record_dir(), &options.url);
                 let recent = favourites::load(games::recent_file(&self.paths));
                 let changed = scan::changed(&self.paths, &record, &recent, options.states);
                 tracing::info!("scan: {} games to synchronise", changed.len());
                 self.send(Event::Changed(changed));
+                options
             }
             Command::Sync {
                 options,
                 games,
                 seq,
             } => {
+                let games: Vec<_> = games.into_iter().map(|g| (g, None)).collect();
                 let report = self.sync(&options, &games, seq).await;
                 self.send(Event::Finished { seq, report });
+                options
+            }
+            Command::Resolve {
+                options,
+                choices,
+                seq,
+            } => {
+                let games: Vec<_> = choices.into_iter().map(|(g, k)| (g, Some(k))).collect();
+                let report = self.sync(&options, &games, seq).await;
+                self.send(Event::Finished { seq, report });
+                options
             }
             Command::DeleteStates {
                 options,
@@ -237,8 +318,11 @@ impl Worker {
             } => {
                 let report = self.delete_states(&options, &game, remote, seq).await;
                 self.send(Event::Finished { seq, report });
+                options
             }
-        }
+        };
+        let record = Record::open(&self.record_dir(), &options.url);
+        self.send(Event::Conflicts(conflicts(&self.paths, &record)));
     }
 
     fn stop(&self, seq: u64) -> Stop<'_> {
@@ -269,13 +353,15 @@ impl Worker {
         }
     }
 
-    async fn sync(&self, options: &Options, games: &[Game], seq: u64) -> Report {
+    /// A Game sync of each game, or with a [`Keep`] the end of its
+    /// Conflicts.
+    async fn sync(&self, options: &Options, games: &[(Game, Option<Keep>)], seq: u64) -> Report {
         let share = match self.open(&options.url) {
             Ok(share) => share,
             Err(e) => return Self::failed(&e),
         };
         let mut run = self.start(share.as_ref(), options, seq);
-        for (done, game) in games.iter().enumerate() {
+        for (done, (game, keep)) in games.iter().enumerate() {
             if run.stop.cancelled() {
                 run.report.stopped = true;
                 break;
@@ -290,7 +376,7 @@ impl Worker {
                 continue;
             };
             run.record.add_game(game);
-            run.game(&game.label, &files).await;
+            run.game(game, &files, *keep).await;
             if run.report.stopped {
                 break;
             }
@@ -368,6 +454,68 @@ impl Stop<'_> {
     }
 }
 
+/// The games of the record with files in Conflict.
+fn conflicts(paths: &Paths, record: &Record) -> Vec<Conflict> {
+    if !record.has_conflicts() {
+        return Vec::new();
+    }
+    record
+        .games()
+        .filter_map(|game| {
+            let files = layout::game_files(paths, &game.rom())?;
+            conflict_of(record, game, &files)
+        })
+        .collect()
+}
+
+/// The Conflict of `game`, when it has files in Conflict.
+fn conflict_of(record: &Record, game: &Game, files: &GameFiles) -> Option<Conflict> {
+    let saves = files
+        .files
+        .iter()
+        .filter(|placed| record.in_conflict(&placed.remote))
+        .map(|placed| {
+            let save = Save {
+                saves: &files.saves,
+                kind: placed.kind,
+            };
+            (
+                placed.remote.as_str(),
+                GameFile::Save(placed.kind),
+                save.stamp(),
+            )
+        });
+    let folder = &files.states_folder;
+    let states = record.conflicts_under(&folder.dir).filter_map(|path| {
+        let name = &path[folder.dir.len()..];
+        let part = GameFile::State(files.states.file(name)?);
+        let state = State {
+            states: &files.states,
+            name,
+        };
+        Some((path, part, state.stamp()))
+    });
+    let found: Vec<ConflictFile> = saves
+        .chain(states)
+        .filter_map(|(path, part, stamp)| {
+            let theirs = record.conflict(path)?;
+            Some(ConflictFile {
+                file: part,
+                here: stamp.ok().flatten().map(|s| s.mtime / 1_000_000_000),
+                there: theirs.writer.clone(),
+                unusable: theirs.unusable,
+            })
+        })
+        .collect();
+    if found.is_empty() {
+        return None;
+    }
+    Some(Conflict {
+        game: game.clone(),
+        files: found,
+    })
+}
+
 /// Deletes the game's Savestates on the card, and gives the paths on the
 /// storage that the record has of them.
 fn delete_here(record: &mut Record, label: &str, files: &GameFiles) -> Result<Vec<String>> {
@@ -403,6 +551,19 @@ fn delete_unsynced(paths: &Paths, game: &Game) -> Report {
     }
 }
 
+/// What a Sync does with the auto state of a game and its thumbnail. The
+/// auto state holds a copy of the cartridge RAM, so it goes with the
+/// game's Save.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Auto {
+    /// It is synchronised as any Savestate.
+    Sync,
+    /// The Save is in Conflict, and the auto state waits for the choice.
+    Hold,
+    /// The user kept this copy of the Save, and the auto state follows it.
+    Follow(Keep),
+}
+
 /// One Sync with a storage: what every file of it needs.
 struct Run<'a> {
     stop: Stop<'a>,
@@ -425,11 +586,18 @@ impl Run<'_> {
         self.report.errors.push(format!("{label}: {e:#}"));
     }
 
-    /// The Sync of one file of the game `label`. `None` when an error or
-    /// a stop ended it.
-    async fn file(&mut self, label: &str, pair: &Pair<'_>) -> Option<Outcome> {
+    /// The Sync of one file of the game `label`, or with a [`Keep`] the
+    /// end of its Conflict. `None` when an error or a stop ended it.
+    async fn file(&mut self, label: &str, pair: &Pair<'_>, keep: Option<Keep>) -> Option<Outcome> {
+        let (share, record, tmp) = (self.share, &mut self.record, &self.tmp);
+        let work = async move {
+            match keep {
+                Some(keep) => file::resolve(share, pair, record, tmp, keep).await,
+                None => file::sync(share, pair, record, tmp).await,
+            }
+        };
         let result = tokio::select! {
-            r = file::sync(self.share, pair, &mut self.record, &self.tmp) => r,
+            r = work => r,
             () = self.stop.stopped() => {
                 self.report.stopped = true;
                 return None;
@@ -439,10 +607,6 @@ impl Run<'_> {
         match result {
             Ok(outcome) => {
                 tracing::info!("{}: {outcome:?}", pair.remote);
-                if outcome == Outcome::Conflict && !self.report.conflicts.iter().any(|c| c == label)
-                {
-                    self.report.conflicts.push(label.to_owned());
-                }
                 Some(outcome)
             }
             Err(e) => {
@@ -452,13 +616,21 @@ impl Run<'_> {
         }
     }
 
-    /// The Game sync of the game `label`: its Saves, then its Savestates,
-    /// then the auto state set aside when a Save came that is newer than
-    /// it.
-    async fn game(&mut self, label: &str, files: &GameFiles) {
+    /// The Game sync of `game`: its Saves, then its Savestates, then the
+    /// auto state set aside when a Save came that is newer than it. With a
+    /// [`Keep`], only the files in Conflict, each ending with that copy.
+    async fn game(&mut self, game: &Game, files: &GameFiles, keep: Option<Keep>) {
+        let label = game.label.as_str();
+        let srm_path = files.files.iter().find(|p| p.kind == Kind::Srm);
+        let srm_in_conflict =
+            |record: &Record| srm_path.is_some_and(|p| record.in_conflict(&p.remote));
+        let srm_was_in_conflict = srm_in_conflict(&self.record);
         let mut srm = None;
         let mut uploaded = Vec::new();
         for placed in &files.files {
+            if keep.is_some() && !self.record.in_conflict(&placed.remote) {
+                continue;
+            }
             let save = Save {
                 saves: &files.saves,
                 kind: placed.kind,
@@ -468,7 +640,7 @@ impl Run<'_> {
                 local: &save,
                 usable: &file::any_version,
             };
-            let outcome = self.file(label, &pair).await;
+            let outcome = self.file(label, &pair, keep).await;
             if self.report.stopped {
                 return;
             }
@@ -481,8 +653,14 @@ impl Run<'_> {
         }
         self.write_writers(label, &files.saves_folder, &uploaded, None)
             .await;
+        self.describe_saves(label, files).await;
+        let auto_rule = match keep {
+            _ if srm_in_conflict(&self.record) => Auto::Hold,
+            Some(keep) if srm_was_in_conflict => Auto::Follow(keep),
+            _ => Auto::Sync,
+        };
         let auto = if self.options.states {
-            self.states(label, files).await
+            self.states(label, files, keep, auto_rule).await
         } else {
             None
         };
@@ -499,14 +677,84 @@ impl Run<'_> {
         if srm == Some(Outcome::Downloaded) && !auto_kept {
             self.set_aside_auto(label, files).await;
         }
+        if let Some(conflict) = conflict_of(&self.record, game, files) {
+            self.report.conflicts.push(conflict);
+        }
     }
 
-    /// The Sync of the game's Savestates of this console's core. Gives
-    /// what it did with the auto state.
-    async fn states(&mut self, label: &str, files: &GameFiles) -> Option<Outcome> {
+    /// Keeps in the record the writers of the game's Saves in Conflict.
+    async fn describe_saves(&mut self, label: &str, files: &GameFiles) {
+        let names: Vec<String> = files
+            .files
+            .iter()
+            .filter(|placed| self.record.in_conflict(&placed.remote))
+            .map(|placed| files.saves.file_name(placed.kind))
+            .collect();
+        if names.is_empty() {
+            return;
+        }
+        let folder = &files.saves_folder;
+        match writers::read(self.share, &folder.writers, &self.tmp).await {
+            Ok((theirs, _)) => self.describe(folder, &names, &theirs),
+            Err(e) => self.error(label, &e),
+        }
+    }
+
+    /// Keeps in the record the writer of each file `names` of `folder`
+    /// that is in Conflict.
+    fn describe(&mut self, folder: &Folder, names: &[String], theirs: &Writers) {
+        for name in names {
+            let path = folder.file(name);
+            let Some(seen) = self.record.conflict(&path) else {
+                continue;
+            };
+            let hash = self.record.remote_hash(&path, &seen.version);
+            let writer = theirs.of(name, &seen.version, hash).cloned();
+            self.record.describe_conflict(&path, writer);
+        }
+    }
+
+    /// The Sync of the game's Savestates of this console's core, or with a
+    /// [`Keep`] of those in Conflict. `auto_rule` says what happens to the
+    /// auto state. Gives what it did with the auto state.
+    async fn states(
+        &mut self,
+        label: &str,
+        files: &GameFiles,
+        keep: Option<Keep>,
+        auto_rule: Auto,
+    ) -> Option<Outcome> {
         let states = &files.states;
         let folder = &files.states_folder;
         let core = &files.core;
+        let auto_name = states.auto_name();
+        let auto_names = [auto_name.clone(), format!("{auto_name}.png")];
+        // The files here, the files of the last Sync, and the files on
+        // the storage that this core wrote; or those in Conflict.
+        let mut names: BTreeSet<String> = if keep.is_some() {
+            let mut names: BTreeSet<String> = self
+                .record
+                .conflicts_under(&folder.dir)
+                .map(|p| &p[folder.dir.len()..])
+                .filter(|n| states.owns(n))
+                .map(str::to_owned)
+                .collect();
+            if let Auto::Follow(_) = auto_rule {
+                names.extend(auto_names.iter().cloned());
+            }
+            if names.is_empty() {
+                return None;
+            }
+            names
+        } else {
+            match states.names() {
+                Ok(names) => names.into_iter().collect(),
+                Err(e) => {
+                    self.error(label, &e.into());
+                    return None;
+                }
+            }
+        };
         let hash = match core.build() {
             Ok(hash) => hash,
             Err(e) => {
@@ -522,41 +770,51 @@ impl Run<'_> {
                 return None;
             }
         };
-        // The files here, the files of the last Sync, and the files on
-        // the storage that this core wrote.
-        let mut names: BTreeSet<String> = match states.names() {
-            Ok(names) => names.into_iter().collect(),
-            Err(e) => {
-                self.error(label, &e.into());
-                return None;
+        if keep.is_none() {
+            names.extend(
+                self.record
+                    .paths_under(&folder.dir)
+                    .map(|p| &p[folder.dir.len()..])
+                    .filter(|n| states.owns(n))
+                    .map(str::to_owned),
+            );
+            names.extend(theirs.names().filter(|n| states.owns(n)).map(str::to_owned));
+        }
+        if auto_rule == Auto::Hold {
+            for name in &auto_names {
+                names.remove(name);
             }
-        };
-        names.extend(
-            self.record
-                .paths_under(&folder.dir)
-                .map(|p| &p[folder.dir.len()..])
-                .filter(|n| states.owns(n))
-                .map(str::to_owned),
-        );
-        names.extend(theirs.names().filter(|n| states.owns(n)).map(str::to_owned));
-        let auto_name = states.auto_name();
+        }
         let mut auto = None;
         let mut uploaded = Vec::new();
         for name in &names {
             let remote = folder.file(name);
             let local = State { states, name };
-            let usable = |version: &str| {
-                theirs
-                    .of(name, version)
-                    .and_then(|w| w.core.as_ref())
-                    .is_some_and(|c| c.hash == hash)
+            let usable = |version: &str| match theirs.entry(name) {
+                Some(w) if !w.core.as_ref().is_some_and(|c| c.hash == hash) => Load::No,
+                Some(w) if w.version == version => Load::Yes,
+                Some(w) => w.hash.clone().map_or(Load::No, Load::IfHash),
+                None => Load::No,
             };
             let pair = Pair {
                 remote: &remote,
                 local: &local,
                 usable: &usable,
             };
-            let outcome = self.file(label, &pair).await;
+            if let Auto::Follow(kept) = auto_rule
+                && auto_names.contains(name)
+                && !self.record.in_conflict(&remote)
+            {
+                match self.follow(&remote, kept, &usable).await {
+                    Ok(true) => {}
+                    Ok(false) => continue,
+                    Err(e) => {
+                        self.error(label, &e.context(remote.clone()));
+                        continue;
+                    }
+                }
+            }
+            let outcome = self.file(label, &pair, keep).await;
             if self.report.stopped {
                 break;
             }
@@ -574,7 +832,47 @@ impl Run<'_> {
         };
         self.write_writers(label, folder, &uploaded, Some(tag))
             .await;
+        let names: Vec<String> = names.into_iter().collect();
+        self.describe(folder, &names, &theirs);
         auto
+    }
+
+    /// Makes the file at `remote`, the auto state or its thumbnail, follow
+    /// the copy of the Save the user kept. Gives whether it gets its Sync.
+    ///
+    /// A storage's copy that changed since the last Sync goes with the
+    /// storage's Save. Keeping that Save, the copy becomes a Conflict that
+    /// ends with it. Keeping this console's Save, the record declines it,
+    /// and the copy here replaces it. A storage's copy that did not change
+    /// is the old one of both consoles. Keeping the storage's Save, the
+    /// copy here gets no Sync, and is set aside with the old one.
+    async fn follow(
+        &mut self,
+        remote: &str,
+        kept: Keep,
+        usable: &dyn Fn(&str) -> Load,
+    ) -> Result<bool> {
+        let version = self.share.version(remote).await?;
+        let known = self.record.get(remote).map(|e| e.version.as_str());
+        let Some(version) = version.filter(|v| Some(v.as_str()) != known) else {
+            return Ok(kept == Keep::Here);
+        };
+        match kept {
+            Keep::Here => self.record.decline_version(remote, &version),
+            Keep::There => {
+                let (yes, _) = file::loads(
+                    self.share,
+                    remote,
+                    usable,
+                    &mut self.record,
+                    &self.tmp,
+                    &version,
+                )
+                .await?;
+                self.record.mark_conflict(remote, &version, !yes);
+            }
+        }
+        Ok(true)
     }
 
     /// Writes this console as the writer of the files `names` of `folder`,
@@ -586,14 +884,20 @@ impl Run<'_> {
         names: &[String],
         core: Option<CoreTag>,
     ) {
+        let time = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .ok()
+            .map(|d| d.as_secs());
         let entries: Vec<(&str, Writer)> = names
             .iter()
             .filter_map(|name| {
                 let entry = self.record.get(&folder.file(name))?;
                 let writer = Writer {
                     version: entry.version.clone(),
+                    hash: Some(entry.hash.clone()),
                     console: self.options.console.clone(),
                     core: core.clone(),
+                    time,
                 };
                 Some((name.as_str(), writer))
             })
@@ -689,11 +993,13 @@ impl Run<'_> {
     async fn save_writer(&self, files: &GameFiles) -> Option<String> {
         let folder = &files.saves_folder;
         let name = files.saves.file_name(Kind::Srm);
-        let version = self.record.get(&folder.file(&name))?.version.clone();
+        let entry = self.record.get(&folder.file(&name))?;
         let (theirs, _) = writers::read(self.share, &folder.writers, &self.tmp)
             .await
             .ok()?;
-        theirs.of(&name, &version).map(|w| w.console.clone())
+        theirs
+            .of(&name, &entry.version, Some(&entry.hash))
+            .map(|w| w.console.clone())
     }
 }
 
@@ -769,14 +1075,31 @@ mod tests {
         }
 
         fn sync(&mut self, share: &Memory) -> Report {
+            self.game(share, None)
+        }
+
+        fn resolve(&mut self, share: &Memory, keep: Keep) -> Report {
+            self.game(share, Some(keep))
+        }
+
+        fn game(&mut self, share: &Memory, keep: Option<Keep>) -> Report {
             let files = self.files.clone();
+            let game = Game {
+                label: "Game".into(),
+                launch: PathBuf::from("launch.sh"),
+                rompath: PathBuf::from("Roms/GBA/Game.gba"),
+            };
             let (record, report) = block_on(async {
                 let mut run = self.run(share);
-                run.game("Game", &files).await;
+                run.game(&game, &files, keep).await;
                 (run.record, run.report)
             });
             self.record = Some(record);
             report
+        }
+
+        fn save(&self) -> Option<Vec<u8>> {
+            self.files.saves.read(Kind::Srm).expect("read")
         }
 
         fn delete_states(&mut self, share: &Memory) -> Report {
@@ -838,7 +1161,7 @@ mod tests {
         assert!(share.data("Savestates/gba/gpSP/Other.state1").is_none());
         let w = a.writers(&share, ".kiln/Savestates/gba/gpSP/Game.json");
         let v = share.version_now(STATE1).expect("version");
-        let writer = w.of("Game.state1", &v).expect("writer");
+        let writer = w.of("Game.state1", &v, None).expect("writer");
         assert_eq!(writer.console, "Console a");
         let core = writer.core.as_ref().expect("core");
         assert_eq!(
@@ -847,7 +1170,7 @@ mod tests {
         );
         let w = a.writers(&share, ".kiln/Saves/gba/Game.json");
         assert!(
-            w.of("Game.srm", &share.version_now(SRM).expect("v"))
+            w.of("Game.srm", &share.version_now(SRM).expect("v"), None)
                 .is_some()
         );
 
@@ -869,8 +1192,63 @@ mod tests {
         // A state of its own over the other build's is a Conflict.
         c.put_state("Game.state1", b"build 2 slot 1");
         let report = c.sync(&share);
-        assert_eq!(report.conflicts, ["Game"]);
+        let labels: Vec<_> = report
+            .conflicts
+            .iter()
+            .map(|c| c.game.label.as_str())
+            .collect();
+        assert_eq!(labels, ["Game"]);
+        assert!(report.conflicts[0].unusable());
         assert_eq!(share.data(STATE1).as_deref(), Some(&b"slot 1"[..]));
+    }
+
+    /// Another protocol gives the same bytes another version, as when one
+    /// console reaches the storage over WebDAV and another over FTP.
+    #[test]
+    fn a_savestate_read_over_another_protocol_keeps_its_writer() {
+        let share = Memory::default();
+        let mut a = Console::new("pa", b"core");
+        a.put_save(b"sram");
+        a.put_state("Game.state1", b"slot 1");
+        a.put_state("Game.state.auto", b"auto");
+        a.sync(&share);
+        for path in [SRM, STATE1, AUTO] {
+            let data = share.data(path).expect("data");
+            share.add(path, &data);
+        }
+        // A console with no copy gets it.
+        let mut b = Console::new("pb", b"core");
+        assert!(b.sync(&share).errors.is_empty());
+        assert_eq!(b.state("Game.state1").as_deref(), Some(&b"slot 1"[..]));
+        // A console with the same bytes is in step.
+        let mut c = Console::new("pc", b"core");
+        c.put_state("Game.state.auto", b"auto");
+        let report = c.sync(&share);
+        assert!(report.conflicts.is_empty(), "{:?}", report.conflicts);
+        // A console with other bytes is in Conflict, and the dialog
+        // names the writer of each copy.
+        let mut d = Console::new("pd", b"core");
+        d.put_save(b"other sram");
+        d.put_state("Game.state1", b"other slot 1");
+        let report = d.sync(&share);
+        let conflict = &report.conflicts[0];
+        let files: Vec<_> = conflict
+            .files
+            .iter()
+            .map(|f| (f.file, f.there.as_ref().map(|w| w.console.as_str())))
+            .collect();
+        let slot1 = crate::library::savestates::StateFile {
+            slot: crate::library::savestates::Slot::Number(1),
+            thumbnail: false,
+        };
+        assert_eq!(
+            files,
+            [
+                (GameFile::Save(Kind::Srm), Some("Console pa")),
+                (GameFile::State(slot1), Some("Console pa"))
+            ]
+        );
+        assert!(!conflict.unusable());
     }
 
     #[test]
@@ -914,6 +1292,172 @@ mod tests {
             a.state("Game.state.auto").as_deref(),
             Some(&b"auto day 3"[..])
         );
+    }
+
+    /// Two consoles whose Save of the game changed on both since their
+    /// last Sync: the storage has a's, b found the Conflict.
+    fn save_in_conflict(name: &str) -> (Memory, Console, Console) {
+        let share = Memory::default();
+        let mut a = Console::new(&format!("{name}a"), b"core");
+        let mut b = Console::new(&format!("{name}b"), b"core");
+        a.put_save(b"day 1");
+        a.put_state("Game.state.auto", b"auto day 1");
+        a.sync(&share);
+        b.sync(&share);
+        a.put_save(b"day 2 on a");
+        a.sync(&share);
+        b.put_save(b"day 2 on b");
+        let report = b.sync(&share);
+        assert_eq!(report.conflicts.len(), 1);
+        let conflict = &report.conflicts[0];
+        let console = conflict.there().map(|w| w.console.clone());
+        assert_eq!(console, Some(format!("Console {name}a")));
+        assert!(conflict.here().is_some() && !conflict.unusable());
+        (share, a, b)
+    }
+
+    #[test]
+    fn the_copy_kept_here_reaches_the_other_console() {
+        let (share, mut a, mut b) = save_in_conflict("kh");
+        let report = b.resolve(&share, Keep::Here);
+        assert!(report.errors.is_empty(), "{:?}", report.errors);
+        assert!(report.conflicts.is_empty());
+        assert!(report.set_aside.is_empty());
+        a.sync(&share);
+        assert_eq!(a.save().as_deref(), Some(&b"day 2 on b"[..]));
+        assert!(b.sync(&share).conflicts.is_empty());
+    }
+
+    #[test]
+    fn keeping_the_storage_save_sets_the_old_auto_state_aside() {
+        let (share, _a, mut b) = save_in_conflict("kt");
+        let report = b.resolve(&share, Keep::There);
+        assert!(report.errors.is_empty(), "{:?}", report.errors);
+        assert!(report.conflicts.is_empty());
+        assert_eq!(b.save().as_deref(), Some(&b"day 2 on a"[..]));
+        assert_eq!(report.set_aside.len(), 1);
+        assert_eq!(b.state("Game.state.auto"), None);
+    }
+
+    #[test]
+    fn a_copy_written_after_the_dialog_keeps_the_conflict() {
+        let (share, mut a, mut b) = save_in_conflict("kn");
+        a.put_save(b"day 3 on a");
+        a.sync(&share);
+        let report = b.resolve(&share, Keep::Here);
+        assert_eq!(report.errors.len(), 1);
+        assert_eq!(report.conflicts.len(), 1);
+        assert_eq!(share.data(SRM).as_deref(), Some(&b"day 3 on a"[..]));
+        assert_eq!(b.save().as_deref(), Some(&b"day 2 on b"[..]));
+    }
+
+    /// Like [`save_in_conflict`], but `a` writes an auto state with its
+    /// Save, and `b`, whose game stopped without one, only its Save.
+    fn save_and_auto_in_conflict(name: &str) -> (Memory, Console, Console) {
+        let share = Memory::default();
+        let mut a = Console::new(&format!("{name}a"), b"core");
+        let mut b = Console::new(&format!("{name}b"), b"core");
+        a.put_save(b"day 1");
+        a.put_state("Game.state.auto", b"auto day 1");
+        a.sync(&share);
+        b.sync(&share);
+        a.put_save(b"day 2 on a");
+        a.put_state("Game.state.auto", b"auto day 2 on a");
+        a.sync(&share);
+        b.put_save(b"day 2 on b");
+        assert_eq!(b.sync(&share).conflicts.len(), 1);
+        assert_eq!(
+            b.state("Game.state.auto").as_deref(),
+            Some(&b"auto day 1"[..]),
+            "the auto state waits for the choice of the Save"
+        );
+        (share, a, b)
+    }
+
+    #[test]
+    fn the_auto_state_comes_with_the_storage_save_kept() {
+        let (share, _a, mut b) = save_and_auto_in_conflict("at");
+        let report = b.resolve(&share, Keep::There);
+        assert!(report.errors.is_empty(), "{:?}", report.errors);
+        assert_eq!(b.save().as_deref(), Some(&b"day 2 on a"[..]));
+        assert_eq!(
+            b.state("Game.state.auto").as_deref(),
+            Some(&b"auto day 2 on a"[..])
+        );
+        assert!(report.set_aside.is_empty());
+    }
+
+    #[test]
+    fn the_storage_auto_state_goes_with_the_storage_save_discarded() {
+        let (share, mut a, mut b) = save_and_auto_in_conflict("ah");
+        let report = b.resolve(&share, Keep::Here);
+        assert!(report.errors.is_empty(), "{:?}", report.errors);
+        assert_eq!(
+            b.state("Game.state.auto").as_deref(),
+            Some(&b"auto day 1"[..])
+        );
+        assert!(b.sync(&share).conflicts.is_empty());
+        assert_eq!(
+            b.state("Game.state.auto").as_deref(),
+            Some(&b"auto day 1"[..]),
+            "a's auto state does not come later"
+        );
+        a.sync(&share);
+        assert_eq!(a.save().as_deref(), Some(&b"day 2 on b"[..]));
+        assert_ne!(
+            a.state("Game.state.auto").as_deref(),
+            Some(&b"auto day 2 on a"[..]),
+            "a does not load its auto state over b's Save"
+        );
+    }
+
+    #[test]
+    fn an_auto_state_written_with_the_save_discarded_is_set_aside() {
+        let share = Memory::default();
+        let mut a = Console::new("asa", b"core");
+        let mut b = Console::new("asb", b"core");
+        a.put_save(b"day 1");
+        a.put_state("Game.state.auto", b"auto day 1");
+        a.sync(&share);
+        b.sync(&share);
+        a.put_save(b"day 2 on a");
+        a.sync(&share);
+        b.put_save(b"day 2 on b");
+        b.put_state("Game.state.auto", b"auto day 2 on b");
+        b.sync(&share);
+        assert_eq!(share.data(AUTO).as_deref(), Some(&b"auto day 1"[..]));
+        let report = b.resolve(&share, Keep::There);
+        assert!(report.errors.is_empty(), "{:?}", report.errors);
+        assert_eq!(report.set_aside.len(), 1);
+        assert_eq!(b.state("Game.state.auto"), None);
+        assert_eq!(share.data(AUTO).as_deref(), Some(&b"auto day 1"[..]));
+    }
+
+    #[test]
+    fn keep_there_after_a_first_sync() {
+        let share = Memory::default();
+        let mut a = Console::new("fa", b"core");
+        a.put_save(b"sram of a");
+        a.put_state("Game.state1", b"slot 1 of a");
+        a.sync(&share);
+        let mut b = Console::new("fb", b"core");
+        b.put_save(b"sram of b");
+        b.put_state("Game.state1", b"slot 1 of b");
+        b.put_state("Game.state2", b"slot 2 of b");
+        let report = b.sync(&share);
+        assert_eq!(report.conflicts.len(), 1, "one game");
+        assert_eq!(
+            share.data("Savestates/gba/gpSP/Game.state2").as_deref(),
+            Some(&b"slot 2 of b"[..]),
+            "a file on one side is copied"
+        );
+        let report = b.resolve(&share, Keep::There);
+        assert!(report.errors.is_empty(), "{:?}", report.errors);
+        assert!(report.conflicts.is_empty());
+        assert_eq!(b.save().as_deref(), Some(&b"sram of a"[..]));
+        assert_eq!(b.state("Game.state1").as_deref(), Some(&b"slot 1 of a"[..]));
+        let record = b.record.as_ref().expect("record");
+        assert!(!record.has_conflicts());
     }
 
     #[test]

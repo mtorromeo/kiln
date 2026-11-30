@@ -9,8 +9,10 @@
 //!
 //! The remote side ([`Remote`]) has two more states. [`Remote::Unusable`]
 //! is a file this console cannot load: a Savestate of another core, or of
-//! a writer Kiln does not know. It is never downloaded, and never
-//! overwritten. [`Remote::Declined`] is the version the user deleted from
+//! a writer Kiln does not know. It is never written to this console, and
+//! never overwritten. When this console's copy changed too, the two are
+//! compared once: the same bytes are in step, and other bytes a Conflict
+//! that later Syncs keep without reading the file again. [`Remote::Declined`] is the version the user deleted from
 //! this console and left on the storage. It is not downloaded again, and a new file of
 //! this console replaces it, as it would replace its own old copy.
 
@@ -49,8 +51,8 @@ pub enum Plan {
     Compare,
     /// The file is on neither side: the record forgets it.
     Forget,
-    /// Both sides changed, and the remote file cannot be read here: a
-    /// Conflict without comparing.
+    /// Both sides changed, the remote file cannot be loaded here, and a
+    /// Sync compared the two already: a Conflict without comparing again.
     Conflict,
 }
 
@@ -63,7 +65,8 @@ pub fn plan(local: Side, remote: Remote, conflict: bool) -> Plan {
     match (local, remote) {
         (Missing, Remote::Missing) => Plan::Forget,
         (Missing | Same, Remote::Unusable) | (Missing, Remote::Declined) => Plan::Nothing,
-        (Changed, Remote::Unusable) => Plan::Conflict,
+        (Changed, Remote::Unusable) if conflict => Plan::Conflict,
+        (Changed, Remote::Unusable) => Plan::Compare,
         (Missing, _) => Plan::Download,
         (_, Remote::Missing | Remote::Declined) => Plan::Upload,
         _ if conflict => Plan::Compare,
@@ -97,10 +100,10 @@ mod tests {
     }
 
     #[test]
-    fn an_unusable_file_is_never_downloaded_nor_overwritten() {
+    fn an_unusable_file_is_compared_once_and_never_overwritten() {
         assert_eq!(plan(Missing, Remote::Unusable, false), Plan::Nothing);
         assert_eq!(plan(Same, Remote::Unusable, false), Plan::Nothing);
-        assert_eq!(plan(Changed, Remote::Unusable, false), Plan::Conflict);
+        assert_eq!(plan(Changed, Remote::Unusable, false), Plan::Compare);
         assert_eq!(plan(Changed, Remote::Unusable, true), Plan::Conflict);
     }
 

@@ -792,19 +792,46 @@ msgstr "{game}-এর সেভ সিঙ্ক হচ্ছে ({n}/{total})…
 msgid "Save sync failed"
 msgstr "সেভ সিঙ্ক ব্যর্থ হয়েছে"
 
+#: src/app/sync.rs src/app/update.rs
+msgid "Later"
+msgstr "পরে"
+
 #: src/app/sync.rs
-msgid "Savestates of {label} deleted"
-msgstr "{label}-এর সেভস্টেট মুছে ফেলা হয়েছে"
+msgid "Keep all from this console?"
+msgstr "এই কনসোল থেকে সব রাখবেন?"
+
+#: src/app/sync.rs
+msgid "The copy on the Sync storage of the game in conflict is lost."
+msgid_plural ""
+"The copies on the Sync storage of the {n} games in conflict are lost."
+msgstr[0] "সংঘর্ষে থাকা গেমের সিঙ্ক স্টোরেজের কপিটি হারিয়ে যাবে।"
+msgstr[1] "সংঘর্ষে থাকা {n}টি গেমের সিঙ্ক স্টোরেজের কপিগুলো হারিয়ে যাবে।"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage?"
+msgstr "সিঙ্ক স্টোরেজ থেকে সব রাখবেন?"
+
+#: src/app/sync.rs
+msgid "This console's copy of the game in conflict is lost."
+msgid_plural "This console's copies of the {n} games in conflict are lost."
+msgstr[0] "সংঘর্ষে থাকা গেমের এই কনসোলের কপিটি হারিয়ে যাবে।"
+msgstr[1] "সংঘর্ষে থাকা {n}টি গেমের এই কনসোলের কপিগুলো হারিয়ে যাবে।"
+
+#: src/app/sync.rs
+msgid "Keep all"
+msgstr "সব রাখুন"
 
 #: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "সেভ সিঙ্ক ব্যর্থ হয়েছে: {error}"
 
 #: src/app/sync.rs
-msgid "A game has a save in conflict: both copies are kept"
-msgid_plural "{n} games have a save in conflict: both copies are kept"
-msgstr[0] "একটি গেমের সেভ সংঘর্ষে আছে: দুটি কপিই রাখা হবে"
-msgstr[1] "{n}টি গেমের সেভ সংঘর্ষে আছে: দুটি কপিই রাখা হবে"
+msgid "Conflicts resolved"
+msgstr "সংঘর্ষ মিটে গেছে"
+
+#: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "{label}-এর সেভস্টেট মুছে ফেলা হয়েছে"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -837,6 +864,18 @@ msgstr "গেমের সেভ সিঙ্ক করুন"
 msgid "Sync emulator savestates"
 msgstr "এমুলেটরের সেভস্টেট সিঙ্ক করুন"
 
+
+#: src/app/sync.rs
+msgid "Conflicts"
+msgstr "সংঘর্ষ"
+
+#: src/app/sync.rs
+msgid "Keep all from this console"
+msgstr "এই কনসোল থেকে সব রাখুন"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage"
+msgstr "সিঙ্ক স্টোরেজ থেকে সব রাখুন"
 
 #: src/app/sync.rs
 msgid "Delete savestates"
@@ -899,6 +938,104 @@ msgstr "পাসওয়ার্ড সংরক্ষণ করা যায
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "সেভ সিঙ্ক বন্ধ আছে"
+
+#: src/app/sync.rs
+msgid "This console ({date})"
+msgstr "এই কনসোল ({date})"
+
+#: src/app/sync.rs
+msgid "This console"
+msgstr "এই কনসোল"
+
+#: src/app/sync.rs
+msgid "{console} ({date})"
+msgstr "{console} ({date})"
+
+#: src/app/sync.rs
+msgid ""
+"The save and the savestates of this game changed on this console and on the "
+"Sync storage since the last Sync:"
+msgstr "শেষ সিঙ্কের পর থেকে এই গেমের সেভ ও সেভস্টেট এই কনসোলে এবং সিঙ্ক স্টোরেজে বদলেছে:"
+
+#: src/app/sync.rs
+msgid ""
+"The save of this game changed on this console and on the Sync storage since "
+"the last Sync:"
+msgstr "শেষ সিঙ্কের পর থেকে এই গেমের সেভ এই কনসোলে এবং সিঙ্ক স্টোরেজে বদলেছে:"
+
+#: src/app/sync.rs
+msgid ""
+"The savestates of this game changed on this console and on the Sync storage "
+"since the last Sync:"
+msgstr "শেষ সিঙ্কের পর থেকে এই গেমের সেভস্টেট এই কনসোলে এবং সিঙ্ক স্টোরেজে বদলেছে:"
+
+#: src/app/sync.rs
+msgid "and {n} more file"
+msgid_plural "and {n} more files"
+msgstr[0] "এবং আরও {n}টি ফাইল"
+msgstr[1] "এবং আরও {n}টি ফাইল"
+
+#: src/app/sync.rs
+msgid "Keep one copy. The other one is lost."
+msgstr "একটি কপি রাখুন। অন্যটি হারিয়ে যাবে।"
+
+#: src/app/sync.rs
+msgid ""
+"This console cannot load some savestates on the Sync storage. Keeping them "
+"deletes this console's."
+msgstr "এই কনসোল সিঙ্ক স্টোরেজের কিছু সেভস্টেট লোড করতে পারে না। সেগুলো রাখলে এই কনসোলের সেভস্টেট মুছে যাবে।"
+
+#: src/app/sync.rs
+msgid "B plays with this console's copy and keeps the conflict."
+msgstr "B এই কনসোলের কপি দিয়ে খেলে এবং সংঘর্ষটি রাখে।"
+
+#: src/app/sync.rs
+msgid "B keeps the conflict for later."
+msgstr "B সংঘর্ষটি পরে দেখার জন্য রাখে।"
+
+#: src/app/sync.rs
+msgid "this console {date}"
+msgstr "এই কনসোল {date}"
+
+#: src/app/sync.rs
+msgid "not on this console"
+msgstr "এই কনসোলে নেই"
+
+#: src/app/sync.rs
+msgid "unknown writer"
+msgstr "অজানা লেখক"
+
+#: src/app/sync.rs
+msgid "not loadable here"
+msgstr "এখানে লোড করা যায় না"
+
+#: src/app/sync.rs
+msgid "{file}: {here}, {there}"
+msgstr "{file}: {here}, {there}"
+
+#: src/app/sync.rs
+msgid "Save"
+msgstr "সেভ"
+
+#: src/app/sync.rs
+msgid "Clock of the save"
+msgstr "সেভের সময়"
+
+#: src/app/sync.rs
+msgid "Automatic savestate"
+msgstr "স্বয়ংক্রিয় সেভস্টেট"
+
+#: src/app/sync.rs
+msgid "Image of the automatic savestate"
+msgstr "স্বয়ংক্রিয় সেভস্টেটের ছবি"
+
+#: src/app/sync.rs
+msgid "Savestate {n}"
+msgstr "সেভস্টেট {n}"
+
+#: src/app/sync.rs
+msgid "Image of savestate {n}"
+msgstr "সেভস্টেট {n}-এর ছবি"
 
 #: src/app/sync.rs
 msgid ""
@@ -1109,10 +1246,6 @@ msgstr "Kiln {version}-এ আপডেট করবেন?"
 #: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln আপডেটটি ({size}) ডাউনলোড করে আবার চালু হবে।"
-
-#: src/app/update.rs
-msgid "Later"
-msgstr "পরে"
 
 #: src/app/update.rs src/app.rs
 msgid "Update"
@@ -1694,6 +1827,12 @@ msgstr "লাইসেন্সবিহীন"
 #: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "তৃতীয় পক্ষের"
+
+#: src/library/sync/file.rs
+msgid ""
+"There is no copy on this console to keep. Choose the copy on the Sync "
+"storage."
+msgstr "এই কনসোলে রাখার মতো কোনো কপি নেই। সিঙ্ক স্টোরেজের কপিটি বেছে নিন।"
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"

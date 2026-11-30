@@ -800,19 +800,46 @@ msgstr "{game} kayıtları eşitleniyor ({n} / {total})…"
 msgid "Save sync failed"
 msgstr "Eşitleme başarısız"
 
+#: src/app/sync.rs src/app/update.rs
+msgid "Later"
+msgstr "Sonra"
+
 #: src/app/sync.rs
-msgid "Savestates of {label} deleted"
-msgstr "{label} kayıt durumları silindi"
+msgid "Keep all from this console?"
+msgstr "Tümü bu konsoldan tutulsun mu?"
+
+#: src/app/sync.rs
+msgid "The copy on the Sync storage of the game in conflict is lost."
+msgid_plural ""
+"The copies on the Sync storage of the {n} games in conflict are lost."
+msgstr[0] "Çakışmadaki oyunun eşitleme depolamasındaki kopyası kaybolur."
+msgstr[1] "Çakışmadaki {n} oyunun eşitleme depolamasındaki kopyaları kaybolur."
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage?"
+msgstr "Tümü eşitleme depolamasından tutulsun mu?"
+
+#: src/app/sync.rs
+msgid "This console's copy of the game in conflict is lost."
+msgid_plural "This console's copies of the {n} games in conflict are lost."
+msgstr[0] "Bu konsoldaki çakışmadaki oyunun kopyası kaybolur."
+msgstr[1] "Bu konsoldaki çakışmadaki {n} oyunun kopyaları kaybolur."
+
+#: src/app/sync.rs
+msgid "Keep all"
+msgstr "Tümünü tut"
 
 #: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Eşitleme başarısız: {error}"
 
 #: src/app/sync.rs
-msgid "A game has a save in conflict: both copies are kept"
-msgid_plural "{n} games have a save in conflict: both copies are kept"
-msgstr[0] "Bir oyunun kaydı çakışmada: iki kopya da saklanır"
-msgstr[1] "{n} oyunun kaydı çakışmada: iki kopya da saklanır"
+msgid "Conflicts resolved"
+msgstr "Çakışmalar çözüldü"
+
+#: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "{label} kayıt durumları silindi"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -845,6 +872,18 @@ msgstr "Oyun kayıtlarını eşitle"
 msgid "Sync emulator savestates"
 msgstr "Emülatörün kayıt durumlarını eşitle"
 
+
+#: src/app/sync.rs
+msgid "Conflicts"
+msgstr "Çakışmalar"
+
+#: src/app/sync.rs
+msgid "Keep all from this console"
+msgstr "Tümünü bu konsoldan tut"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage"
+msgstr "Tümünü eşitleme depolamasından tut"
 
 #: src/app/sync.rs
 msgid "Delete savestates"
@@ -907,6 +946,104 @@ msgstr "Parola kaydedilemedi"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "Kayıt eşitlemesi kapalı"
+
+#: src/app/sync.rs
+msgid "This console ({date})"
+msgstr "Bu konsol ({date})"
+
+#: src/app/sync.rs
+msgid "This console"
+msgstr "Bu konsol"
+
+#: src/app/sync.rs
+msgid "{console} ({date})"
+msgstr "{console} ({date})"
+
+#: src/app/sync.rs
+msgid ""
+"The save and the savestates of this game changed on this console and on the "
+"Sync storage since the last Sync:"
+msgstr "Bu oyunun kaydı ve kayıt durumları son eşitlemeden beri bu konsolda ve eşitleme depolamasında değişti:"
+
+#: src/app/sync.rs
+msgid ""
+"The save of this game changed on this console and on the Sync storage since "
+"the last Sync:"
+msgstr "Bu oyunun kaydı son eşitlemeden beri bu konsolda ve eşitleme depolamasında değişti:"
+
+#: src/app/sync.rs
+msgid ""
+"The savestates of this game changed on this console and on the Sync storage "
+"since the last Sync:"
+msgstr "Bu oyunun kayıt durumları son eşitlemeden beri bu konsolda ve eşitleme depolamasında değişti:"
+
+#: src/app/sync.rs
+msgid "and {n} more file"
+msgid_plural "and {n} more files"
+msgstr[0] "ve {n} dosya daha"
+msgstr[1] "ve {n} dosya daha"
+
+#: src/app/sync.rs
+msgid "Keep one copy. The other one is lost."
+msgstr "Bir kopya tutulur. Diğeri kaybolur."
+
+#: src/app/sync.rs
+msgid ""
+"This console cannot load some savestates on the Sync storage. Keeping them "
+"deletes this console's."
+msgstr "Bu konsol eşitleme depolamasındaki bazı kayıt durumlarını yükleyemiyor. Bunları tutmak bu konsolunkileri siler."
+
+#: src/app/sync.rs
+msgid "B plays with this console's copy and keeps the conflict."
+msgstr "B bu konsolun kopyasıyla oynar ve çakışmayı sürdürür."
+
+#: src/app/sync.rs
+msgid "B keeps the conflict for later."
+msgstr "B çakışmayı sonraya bırakır."
+
+#: src/app/sync.rs
+msgid "this console {date}"
+msgstr "bu konsol {date}"
+
+#: src/app/sync.rs
+msgid "not on this console"
+msgstr "bu konsolda yok"
+
+#: src/app/sync.rs
+msgid "unknown writer"
+msgstr "bilinmeyen yazar"
+
+#: src/app/sync.rs
+msgid "not loadable here"
+msgstr "burada yüklenemez"
+
+#: src/app/sync.rs
+msgid "{file}: {here}, {there}"
+msgstr "{file}: {here}, {there}"
+
+#: src/app/sync.rs
+msgid "Save"
+msgstr "Kayıt"
+
+#: src/app/sync.rs
+msgid "Clock of the save"
+msgstr "Kaydın saati"
+
+#: src/app/sync.rs
+msgid "Automatic savestate"
+msgstr "Otomatik kayıt durumu"
+
+#: src/app/sync.rs
+msgid "Image of the automatic savestate"
+msgstr "Otomatik kayıt durumunun görüntüsü"
+
+#: src/app/sync.rs
+msgid "Savestate {n}"
+msgstr "Kayıt durumu {n}"
+
+#: src/app/sync.rs
+msgid "Image of savestate {n}"
+msgstr "{n}. kayıt durumunun görüntüsü"
 
 #: src/app/sync.rs
 msgid ""
@@ -1117,10 +1254,6 @@ msgstr "Kiln {version} sürümüne güncellensin mi?"
 #: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln güncellemeyi ({size}) indirir ve yeniden başlar."
-
-#: src/app/update.rs
-msgid "Later"
-msgstr "Sonra"
 
 #: src/app/update.rs src/app.rs
 msgid "Update"
@@ -1704,6 +1837,12 @@ msgstr "lisanssız"
 #: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "üçüncü taraf"
+
+#: src/library/sync/file.rs
+msgid ""
+"There is no copy on this console to keep. Choose the copy on the Sync "
+"storage."
+msgstr "Bu konsolda tutulacak bir kopya yok. Eşitleme depolamasındaki kopyayı seçin."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"

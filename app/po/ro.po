@@ -839,20 +839,48 @@ msgstr "Se sincronizează salvările jocului {game} ({n} din {total})…"
 msgid "Save sync failed"
 msgstr "Sincronizarea a eșuat"
 
+#: src/app/sync.rs src/app/update.rs
+msgid "Later"
+msgstr "Mai târziu"
+
 #: src/app/sync.rs
-msgid "Savestates of {label} deleted"
-msgstr "Stările salvate ale {label} au fost șterse"
+msgid "Keep all from this console?"
+msgstr "Păstrezi tot de pe această consolă?"
+
+#: src/app/sync.rs
+msgid "The copy on the Sync storage of the game in conflict is lost."
+msgid_plural ""
+"The copies on the Sync storage of the {n} games in conflict are lost."
+msgstr[0] "Copia jocului în conflict din spațiul de sincronizare se pierde."
+msgstr[1] "Copiile celor {n} jocuri în conflict din spațiul de sincronizare se pierd."
+msgstr[2] "Copiile celor {n} jocuri în conflict din spațiul de sincronizare se pierd."
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage?"
+msgstr "Păstrezi tot din spațiul de sincronizare?"
+
+#: src/app/sync.rs
+msgid "This console's copy of the game in conflict is lost."
+msgid_plural "This console's copies of the {n} games in conflict are lost."
+msgstr[0] "Copia acestei console a jocului în conflict se pierde."
+msgstr[1] "Copiile acestei console ale celor {n} jocuri în conflict se pierd."
+msgstr[2] "Copiile acestei console ale celor {n} jocuri în conflict se pierd."
+
+#: src/app/sync.rs
+msgid "Keep all"
+msgstr "Păstrează tot"
 
 #: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Sincronizarea a eșuat: {error}"
 
 #: src/app/sync.rs
-msgid "A game has a save in conflict: both copies are kept"
-msgid_plural "{n} games have a save in conflict: both copies are kept"
-msgstr[0] "Un joc are o salvare în conflict: ambele copii sunt păstrate"
-msgstr[1] "{n} jocuri au o salvare în conflict: ambele copii sunt păstrate"
-msgstr[2] "{n} jocuri au o salvare în conflict: ambele copii sunt păstrate"
+msgid "Conflicts resolved"
+msgstr "Conflicte rezolvate"
+
+#: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Stările salvate ale {label} au fost șterse"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -885,6 +913,18 @@ msgstr "Sincronizează salvările jocurilor"
 msgid "Sync emulator savestates"
 msgstr "Sincronizează stările salvate ale emulatorului"
 
+
+#: src/app/sync.rs
+msgid "Conflicts"
+msgstr "Conflicte"
+
+#: src/app/sync.rs
+msgid "Keep all from this console"
+msgstr "Păstrează tot de pe această consolă"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage"
+msgstr "Păstrează tot din spațiul de sincronizare"
 
 #: src/app/sync.rs
 msgid "Delete savestates"
@@ -947,6 +987,105 @@ msgstr "Nu s-a putut salva parola"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "Sincronizarea salvărilor este dezactivată"
+
+#: src/app/sync.rs
+msgid "This console ({date})"
+msgstr "Această consolă ({date})"
+
+#: src/app/sync.rs
+msgid "This console"
+msgstr "Această consolă"
+
+#: src/app/sync.rs
+msgid "{console} ({date})"
+msgstr "{console} ({date})"
+
+#: src/app/sync.rs
+msgid ""
+"The save and the savestates of this game changed on this console and on the "
+"Sync storage since the last Sync:"
+msgstr "Salvarea și stările salvate ale acestui joc s-au schimbat pe această consolă și în spațiul de sincronizare de la ultima sincronizare:"
+
+#: src/app/sync.rs
+msgid ""
+"The save of this game changed on this console and on the Sync storage since "
+"the last Sync:"
+msgstr "Salvarea acestui joc s-a schimbat pe această consolă și în spațiul de sincronizare de la ultima sincronizare:"
+
+#: src/app/sync.rs
+msgid ""
+"The savestates of this game changed on this console and on the Sync storage "
+"since the last Sync:"
+msgstr "Stările salvate ale acestui joc s-au schimbat pe această consolă și în spațiul de sincronizare de la ultima sincronizare:"
+
+#: src/app/sync.rs
+msgid "and {n} more file"
+msgid_plural "and {n} more files"
+msgstr[0] "și încă {n} fișier"
+msgstr[1] "și încă {n} fișiere"
+msgstr[2] "și încă {n} fișiere"
+
+#: src/app/sync.rs
+msgid "Keep one copy. The other one is lost."
+msgstr "Păstrează o copie. Cealaltă se pierde."
+
+#: src/app/sync.rs
+msgid ""
+"This console cannot load some savestates on the Sync storage. Keeping them "
+"deletes this console's."
+msgstr "Această consolă nu poate încărca unele stări salvate din spațiul de sincronizare. Păstrarea lor șterge stările salvate ale acestei console."
+
+#: src/app/sync.rs
+msgid "B plays with this console's copy and keeps the conflict."
+msgstr "B joacă cu copia acestei console și păstrează conflictul."
+
+#: src/app/sync.rs
+msgid "B keeps the conflict for later."
+msgstr "B lasă conflictul pentru mai târziu."
+
+#: src/app/sync.rs
+msgid "this console {date}"
+msgstr "această consolă {date}"
+
+#: src/app/sync.rs
+msgid "not on this console"
+msgstr "nu există pe această consolă"
+
+#: src/app/sync.rs
+msgid "unknown writer"
+msgstr "autor necunoscut"
+
+#: src/app/sync.rs
+msgid "not loadable here"
+msgstr "nu se poate încărca aici"
+
+#: src/app/sync.rs
+msgid "{file}: {here}, {there}"
+msgstr "{file}: {here}, {there}"
+
+#: src/app/sync.rs
+msgid "Save"
+msgstr "Salvare"
+
+#: src/app/sync.rs
+msgid "Clock of the save"
+msgstr "Ceasul salvării"
+
+#: src/app/sync.rs
+msgid "Automatic savestate"
+msgstr "Stare salvată automată"
+
+#: src/app/sync.rs
+msgid "Image of the automatic savestate"
+msgstr "Imaginea stării salvate automate"
+
+#: src/app/sync.rs
+msgid "Savestate {n}"
+msgstr "Stare salvată {n}"
+
+#: src/app/sync.rs
+msgid "Image of savestate {n}"
+msgstr "Imaginea stării salvate {n}"
 
 #: src/app/sync.rs
 msgid ""
@@ -1158,10 +1297,6 @@ msgstr "Actualizezi Kiln la {version}?"
 #: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln descarcă actualizarea ({size}) și repornește."
-
-#: src/app/update.rs
-msgid "Later"
-msgstr "Mai târziu"
 
 #: src/app/update.rs src/app.rs
 msgid "Update"
@@ -1748,6 +1883,12 @@ msgstr "fără licență"
 #: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "terțe părți"
+
+#: src/library/sync/file.rs
+msgid ""
+"There is no copy on this console to keep. Choose the copy on the Sync "
+"storage."
+msgstr "Nu există pe această consolă o copie de păstrat. Alege copia din spațiul de sincronizare."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"

@@ -804,19 +804,46 @@ msgstr "Sincronizando os gardados de {game} ({n} de {total})…"
 msgid "Save sync failed"
 msgstr "Fallou a sincronización"
 
+#: src/app/sync.rs src/app/update.rs
+msgid "Later"
+msgstr "Máis tarde"
+
 #: src/app/sync.rs
-msgid "Savestates of {label} deleted"
-msgstr "Estados gardados de {label} borrados"
+msgid "Keep all from this console?"
+msgstr "Manter todo desta consola?"
+
+#: src/app/sync.rs
+msgid "The copy on the Sync storage of the game in conflict is lost."
+msgid_plural ""
+"The copies on the Sync storage of the {n} games in conflict are lost."
+msgstr[0] "A copia no almacenamento de sincronización do xogo en conflito perderase."
+msgstr[1] "As copias no almacenamento de sincronización dos {n} xogos en conflito perderanse."
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage?"
+msgstr "Manter todo do almacenamento de sincronización?"
+
+#: src/app/sync.rs
+msgid "This console's copy of the game in conflict is lost."
+msgid_plural "This console's copies of the {n} games in conflict are lost."
+msgstr[0] "A copia desta consola do xogo en conflito perderase."
+msgstr[1] "As copias desta consola dos {n} xogos en conflito perderanse."
+
+#: src/app/sync.rs
+msgid "Keep all"
+msgstr "Manter todo"
 
 #: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "Fallou a sincronización: {error}"
 
 #: src/app/sync.rs
-msgid "A game has a save in conflict: both copies are kept"
-msgid_plural "{n} games have a save in conflict: both copies are kept"
-msgstr[0] "Un xogo ten un gardado en conflito: consérvanse as dúas copias"
-msgstr[1] "{n} xogos teñen un gardado en conflito: consérvanse as dúas copias"
+msgid "Conflicts resolved"
+msgstr "Conflitos resoltos"
+
+#: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "Estados gardados de {label} borrados"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -849,6 +876,18 @@ msgstr "Sincronizar os gardados dos xogos"
 msgid "Sync emulator savestates"
 msgstr "Sincronizar os estados gardados do emulador"
 
+
+#: src/app/sync.rs
+msgid "Conflicts"
+msgstr "Conflitos"
+
+#: src/app/sync.rs
+msgid "Keep all from this console"
+msgstr "Manter todo desta consola"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage"
+msgstr "Manter todo do almacenamento de sincronización"
 
 #: src/app/sync.rs
 msgid "Delete savestates"
@@ -911,6 +950,104 @@ msgstr "Non se puido gardar o contrasinal"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "A sincronización está desactivada"
+
+#: src/app/sync.rs
+msgid "This console ({date})"
+msgstr "Esta consola ({date})"
+
+#: src/app/sync.rs
+msgid "This console"
+msgstr "Esta consola"
+
+#: src/app/sync.rs
+msgid "{console} ({date})"
+msgstr "{console} ({date})"
+
+#: src/app/sync.rs
+msgid ""
+"The save and the savestates of this game changed on this console and on the "
+"Sync storage since the last Sync:"
+msgstr "O gardado e os estados gardados deste xogo cambiaron nesta consola e no almacenamento de sincronización desde a última sincronización:"
+
+#: src/app/sync.rs
+msgid ""
+"The save of this game changed on this console and on the Sync storage since "
+"the last Sync:"
+msgstr "O gardado deste xogo cambiou nesta consola e no almacenamento de sincronización desde a última sincronización:"
+
+#: src/app/sync.rs
+msgid ""
+"The savestates of this game changed on this console and on the Sync storage "
+"since the last Sync:"
+msgstr "Os estados gardados deste xogo cambiaron nesta consola e no almacenamento de sincronización desde a última sincronización:"
+
+#: src/app/sync.rs
+msgid "and {n} more file"
+msgid_plural "and {n} more files"
+msgstr[0] "e {n} ficheiro máis"
+msgstr[1] "e {n} ficheiros máis"
+
+#: src/app/sync.rs
+msgid "Keep one copy. The other one is lost."
+msgstr "Manter unha copia. A outra perderase."
+
+#: src/app/sync.rs
+msgid ""
+"This console cannot load some savestates on the Sync storage. Keeping them "
+"deletes this console's."
+msgstr "Esta consola non pode cargar algúns estados gardados do almacenamento de sincronización. Mantelos borra os desta consola."
+
+#: src/app/sync.rs
+msgid "B plays with this console's copy and keeps the conflict."
+msgstr "B xoga coa copia desta consola e mantén o conflito."
+
+#: src/app/sync.rs
+msgid "B keeps the conflict for later."
+msgstr "B deixa o conflito para máis tarde."
+
+#: src/app/sync.rs
+msgid "this console {date}"
+msgstr "esta consola {date}"
+
+#: src/app/sync.rs
+msgid "not on this console"
+msgstr "non está nesta consola"
+
+#: src/app/sync.rs
+msgid "unknown writer"
+msgstr "autor descoñecido"
+
+#: src/app/sync.rs
+msgid "not loadable here"
+msgstr "non cargable aquí"
+
+#: src/app/sync.rs
+msgid "{file}: {here}, {there}"
+msgstr "{file}: {here}, {there}"
+
+#: src/app/sync.rs
+msgid "Save"
+msgstr "Gardado"
+
+#: src/app/sync.rs
+msgid "Clock of the save"
+msgstr "Reloxo do gardado"
+
+#: src/app/sync.rs
+msgid "Automatic savestate"
+msgstr "Estado gardado automático"
+
+#: src/app/sync.rs
+msgid "Image of the automatic savestate"
+msgstr "Imaxe do estado gardado automático"
+
+#: src/app/sync.rs
+msgid "Savestate {n}"
+msgstr "Estado gardado {n}"
+
+#: src/app/sync.rs
+msgid "Image of savestate {n}"
+msgstr "Imaxe do estado gardado {n}"
 
 #: src/app/sync.rs
 msgid ""
@@ -1121,10 +1258,6 @@ msgstr "Actualizar Kiln á {version}?"
 #: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln descarga a actualización ({size}) e reiníciase."
-
-#: src/app/update.rs
-msgid "Later"
-msgstr "Máis tarde"
 
 #: src/app/update.rs src/app.rs
 msgid "Update"
@@ -1708,6 +1841,12 @@ msgstr "sen licenza"
 #: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "de terceiros"
+
+#: src/library/sync/file.rs
+msgid ""
+"There is no copy on this console to keep. Choose the copy on the Sync "
+"storage."
+msgstr "Non hai ningunha copia nesta consola para manter. Escolle a copia do almacenamento de sincronización."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"

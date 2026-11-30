@@ -893,23 +893,54 @@ msgstr "جارٍ مزامنة حفظ {game} ({n} من {total})…"
 msgid "Save sync failed"
 msgstr "فشلت مزامنة الحفظ"
 
+#: src/app/sync.rs src/app/update.rs
+msgid "Later"
+msgstr "لاحقًا"
+
 #: src/app/sync.rs
-msgid "Savestates of {label} deleted"
-msgstr "تم حذف حالات الحفظ لـ {label}"
+msgid "Keep all from this console?"
+msgstr "الاحتفاظ بكل ما في هذا الجهاز؟"
+
+#: src/app/sync.rs
+msgid "The copy on the Sync storage of the game in conflict is lost."
+msgid_plural ""
+"The copies on the Sync storage of the {n} games in conflict are lost."
+msgstr[0] "ستفقد النسخة في مخزن المزامنة للعبة المتعارضة."
+msgstr[1] "ستفقد النسخ في مخزن المزامنة لـ {n} لعبة متعارضة."
+msgstr[2] "ستفقد النسخ في مخزن المزامنة لـ {n} لعبتين متعارضتين."
+msgstr[3] "ستفقد النسخ في مخزن المزامنة لـ {n} ألعاب متعارضة."
+msgstr[4] "ستفقد النسخ في مخزن المزامنة لـ {n} لعبة متعارضة."
+msgstr[5] "ستفقد النسخ في مخزن المزامنة لـ {n} لعبة متعارضة."
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage?"
+msgstr "الاحتفاظ بكل ما في مخزن المزامنة؟"
+
+#: src/app/sync.rs
+msgid "This console's copy of the game in conflict is lost."
+msgid_plural "This console's copies of the {n} games in conflict are lost."
+msgstr[0] "ستفقد نسخة هذا الجهاز من اللعبة المتعارضة."
+msgstr[1] "ستفقد نسخ هذا الجهاز من {n} لعبة متعارضة."
+msgstr[2] "ستفقد نسخ هذا الجهاز من {n} لعبتين متعارضتين."
+msgstr[3] "ستفقد نسخ هذا الجهاز من {n} ألعاب متعارضة."
+msgstr[4] "ستفقد نسخ هذا الجهاز من {n} لعبة متعارضة."
+msgstr[5] "ستفقد نسخ هذا الجهاز من {n} لعبة متعارضة."
+
+#: src/app/sync.rs
+msgid "Keep all"
+msgstr "الاحتفاظ بالكل"
 
 #: src/app/sync.rs
 msgid "Save sync failed: {error}"
 msgstr "فشلت مزامنة الحفظ: {error}"
 
 #: src/app/sync.rs
-msgid "A game has a save in conflict: both copies are kept"
-msgid_plural "{n} games have a save in conflict: both copies are kept"
-msgstr[0] "توجد لعبة واحدة بحفظ متعارض: تُحتفظ بالنسختين"
-msgstr[1] "{n} لعبة بحفظ متعارض: تُحتفظ بالنسختين"
-msgstr[2] "{n} لعبتان بحفظ متعارض: تُحتفظ بالنسختين"
-msgstr[3] "{n} ألعاب بحفظ متعارض: تُحتفظ بالنسختين"
-msgstr[4] "{n} لعبة بحفظ متعارض: تُحتفظ بالنسختين"
-msgstr[5] "{n} لعبة بحفظ متعارض: تُحتفظ بالنسختين"
+msgid "Conflicts resolved"
+msgstr "تم حل التعارضات"
+
+#: src/app/sync.rs
+msgid "Savestates of {label} deleted"
+msgstr "تم حذف حالات الحفظ لـ {label}"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -942,6 +973,18 @@ msgstr "مزامنة حفظ الألعاب"
 msgid "Sync emulator savestates"
 msgstr "مزامنة حالات حفظ المحاكي"
 
+
+#: src/app/sync.rs
+msgid "Conflicts"
+msgstr "التعارضات"
+
+#: src/app/sync.rs
+msgid "Keep all from this console"
+msgstr "الاحتفاظ بكل ما في هذا الجهاز"
+
+#: src/app/sync.rs
+msgid "Keep all from the Sync storage"
+msgstr "الاحتفاظ بكل ما في مخزن المزامنة"
 
 #: src/app/sync.rs
 msgid "Delete savestates"
@@ -1004,6 +1047,108 @@ msgstr "تعذّر حفظ كلمة المرور"
 #: src/app/sync.rs
 msgid "Save sync is off"
 msgstr "مزامنة الحفظ متوقفة"
+
+#: src/app/sync.rs
+msgid "This console ({date})"
+msgstr "هذا الجهاز ({date})"
+
+#: src/app/sync.rs
+msgid "This console"
+msgstr "هذا الجهاز"
+
+#: src/app/sync.rs
+msgid "{console} ({date})"
+msgstr "{console} ({date})"
+
+#: src/app/sync.rs
+msgid ""
+"The save and the savestates of this game changed on this console and on the "
+"Sync storage since the last Sync:"
+msgstr "تغيّر حفظ هذه اللعبة وحالات حفظها على هذا الجهاز وفي مخزن المزامنة منذ آخر مزامنة:"
+
+#: src/app/sync.rs
+msgid ""
+"The save of this game changed on this console and on the Sync storage since "
+"the last Sync:"
+msgstr "تغيّر حفظ هذه اللعبة على هذا الجهاز وفي مخزن المزامنة منذ آخر مزامنة:"
+
+#: src/app/sync.rs
+msgid ""
+"The savestates of this game changed on this console and on the Sync storage "
+"since the last Sync:"
+msgstr "تغيّرت حالات حفظ هذه اللعبة على هذا الجهاز وفي مخزن المزامنة منذ آخر مزامنة:"
+
+#: src/app/sync.rs
+msgid "and {n} more file"
+msgid_plural "and {n} more files"
+msgstr[0] "و{n} ملف آخر"
+msgstr[1] "و{n} ملفان آخران"
+msgstr[2] "و{n} ملفات أخرى"
+msgstr[3] "و{n} ملفًا آخر"
+msgstr[4] "و{n} ملف آخر"
+msgstr[5] "و{n} ملف آخر"
+
+#: src/app/sync.rs
+msgid "Keep one copy. The other one is lost."
+msgstr "احتفظ بنسخة واحدة. ستفقد الأخرى."
+
+#: src/app/sync.rs
+msgid ""
+"This console cannot load some savestates on the Sync storage. Keeping them "
+"deletes this console's."
+msgstr "لا يستطيع هذا الجهاز تحميل بعض حالات الحفظ في مخزن المزامنة. الاحتفاظ بها يحذف حالات حفظ هذا الجهاز."
+
+#: src/app/sync.rs
+msgid "B plays with this console's copy and keeps the conflict."
+msgstr "يلعب B بنسخة هذا الجهاز ويُبقي التعارض."
+
+#: src/app/sync.rs
+msgid "B keeps the conflict for later."
+msgstr "يؤجّل B التعارض إلى وقت لاحق."
+
+#: src/app/sync.rs
+msgid "this console {date}"
+msgstr "هذا الجهاز {date}"
+
+#: src/app/sync.rs
+msgid "not on this console"
+msgstr "غير موجود على هذا الجهاز"
+
+#: src/app/sync.rs
+msgid "unknown writer"
+msgstr "كاتب غير معروف"
+
+#: src/app/sync.rs
+msgid "not loadable here"
+msgstr "لا يمكن تحميله هنا"
+
+#: src/app/sync.rs
+msgid "{file}: {here}, {there}"
+msgstr "{file}: {here}، {there}"
+
+#: src/app/sync.rs
+msgid "Save"
+msgstr "الحفظ"
+
+#: src/app/sync.rs
+msgid "Clock of the save"
+msgstr "ساعة الحفظ"
+
+#: src/app/sync.rs
+msgid "Automatic savestate"
+msgstr "حالة الحفظ التلقائية"
+
+#: src/app/sync.rs
+msgid "Image of the automatic savestate"
+msgstr "صورة حالة الحفظ التلقائية"
+
+#: src/app/sync.rs
+msgid "Savestate {n}"
+msgstr "حالة الحفظ {n}"
+
+#: src/app/sync.rs
+msgid "Image of savestate {n}"
+msgstr "صورة حالة الحفظ {n}"
 
 #: src/app/sync.rs
 msgid ""
@@ -1218,10 +1363,6 @@ msgstr "تحديث Kiln إلى {version}؟"
 #: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "ينزّل Kiln التحديث ({size}) ثم يعيد التشغيل."
-
-#: src/app/update.rs
-msgid "Later"
-msgstr "لاحقًا"
 
 #: src/app/update.rs src/app.rs
 msgid "Update"
@@ -1815,6 +1956,12 @@ msgstr "غير مرخّصة"
 #: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "طرف ثالث"
+
+#: src/library/sync/file.rs
+msgid ""
+"There is no copy on this console to keep. Choose the copy on the Sync "
+"storage."
+msgstr "لا توجد نسخة على هذا الجهاز للاحتفاظ بها. اختر النسخة الموجودة في مخزن المزامنة."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
