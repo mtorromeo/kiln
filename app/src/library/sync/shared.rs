@@ -89,9 +89,17 @@ pub fn namesakes(paths: &Paths, rom: &Rom) -> Vec<Rom> {
         .as_ref()
         .is_some_and(|(c, stems)| *c == cards && stems.current());
     if !fresh {
+        let started = std::time::Instant::now();
         let folders = emulators::folders(paths, &crate::os::emulator_defs(paths));
         let emus: Vec<Emulator> = folders.into_iter().map(|(emu, _)| emu).collect();
-        *kept = Some((cards, Stems::of(&emus)));
+        let stems = Stems::of(&emus);
+        tracing::info!(
+            "games by name: {} names in {} folders, in {:?}",
+            stems.games.len(),
+            stems.folders.len(),
+            started.elapsed()
+        );
+        *kept = Some((cards, stems));
     }
     kept.as_ref()
         .map(|(_, stems)| stems.namesakes(rom).cloned().collect())
