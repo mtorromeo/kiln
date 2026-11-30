@@ -1151,6 +1151,88 @@ msgid "Image of savestate {n}"
 msgstr "صورة حالة الحفظ {n}"
 
 #: src/app/sync.rs
+msgid "Save: in conflict"
+msgstr "الحفظ: متعارض"
+
+#: src/app/sync.rs
+msgid "Save: not synced"
+msgstr "الحفظ: غير متزامن"
+
+#: src/app/sync.rs
+msgid "Save: synced {age} ({console})"
+msgstr "الحفظ: متزامن {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced {age}"
+msgstr "الحفظ: متزامن {age}"
+
+#: src/app/sync.rs
+msgid "Save: synced ({console})"
+msgstr "الحفظ: متزامن ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced"
+msgstr "الحفظ: متزامن"
+
+#: src/app/sync.rs
+msgid "Savestates: in conflict"
+msgstr "حالات الحفظ: متعارضة"
+
+#: src/app/sync.rs
+msgid "Savestates: not synced"
+msgstr "حالات الحفظ: غير متزامنة"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age} ({console})"
+msgstr "حالات الحفظ: متزامنة {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age}"
+msgstr "حالات الحفظ: متزامنة {age}"
+
+#: src/app/sync.rs
+msgid "Savestates: synced ({console})"
+msgstr "حالات الحفظ: متزامنة ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced"
+msgstr "حالات الحفظ: متزامنة"
+
+#: src/app/sync.rs
+msgid "just now"
+msgstr "الآن"
+
+#: src/app/sync.rs
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "قبل دقيقة"
+msgstr[1] "قبل دقيقتين"
+msgstr[2] "قبل {n} دقائق"
+msgstr[3] "قبل {n} دقيقةً"
+msgstr[4] "قبل {n} دقيقة"
+msgstr[5] "قبل {n} دقيقة"
+
+#: src/app/sync.rs
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "قبل ساعة"
+msgstr[1] "قبل ساعتين"
+msgstr[2] "قبل {n} ساعات"
+msgstr[3] "قبل {n} ساعةً"
+msgstr[4] "قبل {n} ساعة"
+msgstr[5] "قبل {n} ساعة"
+
+#: src/app/sync.rs
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "قبل يوم"
+msgstr[1] "قبل يومين"
+msgstr[2] "قبل {n} أيام"
+msgstr[3] "قبل {n} يومًا"
+msgstr[4] "قبل {n} يوم"
+msgstr[5] "قبل {n} يوم"
+
+#: src/app/sync.rs
 msgid ""
 "This console's automatic savestate is older than the save from {console}: "
 "starting from the save"

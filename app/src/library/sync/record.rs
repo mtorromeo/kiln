@@ -87,6 +87,32 @@ pub struct Entry {
     /// The stamp is racy: see [`is_racy`].
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub racy: bool,
+    /// When a Sync brought the two sides in step, in seconds since 1970 by
+    /// this console's clock. Only shown to the user.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub synced: Option<u64>,
+    /// The Console name of the console that wrote the copy in step, when
+    /// the storage said.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub writer: Option<String>,
+}
+
+impl Entry {
+    /// A file in step now, with a writer still unknown.
+    pub fn now(stamp: Stamp, hash: String, version: String) -> Entry {
+        let synced = std::time::SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .ok()
+            .map(|d| d.as_secs());
+        Entry {
+            stamp,
+            hash,
+            version,
+            racy: false,
+            synced,
+            writer: None,
+        }
+    }
 }
 
 /// The storage's copy of a file in Conflict, as the last Sync saw it.
@@ -237,6 +263,14 @@ impl Record {
         self.data.declined.get(path).map(String::as_str)
     }
 
+    /// Keeps `console` as the writer of the copy of the file at `path`
+    /// that is in step.
+    pub fn set_writer(&mut self, path: &str, console: &str) {
+        if let Some(e) = self.data.files.get_mut(path) {
+            e.writer = Some(console.to_owned());
+        }
+    }
+
     /// Keeps a new stamp of a local file whose bytes did not change. The
     /// entry is racy again when the new stamp is within a time step of now.
     pub fn restamp(&mut self, path: &str, stamp: Stamp) {
@@ -327,15 +361,13 @@ mod tests {
         let url = "webdav://nas/saves/";
         let mut r = Record::open(&dir, url);
         assert!(r.get("Saves/gba/Game.srm").is_none());
-        let entry = Entry {
-            stamp: Stamp {
-                size: 512,
-                mtime: 1_700_000_000_000_000_000,
-            },
-            hash: hash(b"sram"),
-            version: "\"abc\"".into(),
-            racy: true,
+        let stamp = Stamp {
+            size: 512,
+            mtime: 1_700_000_000_000_000_000,
         };
+        let mut entry = Entry::now(stamp, hash(b"sram"), "\"abc\"".into());
+        entry.racy = true;
+        entry.writer = Some("Miyoo Mini Flip 3fa2".into());
         r.set("Saves/gba/Game.srm", entry.clone());
         r.mark_conflict("Saves/gb/Other.srm", "v1", false);
         r.save().expect("save");
@@ -389,12 +421,7 @@ mod tests {
         r.mark_conflict(path, "v2", false);
         let theirs = r.conflict(path).expect("conflict");
         assert_eq!((theirs.version.as_str(), &theirs.writer), ("v2", &None));
-        let entry = Entry {
-            stamp: Stamp { size: 1, mtime: 1 },
-            hash: hash(b"x"),
-            version: "v2".into(),
-            racy: false,
-        };
+        let entry = Entry::now(Stamp { size: 1, mtime: 1 }, hash(b"x"), "v2".into());
         r.set(path, entry);
         assert!(!r.has_conflicts());
     }
@@ -404,12 +431,8 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("kiln-test-decline-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let mut r = Record::open(&dir, "memory://");
-        let entry = |version: &str| Entry {
-            stamp: Stamp { size: 1, mtime: 1 },
-            hash: hash(b"x"),
-            version: version.into(),
-            racy: false,
-        };
+        let entry =
+            |version: &str| Entry::now(Stamp { size: 1, mtime: 1 }, hash(b"x"), version.into());
         r.set("Savestates/gba/gpSP/Game.state1", entry("v1"));
         r.set("Savestates/gba/gpSP/Game.state1.png", entry("v2"));
         r.set("Savestates/gba/mGBA/Game.state1", entry("v3"));
@@ -429,6 +452,26 @@ mod tests {
         assert_eq!(r.declined("Savestates/gba/gpSP/Game.state1"), Some("v1"));
         r.set("Savestates/gba/gpSP/Game.state1", entry("v4"));
         assert_eq!(r.declined("Savestates/gba/gpSP/Game.state1"), None);
+        std::fs::remove_dir_all(&dir).expect("clean up");
+    }
+
+    #[test]
+    fn a_record_written_before_the_time_of_each_sync_still_reads() {
+        let dir = std::env::temp_dir().join(format!("kiln-test-old-record-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let url = "webdav://nas/saves/";
+        let r = Record::open(&dir, url);
+        std::fs::create_dir_all(&dir).expect("mkdir");
+        let old = r#"{
+          "files": {"Saves/gba/Game.srm": {"size": 512, "mtime": 7, "hash": "h", "version": "v1"}},
+          "conflicts": {"Saves/gb/Other.srm": {"version": "v2"}},
+          "games": {}
+        }"#;
+        std::fs::write(&r.file, old).expect("write");
+        let r = Record::open(&dir, url);
+        let entry = r.get("Saves/gba/Game.srm").expect("entry");
+        assert_eq!((entry.version.as_str(), entry.synced), ("v1", None));
+        assert!(r.in_conflict("Saves/gb/Other.srm"));
         std::fs::remove_dir_all(&dir).expect("clean up");
     }
 }

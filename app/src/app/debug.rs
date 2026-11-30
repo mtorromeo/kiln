@@ -34,7 +34,10 @@ impl App {
             "scroll": scroll,
             "rows": shown
                 .iter()
-                .map(|it| json!([it.title, it.value, format!("{:?}", it.kind), it.badge, it.on]))
+                .map(|it| {
+                    let sync = self.sync_glyph(&it.action);
+                    json!([it.title, it.value, format!("{:?}", it.kind), it.badge, it.on, sync])
+                })
                 .collect::<Vec<Value>>(),
             "dialog": self.dialog.as_ref().map(|d| json!({
                 "title": d.title,
@@ -45,6 +48,8 @@ impl App {
             "osk": self.osk.as_ref().map(|(o, _)| json!({"prompt": o.prompt, "text": o.text})),
             "toast": self.toast.as_ref().map(|(t, _)| t),
             "info": self.info_open() && self.on_game_row(),
+            "info_sync": self.ui.get_info_sync().to_string(),
+            "syncing": self.sync_running(),
             "busy": self.updates.busy(),
         });
         // Written beside the target and renamed, so a reader never sees a

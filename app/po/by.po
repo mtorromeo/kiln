@@ -1081,6 +1081,79 @@ msgid "Image of savestate {n}"
 msgstr "Малюнак захаванага стану {n}"
 
 #: src/app/sync.rs
+msgid "Save: in conflict"
+msgstr "Захаванне: канфлікт"
+
+#: src/app/sync.rs
+msgid "Save: not synced"
+msgstr "Захаванне: не сінхранізавана"
+
+#: src/app/sync.rs
+msgid "Save: synced {age} ({console})"
+msgstr "Захаванне: сінхранізавана {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced {age}"
+msgstr "Захаванне: сінхранізавана {age}"
+
+#: src/app/sync.rs
+msgid "Save: synced ({console})"
+msgstr "Захаванне: сінхранізавана ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced"
+msgstr "Захаванне: сінхранізавана"
+
+#: src/app/sync.rs
+msgid "Savestates: in conflict"
+msgstr "Захаваныя стану: канфлікт"
+
+#: src/app/sync.rs
+msgid "Savestates: not synced"
+msgstr "Захаваныя стану: не сінхранізаваны"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age} ({console})"
+msgstr "Захаваныя стану: сінхранізаваны {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age}"
+msgstr "Захаваныя стану: сінхранізаваны {age}"
+
+#: src/app/sync.rs
+msgid "Savestates: synced ({console})"
+msgstr "Захаваныя стану: сінхранізаваны ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced"
+msgstr "Захаваныя стану: сінхранізаваны"
+
+#: src/app/sync.rs
+msgid "just now"
+msgstr "толькі што"
+
+#: src/app/sync.rs
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} хвіліну таму"
+msgstr[1] "{n} хвіліны таму"
+msgstr[2] "{n} хвілін таму"
+
+#: src/app/sync.rs
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} гадзіну таму"
+msgstr[1] "{n} гадзіны таму"
+msgstr[2] "{n} гадзін таму"
+
+#: src/app/sync.rs
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} дзень таму"
+msgstr[1] "{n} дні таму"
+msgstr[2] "{n} дзён таму"
+
+#: src/app/sync.rs
 msgid ""
 "This console's automatic savestate is older than the save from {console}: "
 "starting from the save"

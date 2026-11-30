@@ -27,6 +27,8 @@ export struct Row {
     // Place of the card: line from the first one shown, and column 0 or 1.
     line: int,
     col: int,
+    // Sync status of a game: 0 none, 1 synced, 2 not synced, 3 Conflict.
+    sync: int,
 }
 
 export struct Key {
@@ -137,6 +139,76 @@ component Slider inherits Rectangle {
     }
 }
 
+// The outline of a floppy disk, in a 24 by 24 box, with its label or
+// without it.
+component Floppy inherits Path {
+    in property <color> ink;
+    in property <bool> label: true;
+    width: 100%;
+    height: 100%;
+    viewbox-width: 24;
+    viewbox-height: 24;
+    commands: "M 4 3 H 17 L 21 7 V 20 A 1 1 0 0 1 20 21 H 4 A 1 1 0 0 1 3 20 V 4 A 1 1 0 0 1 4 3 Z M 7.5 3 V 7.5 H 14.5 V 3" + (root.label ? " M 6.5 21 V 14.5 H 13" : "");
+    stroke: root.ink;
+    stroke-width: 1.8px;
+    fill: transparent;
+}
+
+// The Sync status of a game at the end of its row: a floppy disk in the
+// status's colour, with a disc in a corner. The disc holds a check when the
+// game is synced, an arrow up when it is not, and an exclamation mark in a
+// Conflict. The shapes differ, not only the colours.
+component SyncGlyph inherits Rectangle {
+    // 1 synced, 2 not synced, 3 Conflict.
+    in property <int> status;
+    property <color> ink: status == 3 ? Palette.bad : status == 2 ? Palette.warn : Palette.dim;
+    width: 24px;
+    height: 24px;
+    Floppy {
+        ink: root.ink;
+    }
+    Path {
+        width: 100%;
+        height: 100%;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        commands: "M 11.7 17.5 A 5.8 5.8 0 1 1 23.3 17.5 A 5.8 5.8 0 1 1 11.7 17.5 Z";
+        fill: root.ink;
+        stroke: Palette.bg;
+        stroke-width: 1.4px;
+    }
+    Path {
+        width: 100%;
+        height: 100%;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        commands: root.status == 3 ? "M 17.5 14.3 V 18.1 M 17.5 20.5 V 20.6" : root.status == 2 ? "M 17.5 20.7 V 14.5 M 15.1 16.8 L 17.5 14.4 L 19.9 16.8" : "M 14.8 17.7 L 16.7 19.5 L 20.2 15.9";
+        stroke: #101114;
+        stroke-width: 1.8px;
+        fill: transparent;
+    }
+}
+
+// A Sync is running: a floppy disk with two arrows, in the title bar.
+component SyncRunning inherits Rectangle {
+    width: 22px;
+    height: 22px;
+    Floppy {
+        ink: Palette.text;
+        label: false;
+    }
+    Path {
+        width: 100%;
+        height: 100%;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        commands: "M 8.5 18.5 V 10.5 M 6.3 12.7 L 8.5 10.5 L 10.7 12.7 M 15.5 10.5 V 18.5 M 13.3 16.3 L 15.5 18.5 L 17.7 16.3";
+        stroke: Palette.text;
+        stroke-width: 1.8px;
+        fill: transparent;
+    }
+}
+
 component RowView inherits Rectangle {
     in property <Row> data;
     in property <bool> selected;
@@ -201,6 +273,10 @@ component RowView inherits Rectangle {
             vertical-alignment: data.kind == 5 ? bottom : center;
             horizontal-alignment: right;
             min-width: data.kind == 1 ? 28px : 0;
+        }
+        if data.sync > 0: SyncGlyph {
+            status: data.sync;
+            y: (parent.height - self.height) / 2;
         }
         if data.kind == 0: Text {
             text: ">";
@@ -966,6 +1042,8 @@ export component AppWindow inherits Window {
     // inside the icon.
     in property <int> battery-style: 1;
     in property <int> wifi-bars: -1;
+    // A Sync of saves is running.
+    in property <bool> sync-running;
     in property <string> network;
     in property <string> toast;
     // Images of the selected game. art is drawn in the half of the list
@@ -1002,6 +1080,8 @@ export component AppWindow inherits Window {
     // The image's place, with the facts over it: also while the image is
     // on its way. Without it the facts are lines of their own.
     property <bool> info-art-box: root.info-art || root.art-coming;
+    // The Sync status of the game's Saves and Savestates, a line each.
+    in property <string> info-sync;
     in property <string> info-description;
     in property <string> info-sources;
     // Steps of the panel scrolled (LEFT/RIGHT), at most info-scroll-max.
@@ -1067,6 +1147,9 @@ export component AppWindow inherits Window {
                     font-size: 14px;
                     color: Palette.dim;
                     vertical-alignment: center;
+                }
+                if root.sync-running: SyncRunning {
+                    y: (parent.height - self.height) / 2;
                 }
                 WifiBars {
                     bars: root.wifi-bars;
@@ -1329,6 +1412,12 @@ export component AppWindow inherits Window {
                                     ink: Palette.text;
                                     background: Palette.raised;
                                 }
+                            }
+                            if root.info-sync != "": Text {
+                                text: root.info-sync;
+                                font-size: 14px;
+                                color: Palette.dim;
+                                wrap: word-wrap;
                             }
                             if root.info-description != "": Text {
                                 text: root.info-description;

@@ -295,12 +295,7 @@ mod tests {
         let meta = fs::metadata(files.saves.path(srm.kind)).expect("save");
         record.set(
             &srm.remote,
-            record::Entry {
-                stamp: record::Stamp::of(&meta),
-                hash: String::new(),
-                version: "v1".into(),
-                racy: false,
-            },
+            record::Entry::now(record::Stamp::of(&meta), String::new(), "v1".into()),
         );
         record.add_game(&layout::Game::of(&kirby));
         assert!(scan::changed(&paths, &record, &[], false).is_empty());

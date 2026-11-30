@@ -327,9 +327,7 @@ async fn attempt(
 fn entry(stamp: Stamp, hash: String, version: String, now: u64) -> Entry {
     Entry {
         racy: record::is_racy(stamp, now),
-        stamp,
-        hash,
-        version,
+        ..Entry::now(stamp, hash, version)
     }
 }
 

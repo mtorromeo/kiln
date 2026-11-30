@@ -1019,6 +1019,73 @@ msgid "Image of savestate {n}"
 msgstr "세이브 스테이트 {n}의 이미지"
 
 #: src/app/sync.rs
+msgid "Save: in conflict"
+msgstr "세이브 데이터: 충돌"
+
+#: src/app/sync.rs
+msgid "Save: not synced"
+msgstr "세이브 데이터: 동기화 안 됨"
+
+#: src/app/sync.rs
+msgid "Save: synced {age} ({console})"
+msgstr "세이브 데이터: {age} 동기화됨 ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced {age}"
+msgstr "세이브 데이터: {age} 동기화됨"
+
+#: src/app/sync.rs
+msgid "Save: synced ({console})"
+msgstr "세이브 데이터: 동기화됨 ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced"
+msgstr "세이브 데이터: 동기화됨"
+
+#: src/app/sync.rs
+msgid "Savestates: in conflict"
+msgstr "세이브 스테이트: 충돌"
+
+#: src/app/sync.rs
+msgid "Savestates: not synced"
+msgstr "세이브 스테이트: 동기화 안 됨"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age} ({console})"
+msgstr "세이브 스테이트: {age} 동기화됨 ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age}"
+msgstr "세이브 스테이트: {age} 동기화됨"
+
+#: src/app/sync.rs
+msgid "Savestates: synced ({console})"
+msgstr "세이브 스테이트: 동기화됨 ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced"
+msgstr "세이브 스테이트: 동기화됨"
+
+#: src/app/sync.rs
+msgid "just now"
+msgstr "방금"
+
+#: src/app/sync.rs
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n}분 전"
+
+#: src/app/sync.rs
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n}시간 전"
+
+#: src/app/sync.rs
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n}일 전"
+
+#: src/app/sync.rs
 msgid ""
 "This console's automatic savestate is older than the save from {console}: "
 "starting from the save"

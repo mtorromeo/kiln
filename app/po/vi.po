@@ -1018,6 +1018,73 @@ msgid "Image of savestate {n}"
 msgstr "Ảnh của trạng thái đã lưu {n}"
 
 #: src/app/sync.rs
+msgid "Save: in conflict"
+msgstr "Bản lưu: xung đột"
+
+#: src/app/sync.rs
+msgid "Save: not synced"
+msgstr "Bản lưu: chưa đồng bộ"
+
+#: src/app/sync.rs
+msgid "Save: synced {age} ({console})"
+msgstr "Bản lưu: đã đồng bộ {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced {age}"
+msgstr "Bản lưu: đã đồng bộ {age}"
+
+#: src/app/sync.rs
+msgid "Save: synced ({console})"
+msgstr "Bản lưu: đã đồng bộ ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced"
+msgstr "Bản lưu: đã đồng bộ"
+
+#: src/app/sync.rs
+msgid "Savestates: in conflict"
+msgstr "Trạng thái đã lưu: xung đột"
+
+#: src/app/sync.rs
+msgid "Savestates: not synced"
+msgstr "Trạng thái đã lưu: chưa đồng bộ"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age} ({console})"
+msgstr "Trạng thái đã lưu: đã đồng bộ {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age}"
+msgstr "Trạng thái đã lưu: đã đồng bộ {age}"
+
+#: src/app/sync.rs
+msgid "Savestates: synced ({console})"
+msgstr "Trạng thái đã lưu: đã đồng bộ ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced"
+msgstr "Trạng thái đã lưu: đã đồng bộ"
+
+#: src/app/sync.rs
+msgid "just now"
+msgstr "vừa xong"
+
+#: src/app/sync.rs
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} phút trước"
+
+#: src/app/sync.rs
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} giờ trước"
+
+#: src/app/sync.rs
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} ngày trước"
+
+#: src/app/sync.rs
 msgid ""
 "This console's automatic savestate is older than the save from {console}: "
 "starting from the save"

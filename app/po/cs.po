@@ -1081,6 +1081,79 @@ msgid "Image of savestate {n}"
 msgstr "Obrázek uloženého stavu {n}"
 
 #: src/app/sync.rs
+msgid "Save: in conflict"
+msgstr "Uložení: v konfliktu"
+
+#: src/app/sync.rs
+msgid "Save: not synced"
+msgstr "Uložení: nesynchronizováno"
+
+#: src/app/sync.rs
+msgid "Save: synced {age} ({console})"
+msgstr "Uložení: synchronizováno {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced {age}"
+msgstr "Uložení: synchronizováno {age}"
+
+#: src/app/sync.rs
+msgid "Save: synced ({console})"
+msgstr "Uložení: synchronizováno ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced"
+msgstr "Uložení: synchronizováno"
+
+#: src/app/sync.rs
+msgid "Savestates: in conflict"
+msgstr "Uložené stavy: v konfliktu"
+
+#: src/app/sync.rs
+msgid "Savestates: not synced"
+msgstr "Uložené stavy: nesynchronizovány"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age} ({console})"
+msgstr "Uložené stavy: synchronizovány {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age}"
+msgstr "Uložené stavy: synchronizovány {age}"
+
+#: src/app/sync.rs
+msgid "Savestates: synced ({console})"
+msgstr "Uložené stavy: synchronizovány ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced"
+msgstr "Uložené stavy: synchronizovány"
+
+#: src/app/sync.rs
+msgid "just now"
+msgstr "právě teď"
+
+#: src/app/sync.rs
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "před {n} minutou"
+msgstr[1] "před {n} minutami"
+msgstr[2] "před {n} minutami"
+
+#: src/app/sync.rs
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "před {n} hodinou"
+msgstr[1] "před {n} hodinami"
+msgstr[2] "před {n} hodinami"
+
+#: src/app/sync.rs
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "před {n} dnem"
+msgstr[1] "před {n} dny"
+msgstr[2] "před {n} dny"
+
+#: src/app/sync.rs
 msgid ""
 "This console's automatic savestate is older than the save from {console}: "
 "starting from the save"

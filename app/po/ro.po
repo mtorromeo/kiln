@@ -1088,6 +1088,79 @@ msgid "Image of savestate {n}"
 msgstr "Imaginea stării salvate {n}"
 
 #: src/app/sync.rs
+msgid "Save: in conflict"
+msgstr "Salvare: în conflict"
+
+#: src/app/sync.rs
+msgid "Save: not synced"
+msgstr "Salvare: nesincronizată"
+
+#: src/app/sync.rs
+msgid "Save: synced {age} ({console})"
+msgstr "Salvare: sincronizată {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced {age}"
+msgstr "Salvare: sincronizată {age}"
+
+#: src/app/sync.rs
+msgid "Save: synced ({console})"
+msgstr "Salvare: sincronizată ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced"
+msgstr "Salvare: sincronizată"
+
+#: src/app/sync.rs
+msgid "Savestates: in conflict"
+msgstr "Stări salvate: în conflict"
+
+#: src/app/sync.rs
+msgid "Savestates: not synced"
+msgstr "Stări salvate: nesincronizate"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age} ({console})"
+msgstr "Stări salvate: sincronizate {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age}"
+msgstr "Stări salvate: sincronizate {age}"
+
+#: src/app/sync.rs
+msgid "Savestates: synced ({console})"
+msgstr "Stări salvate: sincronizate ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced"
+msgstr "Stări salvate: sincronizate"
+
+#: src/app/sync.rs
+msgid "just now"
+msgstr "chiar acum"
+
+#: src/app/sync.rs
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "acum {n} minut"
+msgstr[1] "acum {n} minute"
+msgstr[2] "acum {n} minute"
+
+#: src/app/sync.rs
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "acum {n} oră"
+msgstr[1] "acum {n} ore"
+msgstr[2] "acum {n} ore"
+
+#: src/app/sync.rs
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "acum {n} zi"
+msgstr[1] "acum {n} zile"
+msgstr[2] "acum {n} zile"
+
+#: src/app/sync.rs
 msgid ""
 "This console's automatic savestate is older than the save from {console}: "
 "starting from the save"

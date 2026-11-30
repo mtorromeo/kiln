@@ -7,8 +7,9 @@
 //! threads. The thread alone opens and writes the record, and it saves
 //! the record after each file, so a Sync that stops keeps what it did.
 //! [`SyncHandle::stop`] stops the running Sync and the ones sent before
-//! it, within a file. After each command the thread sends the games in
-//! Conflict, read from the record without the network.
+//! it, within a file. After each command but [`Command::Status`] the
+//! thread sends the games in Conflict, read from the record without the
+//! network.
 
 use std::collections::BTreeSet;
 use std::path::PathBuf;
@@ -23,6 +24,7 @@ use super::file::{self, Keep, Load, LocalFile as _, Outcome, Pair, Save, State};
 use super::layout::{self, Folder, Game, GameFiles};
 use super::record::Record;
 use super::scan;
+use super::status::{self, GameStatus};
 use super::writers::{self, CoreTag, Writer, Writers};
 use crate::finder::model::credentials::Credentials;
 use crate::finder::transport::share::Share;
@@ -48,6 +50,8 @@ pub enum Command {
     /// Finds the games whose Saves or Savestates changed since their last
     /// Sync, without the network.
     Scan(Options),
+    /// The Sync status of each of `games`, without the network.
+    Status { options: Options, games: Vec<Game> },
     /// A Game sync of each of `games`.
     Sync {
         options: Options,
@@ -74,6 +78,9 @@ pub enum Command {
 pub enum Event {
     /// The answer to [`Command::Scan`].
     Changed(Vec<Game>),
+    /// The answer to [`Command::Status`]: each game by its path in
+    /// MainUI's form, with no status when Kiln does not synchronise it.
+    Status(Vec<(PathBuf, Option<GameStatus>)>),
     /// The Sync `seq` started the game `label`, the game number `done + 1`
     /// of `total`.
     Progress {
@@ -206,6 +213,12 @@ impl SyncHandle {
         let _ = self.tx.send(Command::Scan(options.clone()));
     }
 
+    /// Asks for the Sync status of `games`, after the Syncs sent before.
+    pub fn status(&self, options: &Options, games: Vec<Game>) {
+        let options = options.clone();
+        let _ = self.tx.send(Command::Status { options, games });
+    }
+
     fn seq(&mut self) -> u64 {
         let seq = self.next_seq;
         self.next_seq += 1;
@@ -289,6 +302,21 @@ impl Worker {
                 tracing::info!("scan: {} games to synchronise", changed.len());
                 self.send(Event::Changed(changed));
                 options
+            }
+            Command::Status { options, games } => {
+                let record = Record::open(&self.record_dir(), &options.url);
+                let started = std::time::Instant::now();
+                let found: Vec<_> = games
+                    .into_iter()
+                    .map(|game| {
+                        let files = layout::game_files(&self.paths, &game.rom());
+                        let status = files.map(|f| status::of(&record, &f, options.states));
+                        (game.rompath, status)
+                    })
+                    .collect();
+                tracing::debug!("status of {} games in {:?}", found.len(), started.elapsed());
+                self.send(Event::Status(found));
+                return;
             }
             Command::Sync {
                 options,
@@ -627,6 +655,7 @@ impl Run<'_> {
         let srm_was_in_conflict = srm_in_conflict(&self.record);
         let mut srm = None;
         let mut uploaded = Vec::new();
+        let mut downloaded = Vec::new();
         for placed in &files.files {
             if keep.is_some() && !self.record.in_conflict(&placed.remote) {
                 continue;
@@ -647,13 +676,15 @@ impl Run<'_> {
             if placed.kind == Kind::Srm {
                 srm = outcome;
             }
-            if outcome == Some(Outcome::Uploaded) {
-                uploaded.push(files.saves.file_name(placed.kind));
+            match outcome {
+                Some(Outcome::Uploaded) => uploaded.push(files.saves.file_name(placed.kind)),
+                Some(Outcome::Downloaded) => downloaded.push(files.saves.file_name(placed.kind)),
+                _ => {}
             }
         }
         self.write_writers(label, &files.saves_folder, &uploaded, None)
             .await;
-        self.describe_saves(label, files).await;
+        self.describe_saves(label, files, &downloaded).await;
         let auto_rule = match keep {
             _ if srm_in_conflict(&self.record) => Auto::Hold,
             Some(keep) if srm_was_in_conflict => Auto::Follow(keep),
@@ -682,35 +713,45 @@ impl Run<'_> {
         }
     }
 
-    /// Keeps in the record the writers of the game's Saves in Conflict.
-    async fn describe_saves(&mut self, label: &str, files: &GameFiles) {
-        let names: Vec<String> = files
+    /// Keeps in the record the writers of the game's Saves in Conflict,
+    /// and of those `downloaded`.
+    async fn describe_saves(&mut self, label: &str, files: &GameFiles, downloaded: &[String]) {
+        let mut names: Vec<String> = files
             .files
             .iter()
             .filter(|placed| self.record.in_conflict(&placed.remote))
             .map(|placed| files.saves.file_name(placed.kind))
             .collect();
+        names.extend(downloaded.iter().cloned());
         if names.is_empty() {
             return;
         }
         let folder = &files.saves_folder;
+        // The writers only name the consoles in the status and the conflict
+        // dialog. A file that came in step is not an error without them.
         match writers::read(self.share, &folder.writers, &self.tmp).await {
             Ok((theirs, _)) => self.describe(folder, &names, &theirs),
-            Err(e) => self.error(label, &e),
+            Err(e) => tracing::warn!("{label}: writers: {e:#}"),
         }
     }
 
-    /// Keeps in the record the writer of each file `names` of `folder`
-    /// that is in Conflict.
+    /// Keeps in the record the writer of each file `names` of `folder`:
+    /// of the storage's copy of a file in Conflict, and of the copy in
+    /// step of a file that is not, unless this console wrote it.
     fn describe(&mut self, folder: &Folder, names: &[String], theirs: &Writers) {
         for name in names {
             let path = folder.file(name);
-            let Some(seen) = self.record.conflict(&path) else {
-                continue;
-            };
-            let hash = self.record.remote_hash(&path, &seen.version);
-            let writer = theirs.of(name, &seen.version, hash).cloned();
-            self.record.describe_conflict(&path, writer);
+            if let Some(seen) = self.record.conflict(&path) {
+                let hash = self.record.remote_hash(&path, &seen.version);
+                let writer = theirs.of(name, &seen.version, hash).cloned();
+                self.record.describe_conflict(&path, writer);
+            } else if let Some(entry) = self.record.get(&path)
+                && entry.writer.is_none()
+                && let Some(writer) = theirs.of(name, &entry.version, Some(&entry.hash))
+            {
+                let console = writer.console.clone();
+                self.record.set_writer(&path, &console);
+            }
         }
     }
 
@@ -905,6 +946,10 @@ impl Run<'_> {
         if entries.is_empty() {
             return;
         }
+        for (name, _) in &entries {
+            self.record
+                .set_writer(&folder.file(name), &self.options.console);
+        }
         let update = writers::update(self.share, &folder.writers, &self.tmp, |w| {
             for (name, writer) in &entries {
                 w.set(name, writer.clone());
@@ -980,7 +1025,7 @@ impl Run<'_> {
         self.record
             .decline(&files.states_folder.file(&files.states.auto_name()));
         self.save_record();
-        let console = self.save_writer(files).await;
+        let console = self.save_writer(files);
         tracing::info!("{label}: the auto state is older than the Save of {console:?}");
         self.report.set_aside.push(SetAside {
             label: label.to_owned(),
@@ -989,17 +1034,11 @@ impl Run<'_> {
     }
 
     /// The Console name of the console that wrote the game's Save that
-    /// this Sync downloaded.
-    async fn save_writer(&self, files: &GameFiles) -> Option<String> {
-        let folder = &files.saves_folder;
+    /// this Sync downloaded, as the record keeps it.
+    fn save_writer(&self, files: &GameFiles) -> Option<String> {
         let name = files.saves.file_name(Kind::Srm);
-        let entry = self.record.get(&folder.file(&name))?;
-        let (theirs, _) = writers::read(self.share, &folder.writers, &self.tmp)
-            .await
-            .ok()?;
-        theirs
-            .of(&name, &entry.version, Some(&entry.hash))
-            .map(|w| w.console.clone())
+        let entry = self.record.get(&files.saves_folder.file(&name))?;
+        entry.writer.clone()
     }
 }
 
@@ -1292,6 +1331,31 @@ mod tests {
             a.state("Game.state.auto").as_deref(),
             Some(&b"auto day 3"[..])
         );
+    }
+
+    #[test]
+    fn the_record_keeps_who_wrote_each_copy_in_step() {
+        let share = Memory::default();
+        let mut a = Console::new("wa", b"core");
+        let mut b = Console::new("wb", b"core");
+        a.put_save(b"sram");
+        a.put_state("Game.state1", b"slot 1");
+        a.sync(&share);
+        b.sync(&share);
+        for (console, how) in [(&a, "uploaded"), (&b, "downloaded")] {
+            let record = console.record.as_ref().expect("record");
+            for path in [SRM, STATE1] {
+                let entry = record.get(path).expect("entry");
+                assert_eq!(entry.writer.as_deref(), Some("Console wa"), "{how} {path}");
+                assert!(entry.synced.is_some(), "{how} {path}");
+            }
+        }
+        // b plays: its copy goes up, and b is its writer.
+        b.put_save(b"sram of b");
+        b.sync(&share);
+        let record = b.record.as_ref().expect("record");
+        let entry = record.get(SRM).expect("entry");
+        assert_eq!(entry.writer.as_deref(), Some("Console wb"));
     }
 
     /// Two consoles whose Save of the game changed on both since their

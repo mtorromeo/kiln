@@ -1061,6 +1061,76 @@ msgid "Image of savestate {n}"
 msgstr "Image de la sauvegarde d'état {n}"
 
 #: src/app/sync.rs
+msgid "Save: in conflict"
+msgstr "Sauvegarde : en conflit"
+
+#: src/app/sync.rs
+msgid "Save: not synced"
+msgstr "Sauvegarde : non synchronisée"
+
+#: src/app/sync.rs
+msgid "Save: synced {age} ({console})"
+msgstr "Sauvegarde : synchronisée {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced {age}"
+msgstr "Sauvegarde : synchronisée {age}"
+
+#: src/app/sync.rs
+msgid "Save: synced ({console})"
+msgstr "Sauvegarde : synchronisée ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced"
+msgstr "Sauvegarde : synchronisée"
+
+#: src/app/sync.rs
+msgid "Savestates: in conflict"
+msgstr "Sauvegardes d'état : en conflit"
+
+#: src/app/sync.rs
+msgid "Savestates: not synced"
+msgstr "Sauvegardes d'état : non synchronisées"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age} ({console})"
+msgstr "Sauvegardes d'état : synchronisées {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age}"
+msgstr "Sauvegardes d'état : synchronisées {age}"
+
+#: src/app/sync.rs
+msgid "Savestates: synced ({console})"
+msgstr "Sauvegardes d'état : synchronisées ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced"
+msgstr "Sauvegardes d'état : synchronisées"
+
+#: src/app/sync.rs
+msgid "just now"
+msgstr "à l'instant"
+
+#: src/app/sync.rs
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "il y a {n} minute"
+msgstr[1] "il y a {n} minutes"
+
+#: src/app/sync.rs
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "il y a {n} heure"
+msgstr[1] "il y a {n} heures"
+
+#: src/app/sync.rs
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "il y a {n} jour"
+msgstr[1] "il y a {n} jours"
+
+#: src/app/sync.rs
 msgid ""
 "This console's automatic savestate is older than the save from {console}: "
 "starting from the save"

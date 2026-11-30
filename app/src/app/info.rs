@@ -269,6 +269,8 @@ impl App {
         };
         self.ui.set_info_system(system.into());
         self.ui.set_info_description(description.into());
+        let sync = self.current().and_then(|i| self.sync_info(&i.action));
+        self.ui.set_info_sync(sync.unwrap_or_default().into());
         self.ui.set_info_scroll(self.info.scroll);
         let sources = if screenscraper::dev_credentials().is_some() {
             "libretro-database, ScreenScraper"

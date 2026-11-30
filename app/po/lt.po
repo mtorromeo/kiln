@@ -1081,6 +1081,79 @@ msgid "Image of savestate {n}"
 msgstr "Būsenos įrašo {n} vaizdas"
 
 #: src/app/sync.rs
+msgid "Save: in conflict"
+msgstr "Išsaugojimas: konfliktas"
+
+#: src/app/sync.rs
+msgid "Save: not synced"
+msgstr "Išsaugojimas: nesinchronizuotas"
+
+#: src/app/sync.rs
+msgid "Save: synced {age} ({console})"
+msgstr "Išsaugojimas: sinchronizuotas {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced {age}"
+msgstr "Išsaugojimas: sinchronizuotas {age}"
+
+#: src/app/sync.rs
+msgid "Save: synced ({console})"
+msgstr "Išsaugojimas: sinchronizuotas ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced"
+msgstr "Išsaugojimas: sinchronizuotas"
+
+#: src/app/sync.rs
+msgid "Savestates: in conflict"
+msgstr "Būsenos įrašai: konfliktas"
+
+#: src/app/sync.rs
+msgid "Savestates: not synced"
+msgstr "Būsenos įrašai: nesinchronizuoti"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age} ({console})"
+msgstr "Būsenos įrašai: sinchronizuoti {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age}"
+msgstr "Būsenos įrašai: sinchronizuoti {age}"
+
+#: src/app/sync.rs
+msgid "Savestates: synced ({console})"
+msgstr "Būsenos įrašai: sinchronizuoti ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced"
+msgstr "Būsenos įrašai: sinchronizuoti"
+
+#: src/app/sync.rs
+msgid "just now"
+msgstr "ką tik"
+
+#: src/app/sync.rs
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "prieš {n} minutę"
+msgstr[1] "prieš {n} minutes"
+msgstr[2] "prieš {n} minučių"
+
+#: src/app/sync.rs
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "prieš {n} valandą"
+msgstr[1] "prieš {n} valandas"
+msgstr[2] "prieš {n} valandų"
+
+#: src/app/sync.rs
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "prieš {n} dieną"
+msgstr[1] "prieš {n} dienas"
+msgstr[2] "prieš {n} dienų"
+
+#: src/app/sync.rs
 msgid ""
 "This console's automatic savestate is older than the save from {console}: "
 "starting from the save"

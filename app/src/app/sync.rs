@@ -15,9 +15,16 @@
 //! Once every game has an answer, one Sync ends the Conflicts chosen.
 //! Settings lists the games in Conflict, with the same dialog for each,
 //! and keeps all the copies of one side.
+//!
+//! Each game row on screen shows the game's Sync status, and the info
+//! panel tells it in words. The Sync thread reads it, because finding a
+//! game's files is too slow for the UI thread. The statuses are kept until
+//! a Sync ends, and asked again for the rows on screen then; until the
+//! answer comes, a row keeps the status it had.
 
 use std::borrow::Cow;
-use std::collections::VecDeque;
+use std::collections::{HashMap, HashSet, VecDeque};
+use std::path::PathBuf;
 
 use super::osk::Osk;
 use super::{Action, App, Confirm, Dialog, Item, Typing, opts};
@@ -28,6 +35,7 @@ use crate::library::savestates;
 use crate::library::savestates::Slot;
 use crate::library::sync::file::Keep;
 use crate::library::sync::layout::{self, Game};
+use crate::library::sync::status::{GameStatus, Part, Status};
 use crate::library::sync::thread::{
     Conflict, ConflictFile, Event, GameFile, Options, Report, SetAside, SyncHandle,
 };
@@ -137,6 +145,14 @@ pub(super) struct SaveSync {
     seq: u64,
     /// The games in Conflict, as the Sync thread last sent them.
     conflicts: Vec<Conflict>,
+    /// The Sync status of each game by its path in MainUI's form, as the
+    /// Sync thread last sent it. `None` for a game Kiln does not
+    /// synchronise.
+    statuses: HashMap<PathBuf, Option<GameStatus>>,
+    /// The games whose status was asked since the last Sync ended.
+    asked: HashSet<PathBuf>,
+    /// The Syncs sent that have not ended.
+    running: usize,
 }
 
 impl App {
@@ -204,6 +220,7 @@ impl App {
             return;
         };
         self.sync.seq = seq;
+        self.sync.running += 1;
         self.sync.window = Some(Window::Start);
         self.show_sync_window(tr!("Connecting to the Sync storage…"));
     }
@@ -224,6 +241,7 @@ impl App {
         h.stop();
         let seq = h.sync(&options, vec![Game::of(rom)]);
         self.sync.seq = seq;
+        self.sync.running += 1;
         self.sync.window = Some(Window::Launch(rom.clone()));
         self.show_sync_window(tr!("Connecting to the Sync storage…"));
         true
@@ -299,8 +317,15 @@ impl App {
                     };
                     self.show_sync_window(text);
                 }
-                Event::Finished { seq, .. } if seq != self.sync.seq => {}
+                Event::Status(found) => self.sync.statuses.extend(found),
+                Event::Finished { seq, .. } if seq != self.sync.seq => {
+                    self.sync.running = self.sync.running.saturating_sub(1);
+                }
                 Event::Finished { report, .. } => {
+                    self.sync.running = self.sync.running.saturating_sub(1);
+                    // The Sync changed the record: the rows on screen ask
+                    // again.
+                    self.sync.asked.clear();
                     if let Some(rom) = self.sync_finished(report) {
                         start = Some(rom);
                     }
@@ -370,6 +395,7 @@ impl App {
             return launch.and_then(|l| self.play_after_sync(l));
         };
         self.sync.seq = h.resolve(&options, choices);
+        self.sync.running += 1;
         self.sync.window = Some(Window::Resolve(launch));
         self.show_sync_window(tr!("Connecting to the Sync storage…"));
         None
@@ -598,6 +624,7 @@ impl App {
         if !self.change_setting(Change::SaveSync(on)) {
             self.toast(tr!("Could not save the settings"));
         }
+        self.forget_sync_statuses();
         if on {
             self.scan_storage();
         }
@@ -608,6 +635,78 @@ impl App {
         if !self.change_setting(Change::SyncStates(on)) {
             self.toast(tr!("Could not save the settings"));
         }
+        self.forget_sync_statuses();
+    }
+
+    /// Forgets the statuses, which were of another storage or of another
+    /// choice of files.
+    fn forget_sync_statuses(&mut self) {
+        self.sync.statuses.clear();
+        self.sync.asked.clear();
+    }
+
+    /// Whether a Sync is running, for the icon of the title bar.
+    pub(super) fn sync_running(&self) -> bool {
+        self.sync.running > 0
+    }
+
+    /// The Sync status of the game of a row with `action`, as the list
+    /// draws it: 0 none, 1 synced, 2 not synced, 3 Conflict.
+    pub(super) fn sync_glyph(&self, action: &Action) -> i32 {
+        match self.row_sync_status(action).and_then(GameStatus::worse) {
+            None => 0,
+            Some(Status::Synced) => 1,
+            Some(Status::NotSynced) => 2,
+            Some(Status::Conflict) => 3,
+        }
+    }
+
+    /// The status of the game of a row with `action`, when save sync is
+    /// on and the Sync thread told it.
+    fn row_sync_status(&self, action: &Action) -> Option<&GameStatus> {
+        self.settings().sync_storage()?;
+        let rom = self.action_rom(action)?;
+        self.sync.statuses.get(&rom.rompath)?.as_ref()
+    }
+
+    /// Asks the Sync thread for the status of the games of `rows` that it
+    /// did not tell since the last Sync.
+    pub(super) fn ask_sync_status(&mut self, rows: &[Item]) {
+        let Some(options) = self.sync_options() else {
+            return;
+        };
+        let games: Vec<Game> = rows
+            .iter()
+            .filter_map(|it| self.action_rom(&it.action))
+            .filter(|rom| !self.sync.asked.contains(&rom.rompath))
+            .map(|rom| Game::of(&rom))
+            .collect();
+        if games.is_empty() {
+            return;
+        }
+        self.sync
+            .asked
+            .extend(games.iter().map(|g| g.rompath.clone()));
+        if let Some(h) = self.sync_handle() {
+            h.status(&options, games);
+        }
+    }
+
+    /// The Sync status of the game of a row with `action` in words, a line
+    /// for its Saves and one for its Savestates, for the info panel.
+    pub(super) fn sync_info(&self, action: &Action) -> Option<String> {
+        let status = self.row_sync_status(action)?;
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |d| d.as_secs());
+        let lines: Vec<String> = [
+            status.saves.as_ref().map(|p| saves_line(p, now)),
+            status.states.as_ref().map(|p| states_line(p, now)),
+        ]
+        .into_iter()
+        .flatten()
+        .collect();
+        (!lines.is_empty()).then(|| lines.join("\n"))
     }
 
     /// "Delete savestates" for the context menu of `rom`, when the game
@@ -690,6 +789,7 @@ impl App {
             return;
         };
         self.sync.seq = h.delete_states(&options, Game::of(rom), remote);
+        self.sync.running += 1;
         if remote {
             self.sync.window = Some(Window::DeleteStates(rom.label.clone()));
             self.show_sync_window(tr!("Deleting the savestates from the Sync storage…"));
@@ -755,6 +855,7 @@ impl App {
 
     fn set_sync_url(&mut self, text: &str) {
         if text.is_empty() {
+            self.forget_sync_statuses();
             self.change_setting(Change::SyncStorage(String::new()));
             self.toast(tr!("Save sync is off"));
             return;
@@ -769,6 +870,7 @@ impl App {
         self.change_setting(Change::SyncStorage(url.clone()));
         // The Conflicts of the old storage stay in its record.
         self.sync.conflicts.clear();
+        self.forget_sync_statuses();
         let prompt = tr!("Password for {url}, empty for none", url = url.as_str());
         self.osk = Some((Osk::new(prompt, ""), Typing::SyncPassword { url }));
     }
@@ -924,6 +1026,53 @@ fn date_time(secs: u64) -> String {
     )
 }
 
+/// The line of the info panel about the Saves of a game.
+fn saves_line(part: &Part, now: u64) -> String {
+    match (part.status, age(part.synced, now), part.writer.as_deref()) {
+        (Status::Conflict, ..) => tr!("Save: in conflict").to_owned(),
+        (Status::NotSynced, ..) => tr!("Save: not synced").to_owned(),
+        (Status::Synced, Some(age), Some(console)) => {
+            tr!("Save: synced {age} ({console})", age, console)
+        }
+        (Status::Synced, Some(age), None) => tr!("Save: synced {age}", age),
+        (Status::Synced, None, Some(console)) => tr!("Save: synced ({console})", console),
+        (Status::Synced, None, None) => tr!("Save: synced").to_owned(),
+    }
+}
+
+/// The line of the info panel about the Savestates of a game.
+fn states_line(part: &Part, now: u64) -> String {
+    match (part.status, age(part.synced, now), part.writer.as_deref()) {
+        (Status::Conflict, ..) => tr!("Savestates: in conflict").to_owned(),
+        (Status::NotSynced, ..) => tr!("Savestates: not synced").to_owned(),
+        (Status::Synced, Some(age), Some(console)) => {
+            tr!("Savestates: synced {age} ({console})", age, console)
+        }
+        (Status::Synced, Some(age), None) => tr!("Savestates: synced {age}", age),
+        (Status::Synced, None, Some(console)) => {
+            tr!("Savestates: synced ({console})", console)
+        }
+        (Status::Synced, None, None) => tr!("Savestates: synced").to_owned(),
+    }
+}
+
+/// How long ago `then` was, both in seconds since 1970, as "2 days ago".
+/// `None` without a time, or when it is after `now`: one of the two
+/// clocks was wrong.
+fn age(then: Option<u64>, now: u64) -> Option<String> {
+    let secs = now.checked_sub(then?)?;
+    let (minutes, hours, days) = (secs / 60, secs / 3600, secs / 86400);
+    Some(if minutes == 0 {
+        tr!("just now").to_owned()
+    } else if hours == 0 {
+        trn!("{n} minute ago", "{n} minutes ago", minutes)
+    } else if days == 0 {
+        trn!("{n} hour ago", "{n} hours ago", hours)
+    } else {
+        trn!("{n} day ago", "{n} days ago", days)
+    })
+}
+
 /// What the user reads when a Sync set the auto state of a game aside.
 fn set_aside_text(aside: &SetAside) -> String {
     match &aside.console {
@@ -975,6 +1124,35 @@ fn random_u16() -> u16 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_age_of_a_sync_reads_in_the_largest_unit() {
+        let now = 1_800_000_000;
+        assert_eq!(age(Some(now - 30), now).as_deref(), Some("just now"));
+        assert_eq!(age(Some(now - 60), now).as_deref(), Some("1 minute ago"));
+        assert_eq!(age(Some(now - 7200), now).as_deref(), Some("2 hours ago"));
+        assert_eq!(
+            age(Some(now - 3 * 86400), now).as_deref(),
+            Some("3 days ago")
+        );
+        assert_eq!(age(Some(now + 5), now), None, "a clock went back");
+        assert_eq!(age(None, now), None);
+        let part = Part {
+            status: Status::Synced,
+            differs: false,
+            synced: Some(now - 2 * 86400),
+            writer: Some("Miyoo Mini Flip 3fa2".into()),
+        };
+        assert_eq!(
+            saves_line(&part, now),
+            "Save: synced 2 days ago (Miyoo Mini Flip 3fa2)"
+        );
+        let part = Part {
+            status: Status::NotSynced,
+            ..part
+        };
+        assert_eq!(states_line(&part, now), "Savestates: not synced");
+    }
 
     #[test]
     fn a_storage_url_names_a_folder_without_a_password() {

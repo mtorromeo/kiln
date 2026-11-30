@@ -1038,6 +1038,76 @@ msgid "Image of savestate {n}"
 msgstr "সেভস্টেট {n}-এর ছবি"
 
 #: src/app/sync.rs
+msgid "Save: in conflict"
+msgstr "সেভ: সংঘর্ষ"
+
+#: src/app/sync.rs
+msgid "Save: not synced"
+msgstr "সেভ: সিঙ্ক হয়নি"
+
+#: src/app/sync.rs
+msgid "Save: synced {age} ({console})"
+msgstr "সেভ: {age} সিঙ্ক হয়েছে ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced {age}"
+msgstr "সেভ: {age} সিঙ্ক হয়েছে"
+
+#: src/app/sync.rs
+msgid "Save: synced ({console})"
+msgstr "সেভ: সিঙ্ক হয়েছে ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced"
+msgstr "সেভ: সিঙ্ক হয়েছে"
+
+#: src/app/sync.rs
+msgid "Savestates: in conflict"
+msgstr "সেভস্টেট: সংঘর্ষ"
+
+#: src/app/sync.rs
+msgid "Savestates: not synced"
+msgstr "সেভস্টেট: সিঙ্ক হয়নি"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age} ({console})"
+msgstr "সেভস্টেট: {age} সিঙ্ক হয়েছে ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age}"
+msgstr "সেভস্টেট: {age} সিঙ্ক হয়েছে"
+
+#: src/app/sync.rs
+msgid "Savestates: synced ({console})"
+msgstr "সেভস্টেট: সিঙ্ক হয়েছে ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced"
+msgstr "সেভস্টেট: সিঙ্ক হয়েছে"
+
+#: src/app/sync.rs
+msgid "just now"
+msgstr "এইমাত্র"
+
+#: src/app/sync.rs
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} মিনিট আগে"
+msgstr[1] "{n} মিনিট আগে"
+
+#: src/app/sync.rs
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} ঘণ্টা আগে"
+msgstr[1] "{n} ঘণ্টা আগে"
+
+#: src/app/sync.rs
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} দিন আগে"
+msgstr[1] "{n} দিন আগে"
+
+#: src/app/sync.rs
 msgid ""
 "This console's automatic savestate is older than the save from {console}: "
 "starting from the save"

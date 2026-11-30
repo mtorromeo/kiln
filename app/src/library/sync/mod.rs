@@ -6,12 +6,14 @@
 //! into what to do with it. [`file`] does it for one file on a share.
 //! [`layout`] names a game's Saves and Savestates on the storage,
 //! [`writers`] keeps who wrote each file there, [`scan`] finds the games
-//! whose files changed, and [`thread`] runs the Syncs.
+//! whose files changed, [`status`] tells the user where a game stands,
+//! and [`thread`] runs the Syncs.
 
 pub mod decide;
 pub mod file;
 pub mod layout;
 pub mod record;
 pub mod scan;
+pub mod status;
 pub mod thread;
 pub mod writers;

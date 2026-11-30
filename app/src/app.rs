@@ -2012,14 +2012,24 @@ impl App {
         }
     }
 
+    /// The game on the SD card of a row with `action`.
+    fn action_rom(&self, action: &Action) -> Option<Rom> {
+        match *action {
+            Action::Launch(i) => self.folder_rom(i),
+            Action::PlayListed(i) => self.listed.get(i).cloned(),
+            Action::PlayFound(i) => self.stack.last()?.found.get(i).cloned(),
+            _ => None,
+        }
+    }
+
     /// The image file of the selected game, if it has one, and the game file
     /// to show in its place when the image file is missing.
     fn current_art(&self) -> Option<(PathBuf, Option<PathBuf>)> {
-        let art = |rom: &Rom| (rom.imgpath.clone(), art::cart_candidate(&rom.rompath));
-        match self.current()?.action {
-            Action::Launch(i) => Some(art(&self.folder_rom(i)?)),
-            Action::PlayListed(i) => Some(art(self.listed.get(i)?)),
-            Action::PlayFound(i) => Some(art(self.stack.last()?.found.get(i)?)),
+        let action = self.current()?.action.clone();
+        if let Some(rom) = self.action_rom(&action) {
+            return Some((rom.imgpath.clone(), art::cart_candidate(&rom.rompath)));
+        }
+        match action {
             Action::Remote(n) => {
                 let (system, stem) = self.remote_art_game(n)?;
                 Some((
@@ -3189,6 +3199,7 @@ impl App {
                     dim: it.dim,
                     progress: it.progress,
                     icon: if grid { self.row_icon(&it.action) } else { 0 },
+                    sync: self.sync_glyph(&it.action),
                 }
             })
             .collect();
@@ -3214,6 +3225,7 @@ impl App {
         }
         ui.set_empty_text(SharedString::from(tr!("Nothing here")));
         self.render_art(visible);
+        self.ask_sync_status(&shown);
         self.render_info();
         let ui = &self.ui;
 
@@ -3240,6 +3252,7 @@ impl App {
             0xff00_0000 | self.settings().accent_rgb(),
         ));
         ui.set_charging(s.charging);
+        ui.set_sync_running(self.sync_running());
         let wifi_on = self.wifi_on();
         ui.set_wifi_bars(if !wifi_on || !s.wifi.connected() {
             -1

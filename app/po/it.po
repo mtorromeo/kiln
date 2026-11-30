@@ -997,19 +997,19 @@ msgstr ""
 #: src/app/sync.rs
 msgid "and {n} more file"
 msgid_plural "and {n} more files"
-msgstr[0] "e altro {n} file"
+msgstr[0] "e {n} altro file"
 msgstr[1] "e altri {n} file"
 
 #: src/app/sync.rs
 msgid "Keep one copy. The other one is lost."
-msgstr "Tenere una copia. L'altra va persa."
+msgstr "Tieni una copia. L'altra va persa."
 
 #: src/app/sync.rs
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
 msgstr ""
-"Questa console non può caricare alcuni stati salvati sull'archivio di "
+"Questa console non carica alcuni stati salvati dell'archivio di "
 "sincronizzazione. Tenerli cancella quelli di questa console."
 
 #: src/app/sync.rs
@@ -1026,7 +1026,7 @@ msgstr "questa console {date}"
 
 #: src/app/sync.rs
 msgid "not on this console"
-msgstr "non su questa console"
+msgstr "non c'è su questa console"
 
 #: src/app/sync.rs
 msgid "unknown writer"
@@ -1063,6 +1063,76 @@ msgstr "Stato salvato {n}"
 #: src/app/sync.rs
 msgid "Image of savestate {n}"
 msgstr "Immagine dello stato salvato {n}"
+
+#: src/app/sync.rs
+msgid "Save: in conflict"
+msgstr "Salvataggio: in conflitto"
+
+#: src/app/sync.rs
+msgid "Save: not synced"
+msgstr "Salvataggio: non sincronizzato"
+
+#: src/app/sync.rs
+msgid "Save: synced {age} ({console})"
+msgstr "Salvataggio: sincronizzato {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced {age}"
+msgstr "Salvataggio: sincronizzato {age}"
+
+#: src/app/sync.rs
+msgid "Save: synced ({console})"
+msgstr "Salvataggio: sincronizzato ({console})"
+
+#: src/app/sync.rs
+msgid "Save: synced"
+msgstr "Salvataggio: sincronizzato"
+
+#: src/app/sync.rs
+msgid "Savestates: in conflict"
+msgstr "Stati salvati: in conflitto"
+
+#: src/app/sync.rs
+msgid "Savestates: not synced"
+msgstr "Stati salvati: non sincronizzati"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age} ({console})"
+msgstr "Stati salvati: sincronizzati {age} ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced {age}"
+msgstr "Stati salvati: sincronizzati {age}"
+
+#: src/app/sync.rs
+msgid "Savestates: synced ({console})"
+msgstr "Stati salvati: sincronizzati ({console})"
+
+#: src/app/sync.rs
+msgid "Savestates: synced"
+msgstr "Stati salvati: sincronizzati"
+
+#: src/app/sync.rs
+msgid "just now"
+msgstr "adesso"
+
+#: src/app/sync.rs
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] "{n} minuto fa"
+msgstr[1] "{n} minuti fa"
+
+#: src/app/sync.rs
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] "{n} ora fa"
+msgstr[1] "{n} ore fa"
+
+#: src/app/sync.rs
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] "{n} giorno fa"
+msgstr[1] "{n} giorni fa"
 
 #: src/app/sync.rs
 msgid ""
@@ -1868,9 +1938,7 @@ msgstr "di terze parti"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr ""
-"Su questa console non c'è una copia da tenere. Scegli la copia "
-"dell'archivio di sincronizzazione."
+msgstr "Su questa console non c'è una copia da tenere. Scegli la copia dell'archivio di sincronizzazione."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2027,6 +2095,12 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Cartucce in evidenza dal BBS di Lexaloffle"
+
+#~ msgid "unknown console"
+#~ msgstr "console sconosciuta"
+
+#~ msgid "{file}: {here}; Sync storage: {there}"
+#~ msgstr "{file}: {here}; archivio di sincronizzazione: {there}"
 
 #~ msgid ""
 #~ "The saves of this game changed on this console and on the Sync storage "
