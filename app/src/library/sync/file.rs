@@ -885,6 +885,7 @@ mod tests {
             saves: s.dir.join("saves/gpSP"),
             states: s.dir.join("states/gpSP"),
             stem: "Game".into(),
+            save: crate::library::retroarch::SaveAdapter::Srm,
         });
         let save = Save {
             saves: &saves,

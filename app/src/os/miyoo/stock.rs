@@ -554,6 +554,33 @@ mod tests {
             files.saves.path(Kind::Srm),
             root.join("RetroArch/.retroarch/saves/Golden Sun.srm")
         );
+        // The Mini Plus's gpSP keeps its own file, with its option at
+        // "gpSP" in config/gpSP/gpSP.opt.
+        let ra = root.join("RetroArch/.retroarch");
+        std::fs::write(
+            ra.join("cores/gpsp_libretro.so"),
+            b"\x7fELF\0gpSP\0gpsp_save_method\0gpSP|libretro\0",
+        )
+        .expect("so");
+        std::fs::create_dir_all(ra.join("config/gpSP")).expect("mkdir");
+        std::fs::write(
+            ra.join("config/gpSP/gpSP.opt"),
+            b"gpsp_save_method = \"gpSP\"\n",
+        )
+        .expect("opt");
+        let files = layout::game_files(&paths, &gba).expect("files");
+        let sav = ra.join("saves/Golden Sun.sav");
+        assert_eq!(files.saves.path(Kind::Srm), sav);
+        assert_eq!(files.files[0].remote, "Saves/gba/Golden Sun.srm");
+        // A Save of gpSP through RetroArch on another console.
+        let mut data = vec![0xFF; 0x20000];
+        data[..0x73a0].fill(7);
+        files.saves.write(Kind::Srm, &data).expect("write");
+        assert_eq!(std::fs::metadata(&sav).expect("sav").len(), 0x8000);
+        assert_eq!(
+            files.saves.read(Kind::Srm).expect("read").as_deref(),
+            Some(&data[..0x8000])
+        );
         std::fs::remove_dir_all(&root).expect("clean up");
     }
 

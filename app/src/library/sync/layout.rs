@@ -205,6 +205,7 @@ mod tests {
             saves: PathBuf::from("/sd/Saves/CurrentProfile/saves").join(core),
             states: PathBuf::from("/sd/Saves/CurrentProfile/states").join(core),
             stem: stem.into(),
+            save: crate::library::retroarch::SaveAdapter::Srm,
         }
     }
 

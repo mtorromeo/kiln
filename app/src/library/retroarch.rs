@@ -8,9 +8,14 @@
 //! 1.22's `runloop.c`. The user can change these keys in RetroArch's menu,
 //! so no path is fixed here.
 //!
-//! [`rzip`] reads RetroArch's compressed files.
+//! [`rzip`] reads RetroArch's compressed files. [`adapter`] knows the
+//! cores that keep the battery RAM in a file of their own.
 
+pub mod adapter;
+mod gpsp;
 pub mod rzip;
+
+pub use adapter::SaveAdapter;
 
 use std::collections::HashMap;
 use std::fs;
@@ -245,6 +250,8 @@ pub struct GameFiles {
     /// The name of the files before their extension: the content file's
     /// name without its last extension.
     pub stem: String,
+    /// How the core keeps the cartridge's battery RAM.
+    pub save: SaveAdapter,
 }
 
 /// The two kinds of files RetroArch places with the same rules.
@@ -356,8 +363,43 @@ impl Install {
             saves: self.placed(&config, Placed::Saves, name, content),
             states: self.placed(&config, Placed::States, name, content),
             stem: stem(content),
+            save: SaveAdapter::of(&core, || self.core_options(&config, name, content), content),
             core,
         }
+    }
+
+    /// The core options file RetroArch reads for `content` with the core
+    /// named `library_name`. It reads one file: with
+    /// `game_specific_options` on, the game's `<stem>.opt` or the content
+    /// folder's `<folder>.opt` when one exists, else the core's
+    /// `<core>.opt`, all in the core's folder of `rgui_config_directory`.
+    /// With `global_core_options` on, `core_options_path` or
+    /// `retroarch-core-options.cfg` beside the main file takes the core's
+    /// place.
+    fn core_options(&self, config: &Config, library_name: &str, content: &Path) -> Config {
+        let dir = self
+            .dir(config, "rgui_config_directory")
+            .or_else(|| self.config.parent().map(Path::to_path_buf))
+            .unwrap_or_default()
+            .join(library_name);
+        let mut files = Vec::new();
+        if config.flag("game_specific_options", true) {
+            files.push(dir.join(format!("{}.opt", stem(content))));
+            files.extend(parent_name(content).map(|f| dir.join(format!("{f}.opt"))));
+        }
+        if config.flag("global_core_options", false) {
+            files.push(
+                self.dir(config, "core_options_path")
+                    .unwrap_or_else(|| self.config.with_file_name("retroarch-core-options.cfg")),
+            );
+        } else {
+            files.push(dir.join(format!("{library_name}.opt")));
+        }
+        files
+            .iter()
+            .find(|f| f.is_file())
+            .map(|f| Config::read(f))
+            .unwrap_or_default()
     }
 
     /// The folder of one kind of file. A missing folder, or "in the
@@ -481,6 +523,44 @@ fn run_coreinfo(so: &Path) -> Option<CoreInfo> {
         library_name: name.to_owned(),
         library_version: (!version.is_empty()).then(|| version.to_owned()),
     })
+}
+
+/// The first of `names` that the core `so` holds as a whole string. A
+/// core is about 1 MB, so the answer is kept for each file, its size and
+/// its time.
+fn checked_name(so: &Path, names: &[&str]) -> Option<String> {
+    type Key = (PathBuf, u64, Option<std::time::SystemTime>, String);
+    static CHECKED: std::sync::Mutex<Vec<(Key, Option<String>)>> =
+        std::sync::Mutex::new(Vec::new());
+    let meta = fs::metadata(so).ok()?;
+    let key: Key = (
+        so.to_path_buf(),
+        meta.len(),
+        meta.modified().ok(),
+        names.join("\0"),
+    );
+    let mut checked = CHECKED
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    if let Some((_, name)) = checked.iter().find(|(k, _)| *k == key) {
+        return name.clone();
+    }
+    let binary = fs::read(so).ok()?;
+    let name = names
+        .iter()
+        .find(|name| !name.is_empty() && has_string(&binary, name))
+        .map(|n| (*n).to_owned());
+    checked.push((key, name.clone()));
+    name
+}
+
+/// Whether `binary` holds `text` as a whole C string, between two NULs.
+fn has_string(binary: &[u8], text: &str) -> bool {
+    let mut needle = Vec::with_capacity(text.len() + 2);
+    needle.push(0);
+    needle.extend_from_slice(text.as_bytes());
+    needle.push(0);
+    binary.windows(needle.len()).any(|w| w == needle)
 }
 
 /// The name of the folder that holds `content`.
@@ -611,6 +691,7 @@ mod tests {
         );
         assert_eq!(files.states, t.0.join("RetroArch/states/Gambatte"));
         assert_eq!(files.stem, "Tetris (World)");
+        assert_eq!(files.save, SaveAdapter::Srm);
     }
 
     #[test]
@@ -704,6 +785,41 @@ mod tests {
         assert_eq!(
             ContentDir::Beside.of(Placed::Saves, Path::new("/mnt/mmc/Roms/GBA/Game.gba")),
             Path::new("/mnt/mmc/Roms/GBA")
+        );
+    }
+
+    #[test]
+    fn older_gpsp_cores_keep_their_own_save_file() {
+        let t = TempDir::new("gpsp");
+        let ra = install(&t.0, "rgui_config_directory = \":/config\"\n");
+        let mut core = Core::named("gpSP");
+        core.so = t.0.join("gpsp_libretro.so");
+        let rom = Path::new("/sd/Roms/GBA/Game.gba");
+        let gpsp = SaveAdapter::GpspSav {
+            content: rom.to_path_buf(),
+        };
+        fs::write(&core.so, b"\x7fELF\0gpSP\0").expect("so");
+        assert_eq!(
+            ra.game_files(core.clone(), rom).save,
+            SaveAdapter::GpspSrm {
+                content: rom.to_path_buf()
+            },
+            "no option: the whole buffer in the .srm"
+        );
+        // A core of the same size and time would be taken as the same one.
+        fs::write(&core.so, b"\x7fELF\0gpSP\0gpsp_save_method\0").expect("so");
+        assert_eq!(ra.game_files(core.clone(), rom).save, gpsp, "the default");
+        let dir = t.0.join("RetroArch/config/gpSP");
+        fs::create_dir_all(&dir).expect("mkdir");
+        fs::write(dir.join("gpSP.opt"), "gpsp_save_method = \"libretro\"\n").expect("opt");
+        assert_eq!(ra.game_files(core.clone(), rom).save, SaveAdapter::Srm);
+        // The game's own file is the one RetroArch reads.
+        fs::write(dir.join("Game.opt"), "gpsp_save_method = \"gpSP\"\n").expect("opt");
+        assert_eq!(ra.game_files(core.clone(), rom).save, gpsp);
+        assert_eq!(
+            ra.game_files(core, Path::new("/sd/Roms/GBA/Other.gba"))
+                .save,
+            SaveAdapter::Srm
         );
     }
 

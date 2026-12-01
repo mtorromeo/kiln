@@ -159,6 +159,7 @@ mod tests {
             saves: dir.join("saves"),
             states: dir.join("states"),
             stem: "Game".into(),
+            save: crate::library::retroarch::SaveAdapter::Srm,
         })
     }
 

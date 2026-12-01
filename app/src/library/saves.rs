@@ -9,6 +9,10 @@
 //! the same Save. [`GameSaves::write`] writes a Save uncompressed:
 //! RetroArch reads both forms, and compresses it again at its next write
 //! when its setting is on.
+//!
+//! A core may keep the battery RAM in a file of its own. Its
+//! [`SaveAdapter`](crate::library::retroarch::SaveAdapter) names that
+//! file and turns the Save into its bytes.
 
 use std::fs;
 use std::io;
@@ -52,31 +56,55 @@ impl GameSaves {
         &self.files.core.library_name
     }
 
-    /// The name of one kind of Save's file: the game's stem and the
-    /// kind's extension.
+    /// The name of one kind of Save's file on the Sync storage: the
+    /// game's stem and the kind's extension.
     pub fn file_name(&self, kind: Kind) -> String {
         format!("{}.{}", self.files.stem, kind.extension())
     }
 
-    /// The file of one kind of Save, whether it exists or not.
+    /// The file of one kind of Save on this console, whether it exists or
+    /// not.
     pub fn path(&self, kind: Kind) -> PathBuf {
-        self.files.saves.join(self.file_name(kind))
+        let name = match kind {
+            Kind::Srm => self.files.save.file_name(&self.files.stem),
+            Kind::Rtc => self.file_name(kind),
+        };
+        self.files.saves.join(name)
     }
 
     /// The uncompressed bytes of one kind of Save, `None` when it does not
     /// exist.
     pub fn read(&self, kind: Kind) -> io::Result<Option<Vec<u8>>> {
         match fs::read(self.path(kind)) {
-            Ok(data) => rzip::decode(data).map(Some),
+            Ok(data) => {
+                let data = rzip::decode(data)?;
+                Ok(Some(match kind {
+                    Kind::Srm => {
+                        let here = fs::metadata(self.path(kind)).ok().map(|m| m.len());
+                        self.files.save.to_storage(&data, here).to_vec()
+                    }
+                    Kind::Rtc => data,
+                }))
+            }
             Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(None),
             Err(e) => Err(e),
         }
     }
 
     /// Writes one kind of Save, uncompressed, in place of the one there,
-    /// as [`fsutil::replace`] does.
+    /// as [`fsutil::replace`] does. The battery RAM's file gets the bytes
+    /// that the core's
+    /// [`SaveAdapter`](crate::library::retroarch::SaveAdapter) gives.
     pub fn write(&self, kind: Kind, data: &[u8]) -> io::Result<()> {
-        fsutil::replace(&self.path(kind), data)
+        let path = self.path(kind);
+        let data = match kind {
+            Kind::Srm => {
+                let here = fs::metadata(&path).ok().map(|m| m.len());
+                self.files.save.to_card(data, here).into_owned()
+            }
+            Kind::Rtc => data.to_vec(),
+        };
+        fsutil::replace(&path, &data)
     }
 }
 
@@ -99,6 +127,7 @@ mod tests {
             saves: dir.join("Gambatte"),
             states: dir.join("states"),
             stem: "Pokemon - Gold Version (USA, Europe)".into(),
+            save: crate::library::retroarch::SaveAdapter::Srm,
         })
     }
 
@@ -152,6 +181,38 @@ mod tests {
             .map(|e| e.expect("entry").file_name())
             .collect();
         assert_eq!(names, ["Pokemon - Gold Version (USA, Europe).srm"]);
+        fs::remove_dir_all(&dir).expect("clean up");
+    }
+
+    #[test]
+    fn gpsp_writes_its_own_file_cut_to_the_cartridge_size() {
+        let dir = std::env::temp_dir().join(format!("kiln-test-saves-gpsp-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(dir.join("saves")).expect("mkdir");
+        // The 32 KiB file on the card tells the chip's size.
+        fs::write(dir.join("saves/Game.sav"), vec![0x55; 0x8000]).expect("sav");
+        let s = GameSaves::new(GameFiles {
+            core: crate::library::retroarch::Core::named("gpSP"),
+            saves: dir.join("saves"),
+            states: dir.join("states"),
+            stem: "Game".into(),
+            save: crate::library::retroarch::SaveAdapter::GpspSav {
+                content: dir.join("Game.gba"),
+            },
+        });
+        assert_eq!(s.path(Kind::Srm), dir.join("saves/Game.sav"));
+        // A Save of gpSP's whole 128 KiB buffer, 0x73a0 bytes of it used.
+        let mut data = vec![0xFF; 0x20000];
+        data[..0x73a0].fill(7);
+        s.write(Kind::Srm, &data).expect("write");
+        assert_eq!(
+            fs::read(dir.join("saves/Game.sav")).expect("read"),
+            data[..0x8000].to_vec()
+        );
+        assert_eq!(
+            s.read(Kind::Srm).expect("read").as_deref(),
+            Some(&data[..0x8000])
+        );
         fs::remove_dir_all(&dir).expect("clean up");
     }
 }
