@@ -823,6 +823,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "{game} kayıtları eşitleniyor ({n} / {total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Eşitleme başarısız: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Eşitleme başarısız"
 
@@ -854,10 +858,6 @@ msgstr[1] "Bu konsoldaki çakışmadaki {n} oyunun kopyaları kaybolur."
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "Tümünü tut"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "Eşitleme başarısız: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

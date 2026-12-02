@@ -883,7 +883,7 @@ mod tests {
         let saves = GameSaves::new(crate::library::retroarch::GameFiles {
             core: crate::library::retroarch::Core::named("gpSP"),
             saves: s.dir.join("saves/gpSP"),
-            states: s.dir.join("states/gpSP"),
+            states: Some(s.dir.join("states/gpSP")),
             stem: "Game".into(),
             save: crate::library::retroarch::SaveAdapter::Srm,
         });

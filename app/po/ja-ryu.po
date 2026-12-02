@@ -808,6 +808,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "{game}ぬセーブデータどうきゆーん（{n}/{total}）…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "どうきぬしっぱいさびーん：{error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "どうきぬしっぱいさびーん"
 
@@ -837,10 +841,6 @@ msgstr[0] "ちゅくるちゅーぬゲームーぬこのほんたいぬコピー
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "ぜんぶのこし"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "どうきぬしっぱいさびーん：{error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

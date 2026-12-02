@@ -14,7 +14,7 @@ pub mod power;
 pub mod systems;
 pub mod timezone;
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use super::Caps;
 use crate::console::system::SystemPaths;
@@ -184,6 +184,9 @@ pub fn emulator_defs(paths: &Paths) -> Vec<EmulatorDef> {
 /// for a system that a program of its own starts.
 pub fn game_files(rom: &Rom) -> Option<GameFiles> {
     let system = games::emu_id(rom).and_then(|id| systems::by_dir(&id))?;
+    if (system.dir, system.core) == ("NDS", None) {
+        return Some(drastic(&rom.rompath));
+    }
     let core = system.core?.strip_suffix(".so")?;
     if !core.ends_with("_libretro") {
         return None;
@@ -198,6 +201,23 @@ pub fn game_files(rom: &Rom) -> Option<GameFiles> {
     let install = retroarch(config);
     let core = install.core(core)?;
     Some(install.game_files(core, &rom.rompath))
+}
+
+/// The files of the Nintendo DS game `content`, which [`command`] starts
+/// with the firmware's DraStic through `setNDS.sh`. The script links
+/// DraStic's `backup/` to `save_nds/backup` on the game's card, the card
+/// in slot 2 when the path starts with [`SDCARD2`], else the card in slot 1.
+fn drastic(content: &Path) -> GameFiles {
+    let card = if content.starts_with(SDCARD2) {
+        SDCARD2
+    } else {
+        SDCARD
+    };
+    crate::library::native::drastic(
+        PathBuf::from("/mnt/vendor/deep/drastic/drastic"),
+        Path::new(card).join("save_nds/backup"),
+        content,
+    )
 }
 
 /// RetroArch as [`command`] starts it, reading `config`. `dmenu_ln` runs
@@ -272,13 +292,35 @@ mod tests {
                     "{cfg} on {card}"
                 );
                 assert_eq!(
-                    files.states,
-                    Path::new(&format!("{folder}/states_RA/Roms/GBA/RPG/mGBA")),
+                    files.states.as_deref(),
+                    Some(Path::new(&format!("{folder}/states_RA/Roms/GBA/RPG/mGBA"))),
                     "{cfg} on {card}"
                 );
                 assert_eq!(files.stem, "Golden Sun (USA)");
             }
         }
+    }
+
+    #[test]
+    fn drastic_keeps_the_saves_on_the_games_card() {
+        let mmc = drastic(Path::new("/mnt/mmc/Roms/NDS/Game.zip"));
+        assert_eq!(mmc.core.library_name, "DraStic");
+        assert_eq!(mmc.saves, Path::new("/mnt/mmc/save_nds/backup"));
+        assert_eq!(mmc.states, None);
+        let sd = drastic(Path::new("/mnt/sdcard/Roms/NDS/Game.zip"));
+        assert_eq!(sd.saves, Path::new("/mnt/sdcard/save_nds/backup"));
+        // A Save that DraStic wrote on the console is read whole.
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/saves/rg35xxsp");
+        let rom = "1528 - Fullmetal Alchemist - Trading Card Game (U)(Xenophobia).zip";
+        let mut files = drastic(&Path::new("/mnt/mmc/Roms/NDS").join(rom));
+        files.saves = fixture.join("save_nds/backup");
+        let saves = crate::library::saves::GameSaves::new(files);
+        let data = saves
+            .read(crate::library::saves::Kind::Srm)
+            .expect("read")
+            .expect("a Save");
+        assert_eq!((data.len(), crc32fast::hash(&data)), (8314, 0xe04d_3218));
+        assert!(data.ends_with(b"|-DESMUME SAVE-|"));
     }
 
     #[test]

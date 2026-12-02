@@ -208,7 +208,7 @@ mod tests {
                 Files {
                     core: Core::named("gpSP"),
                     saves: dir.join("saves/gpSP"),
-                    states: dir.join("states/gpSP"),
+                    states: Some(dir.join("states/gpSP")),
                     stem: "Game".into(),
                     save: crate::library::retroarch::SaveAdapter::Srm,
                 },

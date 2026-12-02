@@ -93,6 +93,9 @@ pub enum Event {
     /// The answer to [`Command::Status`]: each game by its path in
     /// MainUI's form, with no status when Kiln does not synchronise it.
     Status(Vec<(PathBuf, Option<GameStatus>)>),
+    /// A game of a Status batch whose files cannot be read, as `label:
+    /// message`. Its status is `None` in the batch.
+    Failed(String),
     /// The Sync `seq` started the game `label`, the game number `done + 1`
     /// of `total`.
     Progress {
@@ -343,6 +346,10 @@ impl Worker {
                             Ok(files) => Some(status::of(&record, &files, options.states)),
                             Err(Unsynced::SharedWith(other)) => Some(GameStatus::shared(other)),
                             Err(Unsynced::Unknown) => None,
+                            Err(Unsynced::Failed(e)) => {
+                                self.send(Event::Failed(format!("{}: {e}", game.label)));
+                                None
+                            }
                         };
                         (game.rompath, status)
                     })
@@ -457,6 +464,9 @@ impl Worker {
     ) -> Report {
         let stop = self.stop(seq);
         let mut found = Vec::new();
+        // The games whose files cannot be read are left out of the Sync,
+        // and named in its errors.
+        let mut skipped = Vec::new();
         for (game, keep) in games {
             if stop.cancelled() {
                 return Report {
@@ -464,8 +474,10 @@ impl Worker {
                     ..Report::default()
                 };
             }
-            if let Ok(files) = layout::game_files(&self.paths, &game.rom()) {
-                found.push((game, keep, files));
+            match layout::game_files(&self.paths, &game.rom()) {
+                Ok(files) => found.push((game, keep, files)),
+                Err(Unsynced::Failed(e)) => skipped.push(format!("{}: {e}", game.label)),
+                Err(Unsynced::Unknown | Unsynced::SharedWith(_)) => {}
             }
         }
         let share = match self.open(&options.url) {
@@ -505,7 +517,9 @@ impl Worker {
             }
         }
         run.save_record();
-        run.report
+        let mut report = run.report;
+        report.errors.extend(skipped);
+        report
     }
 
     /// Deletes the Savestates of `game` on this console, and with
@@ -517,8 +531,14 @@ impl Worker {
         remote: bool,
         seq: u64,
     ) -> Report {
-        let Ok(files) = layout::game_files(&self.paths, &game.rom()) else {
-            return delete_unsynced(&self.paths, game);
+        let files = match layout::game_files(&self.paths, &game.rom()) {
+            Ok(files) => files,
+            Err(Unsynced::Failed(e)) => {
+                return Self::failed(&anyhow::anyhow!("{}: {e}", game.label));
+            }
+            Err(Unsynced::Unknown | Unsynced::SharedWith(_)) => {
+                return delete_unsynced(&self.paths, game);
+            }
         };
         if !remote {
             let mut record = Record::open(&self.record_dir(), &options.url);
@@ -1207,7 +1227,7 @@ mod tests {
                 Files {
                     core,
                     saves: dir.join("saves/gpSP"),
-                    states: dir.join("states/gpSP"),
+                    states: Some(dir.join("states/gpSP")),
                     stem: "Game".into(),
                     save: crate::library::retroarch::SaveAdapter::Srm,
                 },

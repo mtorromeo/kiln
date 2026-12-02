@@ -10,3 +10,6 @@ in `/mnt/vendor/deep/retro`), November 2026:
   `/mnt/mmc/Roms/GBA/Lunar Legend (USA).zip` wrote
   `/mnt/mmc/saves_RA/Roms/GBA/mGBA/Lunar Legend (USA).srm` and
   `/mnt/mmc/states_RA/Roms/GBA/mGBA/Lunar Legend (USA).state.auto`.
+- `save_nds/backup/*.dsv`: a Save of DraStic, the Nintendo DS emulator,
+  which `setNDS.sh` points at `save_nds/backup` on the game's card: 8 KiB
+  of the cartridge's backup memory, then DeSmuME's footer of 122 bytes.

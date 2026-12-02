@@ -418,6 +418,7 @@ impl App {
                     self.show_sync_window(text);
                 }
                 Event::Status(found) => self.sync.statuses.extend(found),
+                Event::Failed(error) => self.toast(tr!("Save sync failed: {error}", error)),
                 Event::Finished { seq, .. } if seq != self.sync.seq => {
                     self.sync.running = self.sync.running.saturating_sub(1);
                 }
@@ -850,9 +851,16 @@ impl App {
     /// Asks before deleting the Savestates of `rom`, and whether to delete
     /// them from the Sync storage too.
     pub(super) fn ask_delete_states(&mut self, rom: &Rom) {
-        let core = crate::os::game_files(&self.paths, rom)
-            .map(|f| f.core.library_name)
-            .unwrap_or_default();
+        // The settings file of the game's emulator is read here, on the UI
+        // thread, as the other lookups of the dialogs are.
+        let core = match crate::os::game_files(&self.paths, rom) {
+            Ok(files) => files.map(|f| f.core.library_name).unwrap_or_default(),
+            Err(e) => {
+                let error = format!("{e:#}");
+                self.toast(tr!("Save sync failed: {error}", error));
+                return;
+            }
+        };
         // A game whose files Kiln does not synchronise has none on the
         // storage. The Sync thread told the status of the rows on screen.
         let unsynced = match self.sync.statuses.get(&rom.rompath) {

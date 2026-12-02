@@ -821,6 +821,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "Synkroniserar sparfilerna för {game} ({n} av {total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Synkroniseringen misslyckades: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Synkroniseringen misslyckades"
 
@@ -852,10 +856,6 @@ msgstr[1] "Denna konsols kopior av de {n} spelen i konflikt förloras."
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "Behåll alla"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "Synkroniseringen misslyckades: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

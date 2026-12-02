@@ -5,11 +5,12 @@
 //!
 //! A Savestate is kept as RetroArch wrote it, compressed or not. Only the
 //! core that wrote it, at the same version, can load it
-//! ([`crate::library::retroarch::Core::build`]).
+//! ([`crate::library::retroarch::Core::build`]). An emulator that is not a
+//! RetroArch core has no Savestates here: it names its own files.
 
 use std::fs;
 use std::io;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use crate::fsutil;
 use crate::library::games::Rom;
@@ -36,7 +37,8 @@ pub struct StateFile {
 /// Where the Savestates of one game are on this console.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GameStates {
-    dir: PathBuf,
+    /// `None` for an emulator whose Savestates Kiln does not synchronise.
+    dir: Option<PathBuf>,
     stem: String,
 }
 
@@ -48,9 +50,10 @@ impl GameStates {
         }
     }
 
-    /// The file called `name` in the game's folder of Savestates.
+    /// The file called `name` in the game's folder of Savestates. Only for
+    /// a name that [`GameStates::owns`].
     pub fn path(&self, name: &str) -> PathBuf {
-        self.dir.join(name)
+        self.dir.as_deref().unwrap_or(Path::new("")).join(name)
     }
 
     /// Whether `name` is the name of a Savestate of this game or of its
@@ -62,6 +65,7 @@ impl GameStates {
     /// Which Savestate of this game the file `name` is, or `None` for a
     /// file that is not one.
     pub fn file(&self, name: &str) -> Option<StateFile> {
+        self.dir.as_ref()?;
         let rest = name
             .strip_prefix(self.stem.as_str())?
             .strip_prefix(".state")?;
@@ -81,7 +85,10 @@ impl GameStates {
     /// The names of the game's Savestates and thumbnails on the card, in
     /// name order.
     pub fn names(&self) -> io::Result<Vec<String>> {
-        let entries = match fs::read_dir(&self.dir) {
+        let Some(dir) = &self.dir else {
+            return Ok(Vec::new());
+        };
+        let entries = match fs::read_dir(dir) {
             Ok(entries) => entries,
             Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(Vec::new()),
             Err(e) => return Err(e),
@@ -107,6 +114,9 @@ impl GameStates {
     /// Renames the auto state to `<name>.bak`, so RetroArch does not load
     /// it. False when there is none.
     pub fn set_aside_auto(&self) -> io::Result<bool> {
+        if self.dir.is_none() {
+            return Ok(false);
+        }
         let auto = self.path(&self.auto_name());
         let bak = self.path(&format!("{}.bak", self.auto_name()));
         match fs::rename(&auto, bak) {
@@ -142,8 +152,13 @@ impl GameStates {
 
 /// The Savestates of `rom` on this console. `None` when a RetroArch core
 /// does not start it, or Kiln does not know where this console keeps them.
+/// An emulator whose settings file cannot be read gives `None` too: the
+/// Saves of the same game report that error (see [`crate::os::game_files`]).
 pub fn of(paths: &Paths, rom: &Rom) -> Option<GameStates> {
-    crate::os::game_files(paths, rom).map(|files| GameStates::new(&files))
+    crate::os::game_files(paths, rom)
+        .ok()
+        .flatten()
+        .map(|files| GameStates::new(&files))
 }
 
 #[cfg(test)]
@@ -157,7 +172,7 @@ mod tests {
         GameStates::new(&GameFiles {
             core: Core::named("gpSP"),
             saves: dir.join("saves"),
-            states: dir.join("states"),
+            states: Some(dir.join("states")),
             stem: "Game".into(),
             save: crate::library::retroarch::SaveAdapter::Srm,
         })

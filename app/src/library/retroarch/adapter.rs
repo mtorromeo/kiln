@@ -5,7 +5,9 @@
 //! `<stem>.srm`, and the Save on the storage is that file's bytes. A core
 //! that keeps a file of its own, or bytes of another length, has an
 //! adapter here that names its file and gives the bytes to write there.
-//! [`SaveAdapter::of`] picks one from the core and its options.
+//! [`SaveAdapter::of`] picks one from the core and its options. An
+//! emulator that is not a RetroArch core has its own adapter, which
+//! [`crate::library::native`] gives.
 
 use std::borrow::Cow;
 use std::path::{Path, PathBuf};
@@ -28,6 +30,11 @@ pub enum SaveAdapter {
     /// keeps the buffer; the Save on the storage is the bytes of the chip
     /// (see [`gpsp`]). `content` is the game.
     GpspSrm { content: PathBuf },
+    /// DraStic's `<stem>.dsv`: the cartridge's backup memory, then the
+    /// 122 bytes of DeSmuME's footer. The Save on the storage is the
+    /// whole file, because every console with DraStic runs the same build
+    /// (see [`crate::library::native`]).
+    DraStic,
 }
 
 impl SaveAdapter {
@@ -60,6 +67,7 @@ impl SaveAdapter {
             SaveAdapter::Srm => format!("{stem}.srm"),
             SaveAdapter::GpspSav { .. } => format!("{stem}.sav"),
             SaveAdapter::GpspSrm { .. } => format!("{stem}.srm"),
+            SaveAdapter::DraStic => format!("{stem}.dsv"),
         }
     }
 
@@ -67,7 +75,7 @@ impl SaveAdapter {
     /// the card. `here` is the size of the file there now.
     pub fn to_card<'a>(&self, data: &'a [u8], here: Option<u64>) -> Cow<'a, [u8]> {
         match self {
-            SaveAdapter::Srm => Cow::Borrowed(data),
+            SaveAdapter::Srm | SaveAdapter::DraStic => Cow::Borrowed(data),
             SaveAdapter::GpspSav { content } => {
                 Cow::Borrowed(&data[..gpsp::size(data, here, content)])
             }

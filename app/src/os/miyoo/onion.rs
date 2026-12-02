@@ -2,6 +2,8 @@
 
 use std::path::{Path, PathBuf};
 
+use anyhow::Context as _;
+
 use super::{BASE, Caps, WifiControl};
 use crate::console::system::SystemPaths;
 use crate::library::games::Rom;
@@ -45,15 +47,69 @@ pub fn caps(paths: &Paths) -> Caps {
 /// `Saves/CurrentProfile` to `Saves/MainProfile` and the guest's
 /// `Saves/GuestProfile` to `Saves/CurrentProfile`, so `CurrentProfile` is
 /// then the guest's.
-pub fn game_files(paths: &Paths, rom: &Rom) -> Option<GameFiles> {
+///
+/// `Err` when DraStic's `resources/settings.json` exists but cannot be
+/// read or parsed: the Saves would go to a folder that Onion does not use.
+pub fn game_files(paths: &Paths, rom: &Rom) -> anyhow::Result<Option<GameFiles>> {
     if paths.saves.join("MainProfile").is_dir() {
-        return None;
+        return Ok(None);
     }
-    let content = std::fs::canonicalize(&rom.rompath).ok()?;
-    let core = super::cores::game_core(paths, rom, &content)?;
+    let Ok(content) = std::fs::canonicalize(&rom.rompath) else {
+        return Ok(None);
+    };
+    if let Some(dir) = drastic_dir(rom) {
+        let saves = drastic_saves(dir)?;
+        let program = dir.join("drastic");
+        return Ok(Some(crate::library::native::drastic(
+            program, saves, &content,
+        )));
+    }
+    Ok(retroarch_files(paths, rom, &content))
+}
+
+/// The files of the RetroArch core that starts `rom`, whose game is at
+/// `content`.
+fn retroarch_files(paths: &Paths, rom: &Rom, content: &Path) -> Option<GameFiles> {
+    let core = super::cores::game_core(paths, rom, content)?;
     let install = super::retroarch(paths);
     let core = install.core(&core)?;
-    Some(install.game_files(core, &content))
+    Some(install.game_files(core, content))
+}
+
+/// The folder where Onion's DraStic in `dir` keeps the Saves. Its SDL
+/// library reads the folder from the `states` key of
+/// `resources/settings.json`, `Saves/CurrentProfile/states/Drastic`, and
+/// puts the Savestates there too. DraStic's own folder is `backup/`, the
+/// folder when the file or the key is missing or empty.
+fn drastic_saves(dir: &Path) -> anyhow::Result<PathBuf> {
+    let backup = dir.join("backup");
+    let file = dir.join("resources/settings.json");
+    let text = match std::fs::read(&file) {
+        Ok(text) => text,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(backup),
+        Err(e) => {
+            return Err(anyhow::Error::new(e).context(format!("reading {}", file.display())));
+        }
+    };
+    let settings: serde_json::Value =
+        serde_json::from_slice(&text).with_context(|| format!("parsing {}", file.display()))?;
+    match settings.get("states") {
+        None => Ok(backup),
+        Some(serde_json::Value::String(states)) if states.is_empty() => Ok(backup),
+        Some(serde_json::Value::String(states)) => Ok(PathBuf::from(states)),
+        Some(_) => anyhow::bail!("the key \"states\" of {} is not a string", file.display()),
+    }
+}
+
+/// The folder of DraStic, when the emulator of `rom` runs it: Onion's
+/// `Emu/NDS/launch.sh` starts `./drastic` there.
+fn drastic_dir(rom: &Rom) -> Option<&Path> {
+    let dir = rom.launch.parent()?;
+    let launch = std::fs::read_to_string(&rom.launch).ok()?;
+    let runs = launch
+        .lines()
+        .any(|l| l.trim_start().starts_with("./drastic "));
+    (runs && dir.join("drastic").is_file()).then_some(dir)
 }
 
 /// Kiln's scripts that put it in MainUI's place, on both firmwares.
@@ -154,7 +210,11 @@ mod tests {
             }
             let data = fs::read(e.path()).expect("fixture");
             let data = match String::from_utf8(data) {
-                Ok(text) => text.replace("/mnt/SDCARD", card).into_bytes(),
+                // JSON may write `/` as `\/`.
+                Ok(text) => text
+                    .replace("/mnt/SDCARD", card)
+                    .replace(r"\/mnt\/SDCARD", &card.replace('/', r"\/"))
+                    .into_bytes(),
                 Err(e) => e.into_bytes(),
             };
             write(&dest, &data);
@@ -256,6 +316,106 @@ mod tests {
         );
         let found = saves::of(&paths, &game).expect("game");
         assert_eq!(found.core(), "gpSP", "VBA Next is not installed");
+    }
+
+    #[test]
+    fn drastic_keeps_the_saves_in_the_folder_of_its_settings() {
+        let (t, paths) = card("drastic");
+        write(&t.0.join("Emu/NDS/drastic"), b"\x7fELF");
+        write(&t.0.join("Roms/NDS/Mario Kart DS (USA).zip"), b"");
+        let game = rom(&paths, "NDS", "Mario Kart DS (USA).zip");
+        let found = saves::of(&paths, &game).expect("DraStic");
+        assert_eq!(found.core(), "DraStic");
+        assert_eq!(
+            found.path(Kind::Srm),
+            t.0.join("Saves/CurrentProfile/states/Drastic/Mario Kart DS (USA).dsv")
+        );
+        fs::remove_file(t.0.join("Emu/NDS/resources/settings.json")).expect("rm");
+        let found = saves::of(&paths, &game).expect("DraStic");
+        assert_eq!(
+            found.path(Kind::Srm),
+            t.0.join("Emu/NDS/backup/Mario Kart DS (USA).dsv"),
+            "DraStic's own folder"
+        );
+        let states = crate::library::savestates::of(&paths, &game).expect("states");
+        assert_eq!(states.names().expect("names"), Vec::<String>::new());
+        fs::remove_file(t.0.join("Emu/NDS/drastic")).expect("rm");
+        assert!(saves::of(&paths, &game).is_none(), "no DraStic");
+    }
+
+    /// A folder of a DraStic with `resources/` made, for [`drastic_saves`].
+    fn drastic_folder(name: &str) -> TempDir {
+        let root =
+            std::env::temp_dir().join(format!("kiln-test-drastic-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("resources")).expect("mkdir");
+        TempDir(root)
+    }
+
+    #[test]
+    fn a_missing_settings_file_keeps_the_saves_in_backup() {
+        let t = drastic_folder("no-file");
+        assert_eq!(drastic_saves(&t.0).expect("saves"), t.0.join("backup"));
+    }
+
+    #[test]
+    fn a_missing_or_empty_states_key_keeps_the_saves_in_backup() {
+        let t = drastic_folder("no-key");
+        let file = t.0.join("resources/settings.json");
+        write(&file, br#"{"volume": 3}"#);
+        assert_eq!(drastic_saves(&t.0).expect("saves"), t.0.join("backup"));
+        write(&file, br#"{"states": ""}"#);
+        assert_eq!(drastic_saves(&t.0).expect("saves"), t.0.join("backup"));
+    }
+
+    #[test]
+    fn the_states_key_names_the_folder_of_the_saves() {
+        let t = drastic_folder("key");
+        write(
+            &t.0.join("resources/settings.json"),
+            br#"{"states": "/mnt/SDCARD/Saves/CurrentProfile/states/Drastic"}"#,
+        );
+        assert_eq!(
+            drastic_saves(&t.0).expect("saves"),
+            PathBuf::from("/mnt/SDCARD/Saves/CurrentProfile/states/Drastic")
+        );
+    }
+
+    #[test]
+    fn a_settings_file_that_is_not_json_is_an_error_not_backup() {
+        let t = drastic_folder("json");
+        write(&t.0.join("resources/settings.json"), br#"{"states": "#);
+        let err = drastic_saves(&t.0).expect_err("invalid JSON");
+        assert!(
+            format!("{err:#}").contains("settings.json"),
+            "the error names the file: {err:#}"
+        );
+    }
+
+    #[test]
+    fn a_settings_file_that_cannot_be_read_is_an_error() {
+        let t = drastic_folder("unreadable");
+        // A folder where the file should be: reading it fails, and it is
+        // not missing.
+        fs::create_dir_all(t.0.join("resources/settings.json")).expect("mkdir");
+        let err = drastic_saves(&t.0).expect_err("unreadable");
+        assert!(
+            format!("{err:#}").contains("settings.json"),
+            "the error names the file: {err:#}"
+        );
+    }
+
+    #[test]
+    fn a_broken_drastic_settings_file_fails_the_game() {
+        let (t, paths) = card("drastic-broken");
+        write(&t.0.join("Emu/NDS/drastic"), b"\x7fELF");
+        write(&t.0.join("Roms/NDS/Mario Kart DS (USA).zip"), b"");
+        write(&t.0.join("Emu/NDS/resources/settings.json"), b"not json");
+        let game = rom(&paths, "NDS", "Mario Kart DS (USA).zip");
+        assert!(
+            game_files(&paths, &game).is_err(),
+            "the error reaches the caller"
+        );
     }
 
     #[test]

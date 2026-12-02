@@ -855,6 +855,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "Synchronizace uložení hry {game} ({n} z {total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Synchronizace selhala: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Synchronizace selhala"
 
@@ -888,10 +892,6 @@ msgstr[2] "Kopie této konzole {n} her v konfliktu se ztratí."
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "Ponechat vše"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "Synchronizace selhala: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

@@ -196,8 +196,9 @@ impl ContentDir {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Core {
     /// The core's `library_name`, the folder RetroArch sorts the files by.
+    /// For an emulator that is not a core, its name.
     pub library_name: String,
-    /// The core's `.so` file.
+    /// The core's `.so` file, or the emulator's program.
     pub so: PathBuf,
     /// The `display_version` of the core's `.info` file, which is not
     /// always the core's version: only to show.
@@ -238,15 +239,17 @@ impl Core {
     }
 }
 
-/// The files of one game as RetroArch places them.
+/// The files of one game as its emulator places them: a RetroArch core,
+/// or a program of its own (see [`crate::library::native`]).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GameFiles {
     /// The core that writes them.
     pub core: Core,
     /// The folder of the Saves.
     pub saves: PathBuf,
-    /// The folder of the Savestates.
-    pub states: PathBuf,
+    /// The folder of the Savestates. `None` for an emulator whose
+    /// Savestates Kiln does not synchronise.
+    pub states: Option<PathBuf>,
     /// The name of the files before their extension: the content file's
     /// name without its last extension.
     pub stem: String,
@@ -361,7 +364,7 @@ impl Install {
         let config = self.game_config(name, content);
         GameFiles {
             saves: self.placed(&config, Placed::Saves, name, content),
-            states: self.placed(&config, Placed::States, name, content),
+            states: Some(self.placed(&config, Placed::States, name, content)),
             stem: stem(content),
             save: SaveAdapter::of(&core, || self.core_options(&config, name, content), content),
             core,
@@ -573,7 +576,7 @@ fn parent_name(content: &Path) -> Option<String> {
 
 /// `content`'s file name without its last extension, as RetroArch names
 /// a game's files.
-fn stem(content: &Path) -> String {
+pub(crate) fn stem(content: &Path) -> String {
     let name = content.file_name().unwrap_or_default().to_string_lossy();
     match name.rsplit_once('.') {
         Some((stem, _)) if !stem.is_empty() => stem.to_owned(),
@@ -689,7 +692,7 @@ mod tests {
             files.saves,
             Path::new("/sd/Saves/CurrentProfile/saves/Gambatte")
         );
-        assert_eq!(files.states, t.0.join("RetroArch/states/Gambatte"));
+        assert_eq!(files.states, Some(t.0.join("RetroArch/states/Gambatte")));
         assert_eq!(files.stem, "Tetris (World)");
         assert_eq!(files.save, SaveAdapter::Srm);
     }
@@ -718,7 +721,10 @@ mod tests {
         );
         let files = ra.game_files(Core::named("mGBA"), rom);
         assert_eq!(files.saves, Path::new("/mnt/sdcard/Roms/GBA/GBA"));
-        assert_eq!(files.states, Path::new("/mnt/sdcard/Roms/GBA"));
+        assert_eq!(
+            files.states.as_deref(),
+            Some(Path::new("/mnt/sdcard/Roms/GBA"))
+        );
     }
 
     #[test]

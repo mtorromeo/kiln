@@ -828,6 +828,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "Synkronoidaan pelin {game} tallennuksia ({n} / {total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Synkronointi epäonnistui: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Synkronointi epäonnistui"
 
@@ -859,10 +863,6 @@ msgstr[1] "Tämän konsolin kopiot ristiriidassa olevista {n} pelistä menetetä
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "Säilytä kaikki"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "Synkronointi epäonnistui: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

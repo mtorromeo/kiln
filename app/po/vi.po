@@ -798,6 +798,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "Đang đồng bộ bản lưu của {game} ({n}/{total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Đồng bộ thất bại: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Đồng bộ thất bại"
 
@@ -827,10 +831,6 @@ msgstr[0] "Bản sao của máy này đối với trò chơi xung đột sẽ b�
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "Giữ tất cả"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "Đồng bộ thất bại: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

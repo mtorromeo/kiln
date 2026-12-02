@@ -789,6 +789,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "正在同步 {game} 的存檔（{n}/{total}）…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "存檔同步失敗：{error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "存檔同步失敗"
 
@@ -818,10 +822,6 @@ msgstr[0] "本機上發生衝突遊戲的副本將遺失。"
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "全部保留"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "存檔同步失敗：{error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

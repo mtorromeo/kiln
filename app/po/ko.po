@@ -799,6 +799,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "{game}의 세이브 데이터를 동기화하는 중 ({n}/{total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "동기화에 실패했습니다: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "동기화에 실패했습니다"
 
@@ -828,10 +832,6 @@ msgstr[0] "충돌한 게임의 이 본체 사본은 사라집니다."
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "모두 유지"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "동기화에 실패했습니다: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

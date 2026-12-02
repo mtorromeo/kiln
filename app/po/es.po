@@ -828,6 +828,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "Sincronizando las partidas guardadas de {game} ({n} de {total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Error de sincronización: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Error de sincronización"
 
@@ -859,10 +863,6 @@ msgstr[1] "Se pierden las copias de esta consola de los {n} juegos en conflicto.
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "Conservar todo"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "Error de sincronización: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

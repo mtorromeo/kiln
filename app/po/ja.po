@@ -799,6 +799,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "{game}のセーブデータを同期しています（{n}/{total}）…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "同期に失敗しました：{error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "同期に失敗しました"
 
@@ -828,10 +832,6 @@ msgstr[0] "競合しているゲームのこの本体のコピーは失われま
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "すべて保持"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "同期に失敗しました：{error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

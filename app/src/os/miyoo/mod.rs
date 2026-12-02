@@ -189,12 +189,16 @@ pub fn game_script(paths: &Paths, rom: &Rom) -> Option<std::path::PathBuf> {
     cores::script(paths, rom)
 }
 
-/// Where the RetroArch core that starts `rom` keeps its files.
-pub fn game_files(paths: &Paths, rom: &Rom) -> Option<crate::library::retroarch::GameFiles> {
+/// Where the RetroArch core that starts `rom` keeps its files. `Err` when
+/// Onion's DraStic settings file exists but cannot be read.
+pub fn game_files(
+    paths: &Paths,
+    rom: &Rom,
+) -> anyhow::Result<Option<crate::library::retroarch::GameFiles>> {
     match firmware() {
         Firmware::Onion => onion::game_files(paths, rom),
-        Firmware::Stock => stock::game_files(paths, rom),
-        Firmware::Other => None,
+        Firmware::Stock => Ok(stock::game_files(paths, rom)),
+        Firmware::Other => Ok(None),
     }
 }
 

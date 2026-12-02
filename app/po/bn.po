@@ -815,6 +815,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "{game}-এর সেভ সিঙ্ক হচ্ছে ({n}/{total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "সেভ সিঙ্ক ব্যর্থ হয়েছে: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "সেভ সিঙ্ক ব্যর্থ হয়েছে"
 
@@ -846,10 +850,6 @@ msgstr[1] "সংঘর্ষে থাকা {n}টি গেমের এই �
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "সব রাখুন"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "সেভ সিঙ্ক ব্যর্থ হয়েছে: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

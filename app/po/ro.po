@@ -862,6 +862,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "Se sincronizează salvările jocului {game} ({n} din {total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Sincronizarea a eșuat: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Sincronizarea a eșuat"
 
@@ -895,10 +899,6 @@ msgstr[2] "Copiile acestei console ale celor {n} jocuri în conflict se pierd."
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "Păstrează tot"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "Sincronizarea a eșuat: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

@@ -783,6 +783,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr ""
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr ""
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr ""
 
@@ -812,10 +816,6 @@ msgstr[1] ""
 
 #: src/app/sync.rs
 msgid "Keep all"
-msgstr ""
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
 msgstr ""
 
 #: src/app/sync.rs

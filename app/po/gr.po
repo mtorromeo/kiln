@@ -835,6 +835,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "Συγχρονισμός των αποθηκεύσεων του {game} ({n} από {total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Ο συγχρονισμός απέτυχε: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Ο συγχρονισμός απέτυχε"
 
@@ -866,10 +870,6 @@ msgstr[1] "Τα αντίγραφα αυτής της κονσόλας των {n}
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "Διατήρηση όλων"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "Ο συγχρονισμός απέτυχε: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

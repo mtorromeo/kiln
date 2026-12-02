@@ -829,6 +829,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "Speicherstände von {game} werden synchronisiert ({n} von {total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Synchronisierung fehlgeschlagen: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Synchronisierung fehlgeschlagen"
 
@@ -860,10 +864,6 @@ msgstr[1] "Die Kopien dieser Konsole von den {n} Spielen im Konflikt gehen verlo
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "Alle behalten"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "Synchronisierung fehlgeschlagen: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

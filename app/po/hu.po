@@ -829,6 +829,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "A(z) {game} mentéseinek szinkronizálása ({n} / {total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "A szinkronizálás sikertelen: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "A szinkronizálás sikertelen"
 
@@ -860,10 +864,6 @@ msgstr[1] "Ennek a konzolnak az {n} ütköző játékról készült példányai 
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "Mindent megtart"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "A szinkronizálás sikertelen: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

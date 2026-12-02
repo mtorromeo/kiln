@@ -860,6 +860,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "Синхронізація збережень гри {game} ({n} з {total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "Помилка синхронізації: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Помилка синхронізації"
 
@@ -893,10 +897,6 @@ msgstr[2] "Копії цієї консолі {n} конфліктних іго�
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "Залишити все"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "Помилка синхронізації: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

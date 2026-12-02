@@ -38,6 +38,8 @@ const SYSTEMS: &[(SystemId, &str, bool)] = &[
     (9, "gb", true),
     (10, "gbc", true),
     (12, "gba", true),
+    (14, "n64", false),
+    (15, "nds", false),
     (20, "segacd", false),
     (21, "gamegear", false),
     (25, "ngp", true),
@@ -129,19 +131,29 @@ pub enum Unsynced {
     /// This other game, of another system, reads and writes the same Save
     /// or Savestates on this console (see [`super::shared`]).
     SharedWith(Game),
+    /// The emulator's settings file names the folder of the Saves and
+    /// cannot be read; the message says which file and why.
+    Failed(String),
 }
 
 /// The Saves and Savestates of `rom`, here and on the storage.
 pub fn game_files(paths: &Paths, rom: &Rom) -> Result<GameFiles, Unsynced> {
-    let files = crate::os::game_files(paths, rom).ok_or(Unsynced::Unknown)?;
+    let files = crate::os::game_files(paths, rom)
+        .map_err(|e| Unsynced::Failed(format!("{e:#}")))?
+        .ok_or(Unsynced::Unknown)?;
     let mine = place(rom, files.clone()).ok_or(Unsynced::Unknown)?;
     let shared = super::shared::namesakes(paths, rom)
         .into_iter()
         .find(|other| {
-            let Some(theirs) = crate::os::game_files(paths, other) else {
+            // A namesake whose settings cannot be read reports its own error
+            // when its game is asked for.
+            let Some(theirs) = crate::os::game_files(paths, other).ok().flatten() else {
                 return false;
             };
-            let same_file = theirs.saves == files.saves || theirs.states == files.states;
+            // An emulator without Savestates has `None` there, and two of
+            // them are not the same file.
+            let same_file = theirs.saves == files.saves
+                || (files.states.is_some() && theirs.states == files.states);
             same_file
                 && place(other, theirs).is_none_or(|t| {
                     t.saves_folder != mine.saves_folder || t.states_folder != mine.states_folder
@@ -203,7 +215,7 @@ mod tests {
         Files {
             core: crate::library::retroarch::Core::named(core),
             saves: PathBuf::from("/sd/Saves/CurrentProfile/saves").join(core),
-            states: PathBuf::from("/sd/Saves/CurrentProfile/states").join(core),
+            states: Some(PathBuf::from("/sd/Saves/CurrentProfile/states").join(core)),
             stem: stem.into(),
             save: crate::library::retroarch::SaveAdapter::Srm,
         }
@@ -223,6 +235,8 @@ mod tests {
         );
         assert!(SYSTEMS.contains(&(12, "gba", true)));
         assert!(SYSTEMS.contains(&(57, "psx", true)));
+        assert!(SYSTEMS.contains(&(14, "n64", false)));
+        assert!(SYSTEMS.contains(&(15, "nds", false)));
         let mut unique: Vec<_> = SYSTEMS.iter().map(|s| s.1).collect();
         unique.sort_unstable();
         unique.dedup();

@@ -199,14 +199,18 @@ pub fn game_script(paths: &Paths, rom: &Rom) -> Option<std::path::PathBuf> {
 
 /// Where the RetroArch core that starts `rom` keeps its Saves and
 /// Savestates. `None` for a game that RetroArch does not start, and on a
-/// firmware whose layout Kiln does not know.
-pub fn game_files(paths: &Paths, rom: &Rom) -> Option<crate::library::retroarch::GameFiles> {
+/// firmware whose layout Kiln does not know. `Err` when a file that the
+/// emulator's settings name cannot be read (see [`miyoo::game_files`]).
+pub fn game_files(
+    paths: &Paths,
+    rom: &Rom,
+) -> anyhow::Result<Option<crate::library::retroarch::GameFiles>> {
     #[cfg(feature = "miyoo")]
     return miyoo::game_files(paths, rom);
     #[cfg(feature = "rg35xxsp")]
     {
         let _ = paths;
-        rg35xxsp::game_files(rom)
+        Ok(rg35xxsp::game_files(rom))
     }
 }
 

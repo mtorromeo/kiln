@@ -916,6 +916,10 @@ msgid "Synchronising the saves of {game} ({n} of {total})…"
 msgstr "جارٍ مزامنة حفظ {game} ({n} من {total})…"
 
 #: src/app/sync.rs
+msgid "Save sync failed: {error}"
+msgstr "فشلت مزامنة الحفظ: {error}"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "فشلت مزامنة الحفظ"
 
@@ -955,10 +959,6 @@ msgstr[5] "ستفقد نسخ هذا الجهاز من {n} لعبة متعارض�
 #: src/app/sync.rs
 msgid "Keep all"
 msgstr "الاحتفاظ بالكل"
-
-#: src/app/sync.rs
-msgid "Save sync failed: {error}"
-msgstr "فشلت مزامنة الحفظ: {error}"
 
 #: src/app/sync.rs
 msgid "Conflicts resolved"

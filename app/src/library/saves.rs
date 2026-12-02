@@ -112,7 +112,9 @@ impl GameSaves {
 /// not start it, or Kiln does not know where this console keeps them.
 #[cfg(all(test, feature = "miyoo"))]
 pub fn of(paths: &crate::paths::Paths, rom: &crate::library::games::Rom) -> Option<GameSaves> {
-    crate::os::game_files(paths, rom).map(GameSaves::new)
+    crate::os::game_files(paths, rom)
+        .expect("the game's files")
+        .map(GameSaves::new)
 }
 
 #[cfg(test)]
@@ -125,7 +127,7 @@ mod tests {
         GameSaves::new(GameFiles {
             core: crate::library::retroarch::Core::named("Gambatte"),
             saves: dir.join("Gambatte"),
-            states: dir.join("states"),
+            states: Some(dir.join("states")),
             stem: "Pokemon - Gold Version (USA, Europe)".into(),
             save: crate::library::retroarch::SaveAdapter::Srm,
         })
@@ -194,7 +196,7 @@ mod tests {
         let s = GameSaves::new(GameFiles {
             core: crate::library::retroarch::Core::named("gpSP"),
             saves: dir.join("saves"),
-            states: dir.join("states"),
+            states: Some(dir.join("states")),
             stem: "Game".into(),
             save: crate::library::retroarch::SaveAdapter::GpspSav {
                 content: dir.join("Game.gba"),
