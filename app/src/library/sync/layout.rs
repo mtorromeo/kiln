@@ -52,13 +52,20 @@ const SYSTEMS: &[(SystemId, &str, bool)] = &[
 ];
 
 /// Cores whose Saves of one system have the same bytes as those of
-/// another core, read on the consoles, and that core. A system whose
+/// another core, checked on the consoles, and that core. A system whose
 /// Saves are tied to their core keeps them in the other core's folder,
 /// so both cores share them.
 ///
 /// - `sms.elf` ("SMS Plus") and PicoDrive both keep the 32 KiB of a
 ///   Master System cartridge's RAM as it is.
-const SAME_SAVES: &[(SystemId, &str, &str)] = &[(2, "SMS Plus", "PicoDrive")];
+/// - Genesis Plus GX and PicoDrive keep a Mega Drive cartridge's RAM one
+///   byte per address. They differ only in the bytes that the game never
+///   wrote, 0xFF or 0x00, and in where the file ends, and each loads a
+///   shorter file over its own fill.
+const SAME_SAVES: &[(SystemId, &str, &str)] = &[
+    (2, "SMS Plus", "PicoDrive"),
+    (1, "Genesis Plus GX", "PicoDrive"),
+];
 
 /// The folder of the Saves that `core` writes for `system`, a system
 /// whose Saves are tied to their core.
@@ -301,6 +308,23 @@ mod tests {
     fn sms_plus_shares_picodrives_saves_only_for_the_master_system() {
         let gg = placed(21, files("SMS Plus", "Shinobi")).expect("gg");
         assert_eq!(gg.saves_folder.dir, "Saves/gamegear/SMS Plus/");
+    }
+
+    #[test]
+    fn genesis_plus_gx_shares_picodrives_mega_drive_saves() {
+        let pico = placed(1, files("PicoDrive", "Shining Force")).expect("md");
+        let gpgx = placed(1, files("Genesis Plus GX", "Shining Force")).expect("md");
+        assert_eq!(
+            gpgx.files[0].remote,
+            "Saves/megadrive/PicoDrive/Shining Force.srm"
+        );
+        assert_eq!(gpgx.saves_folder, pico.saves_folder);
+        assert_eq!(
+            gpgx.states_folder.dir,
+            "Savestates/megadrive/Genesis Plus GX/"
+        );
+        let gg = placed(21, files("Genesis Plus GX", "Shining Force")).expect("gg");
+        assert_eq!(gg.saves_folder.dir, "Saves/gamegear/Genesis Plus GX/");
     }
 
     #[test]
