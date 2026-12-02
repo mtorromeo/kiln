@@ -35,6 +35,11 @@ pub enum SaveAdapter {
     /// whole file, because every console with DraStic runs the same build
     /// (see [`crate::library::native`]).
     DraStic,
+    /// `sms.elf`'s `.smsplus/sram/<stem>.sav`, the Master System emulator
+    /// of the stock Miyoo firmware: the cartridge's RAM, 32 KiB, the same
+    /// bytes as PicoDrive's `.srm` (see [`crate::library::native`]).
+    #[cfg(feature = "miyoo")]
+    SmsPlus,
 }
 
 impl SaveAdapter {
@@ -67,6 +72,8 @@ impl SaveAdapter {
             SaveAdapter::Srm => format!("{stem}.srm"),
             SaveAdapter::GpspSav { .. } => format!("{stem}.sav"),
             SaveAdapter::GpspSrm { .. } => format!("{stem}.srm"),
+            #[cfg(feature = "miyoo")]
+            SaveAdapter::SmsPlus => format!("{stem}.sav"),
             SaveAdapter::DraStic => format!("{stem}.dsv"),
         }
     }
@@ -76,6 +83,8 @@ impl SaveAdapter {
     pub fn to_card<'a>(&self, data: &'a [u8], here: Option<u64>) -> Cow<'a, [u8]> {
         match self {
             SaveAdapter::Srm | SaveAdapter::DraStic => Cow::Borrowed(data),
+            #[cfg(feature = "miyoo")]
+            SaveAdapter::SmsPlus => Cow::Borrowed(data),
             SaveAdapter::GpspSav { content } => {
                 Cow::Borrowed(&data[..gpsp::size(data, here, content)])
             }

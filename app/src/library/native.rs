@@ -7,6 +7,11 @@
 //! folder, or the folder that Onion's settings name. Onion and the RG35XXSP
 //! ship the same build of it, so a Save goes from one to the other
 //! unchanged.
+//!
+//! `sms.elf`, the Master System emulator of the stock Miyoo firmware, runs
+//! with `HOME` set to the game's folder and keeps the cartridge's RAM as
+//! `.smsplus/sram/<stem>.sav` there: 32 KiB, the same bytes as PicoDrive's
+//! `.srm` of the same game.
 
 use std::path::{Path, PathBuf};
 
@@ -26,6 +31,24 @@ pub fn drastic(program: PathBuf, backup: PathBuf, content: &Path) -> GameFiles {
         states: None,
         stem: stem(content),
         save: SaveAdapter::DraStic,
+    }
+}
+
+/// The files of `content` when `sms.elf` runs it: `program` is the
+/// emulator's binary, which stands for the core.
+#[cfg(feature = "miyoo")]
+pub fn sms_plus(program: PathBuf, content: &Path) -> GameFiles {
+    let dir = content.parent().unwrap_or(Path::new("/"));
+    GameFiles {
+        core: Core {
+            library_name: "SMS Plus".to_owned(),
+            so: program,
+            display_version: None,
+        },
+        saves: dir.join(".smsplus/sram"),
+        states: None,
+        stem: stem(content),
+        save: SaveAdapter::SmsPlus,
     }
 }
 
@@ -52,5 +75,20 @@ mod tests {
         assert!(!states.owns("Mario Kart DS (USA).state1"));
         assert_eq!(states.names().expect("names"), Vec::<String>::new());
         assert!(!states.set_aside_auto().expect("set aside"));
+    }
+
+    #[test]
+    #[cfg(feature = "miyoo")]
+    fn an_sms_plus_save_is_beside_the_game() {
+        let files = sms_plus(
+            PathBuf::from("/sd/Emu/MS/sms.elf"),
+            Path::new("/sd/Roms/MS/Phantasy Star (USA, Europe) (Rev 3).sms"),
+        );
+        assert_eq!(files.states, None);
+        let saves = GameSaves::new(files);
+        assert_eq!(
+            saves.path(Kind::Srm),
+            Path::new("/sd/Roms/MS/.smsplus/sram/Phantasy Star (USA, Europe) (Rev 3).sav")
+        );
     }
 }

@@ -51,6 +51,24 @@ const SYSTEMS: &[(SystemId, &str, bool)] = &[
     (114, "pcenginecd", false),
 ];
 
+/// Cores whose Saves of one system have the same bytes as those of
+/// another core, read on the consoles, and that core. A system whose
+/// Saves are tied to their core keeps them in the other core's folder,
+/// so both cores share them.
+///
+/// - `sms.elf` ("SMS Plus") and PicoDrive both keep the 32 KiB of a
+///   Master System cartridge's RAM as it is.
+const SAME_SAVES: &[(SystemId, &str, &str)] = &[(2, "SMS Plus", "PicoDrive")];
+
+/// The folder of the Saves that `core` writes for `system`, a system
+/// whose Saves are tied to their core.
+fn saves_core(system: SystemId, core: &str) -> &str {
+    SAME_SAVES
+        .iter()
+        .find(|(s, c, _)| *s == system && *c == core)
+        .map_or(core, |(_, _, other)| other)
+}
+
 /// A game as the record keeps it: enough to find its Saves again.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Game {
@@ -185,7 +203,7 @@ pub(super) fn placed(
     let dir = if shared {
         format!("Saves/{slug}/")
     } else {
-        format!("Saves/{slug}/{name}/")
+        format!("Saves/{slug}/{}/", saves_core(system, name))
     };
     let saves_folder = Folder::new(dir, &stem);
     let states_folder = Folder::new(format!("Savestates/{slug}/{name}/"), &stem);
@@ -261,6 +279,28 @@ mod tests {
             placed(75, files("FinalBurn Neo", "mslug")).is_none(),
             "arcade"
         );
+    }
+
+    #[test]
+    #[cfg(feature = "miyoo")]
+    fn sms_plus_shares_picodrives_saves() {
+        let pico = placed(2, files("PicoDrive", "Phantasy Star")).expect("sms");
+        let mut sms = files("SMS Plus", "Phantasy Star");
+        sms.save = crate::library::retroarch::SaveAdapter::SmsPlus;
+        let sms = placed(2, sms).expect("sms");
+        assert_eq!(
+            sms.files[0].remote,
+            "Saves/mastersystem/PicoDrive/Phantasy Star.srm"
+        );
+        assert_eq!(sms.saves_folder, pico.saves_folder);
+        assert_eq!(sms.states_folder.dir, "Savestates/mastersystem/SMS Plus/");
+    }
+
+    #[test]
+    #[cfg(feature = "miyoo")]
+    fn sms_plus_shares_picodrives_saves_only_for_the_master_system() {
+        let gg = placed(21, files("SMS Plus", "Shinobi")).expect("gg");
+        assert_eq!(gg.saves_folder.dir, "Saves/gamegear/SMS Plus/");
     }
 
     #[test]

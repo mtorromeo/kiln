@@ -68,6 +68,10 @@ pub fn caps(paths: &Paths) -> Caps {
 /// every game's files share `RetroArch/.retroarch/saves` and `states`.
 pub fn game_files(paths: &Paths, rom: &Rom) -> Option<GameFiles> {
     let launch = std::fs::read_to_string(&rom.launch).ok()?;
+    if let Some(program) = sms_plus(rom, &launch) {
+        let content = std::fs::canonicalize(&rom.rompath).ok()?;
+        return Some(crate::library::native::sms_plus(program, &content));
+    }
     if !launch.contains(".retroarch/cores") {
         return None;
     }
@@ -77,6 +81,18 @@ pub fn game_files(paths: &Paths, rom: &Rom) -> Option<GameFiles> {
     let core = install.core(&format!("{core}_libretro"))?;
     let content = std::fs::canonicalize(&rom.rompath).ok()?;
     Some(install.game_files(core, &content))
+}
+
+/// The `sms.elf` that the stock `launch.sh` `script` of `rom` runs, the
+/// Master System emulator: `HOME=$homedir $progdir/sms.elf "$1"`, with
+/// `homedir` the game's folder.
+fn sms_plus(rom: &Rom, script: &str) -> Option<std::path::PathBuf> {
+    let runs = script.lines().any(|l| {
+        let l = l.trim_start();
+        !l.starts_with('#') && l.contains("HOME=$homedir") && l.contains("/sms.elf ")
+    });
+    let program = rom.launch.parent()?.join("sms.elf");
+    (runs && program.is_file()).then_some(program)
 }
 
 /// The core, without `_libretro`, that the stock `launch.sh` `script` runs
@@ -582,6 +598,35 @@ mod tests {
             Some(&data[..0x8000])
         );
         std::fs::remove_dir_all(&root).expect("clean up");
+    }
+
+    #[test]
+    fn sms_elf_keeps_its_saves_beside_the_game() {
+        use crate::library::saves::{GameSaves, Kind};
+        use std::fs;
+        let (root, paths) = card("sms");
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/saves/miyoo-stock");
+        let sav = "Roms/MS/.smsplus/sram/Phantasy Star.sav";
+        for file in ["Emu/MS/launch.sh", sav] {
+            fs::create_dir_all(root.join(file).parent().expect("parent")).expect("mkdir");
+            fs::copy(fixture.join(file), root.join(file)).expect("fixture");
+        }
+        fs::write(root.join("Emu/MS/sms.elf"), b"\x7fELF").expect("sms.elf");
+        let game = rom(&paths, "MS", "Phantasy Star.sms");
+        let files = game_files(&paths, &game).expect("files");
+        assert_eq!(files.core.library_name, "SMS Plus");
+        assert_eq!(files.states, None);
+        let saves = GameSaves::new(files);
+        assert_eq!(saves.path(Kind::Srm), root.join(sav));
+        let data = saves.read(Kind::Srm).expect("read").expect("a Save");
+        assert_eq!(
+            (data.len(), crc32fast::hash(&data)),
+            (32 * 1024, 0x550b_9a3a)
+        );
+        assert!(data.starts_with(b"PHANTASY STAR"));
+        fs::remove_file(root.join("Emu/MS/sms.elf")).expect("rm");
+        assert!(game_files(&paths, &game).is_none(), "no sms.elf");
+        fs::remove_dir_all(&root).expect("clean up");
     }
 
     #[test]
