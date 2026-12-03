@@ -20,6 +20,7 @@ use std::time::Duration;
 use anyhow::{Context as _, Result};
 use kiln_slintui::Waker;
 
+use super::compat;
 use super::file::{self, Keep, Load, LocalFile as _, Outcome, Pair, Save, State};
 use super::layout::{self, Folder, Game, GameFiles, Unsynced};
 use super::listings::Listings;
@@ -944,13 +945,19 @@ impl Run<'_> {
                 }
             }
         };
-        let hash = match core.build() {
-            Ok(hash) => hash,
+        let id = match core.identity() {
+            Ok(id) => id,
             Err(e) => {
                 let e = anyhow::Error::new(e).context(format!("reading {}", core.so.display()));
                 self.error(label, &e);
                 return None;
             }
+        };
+        let tag = CoreTag {
+            name: core.library_name.clone(),
+            hash: id.hash,
+            version: core.display_version.clone(),
+            library_version: id.version,
         };
         let theirs = match writers::read(self.share, &folder.writers, &self.tmp).await {
             Ok((w, _)) => w,
@@ -980,7 +987,7 @@ impl Run<'_> {
             let remote = folder.file(name);
             let local = State { states, name };
             let usable = |version: &str| match theirs.entry(name) {
-                Some(w) if !w.core.as_ref().is_some_and(|c| c.hash == hash) => Load::No,
+                Some(w) if !w.core.as_ref().is_some_and(|c| compat::loads(&tag, c)) => Load::No,
                 Some(w) if w.version == version => Load::Yes,
                 Some(w) => w.hash.clone().map_or(Load::No, Load::IfHash),
                 None => Load::No,
@@ -1014,11 +1021,6 @@ impl Run<'_> {
                 uploaded.push(name.clone());
             }
         }
-        let tag = CoreTag {
-            name: core.library_name.clone(),
-            hash,
-            version: core.display_version.clone(),
-        };
         self.write_writers(label, folder, &uploaded, Some(tag))
             .await;
         let names: Vec<String> = names.into_iter().collect();

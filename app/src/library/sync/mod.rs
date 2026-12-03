@@ -11,6 +11,7 @@
 //! reads the storage's folders once for a Bulk sync, and [`thread`] runs
 //! the Syncs.
 
+pub mod compat;
 pub mod decide;
 pub mod file;
 pub mod layout;

@@ -205,25 +205,42 @@ pub struct Core {
     pub display_version: Option<String>,
 }
 
+/// What tells one build of a core from another.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Identity {
+    /// The SHA-256 of the core's `.so` file, in hex.
+    pub hash: String,
+    /// The `library_version` that the core gives, `None` when
+    /// `kiln-coreinfo` could not read it.
+    pub version: Option<String>,
+}
+
 impl Core {
-    /// The SHA-256 of the core's `.so` file, in hex. Two consoles load
-    /// each other's Savestates only when their cores have the same hash,
-    /// because Kiln cannot ask a core its version. A core is a few MB, so
-    /// the hash is kept for each file, its size and its time.
-    pub fn build(&self) -> std::io::Result<String> {
+    /// The hash of the core's `.so` file and its `library_version`, which
+    /// [`coreinfo`] gives. A core is a few MB and the program loads it, so
+    /// both are kept for each file, its size and its time.
+    pub fn identity(&self) -> std::io::Result<Identity> {
         type Key = (PathBuf, u64, Option<std::time::SystemTime>);
-        static HASHED: std::sync::Mutex<Vec<(Key, String)>> = std::sync::Mutex::new(Vec::new());
+        static KNOWN: std::sync::Mutex<Vec<(Key, Identity)>> = std::sync::Mutex::new(Vec::new());
         let meta = fs::metadata(&self.so)?;
         let key: Key = (self.so.clone(), meta.len(), meta.modified().ok());
-        let mut hashed = HASHED
+        if let Some((_, id)) = KNOWN
             .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
-        if let Some((_, hash)) = hashed.iter().find(|(k, _)| *k == key) {
-            return Ok(hash.clone());
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .iter()
+            .find(|(k, _)| *k == key)
+        {
+            return Ok(id.clone());
         }
-        let hash = crate::fsutil::sha256(&fs::read(&self.so)?);
-        hashed.push((key, hash.clone()));
-        Ok(hash)
+        let id = Identity {
+            hash: crate::fsutil::sha256(&fs::read(&self.so)?),
+            version: coreinfo(&self.so).and_then(|info| info.library_version),
+        };
+        KNOWN
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .push((key, id.clone()));
+        Ok(id)
     }
 }
 
@@ -830,17 +847,29 @@ mod tests {
     }
 
     #[test]
-    fn hashes_a_core_build() {
+    fn identifies_a_core_build() {
         let t = TempDir::new("build");
         let mut core = Core::named("gpSP");
-        core.so = t.0.join("gpsp_libretro.so");
+        core.so = t.0.join("gpsp_versioned_libretro.so");
         fs::write(&core.so, b"").expect("so");
-        assert_eq!(core.build().expect("hash"), crate::fsutil::sha256(b""));
+        let id = core.identity().expect("identity");
+        assert_eq!(id.hash, crate::fsutil::sha256(b""));
+        assert_eq!(id.version.as_deref(), Some("v1.1.0-74db5e5"));
         fs::write(&core.so, b"another build").expect("so");
         assert_eq!(
-            core.build().expect("hash"),
+            core.identity().expect("identity").hash,
             crate::fsutil::sha256(b"another build")
         );
+    }
+
+    #[test]
+    fn has_no_version_when_coreinfo_fails() {
+        let t = TempDir::new("coreinfo");
+        let mut core = Core::named("gpSP");
+        // The stand-in fails for a core it does not know.
+        core.so = t.0.join("unknown_libretro.so");
+        fs::write(&core.so, b"\x7fELF").expect("so");
+        assert_eq!(core.identity().expect("identity").version, None);
     }
 
     #[test]

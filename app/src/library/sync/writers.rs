@@ -9,8 +9,9 @@
 //! console without Kiln overwrote has no writer. A version depends on the
 //! protocol that reads the file, so a console that reaches the storage
 //! over another protocol than the writer's finds the entry by the hash,
-//! after it read the file. A Savestate without a writer, or whose core is
-//! not this console's, is never written to this console.
+//! after it read the file. A Savestate without a writer, or written by a
+//! core that this console's core cannot load (see [`super::compat`]), is
+//! never written to this console.
 //!
 //! The console that uploads a file updates the entry after the upload,
 //! with a write that expects the version it read. When another console
@@ -30,11 +31,16 @@ use crate::finder::transport::share::{Changed, Expect, Share, fetch};
 pub struct CoreTag {
     /// The core's `library_name`.
     pub name: String,
-    /// The SHA-256 of the core's `.so` file, which stands for its version.
+    /// The SHA-256 of the core's `.so` file: the build.
     pub hash: String,
-    /// The version the core's `.info` file shows, to tell the user.
+    /// The version the core's `.info` file shows, which is not always the
+    /// core's own.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub version: Option<String>,
+    /// The `library_version` the core gives. An entry that an older Kiln
+    /// wrote has none, and its Savestate loads only in the same build.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub library_version: Option<String>,
 }
 
 /// Who wrote one version of a file.
@@ -154,6 +160,7 @@ mod tests {
                 name: "gpSP".into(),
                 hash: "abc".into(),
                 version: None,
+                library_version: Some("v1.1.0-74db5e5".into()),
             }),
             time: Some(1_764_500_000),
         }
