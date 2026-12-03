@@ -22,12 +22,11 @@ png = "0.18"
 # already through librqbit, reqwest and sevenz-rust2.
 quick-xml = { version = "0.41", default-features = false, optional = true }
 # SMB 2 and 3 client in Rust, for smb:// sources (feature `smb`). Pinned
-# to a commit, because it had seven releases in the week before 0.43.0.
-# The fork's branch `anonymous-login` is upstream main with one change: a
-# login with no user and no password is anonymous, as `smbclient -N` does.
-# Samba's default `map to guest = never` refuses the guest login of
-# upstream and grants the anonymous one on shares open to guests.
-smb2 = { git = "https://github.com/mtorromeo/smb2.git", rev = "870c61733a0ffde019d7db40ebfabe60d49b20b2", default-features = false, features = ["tokio"], optional = true }
+# to an exact version, because it had seven releases in the week before
+# 0.43.0. From 0.43.4 a login with no user and no password is anonymous,
+# as `smbclient -N` does. Samba's default `map to guest = never` refuses a
+# guest login and grants the anonymous one on shares open to guests.
+smb2 = { version = "=0.43.4", default-features = false, features = ["tokio"], optional = true }
 reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
 # SSH and SFTP for the `sftp://` sources, with the feature `sftp`. The
 # client is Rust, and aws-lc-rs, which rustls already uses, does the

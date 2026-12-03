@@ -3853,12 +3853,38 @@ dependencies = [
 ]
 
 [[package]]
-name = "lz4_flex"
-version = "0.14.2"
+name = "lz4rip"
+version = "0.12.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f56455fff36934a9500d69062aec1c77037179b6f0669e4d5d6b72b84722d6a3"
+checksum = "49f3ad4e267d735da8e7bb2c0079058b88e819132ef72e98be491e90f712f0ac"
 dependencies = [
- "twox-hash",
+ "lz4rip-core",
+ "lz4rip-decode",
+ "lz4rip-encode",
+]
+
+[[package]]
+name = "lz4rip-core"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "341823aaedbbb5b60c39cd8744fcb44f23f3aca685594558787f31fb132659c7"
+
+[[package]]
+name = "lz4rip-decode"
+version = "0.11.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "12583229fa0dfa787d38bf761b02863f6fe1c79169c840729609d545cab117c4"
+dependencies = [
+ "lz4rip-core",
+]
+
+[[package]]
+name = "lz4rip-encode"
+version = "0.10.22"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "49080979ef1fe4b844c4260594d1a38e9b16c75a9e804f0e6850836566ac21c9"
+dependencies = [
+ "lz4rip-core",
 ]
 
 [[package]]
@@ -6410,8 +6436,9 @@ checksum = "149309498a5f7334b12ddae0cad8aba81ce785fe91755068867e017cf98fee46"
 
 [[package]]
 name = "smb2"
-version = "0.43.1"
-source = "git+https://github.com/mtorromeo/smb2.git?rev=870c61733a0ffde019d7db40ebfabe60d49b20b2#870c61733a0ffde019d7db40ebfabe60d49b20b2"
+version = "0.43.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8698cd17a76a836959b9f64aa3f5ae3b33433416e39c7c806741674644f81bf6"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -6424,7 +6451,7 @@ dependencies = [
  "getrandom 0.4.3",
  "hmac",
  "log",
- "lz4_flex",
+ "lz4rip",
  "md-5",
  "md4",
  "num_enum",
@@ -7143,12 +7170,6 @@ name = "try-lock"
 version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
-
-[[package]]
-name = "twox-hash"
-version = "2.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2"
 
 [[package]]
 name = "typed-index-collections"
