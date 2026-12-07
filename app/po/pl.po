@@ -13,270 +13,257 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#: src/app/finder.rs:41
+#: src/app/finder.rs
 msgid "No supported patch in this archive (IPS, UPS, BPS, PPF or xdelta)"
 msgstr ""
 "W tym archiwum nie ma obsługiwanej łatki (IPS, UPS, BPS, PPF lub xdelta)"
 
-#: src/app/finder.rs:166 src/app/folders.rs:199
+#: src/app/finder.rs src/app/folders.rs
 msgid "the download thread did not start"
 msgstr "wątek pobierania nie wystartował"
 
-#: src/app/finder.rs:293
+#: src/app/finder.rs
 msgid "by {author}"
 msgstr "autor: {author}"
 
-#: src/app/finder.rs:623 src/app/folders.rs:371
+#: src/app/finder.rs src/app/folders.rs
 msgid "{label} · {value}"
 msgstr "{label} · {value}"
 
-#: src/app/finder.rs:635
+#: src/app/finder.rs
 msgid "{min} – {max}"
 msgstr "{min} – {max}"
 
-#: src/app/finder.rs:639
+#: src/app/finder.rs
 msgid "{n} version · {size}"
 msgid_plural "{n} versions · {size}"
 msgstr[0] "{n} wersja · {size}"
 msgstr[1] "{n} wersje · {size}"
 msgstr[2] "{n} wersji · {size}"
 
-#: src/app/finder.rs:656
+#: src/app/finder.rs
 msgid "{value} · {n} patch"
 msgid_plural "{value} · {n} patches"
 msgstr[0] "{value} · {n} łatka"
 msgstr[1] "{value} · {n} łatki"
 msgstr[2] "{value} · {n} łatek"
 
-#: src/app/finder.rs:664
+#: src/app/finder.rs
 msgid "{system} · {value}"
 msgstr "{system} · {value}"
 
-#: src/app/finder.rs:680 src/app/finder.rs:851 src/app/tabs.rs:152
+#: src/app/finder.rs src/app/tabs.rs
 msgid "On SD"
 msgstr "Na karcie SD"
 
-#: src/app/finder.rs:697 src/app/finder.rs:766 src/app/folders.rs:287
+#: src/app/finder.rs src/app/folders.rs
 msgid "Available to download"
 msgstr "Do pobrania"
 
-#: src/app/finder.rs:702 src/app/folders.rs:293
+#: src/app/finder.rs src/app/folders.rs
 msgid "Some download sources could not be read: {err}"
 msgstr "Nie udało się odczytać niektórych źródeł pobierania: {err}"
 
-#: src/app/finder.rs:709
+#: src/app/finder.rs
 msgid "Every game of the list is on the SD card"
 msgstr "Wszystkie gry z listy są na karcie SD"
 
-#: src/app/finder.rs:711
+#: src/app/finder.rs
 msgid "No game to download matches"
 msgstr "Żadna gra do pobrania nie pasuje"
 
-#: src/app/finder.rs:725 src/app/folders.rs:315
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not read the download sources: {err}"
 msgstr "Nie udało się odczytać źródeł pobierania: {err}"
 
-#: src/app/finder.rs:727
+#: src/app/finder.rs
 msgid "Loading the list from the Lexaloffle BBS…"
 msgstr "Wczytywanie listy z BBS Lexaloffle…"
 
-#: src/app/finder.rs:729 src/app/folders.rs:317
+#: src/app/finder.rs src/app/folders.rs
 msgid "Loading the list…"
 msgstr "Wczytywanie listy…"
 
-#: src/app/finder.rs:731
+#: src/app/finder.rs
 msgid "Turn on Wi-Fi to see the games to download"
 msgstr "Włącz Wi-Fi, aby zobaczyć gry do pobrania"
 
-#: src/app/finder.rs:733 src/app/folders.rs:321
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not load the list: {err}"
 msgstr "Nie udało się wczytać listy: {err}"
 
-#: src/app/finder.rs:735 src/app/folders.rs:323
+#: src/app/finder.rs src/app/folders.rs
 msgid "No list yet"
 msgstr "Brak listy"
 
-#: src/app/finder.rs:749
+#: src/app/finder.rs
 msgid "Press Y to type what to look for"
 msgstr "Naciśnij Y, aby wpisać, czego szukasz"
 
-#: src/app/finder.rs:760
+#: src/app/finder.rs
 msgid "No game on the SD card matches"
 msgstr "Żadna gra na karcie SD nie pasuje"
 
-#: src/app/finder.rs:778
+#: src/app/finder.rs
 msgid "Loading the list of {n} system…"
 msgid_plural "Loading the lists of {n} systems…"
 msgstr[0] "Wczytywanie listy {n} systemu…"
 msgstr[1] "Wczytywanie list {n} systemów…"
 msgstr[2] "Wczytywanie list {n} systemów…"
 
-#: src/app/finder.rs:788
+#: src/app/finder.rs
 msgid "Download the list of {n} more system"
 msgid_plural "Download the lists of {n} more systems"
 msgstr[0] "Pobierz listę jeszcze {n} systemu"
 msgstr[1] "Pobierz listy jeszcze {n} systemów"
 msgstr[2] "Pobierz listy jeszcze {n} systemów"
 
-#: src/app/finder.rs:837 src/finder/install/patches.rs:125
+#: src/app/finder.rs src/finder/install/patches.rs
 msgid "Hack"
 msgstr "Hack"
 
-#: src/app/finder.rs:838 src/finder/install/patches.rs:127
-#: src/finder/lists.rs:128
+#: src/app/finder.rs src/finder/install/patches.rs src/finder/lists.rs
 msgid "Translation"
 msgstr "Tłumaczenie"
 
-#: src/app/finder.rs:842
+#: src/app/finder.rs
 msgid "{kind} · v{version}"
 msgstr "{kind} · v{version}"
 
-#: src/app/finder.rs:853 src/app.rs:1182
+#: src/app/finder.rs src/app.rs
 msgid "Unsupported"
 msgstr "Nieobsługiwane"
 
-#: src/app/finder.rs:867
+#: src/app/finder.rs
 msgid "{system} · {state}"
 msgstr "{system} · {state}"
 
-#: src/app/finder.rs:882
+#: src/app/finder.rs
 msgid "{n} in queue"
 msgid_plural "{n} in queue"
 msgstr[0] "{n} w kolejce"
 msgstr[1] "{n} w kolejce"
 msgstr[2] "{n} w kolejce"
 
-#: src/app/finder.rs:906
+#: src/app/finder.rs
 msgid "{n} queued"
 msgid_plural "{n} queued"
 msgstr[0] "{n} w kolejce"
 msgstr[1] "{n} w kolejce"
 msgstr[2] "{n} w kolejce"
 
-#: src/app/finder.rs:914 src/app/folder_settings.rs:81
-#: src/app/folder_settings.rs:103 src/app/folder_settings.rs:128
-#: src/app/folder_settings.rs:187 src/app/info.rs:379 src/settings.rs:42
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
 msgid "None"
 msgstr "Brak"
 
-#: src/app/finder.rs:915
+#: src/app/finder.rs
 msgid "{n} of {total}"
 msgstr "{n} z {total}"
 
-#: src/app/finder.rs:919 src/app/tabs.rs:53 src/app.rs:755 src/app.rs:830
+#: src/app/finder.rs src/app/tabs.rs src/app.rs
 msgid "Downloads"
 msgstr "Pobieranie"
 
-#: src/app/finder.rs:920
+#: src/app/finder.rs
 msgid "Download games"
 msgstr "Pobieraj gry"
 
-#: src/app/finder.rs:926
+#: src/app/finder.rs
 msgid "Simultaneous downloads"
 msgstr "Jednoczesne pobierania"
 
-#: src/app/finder.rs:935
+#: src/app/finder.rs
 msgid "Group ROM versions"
 msgstr "Grupuj wersje ROM-ów"
 
-#: src/app/finder.rs:939 src/app.rs:760
+#: src/app/finder.rs src/app.rs
 msgid "Hidden ROMs"
 msgstr "Ukryte ROM-y"
 
-#: src/app/finder.rs:944
+#: src/app/finder.rs
 msgid "Images of games to download"
 msgstr "Obrazy gier do pobrania"
 
-#: src/app/finder.rs:955
+#: src/app/finder.rs
 msgid "Left out of the games to download; X shows them"
 msgstr "Pomijane w grach do pobrania; X je pokazuje"
 
-#: src/app/finder.rs:960
+#: src/app/finder.rs
 msgid "Hide {category}"
 msgstr "Ukryj: {category}"
 
-#: src/app/finder.rs:991 src/app/finder.rs:1890 src/app/folder_settings.rs:290
-#: src/app/info.rs:195 src/app/info.rs:419 src/app/timezone.rs:106
-#: src/app/timezone.rs:110 src/app/update.rs:126 src/app.rs:1094
-#: src/app.rs:1110 src/app.rs:1459 src/app.rs:1729 src/app.rs:1930
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "Nie udało się zapisać ustawień"
 
-#: src/app/finder.rs:1032
+#: src/app/finder.rs
 msgid "{size} · saved to Roms/{dir}/"
 msgstr "{size} · zapisywane w Roms/{dir}/"
 
-#: src/app/finder.rs:1041
+#: src/app/finder.rs
 msgid "Also downloads {games} ({size})"
 msgstr "Pobiera też {games} ({size})"
 
-#: src/app/finder.rs:1049
+#: src/app/finder.rs
 msgid "Needs {games}, which no source has"
 msgstr "Wymaga {games}, czego nie ma żadne źródło"
 
-#: src/app/finder.rs:1058 src/app/finder.rs:1388
+#: src/app/finder.rs
 msgid "Already on the SD card: it will be replaced."
 msgstr "Już jest na karcie SD: zostanie zastąpione."
 
-#: src/app/finder.rs:1065 src/app/finder.rs:1108 src/app/folders.rs:433
-#: src/app/folders.rs:452 src/app.rs:2929
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Download"
 msgstr "Pobierz"
 
-#: src/app/finder.rs:1070 src/app/finder.rs:1115 src/app/finder.rs:1171
+#: src/app/finder.rs
 msgid "Hacks & translations ({n})"
 msgstr "Hacki i tłumaczenia ({n})"
 
-#: src/app/finder.rs:1078 src/app/finder.rs:1273 src/app/finder.rs:1413
-#: src/app/finder.rs:1502 src/app/finder.rs:1580 src/app/finder.rs:1876
-#: src/app/finder.rs:1951 src/app/finder.rs:1991 src/app/finder.rs:2016
-#: src/app/folders.rs:434 src/app/folders.rs:512 src/app/info.rs:549
-#: src/app/interface.rs:110 src/app.rs:1750 src/app.rs:1854 src/app.rs:1884
-#: src/app.rs:2251 src/app.rs:2835 src/app.rs:2900 src/app.rs:2904
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: src/app/finder.rs:1127 src/app.rs:2927
+#: src/app/finder.rs src/app.rs
 msgid "Versions"
 msgstr "Wersje"
 
-#: src/app/finder.rs:1142 src/app/finder.rs:1517 src/app/folders.rs:457
+#: src/app/finder.rs src/app/folders.rs
 msgid "Move to end of queue"
 msgstr "Przenieś na koniec kolejki"
 
-#: src/app/finder.rs:1145 src/app/finder.rs:1518 src/app/folders.rs:458
+#: src/app/finder.rs src/app/folders.rs
 msgid "Cancel download"
 msgstr "Anuluj pobieranie"
 
-#: src/app/finder.rs:1194
+#: src/app/finder.rs
 msgid "Download SBI file"
 msgstr "Pobierz plik SBI"
 
-#: src/app/finder.rs:1218 src/app/finder.rs:1618 src/app/finder.rs:1640
-#: src/app/info.rs:494
+#: src/app/finder.rs src/app/info.rs
 msgid "The download thread did not start"
 msgstr "Wątek pobierania nie wystartował"
 
-#: src/app/finder.rs:1222
+#: src/app/finder.rs
 msgid "Fetching the patch from the romhacking.net archive…"
 msgstr "Pobieranie łatki z archiwum romhacking.net…"
 
-#: src/app/finder.rs:1252
+#: src/app/finder.rs
 msgid "{n} patch files: choose one (first {shown} shown)"
 msgstr "Plików łatek: {n}, wybierz jeden (pokazano pierwsze {shown})"
 
-#: src/app/finder.rs:1258
+#: src/app/finder.rs
 msgid "{n} patch files: choose one"
 msgstr "Plików łatek: {n}, wybierz jeden"
 
-#: src/app/finder.rs:1266
+#: src/app/finder.rs
 msgid "{name} ({n} disc)"
 msgid_plural "{name} ({n} discs)"
 msgstr[0] "{name} ({n} płyta)"
 msgstr[1] "{name} ({n} płyty)"
 msgstr[2] "{name} ({n} płyt)"
 
-#: src/app/finder.rs:1315
+#: src/app/finder.rs
 msgid ""
 "Saved to Roms/{dir}/ as\n"
 "{stem}"
@@ -284,51 +271,51 @@ msgstr ""
 "Zapisano w Roms/{dir}/ jako\n"
 "{stem}"
 
-#: src/app/finder.rs:1333 src/app/finder.rs:1357
+#: src/app/finder.rs
 msgid "The original game is not on the SD card any more"
 msgstr "Oryginalnej gry nie ma już na karcie SD"
 
-#: src/app/finder.rs:1338
+#: src/app/finder.rs
 msgid "Also downloads the original game ({n} disc, {size})"
 msgid_plural "Also downloads the original game ({n} discs, {size})"
 msgstr[0] "Pobiera też oryginalną grę ({n} płyta, {size})"
 msgstr[1] "Pobiera też oryginalną grę ({n} płyty, {size})"
 msgstr[2] "Pobiera też oryginalną grę ({n} płyt, {size})"
 
-#: src/app/finder.rs:1349
+#: src/app/finder.rs
 msgid "Also downloads the original game ({size})"
 msgstr "Pobiera też oryginalną grę ({size})"
 
-#: src/app/finder.rs:1381
+#: src/app/finder.rs
 msgid "Needs about {size} free: the patched copy has all the tracks"
 msgstr ""
 "Potrzeba około {size} wolnego miejsca: kopia z łatką ma wszystkie ścieżki"
 
-#: src/app/finder.rs:1408 src/app.rs:2938
+#: src/app/finder.rs src/app.rs
 msgid "Install"
 msgstr "Zainstaluj"
 
-#: src/app/finder.rs:1410
+#: src/app/finder.rs
 msgid "Install, remove original"
 msgstr "Zainstaluj, usuń oryginał"
 
-#: src/app/finder.rs:1449
+#: src/app/finder.rs
 msgid "No image source for {system}"
 msgstr "Brak źródła obrazów dla {system}"
 
-#: src/app/finder.rs:1454
+#: src/app/finder.rs
 msgid "Both game images are set to None in Settings"
 msgstr "Oba obrazy gier mają w Ustawieniach wartość Brak"
 
-#: src/app/finder.rs:1484
+#: src/app/finder.rs
 msgid "Every game in Roms/{dir} has an image"
 msgstr "Każda gra w Roms/{dir} ma obraz"
 
-#: src/app/finder.rs:1492
+#: src/app/finder.rs
 msgid "Images for {system}"
 msgstr "Obrazy dla {system}"
 
-#: src/app/finder.rs:1493
+#: src/app/finder.rs
 msgid ""
 "{n} game in Roms/{dir} lacks an image. From thumbnails.libretro.com: {types}."
 msgid_plural ""
@@ -340,108 +327,108 @@ msgstr[1] ""
 msgstr[2] ""
 "{n} gier w Roms/{dir} nie ma obrazu. Z thumbnails.libretro.com: {types}."
 
-#: src/app/finder.rs:1501
+#: src/app/finder.rs
 msgid "Fetch images"
 msgstr "Pobierz obrazy"
 
-#: src/app/finder.rs:1519 src/app/folders.rs:495 src/app.rs:2974
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Back"
 msgstr "Wstecz"
 
-#: src/app/finder.rs:1532
+#: src/app/finder.rs
 msgid "Downloading the list of {n} system…"
 msgid_plural "Downloading the lists of {n} systems…"
 msgstr[0] "Pobieranie listy {n} systemu…"
 msgstr[1] "Pobieranie list {n} systemów…"
 msgstr[2] "Pobieranie list {n} systemów…"
 
-#: src/app/finder.rs:1548
+#: src/app/finder.rs
 msgid "The file is saved to {dir}/ on the card you choose."
 msgstr "Plik zostanie zapisany w {dir}/ na wybranej karcie."
 
-#: src/app/finder.rs:1552
+#: src/app/finder.rs
 msgid "The game is saved to Roms/{dir}/ on the card you choose."
 msgstr "Gra zostanie zapisana w Roms/{dir}/ na wybranej karcie."
 
-#: src/app/finder.rs:1562 src/app.rs:975 src/console/device.rs:64
+#: src/app/finder.rs src/app.rs src/console/device.rs
 msgid "unknown"
 msgstr "nieznana"
 
-#: src/app/finder.rs:1563
+#: src/app/finder.rs
 msgid "Card {n} ({path}): {free} free"
 msgstr "Karta {n} ({path}): wolne {free}"
 
-#: src/app/finder.rs:1582 src/app/finder.rs:1993
+#: src/app/finder.rs
 msgid "Which SD card?"
 msgstr "Która karta SD?"
 
-#: src/app/finder.rs:1611
+#: src/app/finder.rs
 msgid "Queued {game}"
 msgstr "{game} dodano do kolejki"
 
-#: src/app/finder.rs:1638
+#: src/app/finder.rs
 msgid "Downloading the SBI file…"
 msgstr "Pobieranie pliku SBI…"
 
-#: src/app/finder.rs:1644
+#: src/app/finder.rs
 msgid "Fetching {n} image for {system}"
 msgid_plural "Fetching {n} images for {system}"
 msgstr[0] "Pobieranie {n} obrazu dla {system}"
 msgstr[1] "Pobieranie {n} obrazów dla {system}"
 msgstr[2] "Pobieranie {n} obrazów dla {system}"
 
-#: src/app/finder.rs:1657 src/app/folders.rs:521
+#: src/app/finder.rs src/app/folders.rs
 msgid "Downloading the list of {system}…"
 msgstr "Pobieranie listy {system}…"
 
-#: src/app/finder.rs:1706 src/app/folders.rs:551
+#: src/app/finder.rs src/app/folders.rs
 msgid "List of {system} updated"
 msgstr "Zaktualizowano listę {system}"
 
-#: src/app/finder.rs:1720 src/app/folders.rs:561
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not load the list of {system}"
 msgstr "Nie udało się wczytać listy {system}"
 
-#: src/app/finder.rs:1735
+#: src/app/finder.rs
 msgid "Fetching the patch from the romhacking.net archive… {done} of {total}"
 msgstr "Pobieranie łatki z archiwum romhacking.net… {done} z {total}"
 
-#: src/app/finder.rs:1748
+#: src/app/finder.rs
 msgid "Patch not available: {e}"
 msgstr "Łatka niedostępna: {e}"
 
-#: src/app/finder.rs:1761 src/app/folders.rs:577
+#: src/app/finder.rs src/app/folders.rs
 msgid "Installed {game}"
 msgstr "Zainstalowano {game}"
 
-#: src/app/finder.rs:1777
+#: src/app/finder.rs
 msgid "Images for {system} stopped: {err}"
 msgstr "Pobieranie obrazów dla {system} przerwane: {err}"
 
-#: src/app/finder.rs:1783
+#: src/app/finder.rs
 msgid "Images for {system}: {found} of {total} found"
 msgstr "Obrazy dla {system}: znaleziono {found} z {total}"
 
-#: src/app/finder.rs:1789
+#: src/app/finder.rs
 msgid "Images for {system}: {done} of {total}, {found} found"
 msgstr "Obrazy dla {system}: {done} z {total}, znaleziono {found}"
 
-#: src/app/finder.rs:1810
+#: src/app/finder.rs
 msgid "{n} SBI file saved"
 msgid_plural "{n} SBI files saved"
 msgstr[0] "Zapisano {n} plik SBI"
 msgstr[1] "Zapisano {n} pliki SBI"
 msgstr[2] "Zapisano {n} plików SBI"
 
-#: src/app/finder.rs:1811
+#: src/app/finder.rs
 msgid "No SBI file to download"
 msgstr "Brak pliku SBI do pobrania"
 
-#: src/app/finder.rs:1812
+#: src/app/finder.rs
 msgid "Could not download the SBI file"
 msgstr "Nie udało się pobrać pliku SBI"
 
-#: src/app/finder.rs:1867
+#: src/app/finder.rs
 msgid "The queued download stays paused until downloads are turned back on."
 msgid_plural ""
 "{n} queued downloads stay paused until downloads are turned back on."
@@ -455,33 +442,31 @@ msgstr[2] ""
 "{n} pobierań w kolejce pozostanie wstrzymanych, dopóki pobieranie nie "
 "zostanie znowu włączone."
 
-#: src/app/finder.rs:1873
+#: src/app/finder.rs
 msgid "Turn off downloads?"
 msgstr "Wyłączyć pobieranie?"
 
-#: src/app/finder.rs:1877
+#: src/app/finder.rs
 msgid "Turn off"
 msgstr "Wyłącz"
 
-#: src/app/finder.rs:1910
+#: src/app/finder.rs
 msgid "Open the GameSwitcher?"
 msgstr "Otworzyć GameSwitcher?"
 
-#: src/app/finder.rs:1910 src/app/finder.rs:2017 src/app/folders.rs:507
-#: src/app.rs:2410 src/app.rs:2916 src/app.rs:2941 src/app.rs:2951
-#: src/app.rs:2955
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Open"
 msgstr "Otwórz"
 
-#: src/app/finder.rs:1912
+#: src/app/finder.rs
 msgid "Exit Kiln?"
 msgstr "Zamknąć Kiln?"
 
-#: src/app/finder.rs:1912 src/app.rs:2978
+#: src/app/finder.rs src/app.rs
 msgid "Exit"
 msgstr "Zamknij"
 
-#: src/app/finder.rs:1916
+#: src/app/finder.rs
 msgid "The download pauses and goes on the next time Kiln opens."
 msgid_plural "{n} downloads pause and go on the next time Kiln opens."
 msgstr[0] ""
@@ -492,15 +477,15 @@ msgstr[2] ""
 "{n} pobierań zostanie wstrzymanych i wznowionych przy następnym otwarciu "
 "Kiln."
 
-#: src/app/finder.rs:1921
+#: src/app/finder.rs
 msgid "Stay"
 msgstr "Zostań"
 
-#: src/app/finder.rs:1944
+#: src/app/finder.rs
 msgid "Play {game}?"
 msgstr "Zagrać w {game}?"
 
-#: src/app/finder.rs:1945
+#: src/app/finder.rs
 msgid ""
 "The download pauses while you play and goes on the next time Kiln opens."
 msgid_plural ""
@@ -515,24 +500,23 @@ msgstr[2] ""
 "{n} pobierań zostanie wstrzymanych na czas gry i wznowionych przy następnym "
 "otwarciu Kiln."
 
-#: src/app/finder.rs:1952 src/app.rs:2306 src/app.rs:2353 src/app.rs:2370
-#: src/app.rs:2918
+#: src/app/finder.rs src/app.rs
 msgid "Play"
 msgstr "Graj"
 
-#: src/app/finder.rs:1967
+#: src/app/finder.rs
 msgid "Could not start the game"
 msgstr "Nie udało się uruchomić gry"
 
-#: src/app/finder.rs:1987
+#: src/app/finder.rs
 msgid "Card {n} ({path})"
 msgstr "Karta {n} ({path})"
 
-#: src/app/finder.rs:2009
+#: src/app/finder.rs
 msgid "Open {app}?"
 msgstr "Otworzyć {app}?"
 
-#: src/app/finder.rs:2010
+#: src/app/finder.rs
 msgid ""
 "The download pauses while the app runs and goes on the next time Kiln opens."
 msgid_plural ""
@@ -547,178 +531,176 @@ msgstr[2] ""
 "{n} pobierań zostanie wstrzymanych na czas działania aplikacji i wznowionych "
 "przy następnym otwarciu Kiln."
 
-#: src/app/finder.rs:2032
+#: src/app/finder.rs
 msgid "Could not start the app"
 msgstr "Nie udało się uruchomić aplikacji"
 
-#: src/app/finder.rs:2049
+#: src/app/finder.rs
 msgid "Pausing downloads…"
 msgstr "Wstrzymywanie pobierania…"
 
-#: src/app/folder_settings.rs:23 src/app/folder_settings.rs:107
+#: src/app/folder_settings.rs
 msgid "set here"
 msgstr "ustawione tutaj"
 
-#: src/app/folder_settings.rs:24 src/app/folder_settings.rs:109
+#: src/app/folder_settings.rs
 msgid "default"
 msgstr "domyślne"
 
-#: src/app/folder_settings.rs:25
+#: src/app/folder_settings.rs
 msgid "from the folder name"
 msgstr "z nazwy folderu"
 
-#: src/app/folder_settings.rs:26
+#: src/app/folder_settings.rs
 msgid "from the folder above"
 msgstr "z folderu wyżej"
 
-#: src/app/folder_settings.rs:27
+#: src/app/folder_settings.rs
 msgid "none"
 msgstr "brak"
 
-#: src/app/folder_settings.rs:87 src/app.rs:761
+#: src/app/folder_settings.rs src/app.rs
 msgid "Systems"
 msgstr "Systemy"
 
-#: src/app/folder_settings.rs:112 src/app.rs:762
+#: src/app/folder_settings.rs src/app.rs
 msgid "Emulator"
 msgstr "Emulator"
 
-#: src/app/folder_settings.rs:134
+#: src/app/folder_settings.rs
 msgid "Automatic ({systems})"
 msgstr "Automatycznie ({systems})"
 
-#: src/app/folder_settings.rs:138 src/app/folder_settings.rs:194
-#: src/app/folder_settings.rs:208 src/app/timezone.rs:54 src/app.rs:956
+#: src/app/folder_settings.rs src/app/timezone.rs src/app.rs
 msgid "Current"
 msgstr "Bieżący"
 
-#: src/app/folder_settings.rs:190
+#: src/app/folder_settings.rs
 msgid "Automatic ({emulator})"
 msgstr "Automatycznie ({emulator})"
 
-#: src/app/folder_settings.rs:236 src/app.rs:861 src/app.rs:887
+#: src/app/folder_settings.rs src/app.rs
 msgid "Enabling"
 msgstr "Włączanie"
 
-#: src/app/folder_settings.rs:244 src/app.rs:881
+#: src/app/folder_settings.rs src/app.rs
 msgid "Not installed"
 msgstr "Niezainstalowane"
 
-#: src/app/folders.rs:241
+#: src/app/folders.rs
 msgid "Queue"
 msgstr "Kolejka"
 
-#: src/app/folders.rs:243
+#: src/app/folders.rs
 msgid "No download in the queue"
 msgstr "Brak pobrań w kolejce"
 
-#: src/app/folders.rs:246
+#: src/app/folders.rs
 msgid "Folders"
 msgstr "Foldery"
 
-#: src/app/folders.rs:300
+#: src/app/folders.rs
 msgid "Every file of the list is in the folder"
 msgstr "Wszystkie pliki z listy są w folderze"
 
-#: src/app/folders.rs:302
+#: src/app/folders.rs
 msgid "No file to download matches"
 msgstr "Żaden plik do pobrania nie pasuje"
 
-#: src/app/folders.rs:319
+#: src/app/folders.rs
 msgid "Turn on Wi-Fi to see the files to download"
 msgstr "Włącz Wi-Fi, aby zobaczyć pliki do pobrania"
 
-#: src/app/folders.rs:420
+#: src/app/folders.rs
 msgid "Saved to {dir}/"
 msgstr "Zapisywane w {dir}/"
 
-#: src/app/folders.rs:422
+#: src/app/folders.rs
 msgid "{size} · saved to {dir}/"
 msgstr "{size} · zapisywane w {dir}/"
 
-#: src/app/folders.rs:462 src/app/folders.rs:492 src/app/folders.rs:509
-#: src/app.rs:2424
+#: src/app/folders.rs src/app.rs
 msgid "Refresh download list"
 msgstr "Odśwież listę do pobrania"
 
-#: src/app/info.rs:202
+#: src/app/info.rs
 msgid "Hide info"
 msgstr "Ukryj info"
 
-#: src/app/info.rs:204
+#: src/app/info.rs
 msgid "Info"
 msgstr "Info"
 
-#: src/app/info.rs:261
+#: src/app/info.rs
 msgid "No information about this game"
 msgstr "Brak informacji o tej grze"
 
-#: src/app/info.rs:279
+#: src/app/info.rs
 msgid "Data: {sources}"
 msgstr "Dane: {sources}"
 
-#: src/app/info.rs:381
+#: src/app/info.rs
 msgid "{user} (Onion's Scraper)"
 msgstr "{user} (Scraper Oniona)"
 
-#: src/app/info.rs:384
+#: src/app/info.rs
 msgid "ScreenScraper account"
 msgstr "Konto ScreenScraper"
 
-#: src/app/info.rs:391
+#: src/app/info.rs
 msgid "ScreenScraper user name, empty to use Onion's Scraper account"
 msgstr ""
 "Nazwa użytkownika ScreenScraper, puste, aby użyć konta ze Scrapera Oniona"
 
-#: src/app/info.rs:405
+#: src/app/info.rs
 msgid "ScreenScraper password for {user}"
 msgstr "Hasło ScreenScraper dla {user}"
 
-#: src/app/info.rs:453
+#: src/app/info.rs
 msgid "Fetch images and information"
 msgstr "Pobierz obrazy i informacje"
 
-#: src/app/info.rs:454 src/app.rs:2414
+#: src/app/info.rs src/app.rs
 msgid "Fetch missing images"
 msgstr "Pobierz brakujące obrazy"
 
-#: src/app/info.rs:455 src/app.rs:2418
+#: src/app/info.rs src/app.rs
 msgid "Fetch game information"
 msgstr "Pobierz informacje o grach"
 
-#: src/app/info.rs:482 src/app/update.rs:115 src/app/update.rs:192
+#: src/app/info.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "Najpierw połącz się z Wi-Fi"
 
-#: src/app/info.rs:509
+#: src/app/info.rs
 msgid "Fetching {game}…"
 msgstr "Pobieranie {game}…"
 
-#: src/app/info.rs:515
+#: src/app/info.rs
 msgid "Information saved for {game}"
 msgstr "Zapisano informacje o {game}"
 
-#: src/app/info.rs:516
+#: src/app/info.rs
 msgid "ScreenScraper does not know {game}"
 msgstr "ScreenScraper nie zna {game}"
 
-#: src/app/info.rs:517
+#: src/app/info.rs
 msgid "Could not get the information: {err}"
 msgstr "Nie udało się pobrać informacji: {err}"
 
-#: src/app/info.rs:525
+#: src/app/info.rs
 msgid "No information source for {system}"
 msgstr "Brak źródła informacji dla {system}"
 
-#: src/app/info.rs:533
+#: src/app/info.rs
 msgid "Every game in Roms/{dir} has its information"
 msgstr "Każda gra w Roms/{dir} ma swoje informacje"
 
-#: src/app/info.rs:540
+#: src/app/info.rs
 msgid "Information for {system}"
 msgstr "Informacje dla {system}"
 
-#: src/app/info.rs:541
+#: src/app/info.rs
 msgid ""
 "{n} game in Roms/{dir} has no information yet. From ScreenScraper, one game "
 "at a time."
@@ -735,34 +717,34 @@ msgstr[2] ""
 "{n} gier w Roms/{dir} nie ma jeszcze informacji. Z ScreenScrapera, po jednej "
 "grze."
 
-#: src/app/info.rs:548
+#: src/app/info.rs
 msgid "Fetch information"
 msgstr "Pobierz informacje"
 
-#: src/app/info.rs:587
+#: src/app/info.rs
 msgid "Fetching information for {n} game of {system}"
 msgid_plural "Fetching information for {n} games of {system}"
 msgstr[0] "Pobieranie informacji o {n} grze z {system}"
 msgstr[1] "Pobieranie informacji o {n} grach z {system}"
 msgstr[2] "Pobieranie informacji o {n} grach z {system}"
 
-#: src/app/info.rs:606
+#: src/app/info.rs
 msgid "Information for {system} stopped: {err}"
 msgstr "Informacje dla {system} przerwane: {err}"
 
-#: src/app/info.rs:611
+#: src/app/info.rs
 msgid "Information for {system}: {found} of {total} found"
 msgstr "Informacje dla {system}: znaleziono {found} z {total}"
 
-#: src/app/info.rs:617
+#: src/app/info.rs
 msgid "Information for {system}: {done} of {total}, {found} found"
 msgstr "Informacje dla {system}: {done} z {total}, znaleziono {found}"
 
-#: src/app/interface.rs:93
+#: src/app/interface.rs
 msgid "Use Kiln as the main interface?"
 msgstr "Używać Kiln jako głównego interfejsu?"
 
-#: src/app/interface.rs:94
+#: src/app/interface.rs
 msgid ""
 "Kiln opens at boot and after every game and app. Hold SELECT at boot to "
 "start MainUI instead."
@@ -770,474 +752,474 @@ msgstr ""
 "Kiln otwiera się przy starcie oraz po każdej grze i aplikacji. Przytrzymaj "
 "SELECT przy starcie, aby zamiast niego uruchomić MainUI."
 
-#: src/app/interface.rs:97
+#: src/app/interface.rs
 msgid "Use Kiln"
 msgstr "Używaj Kiln"
 
-#: src/app/interface.rs:101
+#: src/app/interface.rs
 msgid "Go back to MainUI?"
 msgstr "Wrócić do MainUI?"
 
-#: src/app/interface.rs:102
+#: src/app/interface.rs
 msgid "MainUI opens at boot again. Kiln stays in Apps."
 msgstr "Przy starcie znowu otworzy się MainUI. Kiln zostaje w Aplikacjach."
 
-#: src/app/interface.rs:103
+#: src/app/interface.rs
 msgid "Use MainUI"
 msgstr "Używaj MainUI"
 
-#: src/app/interface.rs:123
+#: src/app/interface.rs
 msgid "Could not change the main interface"
 msgstr "Nie udało się zmienić głównego interfejsu"
 
-#: src/app/interface.rs:129
+#: src/app/interface.rs
 msgid "Kiln is the main interface"
 msgstr "Kiln jest głównym interfejsem"
 
-#: src/app/interface.rs:131
+#: src/app/interface.rs
 msgid "MainUI opens at the next boot"
 msgstr "MainUI otworzy się przy następnym starcie"
 
-#: src/app/interface.rs:139
+#: src/app/interface.rs
 msgid "Could not open the GameSwitcher"
 msgstr "Nie udało się otworzyć GameSwitchera"
 
-#: src/app/levels.rs:104
+#: src/app/levels.rs
 msgid "Volume {v}/{max}"
 msgstr "Głośność {v}/{max}"
 
-#: src/app/levels.rs:105
+#: src/app/levels.rs
 msgid "Brightness {v}/{max}"
 msgstr "Podświetlenie {v}/{max}"
 
-#: src/app/osk.rs:62 src/app.rs:2897
+#: src/app/osk.rs src/app.rs
 msgid "Shift"
 msgstr "Shift"
 
-#: src/app/osk.rs:76 src/app.rs:2896
+#: src/app/osk.rs src/app.rs
 msgid "Space"
 msgstr "Spacja"
 
-#: src/app/osk.rs:77
+#: src/app/osk.rs
 msgid "Del"
 msgstr "Del"
 
-#: src/app/osk.rs:78 src/app.rs:2899
+#: src/app/osk.rs src/app.rs
 msgid "Done"
 msgstr "Gotowe"
 
-#: src/app/tabs.rs:48
+#: src/app/tabs.rs
 msgid "Sound"
 msgstr "Dźwięk"
 
-#: src/app/tabs.rs:49
+#: src/app/tabs.rs
 msgid "Display"
 msgstr "Ekran"
 
-#: src/app/tabs.rs:50
+#: src/app/tabs.rs
 msgid "Interface"
 msgstr "Interfejs"
 
-#: src/app/tabs.rs:51
+#: src/app/tabs.rs
 msgid "Network"
 msgstr "Sieć"
 
-#: src/app/tabs.rs:52
+#: src/app/tabs.rs
 msgid "System"
 msgstr "System"
 
-#: src/app/tabs.rs:145 src/app/tabs.rs:147
+#: src/app/tabs.rs
 msgid "To download"
 msgstr "Do pobrania"
 
-#: src/app/tabs.rs:154 src/app.rs:749 src/app.rs:834
+#: src/app/tabs.rs src/app.rs
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: src/app/tabs.rs:233 src/app/tabs.rs:235
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Głośność"
 
-#: src/app/tabs.rs:239
+#: src/app/tabs.rs
 msgid "Mute"
 msgstr "Wycisz"
 
-#: src/app/tabs.rs:242
+#: src/app/tabs.rs
 msgid "Background music volume"
 msgstr "Głośność muzyki w tle"
 
-#: src/app/tabs.rs:244
+#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Poprawka dźwięku"
 
-#: src/app/tabs.rs:254 src/app/tabs.rs:257
+#: src/app/tabs.rs
 msgid "Brightness"
 msgstr "Podświetlenie"
 
-#: src/app/tabs.rs:258
+#: src/app/tabs.rs
 msgid "Luminance"
 msgstr "Jasność"
 
-#: src/app/tabs.rs:259
+#: src/app/tabs.rs
 msgid "Hue"
 msgstr "Odcień"
 
-#: src/app/tabs.rs:260
+#: src/app/tabs.rs
 msgid "Saturation"
 msgstr "Nasycenie"
 
-#: src/app/tabs.rs:261
+#: src/app/tabs.rs
 msgid "Contrast"
 msgstr "Kontrast"
 
-#: src/app/tabs.rs:270
+#: src/app/tabs.rs
 msgid "Image beside the list"
 msgstr "Obraz obok listy"
 
-#: src/app/tabs.rs:276
+#: src/app/tabs.rs
 msgid "Background image"
 msgstr "Obraz tła"
 
-#: src/app/tabs.rs:281
+#: src/app/tabs.rs
 msgid "Network name in title bar"
 msgstr "Nazwa sieci na pasku tytułu"
 
-#: src/app/tabs.rs:286
+#: src/app/tabs.rs
 msgid "Systems with games first"
 msgstr "Najpierw systemy z grami"
 
-#: src/app/tabs.rs:290
+#: src/app/tabs.rs
 msgid "Battery"
 msgstr "Bateria"
 
-#: src/app/tabs.rs:292
+#: src/app/tabs.rs
 msgid "Theme"
 msgstr "Motyw"
 
-#: src/app/tabs.rs:293
+#: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Kolor akcentu"
 
-#: src/app/tabs.rs:298
+#: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln jako główny interfejs"
 
-#: src/app/tabs.rs:311 src/app/tabs.rs:334
+#: src/app/tabs.rs
 msgid "Off"
 msgstr "Wył."
 
-#: src/app/tabs.rs:315 src/app.rs:1155
+#: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Brak połączenia"
 
-#: src/app/tabs.rs:317 src/app.rs:753 src/app.rs:1133
+#: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/app/tabs.rs:321 src/app.rs:3161
+#: src/app/tabs.rs src/app.rs
 msgid "Hotspot"
 msgstr "Hotspot"
 
-#: src/app/tabs.rs:335
+#: src/app/tabs.rs
 msgid "{n} min"
 msgid_plural "{n} min"
 msgstr[0] "{n} min"
 msgstr[1] "{n} min"
 msgstr[2] "{n} min"
 
-#: src/app/tabs.rs:338
+#: src/app/tabs.rs
 msgid "Sleep timer"
 msgstr "Wyłącznik czasowy"
 
-#: src/app/tabs.rs:348 src/app.rs:750
+#: src/app/tabs.rs src/app.rs
 msgid "Language"
 msgstr "Język"
 
-#: src/app/tabs.rs:353
+#: src/app/tabs.rs
 msgid "Reset settings"
 msgstr "Przywróć ustawienia"
 
-#: src/app/tabs.rs:355 src/app.rs:754
+#: src/app/tabs.rs src/app.rs
 msgid "About device"
 msgstr "O urządzeniu"
 
-#: src/app/timezone.rs:40 src/app.rs:751
+#: src/app/timezone.rs src/app.rs
 msgid "Time zone"
 msgstr "Strefa czasowa"
 
-#: src/app/update.rs:70 src/app/update.rs:73 src/app/update.rs:76
+#: src/app/update.rs
 msgid "Check for updates"
 msgstr "Sprawdź aktualizacje"
 
-#: src/app/update.rs:71
+#: src/app/update.rs
 msgid "Kiln {version}"
 msgstr "Kiln {version}"
 
-#: src/app/update.rs:73
+#: src/app/update.rs
 msgid "Checking…"
 msgstr "Sprawdzanie…"
 
-#: src/app/update.rs:76
+#: src/app/update.rs
 msgid "Up to date"
 msgstr "Aktualny"
 
-#: src/app/update.rs:78 src/app/update.rs:91
+#: src/app/update.rs
 msgid "Update Kiln"
 msgstr "Zaktualizuj Kiln"
 
-#: src/app/update.rs:79
+#: src/app/update.rs
 msgid "{version} available"
 msgstr "Dostępna wersja {version}"
 
-#: src/app/update.rs:87
+#: src/app/update.rs
 msgid "Installing…"
 msgstr "Instalowanie…"
 
-#: src/app/update.rs:89
+#: src/app/update.rs
 msgid "Downloading {percent}%"
 msgstr "Pobieranie {percent}%"
 
-#: src/app/update.rs:97
+#: src/app/update.rs
 msgid "Updates"
 msgstr "Aktualizacje"
 
-#: src/app/update.rs:100
+#: src/app/update.rs
 msgid "Check for updates automatically"
 msgstr "Sprawdzaj aktualizacje automatycznie"
 
-#: src/app/update.rs:150 src/app/update.rs:245
+#: src/app/update.rs
 msgid "Could not check for updates"
 msgstr "Nie udało się sprawdzić aktualizacji"
 
-#: src/app/update.rs:180
+#: src/app/update.rs
 msgid "Update Kiln to {version}?"
 msgstr "Zaktualizować Kiln do wersji {version}?"
 
-#: src/app/update.rs:181
+#: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln pobierze aktualizację ({size}) i uruchomi się ponownie."
 
-#: src/app/update.rs:183
+#: src/app/update.rs
 msgid "Later"
 msgstr "Później"
 
-#: src/app/update.rs:184 src/app.rs:836
+#: src/app/update.rs src/app.rs
 msgid "Update"
 msgstr "Aktualizuj"
 
-#: src/app/update.rs:196 src/app/update.rs:265
+#: src/app/update.rs
 msgid "Could not install the update"
 msgstr "Nie udało się zainstalować aktualizacji"
 
-#: src/app/update.rs:229
+#: src/app/update.rs
 msgid "Kiln {version} is available in Settings"
 msgstr "Kiln {version} jest dostępny w Ustawieniach"
 
-#: src/app/update.rs:238
+#: src/app/update.rs
 msgid "Kiln is up to date"
 msgstr "Kiln jest aktualny"
 
-#: src/app/update.rs:285
+#: src/app/update.rs
 msgid "Kiln updated, starting again…"
 msgstr "Kiln zaktualizowany, ponowne uruchamianie…"
 
-#: src/app.rs:529
+#: src/app.rs
 msgid "Enabling {label}…"
 msgstr "Włączanie: {label}…"
 
-#: src/app.rs:531
+#: src/app.rs
 msgid "Disabling {label}…"
 msgstr "Wyłączanie: {label}…"
 
-#: src/app.rs:539
+#: src/app.rs
 msgid "{label} enabled"
 msgstr "Włączono: {label}"
 
-#: src/app.rs:541
+#: src/app.rs
 msgid "{label} disabled"
 msgstr "Wyłączono: {label}"
 
-#: src/app.rs:549
+#: src/app.rs
 msgid "Could not enable {label}"
 msgstr "Nie udało się włączyć: {label}"
 
-#: src/app.rs:551
+#: src/app.rs
 msgid "Could not disable {label}"
 msgstr "Nie udało się wyłączyć: {label}"
 
-#: src/app.rs:738 src/app.rs:823
+#: src/app.rs
 msgid "Games"
 msgstr "Gry"
 
-#: src/app.rs:739 src/app.rs:821
+#: src/app.rs
 msgid "Recent"
 msgstr "Ostatnie"
 
-#: src/app.rs:740 src/app.rs:822
+#: src/app.rs
 msgid "Favourites"
 msgstr "Ulubione"
 
-#: src/app.rs:741 src/app.rs:826
+#: src/app.rs
 msgid "Apps"
 msgstr "Aplikacje"
 
-#: src/app.rs:757 src/app.rs:1414 src/app.rs:2960
+#: src/app.rs
 msgid "Search"
 msgstr "Szukaj"
 
-#: src/app.rs:759
+#: src/app.rs
 msgid "Hacks & translations"
 msgstr "Hacki i tłumaczenia"
 
-#: src/app.rs:767
+#: src/app.rs
 msgid "{title} \"{query}\""
 msgstr "{title} „{query}”"
 
-#: src/app.rs:858
+#: src/app.rs
 msgid "Disabling"
 msgstr "Wyłączanie"
 
-#: src/app.rs:979
+#: src/app.rs
 msgid "Onion version"
 msgstr "Wersja Onion"
 
-#: src/app.rs:983
+#: src/app.rs
 msgid "Kiln version"
 msgstr "Wersja Kiln"
 
-#: src/app.rs:984
+#: src/app.rs
 msgid "Used / total storage"
 msgstr "Zajęte / całkowite miejsce"
 
-#: src/app.rs:1033
+#: src/app.rs
 msgid "Share: {name}"
 msgstr "Udział: {name}"
 
-#: src/app.rs:1045
+#: src/app.rs
 msgid "{service} authentication"
 msgstr "Uwierzytelnianie {service}"
 
-#: src/app.rs:1056
+#: src/app.rs
 msgid "VNC framerate"
 msgstr "Liczba klatek VNC"
 
-#: src/app.rs:1057
+#: src/app.rs
 msgid "{n} fps"
 msgid_plural "{n} fps"
 msgstr[0] "{n} kl./s"
 msgstr[1] "{n} kl./s"
 msgstr[2] "{n} kl./s"
 
-#: src/app.rs:1062
+#: src/app.rs
 msgid "Disable services in games"
 msgstr "Wyłącz usługi w grach"
 
-#: src/app.rs:1125
+#: src/app.rs
 msgid "{service} on"
 msgstr "{service} włączone"
 
-#: src/app.rs:1127
+#: src/app.rs
 msgid "{service} off"
 msgstr "{service} wyłączone"
 
-#: src/app.rs:1135
+#: src/app.rs
 msgid "Turn on Wi-Fi to manage networks"
 msgstr "Włącz Wi-Fi, aby zarządzać sieciami"
 
-#: src/app.rs:1140
+#: src/app.rs
 msgid "Starting Wi-Fi…"
 msgstr "Uruchamianie Wi-Fi…"
 
-#: src/app.rs:1145
+#: src/app.rs
 msgid "no address yet"
 msgstr "jeszcze bez adresu"
 
-#: src/app.rs:1149
+#: src/app.rs
 msgid "Connected to {ssid} ({ip})"
 msgstr "Połączono z {ssid} ({ip})"
 
-#: src/app.rs:1152
+#: src/app.rs
 msgid "Searching…"
 msgstr "Wyszukiwanie…"
 
-#: src/app.rs:1154 src/app.rs:2610
+#: src/app.rs
 msgid "Connecting…"
 msgstr "Łączenie…"
 
-#: src/app.rs:1160
+#: src/app.rs
 msgid "Saved networks"
 msgstr "Zapisane sieci"
 
-#: src/app.rs:1162
+#: src/app.rs
 msgid "No saved networks"
 msgstr "Brak zapisanych sieci"
 
-#: src/app.rs:1168
+#: src/app.rs
 msgid "Connected"
 msgstr "Połączono"
 
-#: src/app.rs:1170
+#: src/app.rs
 msgid "Preferred"
 msgstr "Preferowana"
 
-#: src/app.rs:1177
+#: src/app.rs
 msgid "Available networks"
 msgstr "Dostępne sieci"
 
-#: src/app.rs:1180 src/i18n/mod.rs:175
+#: src/app.rs src/i18n/mod.rs
 msgctxt "network security"
 msgid "Open"
 msgstr "Otwarta"
 
-#: src/app.rs:1192
+#: src/app.rs
 msgid "Saved"
 msgstr "Zapisana"
 
-#: src/app.rs:1197
+#: src/app.rs
 msgid "Scanning…"
 msgstr "Skanowanie…"
 
-#: src/app.rs:1199
+#: src/app.rs
 msgid "Scan again"
 msgstr "Skanuj ponownie"
 
-#: src/app.rs:1202
+#: src/app.rs
 msgid "Add hidden network"
 msgstr "Dodaj ukrytą sieć"
 
-#: src/app.rs:1585 src/app.rs:1675 src/app.rs:1690
+#: src/app.rs
 msgid "Turn on Wi-Fi first"
 msgstr "Najpierw włącz Wi-Fi"
 
-#: src/app.rs:1667
+#: src/app.rs
 msgid "Turning on Wi-Fi…"
 msgstr "Włączanie Wi-Fi…"
 
-#: src/app.rs:1670
+#: src/app.rs
 msgid "Wi-Fi off"
 msgstr "Wi-Fi wyłączone"
 
-#: src/app.rs:1681
+#: src/app.rs
 msgid "Starting hotspot…"
 msgstr "Uruchamianie hotspotu…"
 
-#: src/app.rs:1683
+#: src/app.rs
 msgid "Hotspot off"
 msgstr "Hotspot wyłączony"
 
-#: src/app.rs:1706
+#: src/app.rs
 msgid "{service} authentication on"
 msgstr "Uwierzytelnianie {service} włączone"
 
-#: src/app.rs:1708
+#: src/app.rs
 msgid "{service} authentication off"
 msgstr "Uwierzytelnianie {service} wyłączone"
 
-#: src/app.rs:1743
+#: src/app.rs
 msgid "Reset settings?"
 msgstr "Przywrócić ustawienia?"
 
-#: src/app.rs:1744
+#: src/app.rs
 msgid ""
 "Volume, display, sleep timer and language go back to their defaults. Wi-Fi "
 "networks and the SD card stay as they are."
@@ -1245,35 +1227,35 @@ msgstr ""
 "Głośność, ekran, wyłącznik czasowy i język wrócą do wartości domyślnych. "
 "Sieci Wi-Fi i karta SD pozostaną bez zmian."
 
-#: src/app.rs:1751
+#: src/app.rs
 msgid "Reset"
 msgstr "Przywróć"
 
-#: src/app.rs:1779 src/app.rs:2633 src/app.rs:2645
+#: src/app.rs
 msgid "Password for {ssid}"
 msgstr "Hasło do {ssid}"
 
-#: src/app.rs:1782
+#: src/app.rs
 msgid "This network's security is not supported"
 msgstr "Zabezpieczenia tej sieci nie są obsługiwane"
 
-#: src/app.rs:1791
+#: src/app.rs
 msgid "Network name (SSID)"
 msgstr "Nazwa sieci (SSID)"
 
-#: src/app.rs:1831
+#: src/app.rs
 msgid "Wait until {label} is enabled"
 msgstr "Poczekaj, aż {label} zostanie włączone"
 
-#: src/app.rs:1833
+#: src/app.rs
 msgid "Wait until {label} is disabled"
 msgstr "Poczekaj, aż {label} zostanie wyłączone"
 
-#: src/app.rs:1847
+#: src/app.rs
 msgid "Enable {label}?"
 msgstr "Włączyć {label}?"
 
-#: src/app.rs:1848
+#: src/app.rs
 msgid ""
 "Package Manager's \"{package}\" package is copied to the SD card. MainUI "
 "shows it from its next start."
@@ -1281,19 +1263,19 @@ msgstr ""
 "Pakiet „{package}” z Package Managera zostanie skopiowany na kartę SD. "
 "MainUI pokaże go od następnego uruchomienia."
 
-#: src/app.rs:1855 src/app.rs:2439 src/app.rs:2459 src/app.rs:2945
+#: src/app.rs
 msgid "Enable"
 msgstr "Włącz"
 
-#: src/app.rs:1867
+#: src/app.rs
 msgid "{system} was not installed by Package Manager"
 msgstr "{system} nie został zainstalowany przez Package Managera"
 
-#: src/app.rs:1877
+#: src/app.rs
 msgid "Disable {label}?"
 msgstr "Wyłączyć {label}?"
 
-#: src/app.rs:1878
+#: src/app.rs
 msgid ""
 "Package Manager's files for this system are removed from the SD card. ROMs, "
 "saves and images stay."
@@ -1301,22 +1283,22 @@ msgstr ""
 "Pliki Package Managera dla tego systemu zostaną usunięte z karty SD. ROM-y, "
 "zapisy i obrazy zostaną."
 
-#: src/app.rs:1885 src/app.rs:2437
+#: src/app.rs
 msgid "Disable"
 msgstr "Wyłącz"
 
-#: src/app.rs:2223
+#: src/app.rs
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n} plik"
 msgstr[1] "{n} pliki"
 msgstr[2] "{n} plików"
 
-#: src/app.rs:2226
+#: src/app.rs
 msgid "Purge {label}?"
 msgstr "Usunąć {label} ze wszystkimi danymi?"
 
-#: src/app.rs:2227
+#: src/app.rs
 msgid ""
 "Deletes {files}: the game and what belongs to it, such as saves, states, its "
 "image, screenshots and per-game settings. It also leaves the favourites and "
@@ -1325,15 +1307,15 @@ msgstr ""
 "Usuwa {files}: grę i to, co do niej należy, np. zapisy, stany, obraz, zrzuty "
 "ekranu i ustawienia gry. Usuwa ją też z ulubionych i ostatnich gier."
 
-#: src/app.rs:2233 src/app.rs:2314
+#: src/app.rs
 msgid "Purge"
 msgstr "Usuń wszystko"
 
-#: src/app.rs:2237 src/i18n/mod.rs:9
+#: src/app.rs src/i18n/mod.rs
 msgid "Delete {label}?"
 msgstr "Usunąć {label}?"
 
-#: src/app.rs:2238
+#: src/app.rs
 msgid ""
 "Deletes {files}: only the game, with its tracks or discs if it has them, and "
 "it leaves the favourites and the recent games. Saves, states, its image and "
@@ -1343,397 +1325,395 @@ msgstr ""
 "ją z ulubionych i ostatnich gier. Zapisy, stany, obraz i zrzuty ekranu "
 "zostaną."
 
-#: src/app.rs:2244 src/app.rs:2313 src/app.rs:2895
+#: src/app.rs
 msgid "Delete"
 msgstr "Usuń"
 
-#: src/app.rs:2270
+#: src/app.rs
 msgid "{label} purged"
 msgstr "Usunięto {label} ze wszystkimi danymi"
 
-#: src/app.rs:2271
+#: src/app.rs
 msgid "{label} deleted"
 msgstr "Usunięto {label}"
 
-#: src/app.rs:2274
+#: src/app.rs
 msgid "Could not delete {label}"
 msgstr "Nie udało się usunąć {label}"
 
-#: src/app.rs:2295 src/app.rs:2346 src/app.rs:2375
+#: src/app.rs
 msgid "Remove from favourites"
 msgstr "Usuń z ulubionych"
 
-#: src/app.rs:2299 src/app.rs:2350 src/app.rs:2380
+#: src/app.rs
 msgid "Add to favourites"
 msgstr "Dodaj do ulubionych"
 
-#: src/app.rs:2386
+#: src/app.rs
 msgid "Remove from recent"
 msgstr "Usuń z ostatnich"
 
-#: src/app.rs:2446
+#: src/app.rs
 msgid "Not installed by Package Manager"
 msgstr "Niezainstalowane przez Package Managera"
 
-#: src/app.rs:2553
+#: src/app.rs
 msgid "No emulator runs this folder: choose one in its settings"
 msgstr ""
 "Żaden emulator nie uruchamia tego folderu: wybierz jeden w jego ustawieniach"
 
-#: src/app.rs:2597
+#: src/app.rs
 msgid "The game is not on the SD card any more"
 msgstr "Gry nie ma już na karcie SD"
 
-#: src/app.rs:2607
+#: src/app.rs
 msgid "Already connected"
 msgstr "Już połączono"
 
-#: src/app.rs:2615
+#: src/app.rs
 msgid "Connecting to {ssid}…"
 msgstr "Łączenie z {ssid}…"
 
-#: src/app.rs:2623
+#: src/app.rs
 msgid "Password for {ssid}, empty for an open network"
 msgstr "Hasło do {ssid}, puste dla sieci otwartej"
 
-#: src/app.rs:2644
+#: src/app.rs
 msgid "The password must be 8 to 63 characters"
 msgstr "Hasło musi mieć od 8 do 63 znaków"
 
-#: src/app.rs:2659
+#: src/app.rs
 msgid "Settings reset"
 msgstr "Przywrócono ustawienia"
 
-#: src/app.rs:2668
+#: src/app.rs
 msgid "Added to favourites"
 msgstr "Dodano do ulubionych"
 
-#: src/app.rs:2671 src/app.rs:2679
+#: src/app.rs
 msgid "Could not change the favourites"
 msgstr "Nie udało się zmienić ulubionych"
 
-#: src/app.rs:2676
+#: src/app.rs
 msgid "Removed from favourites"
 msgstr "Usunięto z ulubionych"
 
-#: src/app.rs:2687
+#: src/app.rs
 msgid "Removed from recent"
 msgstr "Usunięto z ostatnich"
 
-#: src/app.rs:2690
+#: src/app.rs
 msgid "Could not change the recent games"
 msgstr "Nie udało się zmienić ostatnich gier"
 
-#: src/app.rs:2832
+#: src/app.rs
 msgid "Forget {ssid}?"
 msgstr "Zapomnieć {ssid}?"
 
-#: src/app.rs:2833
+#: src/app.rs
 msgid "This deletes its password from the device."
 msgstr "Usuwa to jej hasło z urządzenia."
 
-#: src/app.rs:2836 src/app.rs:2911
+#: src/app.rs
 msgid "Forget"
 msgstr "Zapomnij"
 
-#: src/app.rs:2894
+#: src/app.rs
 msgid "Type"
 msgstr "Pisz"
 
-#: src/app.rs:2898
+#: src/app.rs
 msgid "Symbols"
 msgstr "Symbole"
 
-#: src/app.rs:2904
+#: src/app.rs
 msgid "Choose"
 msgstr "Wybierz"
 
-#: src/app.rs:2910 src/app.rs:2915
+#: src/app.rs
 msgid "Connect"
 msgstr "Połącz"
 
-#: src/app.rs:2912
+#: src/app.rs
 msgid "Prefer"
 msgstr "Preferuj"
 
-#: src/app.rs:2918 src/app.rs:2932 src/app.rs:2939 src/app.rs:2941
-#: src/app.rs:2947 src/app.rs:2951
+#: src/app.rs
 msgid "Menu"
 msgstr "Menu"
 
-#: src/app.rs:2943
+#: src/app.rs
 msgid "Options"
 msgstr "Opcje"
 
-#: src/app.rs:2953
+#: src/app.rs
 msgid "Change"
 msgstr "Zmień"
 
-#: src/app.rs:2954
+#: src/app.rs
 msgid "Toggle"
 msgstr "Przełącz"
 
-#: src/app.rs:2956
+#: src/app.rs
 msgid "Select"
 msgstr "Wybierz"
 
-#: src/app.rs:2967
+#: src/app.rs
 msgid "Filter"
 msgstr "Filtruj"
 
-#: src/app.rs:2969
+#: src/app.rs
 msgid "Show all"
 msgstr "Pokaż wszystko"
 
-#: src/app.rs:2976
+#: src/app.rs
 msgid "GameSwitcher"
 msgstr "GameSwitcher"
 
-#: src/app.rs:3124
+#: src/app.rs
 msgid "Nothing here"
 msgstr "Nic tu nie ma"
 
-#: src/finder/install/patches.rs:130
+#: src/finder/install/patches.rs
 msgid "Translation ({language})"
 msgstr "Tłumaczenie ({language})"
 
-#: src/finder/install/thumbs.rs:53
+#: src/finder/install/thumbs.rs
 msgid "Box art"
 msgstr "Okładka"
 
-#: src/finder/install/thumbs.rs:54
+#: src/finder/install/thumbs.rs
 msgid "Screenshot"
 msgstr "Zrzut ekranu"
 
-#: src/finder/install/thumbs.rs:55
+#: src/finder/install/thumbs.rs
 msgid "Title screen"
 msgstr "Ekran tytułowy"
 
-#: src/finder/lists.rs:129
+#: src/finder/lists.rs
 msgid "{language} translation"
 msgstr "Tłumaczenie ({language})"
 
-#: src/finder/lists.rs:160
+#: src/finder/lists.rs
 msgid "queued"
 msgstr "w kolejce"
 
-#: src/finder/lists.rs:161
+#: src/finder/lists.rs
 msgid "starting…"
 msgstr "uruchamianie…"
 
-#: src/finder/lists.rs:162
+#: src/finder/lists.rs
 msgid "checking downloaded data…"
 msgstr "sprawdzanie pobranych danych…"
 
-#: src/finder/lists.rs:168
+#: src/finder/lists.rs
 msgid "{percent}% · {speed} MiB/s · {n} peer"
 msgid_plural "{percent}% · {speed} MiB/s · {n} peers"
 msgstr[0] "{percent}% · {speed} MiB/s · {n} peer"
 msgstr[1] "{percent}% · {speed} MiB/s · {n} peery"
 msgstr[2] "{percent}% · {speed} MiB/s · {n} peerów"
 
-#: src/finder/lists.rs:177
+#: src/finder/lists.rs
 msgid "{percent}% · waiting for peers"
 msgstr "{percent}% · oczekiwanie na peery"
 
-#: src/finder/lists.rs:179
+#: src/finder/lists.rs
 msgid "waiting to install"
 msgstr "czeka na instalację"
 
-#: src/finder/lists.rs:180
+#: src/finder/lists.rs
 msgid "waiting for its SD card"
 msgstr "czeka na swoją kartę SD"
 
-#: src/finder/lists.rs:181
+#: src/finder/lists.rs
 msgid "installing…"
 msgstr "instalowanie…"
 
-#: src/finder/lists.rs:182
+#: src/finder/lists.rs
 msgid "patching… {percent}%"
 msgstr "nakładanie łatki… {percent}%"
 
-#: src/finder/lists.rs:186
+#: src/finder/lists.rs
 msgid "failed: {e}"
 msgstr "błąd: {e}"
 
-#: src/finder/lists.rs:201
+#: src/finder/lists.rs
 msgid "Queued"
 msgstr "W kolejce"
 
-#: src/finder/lists.rs:202
+#: src/finder/lists.rs
 msgid "Starting"
 msgstr "Uruchamianie"
 
-#: src/finder/lists.rs:210
+#: src/finder/lists.rs
 msgid "Downloading"
 msgstr "Pobieranie"
 
-#: src/finder/lists.rs:214
+#: src/finder/lists.rs
 msgid "Waiting"
 msgstr "Oczekiwanie"
 
-#: src/finder/lists.rs:215
+#: src/finder/lists.rs
 msgid "Waiting to install"
 msgstr "Czeka na instalację"
 
-#: src/finder/lists.rs:216
+#: src/finder/lists.rs
 msgid "Waiting for its SD card"
 msgstr "Czeka na swoją kartę SD"
 
-#: src/finder/lists.rs:217
+#: src/finder/lists.rs
 msgid "Installing"
 msgstr "Instalowanie"
 
-#: src/finder/lists.rs:226
+#: src/finder/lists.rs
 msgid "Failed"
 msgstr "Błąd"
 
-#: src/finder/model/names.rs:68
+#: src/finder/model/names.rs
 msgid "betas"
 msgstr "bety"
 
-#: src/finder/model/names.rs:69
+#: src/finder/model/names.rs
 msgid "protos"
 msgstr "prototypy"
 
-#: src/finder/model/names.rs:70
+#: src/finder/model/names.rs
 msgid "demos"
 msgstr "dema"
 
-#: src/finder/model/names.rs:71
+#: src/finder/model/names.rs
 msgid "pirates"
 msgstr "pirackie"
 
-#: src/finder/model/names.rs:72
+#: src/finder/model/names.rs
 msgid "unlicensed"
 msgstr "nielicencjonowane"
 
-#: src/finder/model/names.rs:73
+#: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "firm trzecich"
 
-#: src/net/networkmanager.rs:91 src/net.rs:372
+#: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
 msgstr "Zapomniano {ssid}"
 
-#: src/net/networkmanager.rs:94 src/net.rs:373
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not forget {ssid}"
 msgstr "Nie udało się zapomnieć {ssid}"
 
-#: src/net/networkmanager.rs:118 src/net.rs:388
+#: src/net/networkmanager.rs src/net.rs
 msgid "{ssid} is now preferred"
 msgstr "{ssid} jest teraz preferowana"
 
-#: src/net/networkmanager.rs:121 src/net.rs:389
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not save the network list"
 msgstr "Nie udało się zapisać listy sieci"
 
-#: src/net/networkmanager.rs:132
+#: src/net/networkmanager.rs
 msgid "Could not change Wi-Fi"
 msgstr "Nie udało się zmienić Wi-Fi"
 
-#: src/net/networkmanager.rs:189 src/net/networkmanager.rs:247 src/net.rs:541
-#: src/net.rs:592
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not connect to {ssid}"
 msgstr "Nie udało się połączyć z {ssid}"
 
-#: src/net/networkmanager.rs:243 src/net.rs:567
+#: src/net/networkmanager.rs src/net.rs
 msgid "Connected to {ssid}"
 msgstr "Połączono z {ssid}"
 
-#: src/net/networkmanager.rs:245 src/net.rs:590
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not connect to {ssid}: check the password"
 msgstr "Nie udało się połączyć z {ssid}: sprawdź hasło"
 
-#: src/net.rs:347
+#: src/net.rs
 msgid "Already connected to {ssid}"
 msgstr "Już połączono z {ssid}"
 
-#: src/net.rs:362 src/net.rs:461
+#: src/net.rs
 msgid "Could not reach wpa_supplicant"
 msgstr "Nie udało się połączyć z wpa_supplicant"
 
-#: src/net.rs:440
+#: src/net.rs
 msgid "network {id}"
 msgstr "sieć {id}"
 
-#: src/net.rs:493
+#: src/net.rs
 msgid "Could not set up {ssid}"
 msgstr "Nie udało się skonfigurować {ssid}"
 
-#: src/net.rs:568
+#: src/net.rs
 msgid "Connected to {ssid}, but could not save it"
 msgstr "Połączono z {ssid}, ale nie udało się jej zapisać"
 
-#: src/os/rg35xxsp/apps.rs:57
+#: src/os/rg35xxsp/apps.rs
 msgid "Music"
 msgstr "Muzyka"
 
-#: src/os/rg35xxsp/apps.rs:63
+#: src/os/rg35xxsp/apps.rs
 msgid "Video"
 msgstr "Wideo"
 
-#: src/os/rg35xxsp/apps.rs:70
+#: src/os/rg35xxsp/apps.rs
 msgid "E-book"
 msgstr "E-booki"
 
-#: src/os/rg35xxsp/apps.rs:77
+#: src/os/rg35xxsp/apps.rs
 msgid "File Manager"
 msgstr "Menedżer plików"
 
-#: src/settings.rs:80
+#: src/settings.rs
 msgid "Icon"
 msgstr "Ikona"
 
-#: src/settings.rs:81
+#: src/settings.rs
 msgid "Percentage and icon"
 msgstr "Procent i ikona"
 
-#: src/settings.rs:82
+#: src/settings.rs
 msgid "Percentage in icon"
 msgstr "Procent w ikonie"
 
-#: src/settings.rs:111
+#: src/settings.rs
 msgid "Dark"
 msgstr "Ciemny"
 
-#: src/settings.rs:112
+#: src/settings.rs
 msgid "Light"
 msgstr "Jasny"
 
-#: src/settings.rs:153
+#: src/settings.rs
 msgid "Orange"
 msgstr "Pomarańczowy"
 
-#: src/settings.rs:154
+#: src/settings.rs
 msgid "Yellow"
 msgstr "Żółty"
 
-#: src/settings.rs:155
+#: src/settings.rs
 msgid "Green"
 msgstr "Zielony"
 
-#: src/settings.rs:156
+#: src/settings.rs
 msgid "Teal"
 msgstr "Morski"
 
-#: src/settings.rs:157
+#: src/settings.rs
 msgid "Blue"
 msgstr "Niebieski"
 
-#: src/settings.rs:158
+#: src/settings.rs
 msgid "Purple"
 msgstr "Fioletowy"
 
-#: src/settings.rs:159
+#: src/settings.rs
 msgid "Pink"
 msgstr "Różowy"
 
-#: src/settings.rs:160
+#: src/settings.rs
 msgid "Red"
 msgstr "Czerwony"
 
-#: src/systems/folders.rs:53
+#: src/systems/folders.rs
 msgid ""
 "MAME romset: games also get their parent and BIOS zips, and their CHD when "
 "they have one"
@@ -1741,7 +1721,7 @@ msgstr ""
 "Romset MAME: gry dostają też zipy gry nadrzędnej i BIOS-u oraz swój CHD, "
 "jeśli go mają"
 
-#: src/systems/folders.rs:66
+#: src/systems/folders.rs
 msgid ""
 "FBNeo romset: games get the FBNeo core, clones and BIOS-based games their "
 "parent/BIOS zips"
@@ -1749,7 +1729,7 @@ msgstr ""
 "Romset FBNeo: gry używają rdzenia FBNeo, a klony i gry oparte na BIOS-ie "
 "dostają zipy gry nadrzędnej lub BIOS-u"
 
-#: src/systems/folders.rs:71
+#: src/systems/folders.rs
 msgid ""
 "FBNeo romset, vertical games only: clones and BIOS-based games get their "
 "parent/BIOS zips"
@@ -1757,7 +1737,7 @@ msgstr ""
 "Romset FBNeo, tylko gry pionowe: klony i gry oparte na BIOS-ie dostają zipy "
 "gry nadrzędnej lub BIOS-u"
 
-#: src/systems/folders.rs:75
+#: src/systems/folders.rs
 msgid ""
 "HBMAME merged romset: a zip holds the original game, which NebulARM starts, "
 "and its HBMAME hacks, which it does not"
@@ -1765,7 +1745,7 @@ msgstr ""
 "Scalony romset HBMAME: zip zawiera oryginalną grę, którą NebulARM uruchamia, "
 "i jej hacki HBMAME, których nie uruchamia"
 
-#: src/systems/folders.rs:142
+#: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Wyróżnione kartridże z BBS Lexaloffle"
 

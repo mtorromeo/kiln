@@ -12,256 +12,243 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/app/finder.rs:41
+#: src/app/finder.rs
 msgid "No supported patch in this archive (IPS, UPS, BPS, PPF or xdelta)"
 msgstr ""
 "このアーカイブに対応するパッチがありません（IPS、UPS、BPS、PPF、xdelta）"
 
-#: src/app/finder.rs:166 src/app/folders.rs:199
+#: src/app/finder.rs src/app/folders.rs
 msgid "the download thread did not start"
 msgstr "ダウンロードスレッドを開始できませんでした"
 
-#: src/app/finder.rs:293
+#: src/app/finder.rs
 msgid "by {author}"
 msgstr "作者：{author}"
 
-#: src/app/finder.rs:623 src/app/folders.rs:371
+#: src/app/finder.rs src/app/folders.rs
 msgid "{label} · {value}"
 msgstr "{label} · {value}"
 
-#: src/app/finder.rs:635
+#: src/app/finder.rs
 msgid "{min} – {max}"
 msgstr "{min} – {max}"
 
-#: src/app/finder.rs:639
+#: src/app/finder.rs
 msgid "{n} version · {size}"
 msgid_plural "{n} versions · {size}"
 msgstr[0] "{n}バージョン · {size}"
 
-#: src/app/finder.rs:656
+#: src/app/finder.rs
 msgid "{value} · {n} patch"
 msgid_plural "{value} · {n} patches"
 msgstr[0] "{value} · パッチ{n}個"
 
-#: src/app/finder.rs:664
+#: src/app/finder.rs
 msgid "{system} · {value}"
 msgstr "{system} · {value}"
 
-#: src/app/finder.rs:680 src/app/finder.rs:851 src/app/tabs.rs:152
+#: src/app/finder.rs src/app/tabs.rs
 msgid "On SD"
 msgstr "SDカード内"
 
-#: src/app/finder.rs:697 src/app/finder.rs:766 src/app/folders.rs:287
+#: src/app/finder.rs src/app/folders.rs
 msgid "Available to download"
 msgstr "ダウンロード可能"
 
-#: src/app/finder.rs:702 src/app/folders.rs:293
+#: src/app/finder.rs src/app/folders.rs
 msgid "Some download sources could not be read: {err}"
 msgstr "一部のダウンロード元を読み込めませんでした：{err}"
 
-#: src/app/finder.rs:709
+#: src/app/finder.rs
 msgid "Every game of the list is on the SD card"
 msgstr "リストのゲームはすべてSDカードにあります"
 
-#: src/app/finder.rs:711
+#: src/app/finder.rs
 msgid "No game to download matches"
 msgstr "一致するダウンロード可能なゲームはありません"
 
-#: src/app/finder.rs:725 src/app/folders.rs:315
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not read the download sources: {err}"
 msgstr "ダウンロード元を読み込めませんでした：{err}"
 
-#: src/app/finder.rs:727
+#: src/app/finder.rs
 msgid "Loading the list from the Lexaloffle BBS…"
 msgstr "Lexaloffle BBSからリストを読み込み中…"
 
-#: src/app/finder.rs:729 src/app/folders.rs:317
+#: src/app/finder.rs src/app/folders.rs
 msgid "Loading the list…"
 msgstr "リストを読み込み中…"
 
-#: src/app/finder.rs:731
+#: src/app/finder.rs
 msgid "Turn on Wi-Fi to see the games to download"
 msgstr "ダウンロードできるゲームを見るにはWi-Fiをオンにしてください"
 
-#: src/app/finder.rs:733 src/app/folders.rs:321
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not load the list: {err}"
 msgstr "リストを読み込めませんでした：{err}"
 
-#: src/app/finder.rs:735 src/app/folders.rs:323
+#: src/app/finder.rs src/app/folders.rs
 msgid "No list yet"
 msgstr "リストはまだありません"
 
-#: src/app/finder.rs:749
+#: src/app/finder.rs
 msgid "Press Y to type what to look for"
 msgstr "Yを押して検索する言葉を入力"
 
-#: src/app/finder.rs:760
+#: src/app/finder.rs
 msgid "No game on the SD card matches"
 msgstr "一致するゲームはSDカードにありません"
 
-#: src/app/finder.rs:778
+#: src/app/finder.rs
 msgid "Loading the list of {n} system…"
 msgid_plural "Loading the lists of {n} systems…"
 msgstr[0] "{n}システムのリストを読み込み中…"
 
-#: src/app/finder.rs:788
+#: src/app/finder.rs
 msgid "Download the list of {n} more system"
 msgid_plural "Download the lists of {n} more systems"
 msgstr[0] "残り{n}システムのリストをダウンロード"
 
-#: src/app/finder.rs:837 src/finder/install/patches.rs:125
+#: src/app/finder.rs src/finder/install/patches.rs
 msgid "Hack"
 msgstr "ハック"
 
-#: src/app/finder.rs:838 src/finder/install/patches.rs:127
-#: src/finder/lists.rs:128
+#: src/app/finder.rs src/finder/install/patches.rs src/finder/lists.rs
 msgid "Translation"
 msgstr "翻訳"
 
-#: src/app/finder.rs:842
+#: src/app/finder.rs
 msgid "{kind} · v{version}"
 msgstr "{kind} · v{version}"
 
-#: src/app/finder.rs:853 src/app.rs:1182
+#: src/app/finder.rs src/app.rs
 msgid "Unsupported"
 msgstr "非対応"
 
-#: src/app/finder.rs:867
+#: src/app/finder.rs
 msgid "{system} · {state}"
 msgstr "{system} · {state}"
 
-#: src/app/finder.rs:882
+#: src/app/finder.rs
 msgid "{n} in queue"
 msgid_plural "{n} in queue"
 msgstr[0] "待機中{n}件"
 
-#: src/app/finder.rs:906
+#: src/app/finder.rs
 msgid "{n} queued"
 msgid_plural "{n} queued"
 msgstr[0] "{n}件待機中"
 
-#: src/app/finder.rs:914 src/app/folder_settings.rs:81
-#: src/app/folder_settings.rs:103 src/app/folder_settings.rs:128
-#: src/app/folder_settings.rs:187 src/app/info.rs:379 src/settings.rs:42
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
 msgid "None"
 msgstr "なし"
 
-#: src/app/finder.rs:915
+#: src/app/finder.rs
 msgid "{n} of {total}"
 msgstr "{n}/{total}"
 
-#: src/app/finder.rs:919 src/app/tabs.rs:53 src/app.rs:755 src/app.rs:830
+#: src/app/finder.rs src/app/tabs.rs src/app.rs
 msgid "Downloads"
 msgstr "ダウンロード"
 
-#: src/app/finder.rs:920
+#: src/app/finder.rs
 msgid "Download games"
 msgstr "ゲームのダウンロード"
 
-#: src/app/finder.rs:926
+#: src/app/finder.rs
 msgid "Simultaneous downloads"
 msgstr "同時ダウンロード数"
 
-#: src/app/finder.rs:935
+#: src/app/finder.rs
 msgid "Group ROM versions"
 msgstr "ROMのバージョンをまとめる"
 
-#: src/app/finder.rs:939 src/app.rs:760
+#: src/app/finder.rs src/app.rs
 msgid "Hidden ROMs"
 msgstr "非表示のROM"
 
-#: src/app/finder.rs:944
+#: src/app/finder.rs
 msgid "Images of games to download"
 msgstr "ダウンロード可能なゲームの画像"
 
-#: src/app/finder.rs:955
+#: src/app/finder.rs
 msgid "Left out of the games to download; X shows them"
 msgstr "ダウンロード可能なゲームから除外します。Xで表示"
 
-#: src/app/finder.rs:960
+#: src/app/finder.rs
 msgid "Hide {category}"
 msgstr "{category}を非表示"
 
-#: src/app/finder.rs:991 src/app/finder.rs:1890 src/app/folder_settings.rs:290
-#: src/app/info.rs:195 src/app/info.rs:419 src/app/timezone.rs:106
-#: src/app/timezone.rs:110 src/app/update.rs:126 src/app.rs:1094
-#: src/app.rs:1110 src/app.rs:1459 src/app.rs:1729 src/app.rs:1930
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "設定を保存できませんでした"
 
-#: src/app/finder.rs:1032
+#: src/app/finder.rs
 msgid "{size} · saved to Roms/{dir}/"
 msgstr "{size} · Roms/{dir}/に保存"
 
-#: src/app/finder.rs:1041
+#: src/app/finder.rs
 msgid "Also downloads {games} ({size})"
 msgstr "{games}もダウンロードします（{size}）"
 
-#: src/app/finder.rs:1049
+#: src/app/finder.rs
 msgid "Needs {games}, which no source has"
 msgstr "{games}が必要ですが、どのソースにもありません"
 
-#: src/app/finder.rs:1058 src/app/finder.rs:1388
+#: src/app/finder.rs
 msgid "Already on the SD card: it will be replaced."
 msgstr "すでにSDカードにあります。置き換えられます。"
 
-#: src/app/finder.rs:1065 src/app/finder.rs:1108 src/app/folders.rs:433
-#: src/app/folders.rs:452 src/app.rs:2929
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Download"
 msgstr "ダウンロード"
 
-#: src/app/finder.rs:1070 src/app/finder.rs:1115 src/app/finder.rs:1171
+#: src/app/finder.rs
 msgid "Hacks & translations ({n})"
 msgstr "ハックと翻訳（{n}）"
 
-#: src/app/finder.rs:1078 src/app/finder.rs:1273 src/app/finder.rs:1413
-#: src/app/finder.rs:1502 src/app/finder.rs:1580 src/app/finder.rs:1876
-#: src/app/finder.rs:1951 src/app/finder.rs:1991 src/app/finder.rs:2016
-#: src/app/folders.rs:434 src/app/folders.rs:512 src/app/info.rs:549
-#: src/app/interface.rs:110 src/app.rs:1750 src/app.rs:1854 src/app.rs:1884
-#: src/app.rs:2251 src/app.rs:2835 src/app.rs:2900 src/app.rs:2904
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/app/finder.rs:1127 src/app.rs:2927
+#: src/app/finder.rs src/app.rs
 msgid "Versions"
 msgstr "バージョン"
 
-#: src/app/finder.rs:1142 src/app/finder.rs:1517 src/app/folders.rs:457
+#: src/app/finder.rs src/app/folders.rs
 msgid "Move to end of queue"
 msgstr "待機リストの最後へ移動"
 
-#: src/app/finder.rs:1145 src/app/finder.rs:1518 src/app/folders.rs:458
+#: src/app/finder.rs src/app/folders.rs
 msgid "Cancel download"
 msgstr "ダウンロードをキャンセル"
 
-#: src/app/finder.rs:1194
+#: src/app/finder.rs
 msgid "Download SBI file"
 msgstr "SBI ファイルをダウンロード"
 
-#: src/app/finder.rs:1218 src/app/finder.rs:1618 src/app/finder.rs:1640
-#: src/app/info.rs:494
+#: src/app/finder.rs src/app/info.rs
 msgid "The download thread did not start"
 msgstr "ダウンロードスレッドを開始できませんでした"
 
-#: src/app/finder.rs:1222
+#: src/app/finder.rs
 msgid "Fetching the patch from the romhacking.net archive…"
 msgstr "romhacking.netのアーカイブからパッチを取得中…"
 
-#: src/app/finder.rs:1252
+#: src/app/finder.rs
 msgid "{n} patch files: choose one (first {shown} shown)"
 msgstr "パッチファイル{n}個：1つ選んでください（最初の{shown}個を表示）"
 
-#: src/app/finder.rs:1258
+#: src/app/finder.rs
 msgid "{n} patch files: choose one"
 msgstr "パッチファイル{n}個：1つ選んでください"
 
-#: src/app/finder.rs:1266
+#: src/app/finder.rs
 msgid "{name} ({n} disc)"
 msgid_plural "{name} ({n} discs)"
 msgstr[0] "{name}（ディスク{n}枚）"
 
-#: src/app/finder.rs:1315
+#: src/app/finder.rs
 msgid ""
 "Saved to Roms/{dir}/ as\n"
 "{stem}"
@@ -269,49 +256,49 @@ msgstr ""
 "Roms/{dir}/に保存：\n"
 "{stem}"
 
-#: src/app/finder.rs:1333 src/app/finder.rs:1357
+#: src/app/finder.rs
 msgid "The original game is not on the SD card any more"
 msgstr "元のゲームはもうSDカードにありません"
 
-#: src/app/finder.rs:1338
+#: src/app/finder.rs
 msgid "Also downloads the original game ({n} disc, {size})"
 msgid_plural "Also downloads the original game ({n} discs, {size})"
 msgstr[0] "元のゲームもダウンロードします（ディスク{n}枚、{size}）"
 
-#: src/app/finder.rs:1349
+#: src/app/finder.rs
 msgid "Also downloads the original game ({size})"
 msgstr "元のゲームもダウンロードします（{size}）"
 
-#: src/app/finder.rs:1381
+#: src/app/finder.rs
 msgid "Needs about {size} free: the patched copy has all the tracks"
 msgstr ""
 "空き容量が約{size}必要です：パッチを当てたコピーはすべてのトラックを持ちます"
 
-#: src/app/finder.rs:1408 src/app.rs:2938
+#: src/app/finder.rs src/app.rs
 msgid "Install"
 msgstr "インストール"
 
-#: src/app/finder.rs:1410
+#: src/app/finder.rs
 msgid "Install, remove original"
 msgstr "インストールして元を削除"
 
-#: src/app/finder.rs:1449
+#: src/app/finder.rs
 msgid "No image source for {system}"
 msgstr "{system}の画像の取得元がありません"
 
-#: src/app/finder.rs:1454
+#: src/app/finder.rs
 msgid "Both game images are set to None in Settings"
 msgstr "設定でゲーム画像が両方とも「なし」になっています"
 
-#: src/app/finder.rs:1484
+#: src/app/finder.rs
 msgid "Every game in Roms/{dir} has an image"
 msgstr "Roms/{dir}のゲームにはすべて画像があります"
 
-#: src/app/finder.rs:1492
+#: src/app/finder.rs
 msgid "Images for {system}"
 msgstr "{system}の画像"
 
-#: src/app/finder.rs:1493
+#: src/app/finder.rs
 msgid ""
 "{n} game in Roms/{dir} lacks an image. From thumbnails.libretro.com: {types}."
 msgid_plural ""
@@ -320,102 +307,102 @@ msgstr[0] ""
 "Roms/{dir}の{n}本のゲームに画像がありません。thumbnails.libretro.comから："
 "{types}。"
 
-#: src/app/finder.rs:1501
+#: src/app/finder.rs
 msgid "Fetch images"
 msgstr "画像を取得"
 
-#: src/app/finder.rs:1519 src/app/folders.rs:495 src/app.rs:2974
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Back"
 msgstr "戻る"
 
-#: src/app/finder.rs:1532
+#: src/app/finder.rs
 msgid "Downloading the list of {n} system…"
 msgid_plural "Downloading the lists of {n} systems…"
 msgstr[0] "{n}システムのリストをダウンロード中…"
 
-#: src/app/finder.rs:1548
+#: src/app/finder.rs
 msgid "The file is saved to {dir}/ on the card you choose."
 msgstr "ファイルは選んだカードの{dir}/に保存されます。"
 
-#: src/app/finder.rs:1552
+#: src/app/finder.rs
 msgid "The game is saved to Roms/{dir}/ on the card you choose."
 msgstr "ゲームは選んだカードのRoms/{dir}/に保存されます。"
 
-#: src/app/finder.rs:1562 src/app.rs:975 src/console/device.rs:64
+#: src/app/finder.rs src/app.rs src/console/device.rs
 msgid "unknown"
 msgstr "不明"
 
-#: src/app/finder.rs:1563
+#: src/app/finder.rs
 msgid "Card {n} ({path}): {free} free"
 msgstr "カード{n}（{path}）：空き{free}"
 
-#: src/app/finder.rs:1582 src/app/finder.rs:1993
+#: src/app/finder.rs
 msgid "Which SD card?"
 msgstr "どのSDカード？"
 
-#: src/app/finder.rs:1611
+#: src/app/finder.rs
 msgid "Queued {game}"
 msgstr "{game}を待機リストに追加"
 
-#: src/app/finder.rs:1638
+#: src/app/finder.rs
 msgid "Downloading the SBI file…"
 msgstr "SBI ファイルをダウンロード中…"
 
-#: src/app/finder.rs:1644
+#: src/app/finder.rs
 msgid "Fetching {n} image for {system}"
 msgid_plural "Fetching {n} images for {system}"
 msgstr[0] "{system}の画像を{n}枚取得中"
 
-#: src/app/finder.rs:1657 src/app/folders.rs:521
+#: src/app/finder.rs src/app/folders.rs
 msgid "Downloading the list of {system}…"
 msgstr "{system}のリストをダウンロード中…"
 
-#: src/app/finder.rs:1706 src/app/folders.rs:551
+#: src/app/finder.rs src/app/folders.rs
 msgid "List of {system} updated"
 msgstr "{system}のリストを更新しました"
 
-#: src/app/finder.rs:1720 src/app/folders.rs:561
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not load the list of {system}"
 msgstr "{system}のリストを読み込めませんでした"
 
-#: src/app/finder.rs:1735
+#: src/app/finder.rs
 msgid "Fetching the patch from the romhacking.net archive… {done} of {total}"
 msgstr "romhacking.netのアーカイブからパッチを取得中… {done}/{total}"
 
-#: src/app/finder.rs:1748
+#: src/app/finder.rs
 msgid "Patch not available: {e}"
 msgstr "パッチを利用できません：{e}"
 
-#: src/app/finder.rs:1761 src/app/folders.rs:577
+#: src/app/finder.rs src/app/folders.rs
 msgid "Installed {game}"
 msgstr "{game}をインストールしました"
 
-#: src/app/finder.rs:1777
+#: src/app/finder.rs
 msgid "Images for {system} stopped: {err}"
 msgstr "{system}の画像の取得が止まりました：{err}"
 
-#: src/app/finder.rs:1783
+#: src/app/finder.rs
 msgid "Images for {system}: {found} of {total} found"
 msgstr "{system}の画像：{total}件中{found}件見つかりました"
 
-#: src/app/finder.rs:1789
+#: src/app/finder.rs
 msgid "Images for {system}: {done} of {total}, {found} found"
 msgstr "{system}の画像：{done}/{total}、{found}件見つかりました"
 
-#: src/app/finder.rs:1810
+#: src/app/finder.rs
 msgid "{n} SBI file saved"
 msgid_plural "{n} SBI files saved"
 msgstr[0] "SBI ファイルを {n} 個保存しました"
 
-#: src/app/finder.rs:1811
+#: src/app/finder.rs
 msgid "No SBI file to download"
 msgstr "ダウンロードする SBI ファイルはありません"
 
-#: src/app/finder.rs:1812
+#: src/app/finder.rs
 msgid "Could not download the SBI file"
 msgstr "SBI ファイルをダウンロードできませんでした"
 
-#: src/app/finder.rs:1867
+#: src/app/finder.rs
 msgid "The queued download stays paused until downloads are turned back on."
 msgid_plural ""
 "{n} queued downloads stay paused until downloads are turned back on."
@@ -423,46 +410,44 @@ msgstr[0] ""
 "待機中の{n}件のダウンロードは、ダウンロードを再びオンにするまで一時停止しま"
 "す。"
 
-#: src/app/finder.rs:1873
+#: src/app/finder.rs
 msgid "Turn off downloads?"
 msgstr "ダウンロードをオフにしますか？"
 
-#: src/app/finder.rs:1877
+#: src/app/finder.rs
 msgid "Turn off"
 msgstr "オフにする"
 
-#: src/app/finder.rs:1910
+#: src/app/finder.rs
 msgid "Open the GameSwitcher?"
 msgstr "GameSwitcherを開きますか？"
 
-#: src/app/finder.rs:1910 src/app/finder.rs:2017 src/app/folders.rs:507
-#: src/app.rs:2410 src/app.rs:2916 src/app.rs:2941 src/app.rs:2951
-#: src/app.rs:2955
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Open"
 msgstr "開く"
 
-#: src/app/finder.rs:1912
+#: src/app/finder.rs
 msgid "Exit Kiln?"
 msgstr "Kilnを終了しますか？"
 
-#: src/app/finder.rs:1912 src/app.rs:2978
+#: src/app/finder.rs src/app.rs
 msgid "Exit"
 msgstr "終了"
 
-#: src/app/finder.rs:1916
+#: src/app/finder.rs
 msgid "The download pauses and goes on the next time Kiln opens."
 msgid_plural "{n} downloads pause and go on the next time Kiln opens."
 msgstr[0] "{n}件のダウンロードは一時停止し、次にKilnを開いたときに再開します。"
 
-#: src/app/finder.rs:1921
+#: src/app/finder.rs
 msgid "Stay"
 msgstr "とどまる"
 
-#: src/app/finder.rs:1944
+#: src/app/finder.rs
 msgid "Play {game}?"
 msgstr "{game}をプレイしますか？"
 
-#: src/app/finder.rs:1945
+#: src/app/finder.rs
 msgid ""
 "The download pauses while you play and goes on the next time Kiln opens."
 msgid_plural ""
@@ -470,24 +455,23 @@ msgid_plural ""
 msgstr[0] ""
 "プレイ中は{n}件のダウンロードが一時停止し、次にKilnを開いたときに再開します。"
 
-#: src/app/finder.rs:1952 src/app.rs:2306 src/app.rs:2353 src/app.rs:2370
-#: src/app.rs:2918
+#: src/app/finder.rs src/app.rs
 msgid "Play"
 msgstr "プレイ"
 
-#: src/app/finder.rs:1967
+#: src/app/finder.rs
 msgid "Could not start the game"
 msgstr "ゲームを開始できませんでした"
 
-#: src/app/finder.rs:1987
+#: src/app/finder.rs
 msgid "Card {n} ({path})"
 msgstr "カード{n}（{path}）"
 
-#: src/app/finder.rs:2009
+#: src/app/finder.rs
 msgid "Open {app}?"
 msgstr "{app}を開きますか？"
 
-#: src/app/finder.rs:2010
+#: src/app/finder.rs
 msgid ""
 "The download pauses while the app runs and goes on the next time Kiln opens."
 msgid_plural ""
@@ -496,177 +480,175 @@ msgstr[0] ""
 "アプリの実行中は{n}件のダウンロードが一時停止し、次にKilnを開いたときに再開し"
 "ます。"
 
-#: src/app/finder.rs:2032
+#: src/app/finder.rs
 msgid "Could not start the app"
 msgstr "アプリを開始できませんでした"
 
-#: src/app/finder.rs:2049
+#: src/app/finder.rs
 msgid "Pausing downloads…"
 msgstr "ダウンロードを一時停止中…"
 
-#: src/app/folder_settings.rs:23 src/app/folder_settings.rs:107
+#: src/app/folder_settings.rs
 msgid "set here"
 msgstr "ここで設定"
 
-#: src/app/folder_settings.rs:24 src/app/folder_settings.rs:109
+#: src/app/folder_settings.rs
 msgid "default"
 msgstr "デフォルト"
 
-#: src/app/folder_settings.rs:25
+#: src/app/folder_settings.rs
 msgid "from the folder name"
 msgstr "フォルダー名から"
 
-#: src/app/folder_settings.rs:26
+#: src/app/folder_settings.rs
 msgid "from the folder above"
 msgstr "上のフォルダーから"
 
-#: src/app/folder_settings.rs:27
+#: src/app/folder_settings.rs
 msgid "none"
 msgstr "なし"
 
-#: src/app/folder_settings.rs:87 src/app.rs:761
+#: src/app/folder_settings.rs src/app.rs
 msgid "Systems"
 msgstr "システム"
 
-#: src/app/folder_settings.rs:112 src/app.rs:762
+#: src/app/folder_settings.rs src/app.rs
 msgid "Emulator"
 msgstr "エミュレーター"
 
-#: src/app/folder_settings.rs:134
+#: src/app/folder_settings.rs
 msgid "Automatic ({systems})"
 msgstr "自動（{systems}）"
 
-#: src/app/folder_settings.rs:138 src/app/folder_settings.rs:194
-#: src/app/folder_settings.rs:208 src/app/timezone.rs:54 src/app.rs:956
+#: src/app/folder_settings.rs src/app/timezone.rs src/app.rs
 msgid "Current"
 msgstr "使用中"
 
-#: src/app/folder_settings.rs:190
+#: src/app/folder_settings.rs
 msgid "Automatic ({emulator})"
 msgstr "自動（{emulator}）"
 
-#: src/app/folder_settings.rs:236 src/app.rs:861 src/app.rs:887
+#: src/app/folder_settings.rs src/app.rs
 msgid "Enabling"
 msgstr "有効化中"
 
-#: src/app/folder_settings.rs:244 src/app.rs:881
+#: src/app/folder_settings.rs src/app.rs
 msgid "Not installed"
 msgstr "未インストール"
 
-#: src/app/folders.rs:241
+#: src/app/folders.rs
 msgid "Queue"
 msgstr "キュー"
 
-#: src/app/folders.rs:243
+#: src/app/folders.rs
 msgid "No download in the queue"
 msgstr "キューにダウンロードはありません"
 
-#: src/app/folders.rs:246
+#: src/app/folders.rs
 msgid "Folders"
 msgstr "フォルダー"
 
-#: src/app/folders.rs:300
+#: src/app/folders.rs
 msgid "Every file of the list is in the folder"
 msgstr "リストのファイルはすべてフォルダーにあります"
 
-#: src/app/folders.rs:302
+#: src/app/folders.rs
 msgid "No file to download matches"
 msgstr "一致するダウンロード可能なファイルはありません"
 
-#: src/app/folders.rs:319
+#: src/app/folders.rs
 msgid "Turn on Wi-Fi to see the files to download"
 msgstr "ダウンロードできるファイルを見るにはWi-Fiをオンにしてください"
 
-#: src/app/folders.rs:420
+#: src/app/folders.rs
 msgid "Saved to {dir}/"
 msgstr "{dir}/に保存"
 
-#: src/app/folders.rs:422
+#: src/app/folders.rs
 msgid "{size} · saved to {dir}/"
 msgstr "{size} · {dir}/に保存"
 
-#: src/app/folders.rs:462 src/app/folders.rs:492 src/app/folders.rs:509
-#: src/app.rs:2424
+#: src/app/folders.rs src/app.rs
 msgid "Refresh download list"
 msgstr "ダウンロードリストを更新"
 
-#: src/app/info.rs:202
+#: src/app/info.rs
 msgid "Hide info"
 msgstr "情報を隠す"
 
-#: src/app/info.rs:204
+#: src/app/info.rs
 msgid "Info"
 msgstr "情報"
 
-#: src/app/info.rs:261
+#: src/app/info.rs
 msgid "No information about this game"
 msgstr "このゲームの情報はありません"
 
-#: src/app/info.rs:279
+#: src/app/info.rs
 msgid "Data: {sources}"
 msgstr "データ：{sources}"
 
-#: src/app/info.rs:381
+#: src/app/info.rs
 msgid "{user} (Onion's Scraper)"
 msgstr "{user}（OnionのScraper）"
 
-#: src/app/info.rs:384
+#: src/app/info.rs
 msgid "ScreenScraper account"
 msgstr "ScreenScraperアカウント"
 
-#: src/app/info.rs:391
+#: src/app/info.rs
 msgid "ScreenScraper user name, empty to use Onion's Scraper account"
 msgstr "ScreenScraperのユーザー名（空欄でOnionのScraperのアカウントを使用）"
 
-#: src/app/info.rs:405
+#: src/app/info.rs
 msgid "ScreenScraper password for {user}"
 msgstr "{user}のScreenScraperパスワード"
 
-#: src/app/info.rs:453
+#: src/app/info.rs
 msgid "Fetch images and information"
 msgstr "画像と情報を取得"
 
-#: src/app/info.rs:454 src/app.rs:2414
+#: src/app/info.rs src/app.rs
 msgid "Fetch missing images"
 msgstr "足りない画像を取得"
 
-#: src/app/info.rs:455 src/app.rs:2418
+#: src/app/info.rs src/app.rs
 msgid "Fetch game information"
 msgstr "ゲーム情報を取得"
 
-#: src/app/info.rs:482 src/app/update.rs:115 src/app/update.rs:192
+#: src/app/info.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "先にWi-Fiに接続してください"
 
-#: src/app/info.rs:509
+#: src/app/info.rs
 msgid "Fetching {game}…"
 msgstr "{game} を取得中…"
 
-#: src/app/info.rs:515
+#: src/app/info.rs
 msgid "Information saved for {game}"
 msgstr "{game} の情報を保存しました"
 
-#: src/app/info.rs:516
+#: src/app/info.rs
 msgid "ScreenScraper does not know {game}"
 msgstr "ScreenScraper は {game} を知りません"
 
-#: src/app/info.rs:517
+#: src/app/info.rs
 msgid "Could not get the information: {err}"
 msgstr "情報を取得できませんでした: {err}"
 
-#: src/app/info.rs:525
+#: src/app/info.rs
 msgid "No information source for {system}"
 msgstr "{system}の情報源はありません"
 
-#: src/app/info.rs:533
+#: src/app/info.rs
 msgid "Every game in Roms/{dir} has its information"
 msgstr "Roms/{dir}のすべてのゲームに情報があります"
 
-#: src/app/info.rs:540
+#: src/app/info.rs
 msgid "Information for {system}"
 msgstr "{system}の情報"
 
-#: src/app/info.rs:541
+#: src/app/info.rs
 msgid ""
 "{n} game in Roms/{dir} has no information yet. From ScreenScraper, one game "
 "at a time."
@@ -677,32 +659,32 @@ msgstr[0] ""
 "Roms/{dir}の{n}本のゲームにまだ情報がありません。ScreenScraperから1本ずつ取得"
 "します。"
 
-#: src/app/info.rs:548
+#: src/app/info.rs
 msgid "Fetch information"
 msgstr "情報を取得"
 
-#: src/app/info.rs:587
+#: src/app/info.rs
 msgid "Fetching information for {n} game of {system}"
 msgid_plural "Fetching information for {n} games of {system}"
 msgstr[0] "{system}の{n}本のゲームの情報を取得中"
 
-#: src/app/info.rs:606
+#: src/app/info.rs
 msgid "Information for {system} stopped: {err}"
 msgstr "{system}の情報の取得が中断しました：{err}"
 
-#: src/app/info.rs:611
+#: src/app/info.rs
 msgid "Information for {system}: {found} of {total} found"
 msgstr "{system}の情報：{total}本中{found}本が見つかりました"
 
-#: src/app/info.rs:617
+#: src/app/info.rs
 msgid "Information for {system}: {done} of {total}, {found} found"
 msgstr "{system}の情報：{total}本中{done}本、{found}本が見つかりました"
 
-#: src/app/interface.rs:93
+#: src/app/interface.rs
 msgid "Use Kiln as the main interface?"
 msgstr "Kilnをメイン画面にしますか？"
 
-#: src/app/interface.rs:94
+#: src/app/interface.rs
 msgid ""
 "Kiln opens at boot and after every game and app. Hold SELECT at boot to "
 "start MainUI instead."
@@ -710,470 +692,470 @@ msgstr ""
 "起動時と、ゲームやアプリの終了後にKilnが開きます。代わりにMainUIを開くには、"
 "起動時にSELECTを押し続けてください。"
 
-#: src/app/interface.rs:97
+#: src/app/interface.rs
 msgid "Use Kiln"
 msgstr "Kilnを使う"
 
-#: src/app/interface.rs:101
+#: src/app/interface.rs
 msgid "Go back to MainUI?"
 msgstr "MainUIに戻しますか？"
 
-#: src/app/interface.rs:102
+#: src/app/interface.rs
 msgid "MainUI opens at boot again. Kiln stays in Apps."
 msgstr "起動時に再びMainUIが開きます。Kilnはアプリに残ります。"
 
-#: src/app/interface.rs:103
+#: src/app/interface.rs
 msgid "Use MainUI"
 msgstr "MainUIを使う"
 
-#: src/app/interface.rs:123
+#: src/app/interface.rs
 msgid "Could not change the main interface"
 msgstr "メイン画面を変更できませんでした"
 
-#: src/app/interface.rs:129
+#: src/app/interface.rs
 msgid "Kiln is the main interface"
 msgstr "Kilnがメイン画面になりました"
 
-#: src/app/interface.rs:131
+#: src/app/interface.rs
 msgid "MainUI opens at the next boot"
 msgstr "次回の起動からMainUIが開きます"
 
-#: src/app/interface.rs:139
+#: src/app/interface.rs
 msgid "Could not open the GameSwitcher"
 msgstr "GameSwitcherを開けませんでした"
 
-#: src/app/levels.rs:104
+#: src/app/levels.rs
 msgid "Volume {v}/{max}"
 msgstr "音量 {v}/{max}"
 
-#: src/app/levels.rs:105
+#: src/app/levels.rs
 msgid "Brightness {v}/{max}"
 msgstr "バックライト {v}/{max}"
 
-#: src/app/osk.rs:62 src/app.rs:2897
+#: src/app/osk.rs src/app.rs
 msgid "Shift"
 msgstr "シフト"
 
-#: src/app/osk.rs:76 src/app.rs:2896
+#: src/app/osk.rs src/app.rs
 msgid "Space"
 msgstr "スペース"
 
-#: src/app/osk.rs:77
+#: src/app/osk.rs
 msgid "Del"
 msgstr "削除"
 
-#: src/app/osk.rs:78 src/app.rs:2899
+#: src/app/osk.rs src/app.rs
 msgid "Done"
 msgstr "完了"
 
-#: src/app/tabs.rs:48
+#: src/app/tabs.rs
 msgid "Sound"
 msgstr "サウンド"
 
-#: src/app/tabs.rs:49
+#: src/app/tabs.rs
 msgid "Display"
 msgstr "画面"
 
-#: src/app/tabs.rs:50
+#: src/app/tabs.rs
 msgid "Interface"
 msgstr "インターフェース"
 
-#: src/app/tabs.rs:51
+#: src/app/tabs.rs
 msgid "Network"
 msgstr "ネットワーク"
 
-#: src/app/tabs.rs:52
+#: src/app/tabs.rs
 msgid "System"
 msgstr "システム"
 
-#: src/app/tabs.rs:145 src/app/tabs.rs:147
+#: src/app/tabs.rs
 msgid "To download"
 msgstr "ダウンロード"
 
-#: src/app/tabs.rs:154 src/app.rs:749 src/app.rs:834
+#: src/app/tabs.rs src/app.rs
 msgid "Settings"
 msgstr "設定"
 
-#: src/app/tabs.rs:233 src/app/tabs.rs:235
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "音量"
 
-#: src/app/tabs.rs:239
+#: src/app/tabs.rs
 msgid "Mute"
 msgstr "ミュート"
 
-#: src/app/tabs.rs:242
+#: src/app/tabs.rs
 msgid "Background music volume"
 msgstr "BGMの音量"
 
-#: src/app/tabs.rs:244
+#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "オーディオの修正"
 
-#: src/app/tabs.rs:254 src/app/tabs.rs:257
+#: src/app/tabs.rs
 msgid "Brightness"
 msgstr "バックライト"
 
-#: src/app/tabs.rs:258
+#: src/app/tabs.rs
 msgid "Luminance"
 msgstr "明るさ"
 
-#: src/app/tabs.rs:259
+#: src/app/tabs.rs
 msgid "Hue"
 msgstr "色合い"
 
-#: src/app/tabs.rs:260
+#: src/app/tabs.rs
 msgid "Saturation"
 msgstr "彩度"
 
-#: src/app/tabs.rs:261
+#: src/app/tabs.rs
 msgid "Contrast"
 msgstr "コントラスト"
 
-#: src/app/tabs.rs:270
+#: src/app/tabs.rs
 msgid "Image beside the list"
 msgstr "リストの横の画像"
 
-#: src/app/tabs.rs:276
+#: src/app/tabs.rs
 msgid "Background image"
 msgstr "背景画像"
 
-#: src/app/tabs.rs:281
+#: src/app/tabs.rs
 msgid "Network name in title bar"
 msgstr "タイトルバーにネットワーク名"
 
-#: src/app/tabs.rs:286
+#: src/app/tabs.rs
 msgid "Systems with games first"
 msgstr "ゲームのあるシステムを先に"
 
-#: src/app/tabs.rs:290
+#: src/app/tabs.rs
 msgid "Battery"
 msgstr "バッテリー"
 
-#: src/app/tabs.rs:292
+#: src/app/tabs.rs
 msgid "Theme"
 msgstr "テーマ"
 
-#: src/app/tabs.rs:293
+#: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "アクセントカラー"
 
-#: src/app/tabs.rs:298
+#: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kilnをメイン画面にする"
 
-#: src/app/tabs.rs:311 src/app/tabs.rs:334
+#: src/app/tabs.rs
 msgid "Off"
 msgstr "オフ"
 
-#: src/app/tabs.rs:315 src/app.rs:1155
+#: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "未接続"
 
-#: src/app/tabs.rs:317 src/app.rs:753 src/app.rs:1133
+#: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/app/tabs.rs:321 src/app.rs:3161
+#: src/app/tabs.rs src/app.rs
 msgid "Hotspot"
 msgstr "ホットスポット"
 
-#: src/app/tabs.rs:335
+#: src/app/tabs.rs
 msgid "{n} min"
 msgid_plural "{n} min"
 msgstr[0] "{n}分"
 
-#: src/app/tabs.rs:338
+#: src/app/tabs.rs
 msgid "Sleep timer"
 msgstr "スリープタイマー"
 
-#: src/app/tabs.rs:348 src/app.rs:750
+#: src/app/tabs.rs src/app.rs
 msgid "Language"
 msgstr "言語"
 
-#: src/app/tabs.rs:353
+#: src/app/tabs.rs
 msgid "Reset settings"
 msgstr "設定をリセット"
 
-#: src/app/tabs.rs:355 src/app.rs:754
+#: src/app/tabs.rs src/app.rs
 msgid "About device"
 msgstr "デバイスについて"
 
-#: src/app/timezone.rs:40 src/app.rs:751
+#: src/app/timezone.rs src/app.rs
 msgid "Time zone"
 msgstr "タイムゾーン"
 
-#: src/app/update.rs:70 src/app/update.rs:73 src/app/update.rs:76
+#: src/app/update.rs
 msgid "Check for updates"
 msgstr "アップデートを確認"
 
-#: src/app/update.rs:71
+#: src/app/update.rs
 msgid "Kiln {version}"
 msgstr "Kiln {version}"
 
-#: src/app/update.rs:73
+#: src/app/update.rs
 msgid "Checking…"
 msgstr "確認中…"
 
-#: src/app/update.rs:76
+#: src/app/update.rs
 msgid "Up to date"
 msgstr "最新です"
 
-#: src/app/update.rs:78 src/app/update.rs:91
+#: src/app/update.rs
 msgid "Update Kiln"
 msgstr "Kilnをアップデート"
 
-#: src/app/update.rs:79
+#: src/app/update.rs
 msgid "{version} available"
 msgstr "{version}があります"
 
-#: src/app/update.rs:87
+#: src/app/update.rs
 msgid "Installing…"
 msgstr "インストール中…"
 
-#: src/app/update.rs:89
+#: src/app/update.rs
 msgid "Downloading {percent}%"
 msgstr "ダウンロード中 {percent}%"
 
-#: src/app/update.rs:97
+#: src/app/update.rs
 msgid "Updates"
 msgstr "アップデート"
 
-#: src/app/update.rs:100
+#: src/app/update.rs
 msgid "Check for updates automatically"
 msgstr "アップデートを自動で確認"
 
-#: src/app/update.rs:150 src/app/update.rs:245
+#: src/app/update.rs
 msgid "Could not check for updates"
 msgstr "アップデートを確認できませんでした"
 
-#: src/app/update.rs:180
+#: src/app/update.rs
 msgid "Update Kiln to {version}?"
 msgstr "Kilnを{version}にアップデートしますか？"
 
-#: src/app/update.rs:181
+#: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kilnはアップデート（{size}）をダウンロードして再起動します。"
 
-#: src/app/update.rs:183
+#: src/app/update.rs
 msgid "Later"
 msgstr "あとで"
 
-#: src/app/update.rs:184 src/app.rs:836
+#: src/app/update.rs src/app.rs
 msgid "Update"
 msgstr "アップデート"
 
-#: src/app/update.rs:196 src/app/update.rs:265
+#: src/app/update.rs
 msgid "Could not install the update"
 msgstr "アップデートをインストールできませんでした"
 
-#: src/app/update.rs:229
+#: src/app/update.rs
 msgid "Kiln {version} is available in Settings"
 msgstr "設定からKiln {version}を入手できます"
 
-#: src/app/update.rs:238
+#: src/app/update.rs
 msgid "Kiln is up to date"
 msgstr "Kilnは最新です"
 
-#: src/app/update.rs:285
+#: src/app/update.rs
 msgid "Kiln updated, starting again…"
 msgstr "Kilnをアップデートしました。再起動中…"
 
-#: src/app.rs:529
+#: src/app.rs
 msgid "Enabling {label}…"
 msgstr "{label}を有効化中…"
 
-#: src/app.rs:531
+#: src/app.rs
 msgid "Disabling {label}…"
 msgstr "{label}を無効化中…"
 
-#: src/app.rs:539
+#: src/app.rs
 msgid "{label} enabled"
 msgstr "{label}を有効にしました"
 
-#: src/app.rs:541
+#: src/app.rs
 msgid "{label} disabled"
 msgstr "{label}を無効にしました"
 
-#: src/app.rs:549
+#: src/app.rs
 msgid "Could not enable {label}"
 msgstr "{label}を有効にできませんでした"
 
-#: src/app.rs:551
+#: src/app.rs
 msgid "Could not disable {label}"
 msgstr "{label}を無効にできませんでした"
 
-#: src/app.rs:738 src/app.rs:823
+#: src/app.rs
 msgid "Games"
 msgstr "ゲーム"
 
-#: src/app.rs:739 src/app.rs:821
+#: src/app.rs
 msgid "Recent"
 msgstr "履歴"
 
-#: src/app.rs:740 src/app.rs:822
+#: src/app.rs
 msgid "Favourites"
 msgstr "お気に入り"
 
-#: src/app.rs:741 src/app.rs:826
+#: src/app.rs
 msgid "Apps"
 msgstr "アプリ"
 
-#: src/app.rs:757 src/app.rs:1414 src/app.rs:2960
+#: src/app.rs
 msgid "Search"
 msgstr "検索"
 
-#: src/app.rs:759
+#: src/app.rs
 msgid "Hacks & translations"
 msgstr "ハックと翻訳"
 
-#: src/app.rs:767
+#: src/app.rs
 msgid "{title} \"{query}\""
 msgstr "{title}「{query}」"
 
-#: src/app.rs:858
+#: src/app.rs
 msgid "Disabling"
 msgstr "無効化中"
 
-#: src/app.rs:979
+#: src/app.rs
 msgid "Onion version"
 msgstr "Onionのバージョン"
 
-#: src/app.rs:983
+#: src/app.rs
 msgid "Kiln version"
 msgstr "Kilnのバージョン"
 
-#: src/app.rs:984
+#: src/app.rs
 msgid "Used / total storage"
 msgstr "使用済み/合計ストレージ"
 
-#: src/app.rs:1033
+#: src/app.rs
 msgid "Share: {name}"
 msgstr "共有：{name}"
 
-#: src/app.rs:1045
+#: src/app.rs
 msgid "{service} authentication"
 msgstr "{service}の認証"
 
-#: src/app.rs:1056
+#: src/app.rs
 msgid "VNC framerate"
 msgstr "VNCのフレームレート"
 
-#: src/app.rs:1057
+#: src/app.rs
 msgid "{n} fps"
 msgid_plural "{n} fps"
 msgstr[0] "{n} fps"
 
-#: src/app.rs:1062
+#: src/app.rs
 msgid "Disable services in games"
 msgstr "ゲーム中はサービスを無効にする"
 
-#: src/app.rs:1125
+#: src/app.rs
 msgid "{service} on"
 msgstr "{service}をオンにしました"
 
-#: src/app.rs:1127
+#: src/app.rs
 msgid "{service} off"
 msgstr "{service}をオフにしました"
 
-#: src/app.rs:1135
+#: src/app.rs
 msgid "Turn on Wi-Fi to manage networks"
 msgstr "ネットワークを管理するにはWi-Fiをオンにしてください"
 
-#: src/app.rs:1140
+#: src/app.rs
 msgid "Starting Wi-Fi…"
 msgstr "Wi-Fiを起動中…"
 
-#: src/app.rs:1145
+#: src/app.rs
 msgid "no address yet"
 msgstr "アドレスなし"
 
-#: src/app.rs:1149
+#: src/app.rs
 msgid "Connected to {ssid} ({ip})"
 msgstr "{ssid}に接続済み（{ip}）"
 
-#: src/app.rs:1152
+#: src/app.rs
 msgid "Searching…"
 msgstr "検索中…"
 
-#: src/app.rs:1154 src/app.rs:2610
+#: src/app.rs
 msgid "Connecting…"
 msgstr "接続中…"
 
-#: src/app.rs:1160
+#: src/app.rs
 msgid "Saved networks"
 msgstr "保存したネットワーク"
 
-#: src/app.rs:1162
+#: src/app.rs
 msgid "No saved networks"
 msgstr "保存したネットワークはありません"
 
-#: src/app.rs:1168
+#: src/app.rs
 msgid "Connected"
 msgstr "接続済み"
 
-#: src/app.rs:1170
+#: src/app.rs
 msgid "Preferred"
 msgstr "優先"
 
-#: src/app.rs:1177
+#: src/app.rs
 msgid "Available networks"
 msgstr "利用できるネットワーク"
 
-#: src/app.rs:1180 src/i18n/mod.rs:175
+#: src/app.rs src/i18n/mod.rs
 msgctxt "network security"
 msgid "Open"
 msgstr "オープン"
 
-#: src/app.rs:1192
+#: src/app.rs
 msgid "Saved"
 msgstr "保存済み"
 
-#: src/app.rs:1197
+#: src/app.rs
 msgid "Scanning…"
 msgstr "スキャン中…"
 
-#: src/app.rs:1199
+#: src/app.rs
 msgid "Scan again"
 msgstr "再スキャン"
 
-#: src/app.rs:1202
+#: src/app.rs
 msgid "Add hidden network"
 msgstr "非公開ネットワークを追加"
 
-#: src/app.rs:1585 src/app.rs:1675 src/app.rs:1690
+#: src/app.rs
 msgid "Turn on Wi-Fi first"
 msgstr "先にWi-Fiをオンにしてください"
 
-#: src/app.rs:1667
+#: src/app.rs
 msgid "Turning on Wi-Fi…"
 msgstr "Wi-Fiをオンにしています…"
 
-#: src/app.rs:1670
+#: src/app.rs
 msgid "Wi-Fi off"
 msgstr "Wi-Fiをオフにしました"
 
-#: src/app.rs:1681
+#: src/app.rs
 msgid "Starting hotspot…"
 msgstr "ホットスポットを起動中…"
 
-#: src/app.rs:1683
+#: src/app.rs
 msgid "Hotspot off"
 msgstr "ホットスポットをオフにしました"
 
-#: src/app.rs:1706
+#: src/app.rs
 msgid "{service} authentication on"
 msgstr "{service}の認証をオンにしました"
 
-#: src/app.rs:1708
+#: src/app.rs
 msgid "{service} authentication off"
 msgstr "{service}の認証をオフにしました"
 
-#: src/app.rs:1743
+#: src/app.rs
 msgid "Reset settings?"
 msgstr "設定をリセットしますか？"
 
-#: src/app.rs:1744
+#: src/app.rs
 msgid ""
 "Volume, display, sleep timer and language go back to their defaults. Wi-Fi "
 "networks and the SD card stay as they are."
@@ -1181,35 +1163,35 @@ msgstr ""
 "音量、画面、スリープタイマー、言語が初期設定に戻ります。Wi-FiネットワークとSD"
 "カードはそのままです。"
 
-#: src/app.rs:1751
+#: src/app.rs
 msgid "Reset"
 msgstr "リセット"
 
-#: src/app.rs:1779 src/app.rs:2633 src/app.rs:2645
+#: src/app.rs
 msgid "Password for {ssid}"
 msgstr "{ssid}のパスワード"
 
-#: src/app.rs:1782
+#: src/app.rs
 msgid "This network's security is not supported"
 msgstr "このネットワークのセキュリティには対応していません"
 
-#: src/app.rs:1791
+#: src/app.rs
 msgid "Network name (SSID)"
 msgstr "ネットワーク名（SSID）"
 
-#: src/app.rs:1831
+#: src/app.rs
 msgid "Wait until {label} is enabled"
 msgstr "{label}が有効になるまでお待ちください"
 
-#: src/app.rs:1833
+#: src/app.rs
 msgid "Wait until {label} is disabled"
 msgstr "{label}が無効になるまでお待ちください"
 
-#: src/app.rs:1847
+#: src/app.rs
 msgid "Enable {label}?"
 msgstr "{label}を有効にしますか？"
 
-#: src/app.rs:1848
+#: src/app.rs
 msgid ""
 "Package Manager's \"{package}\" package is copied to the SD card. MainUI "
 "shows it from its next start."
@@ -1217,19 +1199,19 @@ msgstr ""
 "Package Managerの「{package}」パッケージをSDカードにコピーします。MainUIでは"
 "次回の起動から表示されます。"
 
-#: src/app.rs:1855 src/app.rs:2439 src/app.rs:2459 src/app.rs:2945
+#: src/app.rs
 msgid "Enable"
 msgstr "有効にする"
 
-#: src/app.rs:1867
+#: src/app.rs
 msgid "{system} was not installed by Package Manager"
 msgstr "{system}はPackage Managerでインストールされていません"
 
-#: src/app.rs:1877
+#: src/app.rs
 msgid "Disable {label}?"
 msgstr "{label}を無効にしますか？"
 
-#: src/app.rs:1878
+#: src/app.rs
 msgid ""
 "Package Manager's files for this system are removed from the SD card. ROMs, "
 "saves and images stay."
@@ -1237,20 +1219,20 @@ msgstr ""
 "このシステムのPackage ManagerのファイルをSDカードから削除します。ROM、セーブ"
 "データ、画像は残ります。"
 
-#: src/app.rs:1885 src/app.rs:2437
+#: src/app.rs
 msgid "Disable"
 msgstr "無効にする"
 
-#: src/app.rs:2223
+#: src/app.rs
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n}個のファイル"
 
-#: src/app.rs:2226
+#: src/app.rs
 msgid "Purge {label}?"
 msgstr "{label}を関連データごと削除しますか？"
 
-#: src/app.rs:2227
+#: src/app.rs
 msgid ""
 "Deletes {files}: the game and what belongs to it, such as saves, states, its "
 "image, screenshots and per-game settings. It also leaves the favourites and "
@@ -1259,15 +1241,15 @@ msgstr ""
 "{files}を削除します：ゲームと、セーブデータ、ステート、画像、スクリーンショッ"
 "ト、ゲームごとの設定など関連するもの。お気に入りと履歴からも外れます。"
 
-#: src/app.rs:2233 src/app.rs:2314
+#: src/app.rs
 msgid "Purge"
 msgstr "すべて削除"
 
-#: src/app.rs:2237 src/i18n/mod.rs:9
+#: src/app.rs src/i18n/mod.rs
 msgid "Delete {label}?"
 msgstr "{label}を削除しますか？"
 
-#: src/app.rs:2238
+#: src/app.rs
 msgid ""
 "Deletes {files}: only the game, with its tracks or discs if it has them, and "
 "it leaves the favourites and the recent games. Saves, states, its image and "
@@ -1277,402 +1259,400 @@ msgstr ""
 "お気に入りと履歴からも外れます。セーブデータ、ステート、画像、スクリーン"
 "ショットは残ります。"
 
-#: src/app.rs:2244 src/app.rs:2313 src/app.rs:2895
+#: src/app.rs
 msgid "Delete"
 msgstr "削除"
 
-#: src/app.rs:2270
+#: src/app.rs
 msgid "{label} purged"
 msgstr "{label}を関連データごと削除しました"
 
-#: src/app.rs:2271
+#: src/app.rs
 msgid "{label} deleted"
 msgstr "{label}を削除しました"
 
-#: src/app.rs:2274
+#: src/app.rs
 msgid "Could not delete {label}"
 msgstr "{label}を削除できませんでした"
 
-#: src/app.rs:2295 src/app.rs:2346 src/app.rs:2375
+#: src/app.rs
 msgid "Remove from favourites"
 msgstr "お気に入りから削除"
 
-#: src/app.rs:2299 src/app.rs:2350 src/app.rs:2380
+#: src/app.rs
 msgid "Add to favourites"
 msgstr "お気に入りに追加"
 
-#: src/app.rs:2386
+#: src/app.rs
 msgid "Remove from recent"
 msgstr "履歴から削除"
 
-#: src/app.rs:2446
+#: src/app.rs
 msgid "Not installed by Package Manager"
 msgstr "Package Managerでインストールされていません"
 
-#: src/app.rs:2553
+#: src/app.rs
 msgid "No emulator runs this folder: choose one in its settings"
 msgstr ""
 "このフォルダーを起動できるエミュレーターがありません：フォルダーの設定で選ん"
 "でください"
 
-#: src/app.rs:2597
+#: src/app.rs
 msgid "The game is not on the SD card any more"
 msgstr "このゲームはもうSDカードにありません"
 
-#: src/app.rs:2607
+#: src/app.rs
 msgid "Already connected"
 msgstr "接続済みです"
 
-#: src/app.rs:2615
+#: src/app.rs
 msgid "Connecting to {ssid}…"
 msgstr "{ssid}に接続中…"
 
-#: src/app.rs:2623
+#: src/app.rs
 msgid "Password for {ssid}, empty for an open network"
 msgstr "{ssid}のパスワード（オープンネットワークなら空欄）"
 
-#: src/app.rs:2644
+#: src/app.rs
 msgid "The password must be 8 to 63 characters"
 msgstr "パスワードは8～63文字にしてください"
 
-#: src/app.rs:2659
+#: src/app.rs
 msgid "Settings reset"
 msgstr "設定をリセットしました"
 
-#: src/app.rs:2668
+#: src/app.rs
 msgid "Added to favourites"
 msgstr "お気に入りに追加しました"
 
-#: src/app.rs:2671 src/app.rs:2679
+#: src/app.rs
 msgid "Could not change the favourites"
 msgstr "お気に入りを変更できませんでした"
 
-#: src/app.rs:2676
+#: src/app.rs
 msgid "Removed from favourites"
 msgstr "お気に入りから削除しました"
 
-#: src/app.rs:2687
+#: src/app.rs
 msgid "Removed from recent"
 msgstr "履歴から削除しました"
 
-#: src/app.rs:2690
+#: src/app.rs
 msgid "Could not change the recent games"
 msgstr "履歴を変更できませんでした"
 
-#: src/app.rs:2832
+#: src/app.rs
 msgid "Forget {ssid}?"
 msgstr "{ssid}を削除しますか？"
 
-#: src/app.rs:2833
+#: src/app.rs
 msgid "This deletes its password from the device."
 msgstr "このネットワークのパスワードがデバイスから消去されます。"
 
-#: src/app.rs:2836 src/app.rs:2911
+#: src/app.rs
 msgid "Forget"
 msgstr "削除"
 
-#: src/app.rs:2894
+#: src/app.rs
 msgid "Type"
 msgstr "入力"
 
-#: src/app.rs:2898
+#: src/app.rs
 msgid "Symbols"
 msgstr "記号"
 
-#: src/app.rs:2904
+#: src/app.rs
 msgid "Choose"
 msgstr "選択"
 
-#: src/app.rs:2910 src/app.rs:2915
+#: src/app.rs
 msgid "Connect"
 msgstr "接続"
 
-#: src/app.rs:2912
+#: src/app.rs
 msgid "Prefer"
 msgstr "優先"
 
-#: src/app.rs:2918 src/app.rs:2932 src/app.rs:2939 src/app.rs:2941
-#: src/app.rs:2947 src/app.rs:2951
+#: src/app.rs
 msgid "Menu"
 msgstr "メニュー"
 
-#: src/app.rs:2943
+#: src/app.rs
 msgid "Options"
 msgstr "オプション"
 
-#: src/app.rs:2953
+#: src/app.rs
 msgid "Change"
 msgstr "変更"
 
-#: src/app.rs:2954
+#: src/app.rs
 msgid "Toggle"
 msgstr "切替"
 
-#: src/app.rs:2956
+#: src/app.rs
 msgid "Select"
 msgstr "選択"
 
-#: src/app.rs:2967
+#: src/app.rs
 msgid "Filter"
 msgstr "絞り込む"
 
-#: src/app.rs:2969
+#: src/app.rs
 msgid "Show all"
 msgstr "すべて表示"
 
-#: src/app.rs:2976
+#: src/app.rs
 msgid "GameSwitcher"
 msgstr "GameSwitcher"
 
-#: src/app.rs:3124
+#: src/app.rs
 msgid "Nothing here"
 msgstr "何もありません"
 
-#: src/finder/install/patches.rs:130
+#: src/finder/install/patches.rs
 msgid "Translation ({language})"
 msgstr "翻訳（{language}）"
 
-#: src/finder/install/thumbs.rs:53
+#: src/finder/install/thumbs.rs
 msgid "Box art"
 msgstr "パッケージ"
 
-#: src/finder/install/thumbs.rs:54
+#: src/finder/install/thumbs.rs
 msgid "Screenshot"
 msgstr "スクリーンショット"
 
-#: src/finder/install/thumbs.rs:55
+#: src/finder/install/thumbs.rs
 msgid "Title screen"
 msgstr "タイトル画面"
 
-#: src/finder/lists.rs:129
+#: src/finder/lists.rs
 msgid "{language} translation"
 msgstr "{language}翻訳"
 
-#: src/finder/lists.rs:160
+#: src/finder/lists.rs
 msgid "queued"
 msgstr "待機中"
 
-#: src/finder/lists.rs:161
+#: src/finder/lists.rs
 msgid "starting…"
 msgstr "開始中…"
 
-#: src/finder/lists.rs:162
+#: src/finder/lists.rs
 msgid "checking downloaded data…"
 msgstr "ダウンロード済みデータを確認中…"
 
-#: src/finder/lists.rs:168
+#: src/finder/lists.rs
 msgid "{percent}% · {speed} MiB/s · {n} peer"
 msgid_plural "{percent}% · {speed} MiB/s · {n} peers"
 msgstr[0] "{percent}% · {speed} MiB/s · ピア{n}"
 
-#: src/finder/lists.rs:177
+#: src/finder/lists.rs
 msgid "{percent}% · waiting for peers"
 msgstr "{percent}% · ピアを待機中"
 
-#: src/finder/lists.rs:179
+#: src/finder/lists.rs
 msgid "waiting to install"
 msgstr "インストール待ち"
 
-#: src/finder/lists.rs:180
+#: src/finder/lists.rs
 msgid "waiting for its SD card"
 msgstr "SDカード待ち"
 
-#: src/finder/lists.rs:181
+#: src/finder/lists.rs
 msgid "installing…"
 msgstr "インストール中…"
 
-#: src/finder/lists.rs:182
+#: src/finder/lists.rs
 msgid "patching… {percent}%"
 msgstr "パッチ適用中… {percent}%"
 
-#: src/finder/lists.rs:186
+#: src/finder/lists.rs
 msgid "failed: {e}"
 msgstr "失敗：{e}"
 
-#: src/finder/lists.rs:201
+#: src/finder/lists.rs
 msgid "Queued"
 msgstr "待機中"
 
-#: src/finder/lists.rs:202
+#: src/finder/lists.rs
 msgid "Starting"
 msgstr "開始中"
 
-#: src/finder/lists.rs:210
+#: src/finder/lists.rs
 msgid "Downloading"
 msgstr "ダウンロード中"
 
-#: src/finder/lists.rs:214
+#: src/finder/lists.rs
 msgid "Waiting"
 msgstr "待機中"
 
-#: src/finder/lists.rs:215
+#: src/finder/lists.rs
 msgid "Waiting to install"
 msgstr "インストール待ち"
 
-#: src/finder/lists.rs:216
+#: src/finder/lists.rs
 msgid "Waiting for its SD card"
 msgstr "SDカード待ち"
 
-#: src/finder/lists.rs:217
+#: src/finder/lists.rs
 msgid "Installing"
 msgstr "インストール中"
 
-#: src/finder/lists.rs:226
+#: src/finder/lists.rs
 msgid "Failed"
 msgstr "失敗"
 
-#: src/finder/model/names.rs:68
+#: src/finder/model/names.rs
 msgid "betas"
 msgstr "ベータ版"
 
-#: src/finder/model/names.rs:69
+#: src/finder/model/names.rs
 msgid "protos"
 msgstr "試作版"
 
-#: src/finder/model/names.rs:70
+#: src/finder/model/names.rs
 msgid "demos"
 msgstr "体験版"
 
-#: src/finder/model/names.rs:71
+#: src/finder/model/names.rs
 msgid "pirates"
 msgstr "海賊版"
 
-#: src/finder/model/names.rs:72
+#: src/finder/model/names.rs
 msgid "unlicensed"
 msgstr "非ライセンス品"
 
-#: src/finder/model/names.rs:73
+#: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "アフターマーケット"
 
-#: src/net/networkmanager.rs:91 src/net.rs:372
+#: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
 msgstr "{ssid}を削除しました"
 
-#: src/net/networkmanager.rs:94 src/net.rs:373
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not forget {ssid}"
 msgstr "{ssid}を削除できませんでした"
 
-#: src/net/networkmanager.rs:118 src/net.rs:388
+#: src/net/networkmanager.rs src/net.rs
 msgid "{ssid} is now preferred"
 msgstr "{ssid}を優先にしました"
 
-#: src/net/networkmanager.rs:121 src/net.rs:389
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not save the network list"
 msgstr "ネットワークの一覧を保存できませんでした"
 
-#: src/net/networkmanager.rs:132
+#: src/net/networkmanager.rs
 msgid "Could not change Wi-Fi"
 msgstr "Wi-Fiを変更できませんでした"
 
-#: src/net/networkmanager.rs:189 src/net/networkmanager.rs:247 src/net.rs:541
-#: src/net.rs:592
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not connect to {ssid}"
 msgstr "{ssid}に接続できませんでした"
 
-#: src/net/networkmanager.rs:243 src/net.rs:567
+#: src/net/networkmanager.rs src/net.rs
 msgid "Connected to {ssid}"
 msgstr "{ssid}に接続しました"
 
-#: src/net/networkmanager.rs:245 src/net.rs:590
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not connect to {ssid}: check the password"
 msgstr "{ssid}に接続できませんでした。パスワードを確認してください"
 
-#: src/net.rs:347
+#: src/net.rs
 msgid "Already connected to {ssid}"
 msgstr "すでに{ssid}に接続しています"
 
-#: src/net.rs:362 src/net.rs:461
+#: src/net.rs
 msgid "Could not reach wpa_supplicant"
 msgstr "wpa_supplicantに接続できませんでした"
 
-#: src/net.rs:440
+#: src/net.rs
 msgid "network {id}"
 msgstr "ネットワーク{id}"
 
-#: src/net.rs:493
+#: src/net.rs
 msgid "Could not set up {ssid}"
 msgstr "{ssid}を設定できませんでした"
 
-#: src/net.rs:568
+#: src/net.rs
 msgid "Connected to {ssid}, but could not save it"
 msgstr "{ssid}に接続しましたが、保存できませんでした"
 
-#: src/os/rg35xxsp/apps.rs:57
+#: src/os/rg35xxsp/apps.rs
 msgid "Music"
 msgstr "音楽"
 
-#: src/os/rg35xxsp/apps.rs:63
+#: src/os/rg35xxsp/apps.rs
 msgid "Video"
 msgstr "動画"
 
-#: src/os/rg35xxsp/apps.rs:70
+#: src/os/rg35xxsp/apps.rs
 msgid "E-book"
 msgstr "電子書籍"
 
-#: src/os/rg35xxsp/apps.rs:77
+#: src/os/rg35xxsp/apps.rs
 msgid "File Manager"
 msgstr "ファイルマネージャー"
 
-#: src/settings.rs:80
+#: src/settings.rs
 msgid "Icon"
 msgstr "アイコン"
 
-#: src/settings.rs:81
+#: src/settings.rs
 msgid "Percentage and icon"
 msgstr "パーセントとアイコン"
 
-#: src/settings.rs:82
+#: src/settings.rs
 msgid "Percentage in icon"
 msgstr "アイコン内にパーセント"
 
-#: src/settings.rs:111
+#: src/settings.rs
 msgid "Dark"
 msgstr "ダーク"
 
-#: src/settings.rs:112
+#: src/settings.rs
 msgid "Light"
 msgstr "ライト"
 
-#: src/settings.rs:153
+#: src/settings.rs
 msgid "Orange"
 msgstr "オレンジ"
 
-#: src/settings.rs:154
+#: src/settings.rs
 msgid "Yellow"
 msgstr "黄"
 
-#: src/settings.rs:155
+#: src/settings.rs
 msgid "Green"
 msgstr "緑"
 
-#: src/settings.rs:156
+#: src/settings.rs
 msgid "Teal"
 msgstr "ティール"
 
-#: src/settings.rs:157
+#: src/settings.rs
 msgid "Blue"
 msgstr "青"
 
-#: src/settings.rs:158
+#: src/settings.rs
 msgid "Purple"
 msgstr "紫"
 
-#: src/settings.rs:159
+#: src/settings.rs
 msgid "Pink"
 msgstr "ピンク"
 
-#: src/settings.rs:160
+#: src/settings.rs
 msgid "Red"
 msgstr "赤"
 
-#: src/systems/folders.rs:53
+#: src/systems/folders.rs
 msgid ""
 "MAME romset: games also get their parent and BIOS zips, and their CHD when "
 "they have one"
 msgstr "MAMEのromset：ゲームには親とBIOSのzip、あればCHDも付きます"
 
-#: src/systems/folders.rs:66
+#: src/systems/folders.rs
 msgid ""
 "FBNeo romset: games get the FBNeo core, clones and BIOS-based games their "
 "parent/BIOS zips"
@@ -1680,7 +1660,7 @@ msgstr ""
 "FBNeoのromset：ゲームはFBNeoコアで動作し、クローンやBIOSを使うゲームには親ま"
 "たはBIOSのzipも付きます"
 
-#: src/systems/folders.rs:71
+#: src/systems/folders.rs
 msgid ""
 "FBNeo romset, vertical games only: clones and BIOS-based games get their "
 "parent/BIOS zips"
@@ -1688,7 +1668,7 @@ msgstr ""
 "FBNeoのromset、縦画面ゲームのみ：クローンやBIOSを使うゲームには親またはBIOSの"
 "zipも付きます"
 
-#: src/systems/folders.rs:75
+#: src/systems/folders.rs
 msgid ""
 "HBMAME merged romset: a zip holds the original game, which NebulARM starts, "
 "and its HBMAME hacks, which it does not"
@@ -1696,7 +1676,7 @@ msgstr ""
 "HBMAMEのmerged romset：zipには元のゲーム（NebulARMで起動可）とそのHBMAMEハッ"
 "ク（起動不可）が入っています"
 
-#: src/systems/folders.rs:142
+#: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Lexaloffle BBSの注目カート"
 

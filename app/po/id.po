@@ -12,256 +12,243 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/app/finder.rs:41
+#: src/app/finder.rs
 msgid "No supported patch in this archive (IPS, UPS, BPS, PPF or xdelta)"
 msgstr ""
 "Tidak ada patch yang didukung di arsip ini (IPS, UPS, BPS, PPF, atau xdelta)"
 
-#: src/app/finder.rs:166 src/app/folders.rs:199
+#: src/app/finder.rs src/app/folders.rs
 msgid "the download thread did not start"
 msgstr "thread unduhan tidak dimulai"
 
-#: src/app/finder.rs:293
+#: src/app/finder.rs
 msgid "by {author}"
 msgstr "oleh {author}"
 
-#: src/app/finder.rs:623 src/app/folders.rs:371
+#: src/app/finder.rs src/app/folders.rs
 msgid "{label} · {value}"
 msgstr "{label} · {value}"
 
-#: src/app/finder.rs:635
+#: src/app/finder.rs
 msgid "{min} – {max}"
 msgstr "{min} – {max}"
 
-#: src/app/finder.rs:639
+#: src/app/finder.rs
 msgid "{n} version · {size}"
 msgid_plural "{n} versions · {size}"
 msgstr[0] "{n} versi · {size}"
 
-#: src/app/finder.rs:656
+#: src/app/finder.rs
 msgid "{value} · {n} patch"
 msgid_plural "{value} · {n} patches"
 msgstr[0] "{value} · {n} patch"
 
-#: src/app/finder.rs:664
+#: src/app/finder.rs
 msgid "{system} · {value}"
 msgstr "{system} · {value}"
 
-#: src/app/finder.rs:680 src/app/finder.rs:851 src/app/tabs.rs:152
+#: src/app/finder.rs src/app/tabs.rs
 msgid "On SD"
 msgstr "Di SD"
 
-#: src/app/finder.rs:697 src/app/finder.rs:766 src/app/folders.rs:287
+#: src/app/finder.rs src/app/folders.rs
 msgid "Available to download"
 msgstr "Bisa diunduh"
 
-#: src/app/finder.rs:702 src/app/folders.rs:293
+#: src/app/finder.rs src/app/folders.rs
 msgid "Some download sources could not be read: {err}"
 msgstr "Beberapa sumber unduhan tidak dapat dibaca: {err}"
 
-#: src/app/finder.rs:709
+#: src/app/finder.rs
 msgid "Every game of the list is on the SD card"
 msgstr "Semua game di daftar ada di kartu SD"
 
-#: src/app/finder.rs:711
+#: src/app/finder.rs
 msgid "No game to download matches"
 msgstr "Tidak ada game untuk diunduh yang cocok"
 
-#: src/app/finder.rs:725 src/app/folders.rs:315
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not read the download sources: {err}"
 msgstr "Tidak dapat membaca sumber unduhan: {err}"
 
-#: src/app/finder.rs:727
+#: src/app/finder.rs
 msgid "Loading the list from the Lexaloffle BBS…"
 msgstr "Memuat daftar dari BBS Lexaloffle…"
 
-#: src/app/finder.rs:729 src/app/folders.rs:317
+#: src/app/finder.rs src/app/folders.rs
 msgid "Loading the list…"
 msgstr "Memuat daftar…"
 
-#: src/app/finder.rs:731
+#: src/app/finder.rs
 msgid "Turn on Wi-Fi to see the games to download"
 msgstr "Nyalakan Wi-Fi untuk melihat game yang bisa diunduh"
 
-#: src/app/finder.rs:733 src/app/folders.rs:321
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not load the list: {err}"
 msgstr "Tidak dapat memuat daftar: {err}"
 
-#: src/app/finder.rs:735 src/app/folders.rs:323
+#: src/app/finder.rs src/app/folders.rs
 msgid "No list yet"
 msgstr "Belum ada daftar"
 
-#: src/app/finder.rs:749
+#: src/app/finder.rs
 msgid "Press Y to type what to look for"
 msgstr "Tekan Y untuk mengetik yang dicari"
 
-#: src/app/finder.rs:760
+#: src/app/finder.rs
 msgid "No game on the SD card matches"
 msgstr "Tidak ada game di kartu SD yang cocok"
 
-#: src/app/finder.rs:778
+#: src/app/finder.rs
 msgid "Loading the list of {n} system…"
 msgid_plural "Loading the lists of {n} systems…"
 msgstr[0] "Memuat daftar {n} sistem…"
 
-#: src/app/finder.rs:788
+#: src/app/finder.rs
 msgid "Download the list of {n} more system"
 msgid_plural "Download the lists of {n} more systems"
 msgstr[0] "Unduh daftar {n} sistem lagi"
 
-#: src/app/finder.rs:837 src/finder/install/patches.rs:125
+#: src/app/finder.rs src/finder/install/patches.rs
 msgid "Hack"
 msgstr "Hack"
 
-#: src/app/finder.rs:838 src/finder/install/patches.rs:127
-#: src/finder/lists.rs:128
+#: src/app/finder.rs src/finder/install/patches.rs src/finder/lists.rs
 msgid "Translation"
 msgstr "Terjemahan"
 
-#: src/app/finder.rs:842
+#: src/app/finder.rs
 msgid "{kind} · v{version}"
 msgstr "{kind} · v{version}"
 
-#: src/app/finder.rs:853 src/app.rs:1182
+#: src/app/finder.rs src/app.rs
 msgid "Unsupported"
 msgstr "Tidak didukung"
 
-#: src/app/finder.rs:867
+#: src/app/finder.rs
 msgid "{system} · {state}"
 msgstr "{system} · {state}"
 
-#: src/app/finder.rs:882
+#: src/app/finder.rs
 msgid "{n} in queue"
 msgid_plural "{n} in queue"
 msgstr[0] "{n} dalam antrean"
 
-#: src/app/finder.rs:906
+#: src/app/finder.rs
 msgid "{n} queued"
 msgid_plural "{n} queued"
 msgstr[0] "{n} dalam antrean"
 
-#: src/app/finder.rs:914 src/app/folder_settings.rs:81
-#: src/app/folder_settings.rs:103 src/app/folder_settings.rs:128
-#: src/app/folder_settings.rs:187 src/app/info.rs:379 src/settings.rs:42
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
 msgid "None"
 msgstr "Tidak ada"
 
-#: src/app/finder.rs:915
+#: src/app/finder.rs
 msgid "{n} of {total}"
 msgstr "{n} dari {total}"
 
-#: src/app/finder.rs:919 src/app/tabs.rs:53 src/app.rs:755 src/app.rs:830
+#: src/app/finder.rs src/app/tabs.rs src/app.rs
 msgid "Downloads"
 msgstr "Unduhan"
 
-#: src/app/finder.rs:920
+#: src/app/finder.rs
 msgid "Download games"
 msgstr "Unduh game"
 
-#: src/app/finder.rs:926
+#: src/app/finder.rs
 msgid "Simultaneous downloads"
 msgstr "Unduhan bersamaan"
 
-#: src/app/finder.rs:935
+#: src/app/finder.rs
 msgid "Group ROM versions"
 msgstr "Kelompokkan versi ROM"
 
-#: src/app/finder.rs:939 src/app.rs:760
+#: src/app/finder.rs src/app.rs
 msgid "Hidden ROMs"
 msgstr "ROM tersembunyi"
 
-#: src/app/finder.rs:944
+#: src/app/finder.rs
 msgid "Images of games to download"
 msgstr "Gambar game untuk diunduh"
 
-#: src/app/finder.rs:955
+#: src/app/finder.rs
 msgid "Left out of the games to download; X shows them"
 msgstr "Tidak disertakan dalam game yang bisa diunduh; X menampilkannya"
 
-#: src/app/finder.rs:960
+#: src/app/finder.rs
 msgid "Hide {category}"
 msgstr "Sembunyikan {category}"
 
-#: src/app/finder.rs:991 src/app/finder.rs:1890 src/app/folder_settings.rs:290
-#: src/app/info.rs:195 src/app/info.rs:419 src/app/timezone.rs:106
-#: src/app/timezone.rs:110 src/app/update.rs:126 src/app.rs:1094
-#: src/app.rs:1110 src/app.rs:1459 src/app.rs:1729 src/app.rs:1930
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "Tidak dapat menyimpan pengaturan"
 
-#: src/app/finder.rs:1032
+#: src/app/finder.rs
 msgid "{size} · saved to Roms/{dir}/"
 msgstr "{size} · disimpan ke Roms/{dir}/"
 
-#: src/app/finder.rs:1041
+#: src/app/finder.rs
 msgid "Also downloads {games} ({size})"
 msgstr "Juga mengunduh {games} ({size})"
 
-#: src/app/finder.rs:1049
+#: src/app/finder.rs
 msgid "Needs {games}, which no source has"
 msgstr "Memerlukan {games}, yang tidak ada di sumber mana pun"
 
-#: src/app/finder.rs:1058 src/app/finder.rs:1388
+#: src/app/finder.rs
 msgid "Already on the SD card: it will be replaced."
 msgstr "Sudah ada di kartu SD: akan diganti."
 
-#: src/app/finder.rs:1065 src/app/finder.rs:1108 src/app/folders.rs:433
-#: src/app/folders.rs:452 src/app.rs:2929
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Download"
 msgstr "Unduh"
 
-#: src/app/finder.rs:1070 src/app/finder.rs:1115 src/app/finder.rs:1171
+#: src/app/finder.rs
 msgid "Hacks & translations ({n})"
 msgstr "Hack dan terjemahan ({n})"
 
-#: src/app/finder.rs:1078 src/app/finder.rs:1273 src/app/finder.rs:1413
-#: src/app/finder.rs:1502 src/app/finder.rs:1580 src/app/finder.rs:1876
-#: src/app/finder.rs:1951 src/app/finder.rs:1991 src/app/finder.rs:2016
-#: src/app/folders.rs:434 src/app/folders.rs:512 src/app/info.rs:549
-#: src/app/interface.rs:110 src/app.rs:1750 src/app.rs:1854 src/app.rs:1884
-#: src/app.rs:2251 src/app.rs:2835 src/app.rs:2900 src/app.rs:2904
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/app/finder.rs:1127 src/app.rs:2927
+#: src/app/finder.rs src/app.rs
 msgid "Versions"
 msgstr "Versi"
 
-#: src/app/finder.rs:1142 src/app/finder.rs:1517 src/app/folders.rs:457
+#: src/app/finder.rs src/app/folders.rs
 msgid "Move to end of queue"
 msgstr "Pindahkan ke akhir antrean"
 
-#: src/app/finder.rs:1145 src/app/finder.rs:1518 src/app/folders.rs:458
+#: src/app/finder.rs src/app/folders.rs
 msgid "Cancel download"
 msgstr "Batalkan unduhan"
 
-#: src/app/finder.rs:1194
+#: src/app/finder.rs
 msgid "Download SBI file"
 msgstr "Unduh berkas SBI"
 
-#: src/app/finder.rs:1218 src/app/finder.rs:1618 src/app/finder.rs:1640
-#: src/app/info.rs:494
+#: src/app/finder.rs src/app/info.rs
 msgid "The download thread did not start"
 msgstr "Thread unduhan tidak dimulai"
 
-#: src/app/finder.rs:1222
+#: src/app/finder.rs
 msgid "Fetching the patch from the romhacking.net archive…"
 msgstr "Mengambil patch dari arsip romhacking.net…"
 
-#: src/app/finder.rs:1252
+#: src/app/finder.rs
 msgid "{n} patch files: choose one (first {shown} shown)"
 msgstr "{n} file patch: pilih satu ({shown} pertama ditampilkan)"
 
-#: src/app/finder.rs:1258
+#: src/app/finder.rs
 msgid "{n} patch files: choose one"
 msgstr "{n} file patch: pilih satu"
 
-#: src/app/finder.rs:1266
+#: src/app/finder.rs
 msgid "{name} ({n} disc)"
 msgid_plural "{name} ({n} discs)"
 msgstr[0] "{name} ({n} disk)"
 
-#: src/app/finder.rs:1315
+#: src/app/finder.rs
 msgid ""
 "Saved to Roms/{dir}/ as\n"
 "{stem}"
@@ -269,49 +256,49 @@ msgstr ""
 "Disimpan ke Roms/{dir}/ sebagai\n"
 "{stem}"
 
-#: src/app/finder.rs:1333 src/app/finder.rs:1357
+#: src/app/finder.rs
 msgid "The original game is not on the SD card any more"
 msgstr "Game aslinya sudah tidak ada di kartu SD"
 
-#: src/app/finder.rs:1338
+#: src/app/finder.rs
 msgid "Also downloads the original game ({n} disc, {size})"
 msgid_plural "Also downloads the original game ({n} discs, {size})"
 msgstr[0] "Juga mengunduh game aslinya ({n} disk, {size})"
 
-#: src/app/finder.rs:1349
+#: src/app/finder.rs
 msgid "Also downloads the original game ({size})"
 msgstr "Juga mengunduh game aslinya ({size})"
 
-#: src/app/finder.rs:1381
+#: src/app/finder.rs
 msgid "Needs about {size} free: the patched copy has all the tracks"
 msgstr ""
 "Perlu ruang kosong sekitar {size}: salinan yang di-patch memuat semua trek"
 
-#: src/app/finder.rs:1408 src/app.rs:2938
+#: src/app/finder.rs src/app.rs
 msgid "Install"
 msgstr "Pasang"
 
-#: src/app/finder.rs:1410
+#: src/app/finder.rs
 msgid "Install, remove original"
 msgstr "Pasang, hapus yang asli"
 
-#: src/app/finder.rs:1449
+#: src/app/finder.rs
 msgid "No image source for {system}"
 msgstr "Tidak ada sumber gambar untuk {system}"
 
-#: src/app/finder.rs:1454
+#: src/app/finder.rs
 msgid "Both game images are set to None in Settings"
 msgstr "Kedua gambar game diatur ke Tidak ada di Pengaturan"
 
-#: src/app/finder.rs:1484
+#: src/app/finder.rs
 msgid "Every game in Roms/{dir} has an image"
 msgstr "Semua game di Roms/{dir} punya gambar"
 
-#: src/app/finder.rs:1492
+#: src/app/finder.rs
 msgid "Images for {system}"
 msgstr "Gambar untuk {system}"
 
-#: src/app/finder.rs:1493
+#: src/app/finder.rs
 msgid ""
 "{n} game in Roms/{dir} lacks an image. From thumbnails.libretro.com: {types}."
 msgid_plural ""
@@ -320,148 +307,146 @@ msgstr[0] ""
 "{n} game di Roms/{dir} tidak punya gambar. Dari thumbnails.libretro.com: "
 "{types}."
 
-#: src/app/finder.rs:1501
+#: src/app/finder.rs
 msgid "Fetch images"
 msgstr "Ambil gambar"
 
-#: src/app/finder.rs:1519 src/app/folders.rs:495 src/app.rs:2974
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Back"
 msgstr "Kembali"
 
-#: src/app/finder.rs:1532
+#: src/app/finder.rs
 msgid "Downloading the list of {n} system…"
 msgid_plural "Downloading the lists of {n} systems…"
 msgstr[0] "Mengunduh daftar {n} sistem…"
 
-#: src/app/finder.rs:1548
+#: src/app/finder.rs
 msgid "The file is saved to {dir}/ on the card you choose."
 msgstr "Berkas disimpan ke {dir}/ di kartu yang Anda pilih."
 
-#: src/app/finder.rs:1552
+#: src/app/finder.rs
 msgid "The game is saved to Roms/{dir}/ on the card you choose."
 msgstr "Game disimpan ke Roms/{dir}/ di kartu yang Anda pilih."
 
-#: src/app/finder.rs:1562 src/app.rs:975 src/console/device.rs:64
+#: src/app/finder.rs src/app.rs src/console/device.rs
 msgid "unknown"
 msgstr "tidak diketahui"
 
-#: src/app/finder.rs:1563
+#: src/app/finder.rs
 msgid "Card {n} ({path}): {free} free"
 msgstr "Kartu {n} ({path}): {free} kosong"
 
-#: src/app/finder.rs:1582 src/app/finder.rs:1993
+#: src/app/finder.rs
 msgid "Which SD card?"
 msgstr "Kartu SD yang mana?"
 
-#: src/app/finder.rs:1611
+#: src/app/finder.rs
 msgid "Queued {game}"
 msgstr "{game} masuk antrean"
 
-#: src/app/finder.rs:1638
+#: src/app/finder.rs
 msgid "Downloading the SBI file…"
 msgstr "Mengunduh berkas SBI…"
 
-#: src/app/finder.rs:1644
+#: src/app/finder.rs
 msgid "Fetching {n} image for {system}"
 msgid_plural "Fetching {n} images for {system}"
 msgstr[0] "Mengambil {n} gambar untuk {system}"
 
-#: src/app/finder.rs:1657 src/app/folders.rs:521
+#: src/app/finder.rs src/app/folders.rs
 msgid "Downloading the list of {system}…"
 msgstr "Mengunduh daftar {system}…"
 
-#: src/app/finder.rs:1706 src/app/folders.rs:551
+#: src/app/finder.rs src/app/folders.rs
 msgid "List of {system} updated"
 msgstr "Daftar {system} diperbarui"
 
-#: src/app/finder.rs:1720 src/app/folders.rs:561
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not load the list of {system}"
 msgstr "Tidak dapat memuat daftar {system}"
 
-#: src/app/finder.rs:1735
+#: src/app/finder.rs
 msgid "Fetching the patch from the romhacking.net archive… {done} of {total}"
 msgstr "Mengambil patch dari arsip romhacking.net… {done} dari {total}"
 
-#: src/app/finder.rs:1748
+#: src/app/finder.rs
 msgid "Patch not available: {e}"
 msgstr "Patch tidak tersedia: {e}"
 
-#: src/app/finder.rs:1761 src/app/folders.rs:577
+#: src/app/finder.rs src/app/folders.rs
 msgid "Installed {game}"
 msgstr "{game} terpasang"
 
-#: src/app/finder.rs:1777
+#: src/app/finder.rs
 msgid "Images for {system} stopped: {err}"
 msgstr "Gambar untuk {system} berhenti: {err}"
 
-#: src/app/finder.rs:1783
+#: src/app/finder.rs
 msgid "Images for {system}: {found} of {total} found"
 msgstr "Gambar untuk {system}: {found} dari {total} ditemukan"
 
-#: src/app/finder.rs:1789
+#: src/app/finder.rs
 msgid "Images for {system}: {done} of {total}, {found} found"
 msgstr "Gambar untuk {system}: {done} dari {total}, {found} ditemukan"
 
-#: src/app/finder.rs:1810
+#: src/app/finder.rs
 msgid "{n} SBI file saved"
 msgid_plural "{n} SBI files saved"
 msgstr[0] "{n} berkas SBI disimpan"
 
-#: src/app/finder.rs:1811
+#: src/app/finder.rs
 msgid "No SBI file to download"
 msgstr "Tidak ada berkas SBI untuk diunduh"
 
-#: src/app/finder.rs:1812
+#: src/app/finder.rs
 msgid "Could not download the SBI file"
 msgstr "Tidak dapat mengunduh berkas SBI"
 
-#: src/app/finder.rs:1867
+#: src/app/finder.rs
 msgid "The queued download stays paused until downloads are turned back on."
 msgid_plural ""
 "{n} queued downloads stay paused until downloads are turned back on."
 msgstr[0] ""
 "{n} unduhan dalam antrean tetap dijeda sampai unduhan dinyalakan lagi."
 
-#: src/app/finder.rs:1873
+#: src/app/finder.rs
 msgid "Turn off downloads?"
 msgstr "Matikan unduhan?"
 
-#: src/app/finder.rs:1877
+#: src/app/finder.rs
 msgid "Turn off"
 msgstr "Matikan"
 
-#: src/app/finder.rs:1910
+#: src/app/finder.rs
 msgid "Open the GameSwitcher?"
 msgstr "Buka GameSwitcher?"
 
-#: src/app/finder.rs:1910 src/app/finder.rs:2017 src/app/folders.rs:507
-#: src/app.rs:2410 src/app.rs:2916 src/app.rs:2941 src/app.rs:2951
-#: src/app.rs:2955
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Open"
 msgstr "Buka"
 
-#: src/app/finder.rs:1912
+#: src/app/finder.rs
 msgid "Exit Kiln?"
 msgstr "Keluar dari Kiln?"
 
-#: src/app/finder.rs:1912 src/app.rs:2978
+#: src/app/finder.rs src/app.rs
 msgid "Exit"
 msgstr "Keluar"
 
-#: src/app/finder.rs:1916
+#: src/app/finder.rs
 msgid "The download pauses and goes on the next time Kiln opens."
 msgid_plural "{n} downloads pause and go on the next time Kiln opens."
 msgstr[0] "{n} unduhan dijeda dan dilanjutkan saat Kiln dibuka lagi."
 
-#: src/app/finder.rs:1921
+#: src/app/finder.rs
 msgid "Stay"
 msgstr "Tetap di sini"
 
-#: src/app/finder.rs:1944
+#: src/app/finder.rs
 msgid "Play {game}?"
 msgstr "Mainkan {game}?"
 
-#: src/app/finder.rs:1945
+#: src/app/finder.rs
 msgid ""
 "The download pauses while you play and goes on the next time Kiln opens."
 msgid_plural ""
@@ -469,24 +454,23 @@ msgid_plural ""
 msgstr[0] ""
 "{n} unduhan dijeda selama Anda bermain dan dilanjutkan saat Kiln dibuka lagi."
 
-#: src/app/finder.rs:1952 src/app.rs:2306 src/app.rs:2353 src/app.rs:2370
-#: src/app.rs:2918
+#: src/app/finder.rs src/app.rs
 msgid "Play"
 msgstr "Main"
 
-#: src/app/finder.rs:1967
+#: src/app/finder.rs
 msgid "Could not start the game"
 msgstr "Tidak dapat memulai game"
 
-#: src/app/finder.rs:1987
+#: src/app/finder.rs
 msgid "Card {n} ({path})"
 msgstr "Kartu {n} ({path})"
 
-#: src/app/finder.rs:2009
+#: src/app/finder.rs
 msgid "Open {app}?"
 msgstr "Buka {app}?"
 
-#: src/app/finder.rs:2010
+#: src/app/finder.rs
 msgid ""
 "The download pauses while the app runs and goes on the next time Kiln opens."
 msgid_plural ""
@@ -495,178 +479,176 @@ msgstr[0] ""
 "{n} unduhan dijeda selama aplikasi berjalan dan dilanjutkan saat Kiln dibuka "
 "lagi."
 
-#: src/app/finder.rs:2032
+#: src/app/finder.rs
 msgid "Could not start the app"
 msgstr "Tidak dapat memulai aplikasi"
 
-#: src/app/finder.rs:2049
+#: src/app/finder.rs
 msgid "Pausing downloads…"
 msgstr "Menjeda unduhan…"
 
-#: src/app/folder_settings.rs:23 src/app/folder_settings.rs:107
+#: src/app/folder_settings.rs
 msgid "set here"
 msgstr "diatur di sini"
 
-#: src/app/folder_settings.rs:24 src/app/folder_settings.rs:109
+#: src/app/folder_settings.rs
 msgid "default"
 msgstr "bawaan"
 
-#: src/app/folder_settings.rs:25
+#: src/app/folder_settings.rs
 msgid "from the folder name"
 msgstr "dari nama folder"
 
-#: src/app/folder_settings.rs:26
+#: src/app/folder_settings.rs
 msgid "from the folder above"
 msgstr "dari folder di atasnya"
 
-#: src/app/folder_settings.rs:27
+#: src/app/folder_settings.rs
 msgid "none"
 msgstr "tidak ada"
 
-#: src/app/folder_settings.rs:87 src/app.rs:761
+#: src/app/folder_settings.rs src/app.rs
 msgid "Systems"
 msgstr "Sistem"
 
-#: src/app/folder_settings.rs:112 src/app.rs:762
+#: src/app/folder_settings.rs src/app.rs
 msgid "Emulator"
 msgstr "Emulator"
 
-#: src/app/folder_settings.rs:134
+#: src/app/folder_settings.rs
 msgid "Automatic ({systems})"
 msgstr "Otomatis ({systems})"
 
-#: src/app/folder_settings.rs:138 src/app/folder_settings.rs:194
-#: src/app/folder_settings.rs:208 src/app/timezone.rs:54 src/app.rs:956
+#: src/app/folder_settings.rs src/app/timezone.rs src/app.rs
 msgid "Current"
 msgstr "Saat ini"
 
-#: src/app/folder_settings.rs:190
+#: src/app/folder_settings.rs
 msgid "Automatic ({emulator})"
 msgstr "Otomatis ({emulator})"
 
-#: src/app/folder_settings.rs:236 src/app.rs:861 src/app.rs:887
+#: src/app/folder_settings.rs src/app.rs
 msgid "Enabling"
 msgstr "Mengaktifkan"
 
-#: src/app/folder_settings.rs:244 src/app.rs:881
+#: src/app/folder_settings.rs src/app.rs
 msgid "Not installed"
 msgstr "Belum terpasang"
 
-#: src/app/folders.rs:241
+#: src/app/folders.rs
 msgid "Queue"
 msgstr "Antrean"
 
-#: src/app/folders.rs:243
+#: src/app/folders.rs
 msgid "No download in the queue"
 msgstr "Tidak ada unduhan dalam antrean"
 
-#: src/app/folders.rs:246
+#: src/app/folders.rs
 msgid "Folders"
 msgstr "Folder"
 
-#: src/app/folders.rs:300
+#: src/app/folders.rs
 msgid "Every file of the list is in the folder"
 msgstr "Semua berkas di daftar ada di folder"
 
-#: src/app/folders.rs:302
+#: src/app/folders.rs
 msgid "No file to download matches"
 msgstr "Tidak ada berkas unduhan yang cocok"
 
-#: src/app/folders.rs:319
+#: src/app/folders.rs
 msgid "Turn on Wi-Fi to see the files to download"
 msgstr "Nyalakan Wi-Fi untuk melihat berkas yang bisa diunduh"
 
-#: src/app/folders.rs:420
+#: src/app/folders.rs
 msgid "Saved to {dir}/"
 msgstr "Disimpan ke {dir}/"
 
-#: src/app/folders.rs:422
+#: src/app/folders.rs
 msgid "{size} · saved to {dir}/"
 msgstr "{size} · disimpan ke {dir}/"
 
-#: src/app/folders.rs:462 src/app/folders.rs:492 src/app/folders.rs:509
-#: src/app.rs:2424
+#: src/app/folders.rs src/app.rs
 msgid "Refresh download list"
 msgstr "Muat ulang daftar unduhan"
 
-#: src/app/info.rs:202
+#: src/app/info.rs
 msgid "Hide info"
 msgstr "Sembunyikan info"
 
-#: src/app/info.rs:204
+#: src/app/info.rs
 msgid "Info"
 msgstr "Info"
 
-#: src/app/info.rs:261
+#: src/app/info.rs
 msgid "No information about this game"
 msgstr "Tidak ada informasi tentang game ini"
 
-#: src/app/info.rs:279
+#: src/app/info.rs
 msgid "Data: {sources}"
 msgstr "Data: {sources}"
 
-#: src/app/info.rs:381
+#: src/app/info.rs
 msgid "{user} (Onion's Scraper)"
 msgstr "{user} (Scraper Onion)"
 
-#: src/app/info.rs:384
+#: src/app/info.rs
 msgid "ScreenScraper account"
 msgstr "Akun ScreenScraper"
 
-#: src/app/info.rs:391
+#: src/app/info.rs
 msgid "ScreenScraper user name, empty to use Onion's Scraper account"
 msgstr ""
 "Nama pengguna ScreenScraper, kosongkan untuk memakai akun Scraper Onion"
 
-#: src/app/info.rs:405
+#: src/app/info.rs
 msgid "ScreenScraper password for {user}"
 msgstr "Kata sandi ScreenScraper untuk {user}"
 
-#: src/app/info.rs:453
+#: src/app/info.rs
 msgid "Fetch images and information"
 msgstr "Ambil gambar dan informasi"
 
-#: src/app/info.rs:454 src/app.rs:2414
+#: src/app/info.rs src/app.rs
 msgid "Fetch missing images"
 msgstr "Ambil gambar yang kurang"
 
-#: src/app/info.rs:455 src/app.rs:2418
+#: src/app/info.rs src/app.rs
 msgid "Fetch game information"
 msgstr "Ambil informasi game"
 
-#: src/app/info.rs:482 src/app/update.rs:115 src/app/update.rs:192
+#: src/app/info.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "Sambungkan ke Wi-Fi dulu"
 
-#: src/app/info.rs:509
+#: src/app/info.rs
 msgid "Fetching {game}…"
 msgstr "Mengambil {game}…"
 
-#: src/app/info.rs:515
+#: src/app/info.rs
 msgid "Information saved for {game}"
 msgstr "Informasi {game} disimpan"
 
-#: src/app/info.rs:516
+#: src/app/info.rs
 msgid "ScreenScraper does not know {game}"
 msgstr "ScreenScraper tidak mengenal {game}"
 
-#: src/app/info.rs:517
+#: src/app/info.rs
 msgid "Could not get the information: {err}"
 msgstr "Tidak dapat mengambil informasi: {err}"
 
-#: src/app/info.rs:525
+#: src/app/info.rs
 msgid "No information source for {system}"
 msgstr "Tidak ada sumber informasi untuk {system}"
 
-#: src/app/info.rs:533
+#: src/app/info.rs
 msgid "Every game in Roms/{dir} has its information"
 msgstr "Setiap game di Roms/{dir} sudah punya informasi"
 
-#: src/app/info.rs:540
+#: src/app/info.rs
 msgid "Information for {system}"
 msgstr "Informasi untuk {system}"
 
-#: src/app/info.rs:541
+#: src/app/info.rs
 msgid ""
 "{n} game in Roms/{dir} has no information yet. From ScreenScraper, one game "
 "at a time."
@@ -677,32 +659,32 @@ msgstr[0] ""
 "{n} game di Roms/{dir} belum punya informasi. Dari ScreenScraper, satu per "
 "satu."
 
-#: src/app/info.rs:548
+#: src/app/info.rs
 msgid "Fetch information"
 msgstr "Ambil informasi"
 
-#: src/app/info.rs:587
+#: src/app/info.rs
 msgid "Fetching information for {n} game of {system}"
 msgid_plural "Fetching information for {n} games of {system}"
 msgstr[0] "Mengambil informasi {n} game {system}"
 
-#: src/app/info.rs:606
+#: src/app/info.rs
 msgid "Information for {system} stopped: {err}"
 msgstr "Informasi untuk {system} berhenti: {err}"
 
-#: src/app/info.rs:611
+#: src/app/info.rs
 msgid "Information for {system}: {found} of {total} found"
 msgstr "Informasi untuk {system}: {found} dari {total} ditemukan"
 
-#: src/app/info.rs:617
+#: src/app/info.rs
 msgid "Information for {system}: {done} of {total}, {found} found"
 msgstr "Informasi untuk {system}: {done} dari {total}, {found} ditemukan"
 
-#: src/app/interface.rs:93
+#: src/app/interface.rs
 msgid "Use Kiln as the main interface?"
 msgstr "Gunakan Kiln sebagai antarmuka utama?"
 
-#: src/app/interface.rs:94
+#: src/app/interface.rs
 msgid ""
 "Kiln opens at boot and after every game and app. Hold SELECT at boot to "
 "start MainUI instead."
@@ -710,471 +692,471 @@ msgstr ""
 "Kiln terbuka saat perangkat dinyalakan dan setelah setiap game dan aplikasi. "
 "Tahan SELECT saat menyalakan untuk membuka MainUI sebagai gantinya."
 
-#: src/app/interface.rs:97
+#: src/app/interface.rs
 msgid "Use Kiln"
 msgstr "Gunakan Kiln"
 
-#: src/app/interface.rs:101
+#: src/app/interface.rs
 msgid "Go back to MainUI?"
 msgstr "Kembali ke MainUI?"
 
-#: src/app/interface.rs:102
+#: src/app/interface.rs
 msgid "MainUI opens at boot again. Kiln stays in Apps."
 msgstr ""
 "MainUI kembali terbuka saat perangkat dinyalakan. Kiln tetap ada di Aplikasi."
 
-#: src/app/interface.rs:103
+#: src/app/interface.rs
 msgid "Use MainUI"
 msgstr "Gunakan MainUI"
 
-#: src/app/interface.rs:123
+#: src/app/interface.rs
 msgid "Could not change the main interface"
 msgstr "Tidak dapat mengganti antarmuka utama"
 
-#: src/app/interface.rs:129
+#: src/app/interface.rs
 msgid "Kiln is the main interface"
 msgstr "Kiln adalah antarmuka utama"
 
-#: src/app/interface.rs:131
+#: src/app/interface.rs
 msgid "MainUI opens at the next boot"
 msgstr "MainUI terbuka saat dinyalakan berikutnya"
 
-#: src/app/interface.rs:139
+#: src/app/interface.rs
 msgid "Could not open the GameSwitcher"
 msgstr "Tidak dapat membuka GameSwitcher"
 
-#: src/app/levels.rs:104
+#: src/app/levels.rs
 msgid "Volume {v}/{max}"
 msgstr "Volume {v}/{max}"
 
-#: src/app/levels.rs:105
+#: src/app/levels.rs
 msgid "Brightness {v}/{max}"
 msgstr "Lampu latar {v}/{max}"
 
-#: src/app/osk.rs:62 src/app.rs:2897
+#: src/app/osk.rs src/app.rs
 msgid "Shift"
 msgstr "Shift"
 
-#: src/app/osk.rs:76 src/app.rs:2896
+#: src/app/osk.rs src/app.rs
 msgid "Space"
 msgstr "Spasi"
 
-#: src/app/osk.rs:77
+#: src/app/osk.rs
 msgid "Del"
 msgstr "Del"
 
-#: src/app/osk.rs:78 src/app.rs:2899
+#: src/app/osk.rs src/app.rs
 msgid "Done"
 msgstr "Selesai"
 
-#: src/app/tabs.rs:48
+#: src/app/tabs.rs
 msgid "Sound"
 msgstr "Suara"
 
-#: src/app/tabs.rs:49
+#: src/app/tabs.rs
 msgid "Display"
 msgstr "Layar"
 
-#: src/app/tabs.rs:50
+#: src/app/tabs.rs
 msgid "Interface"
 msgstr "Antarmuka"
 
-#: src/app/tabs.rs:51
+#: src/app/tabs.rs
 msgid "Network"
 msgstr "Jaringan"
 
-#: src/app/tabs.rs:52
+#: src/app/tabs.rs
 msgid "System"
 msgstr "Sistem"
 
-#: src/app/tabs.rs:145 src/app/tabs.rs:147
+#: src/app/tabs.rs
 msgid "To download"
 msgstr "Untuk diunduh"
 
-#: src/app/tabs.rs:154 src/app.rs:749 src/app.rs:834
+#: src/app/tabs.rs src/app.rs
 msgid "Settings"
 msgstr "Pengaturan"
 
-#: src/app/tabs.rs:233 src/app/tabs.rs:235
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Volume"
 
-#: src/app/tabs.rs:239
+#: src/app/tabs.rs
 msgid "Mute"
 msgstr "Bisukan"
 
-#: src/app/tabs.rs:242
+#: src/app/tabs.rs
 msgid "Background music volume"
 msgstr "Volume musik latar"
 
-#: src/app/tabs.rs:244
+#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Perbaikan audio"
 
-#: src/app/tabs.rs:254 src/app/tabs.rs:257
+#: src/app/tabs.rs
 msgid "Brightness"
 msgstr "Lampu latar"
 
-#: src/app/tabs.rs:258
+#: src/app/tabs.rs
 msgid "Luminance"
 msgstr "Kecerahan"
 
-#: src/app/tabs.rs:259
+#: src/app/tabs.rs
 msgid "Hue"
 msgstr "Rona"
 
-#: src/app/tabs.rs:260
+#: src/app/tabs.rs
 msgid "Saturation"
 msgstr "Saturasi"
 
-#: src/app/tabs.rs:261
+#: src/app/tabs.rs
 msgid "Contrast"
 msgstr "Kontras"
 
-#: src/app/tabs.rs:270
+#: src/app/tabs.rs
 msgid "Image beside the list"
 msgstr "Gambar di samping daftar"
 
-#: src/app/tabs.rs:276
+#: src/app/tabs.rs
 msgid "Background image"
 msgstr "Gambar latar"
 
-#: src/app/tabs.rs:281
+#: src/app/tabs.rs
 msgid "Network name in title bar"
 msgstr "Nama jaringan di bilah judul"
 
-#: src/app/tabs.rs:286
+#: src/app/tabs.rs
 msgid "Systems with games first"
 msgstr "Sistem dengan game lebih dulu"
 
-#: src/app/tabs.rs:290
+#: src/app/tabs.rs
 msgid "Battery"
 msgstr "Baterai"
 
-#: src/app/tabs.rs:292
+#: src/app/tabs.rs
 msgid "Theme"
 msgstr "Tema"
 
-#: src/app/tabs.rs:293
+#: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Warna aksen"
 
-#: src/app/tabs.rs:298
+#: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Kiln sebagai antarmuka utama"
 
-#: src/app/tabs.rs:311 src/app/tabs.rs:334
+#: src/app/tabs.rs
 msgid "Off"
 msgstr "Mati"
 
-#: src/app/tabs.rs:315 src/app.rs:1155
+#: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Tidak tersambung"
 
-#: src/app/tabs.rs:317 src/app.rs:753 src/app.rs:1133
+#: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/app/tabs.rs:321 src/app.rs:3161
+#: src/app/tabs.rs src/app.rs
 msgid "Hotspot"
 msgstr "Hotspot"
 
-#: src/app/tabs.rs:335
+#: src/app/tabs.rs
 msgid "{n} min"
 msgid_plural "{n} min"
 msgstr[0] "{n} mnt"
 
-#: src/app/tabs.rs:338
+#: src/app/tabs.rs
 msgid "Sleep timer"
 msgstr "Pengatur waktu tidur"
 
-#: src/app/tabs.rs:348 src/app.rs:750
+#: src/app/tabs.rs src/app.rs
 msgid "Language"
 msgstr "Bahasa"
 
-#: src/app/tabs.rs:353
+#: src/app/tabs.rs
 msgid "Reset settings"
 msgstr "Atur ulang pengaturan"
 
-#: src/app/tabs.rs:355 src/app.rs:754
+#: src/app/tabs.rs src/app.rs
 msgid "About device"
 msgstr "Tentang perangkat"
 
-#: src/app/timezone.rs:40 src/app.rs:751
+#: src/app/timezone.rs src/app.rs
 msgid "Time zone"
 msgstr "Zona waktu"
 
-#: src/app/update.rs:70 src/app/update.rs:73 src/app/update.rs:76
+#: src/app/update.rs
 msgid "Check for updates"
 msgstr "Periksa pembaruan"
 
-#: src/app/update.rs:71
+#: src/app/update.rs
 msgid "Kiln {version}"
 msgstr "Kiln {version}"
 
-#: src/app/update.rs:73
+#: src/app/update.rs
 msgid "Checking…"
 msgstr "Memeriksa…"
 
-#: src/app/update.rs:76
+#: src/app/update.rs
 msgid "Up to date"
 msgstr "Terbaru"
 
-#: src/app/update.rs:78 src/app/update.rs:91
+#: src/app/update.rs
 msgid "Update Kiln"
 msgstr "Perbarui Kiln"
 
-#: src/app/update.rs:79
+#: src/app/update.rs
 msgid "{version} available"
 msgstr "{version} tersedia"
 
-#: src/app/update.rs:87
+#: src/app/update.rs
 msgid "Installing…"
 msgstr "Memasang…"
 
-#: src/app/update.rs:89
+#: src/app/update.rs
 msgid "Downloading {percent}%"
 msgstr "Mengunduh {percent}%"
 
-#: src/app/update.rs:97
+#: src/app/update.rs
 msgid "Updates"
 msgstr "Pembaruan"
 
-#: src/app/update.rs:100
+#: src/app/update.rs
 msgid "Check for updates automatically"
 msgstr "Periksa pembaruan otomatis"
 
-#: src/app/update.rs:150 src/app/update.rs:245
+#: src/app/update.rs
 msgid "Could not check for updates"
 msgstr "Tidak dapat memeriksa pembaruan"
 
-#: src/app/update.rs:180
+#: src/app/update.rs
 msgid "Update Kiln to {version}?"
 msgstr "Perbarui Kiln ke {version}?"
 
-#: src/app/update.rs:181
+#: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Kiln mengunduh pembaruan ({size}) lalu memulai ulang."
 
-#: src/app/update.rs:183
+#: src/app/update.rs
 msgid "Later"
 msgstr "Nanti"
 
-#: src/app/update.rs:184 src/app.rs:836
+#: src/app/update.rs src/app.rs
 msgid "Update"
 msgstr "Perbarui"
 
-#: src/app/update.rs:196 src/app/update.rs:265
+#: src/app/update.rs
 msgid "Could not install the update"
 msgstr "Tidak dapat memasang pembaruan"
 
-#: src/app/update.rs:229
+#: src/app/update.rs
 msgid "Kiln {version} is available in Settings"
 msgstr "Kiln {version} tersedia di Pengaturan"
 
-#: src/app/update.rs:238
+#: src/app/update.rs
 msgid "Kiln is up to date"
 msgstr "Kiln sudah terbaru"
 
-#: src/app/update.rs:285
+#: src/app/update.rs
 msgid "Kiln updated, starting again…"
 msgstr "Kiln diperbarui, memulai ulang…"
 
-#: src/app.rs:529
+#: src/app.rs
 msgid "Enabling {label}…"
 msgstr "Mengaktifkan {label}…"
 
-#: src/app.rs:531
+#: src/app.rs
 msgid "Disabling {label}…"
 msgstr "Menonaktifkan {label}…"
 
-#: src/app.rs:539
+#: src/app.rs
 msgid "{label} enabled"
 msgstr "{label} diaktifkan"
 
-#: src/app.rs:541
+#: src/app.rs
 msgid "{label} disabled"
 msgstr "{label} dinonaktifkan"
 
-#: src/app.rs:549
+#: src/app.rs
 msgid "Could not enable {label}"
 msgstr "Tidak dapat mengaktifkan {label}"
 
-#: src/app.rs:551
+#: src/app.rs
 msgid "Could not disable {label}"
 msgstr "Tidak dapat menonaktifkan {label}"
 
-#: src/app.rs:738 src/app.rs:823
+#: src/app.rs
 msgid "Games"
 msgstr "Game"
 
-#: src/app.rs:739 src/app.rs:821
+#: src/app.rs
 msgid "Recent"
 msgstr "Riwayat"
 
-#: src/app.rs:740 src/app.rs:822
+#: src/app.rs
 msgid "Favourites"
 msgstr "Favorit"
 
-#: src/app.rs:741 src/app.rs:826
+#: src/app.rs
 msgid "Apps"
 msgstr "Aplikasi"
 
-#: src/app.rs:757 src/app.rs:1414 src/app.rs:2960
+#: src/app.rs
 msgid "Search"
 msgstr "Cari"
 
-#: src/app.rs:759
+#: src/app.rs
 msgid "Hacks & translations"
 msgstr "Hack dan terjemahan"
 
-#: src/app.rs:767
+#: src/app.rs
 msgid "{title} \"{query}\""
 msgstr "{title} \"{query}\""
 
-#: src/app.rs:858
+#: src/app.rs
 msgid "Disabling"
 msgstr "Menonaktifkan"
 
-#: src/app.rs:979
+#: src/app.rs
 msgid "Onion version"
 msgstr "Versi Onion"
 
-#: src/app.rs:983
+#: src/app.rs
 msgid "Kiln version"
 msgstr "Versi Kiln"
 
-#: src/app.rs:984
+#: src/app.rs
 msgid "Used / total storage"
 msgstr "Penyimpanan terpakai / total"
 
-#: src/app.rs:1033
+#: src/app.rs
 msgid "Share: {name}"
 msgstr "Berbagi: {name}"
 
-#: src/app.rs:1045
+#: src/app.rs
 msgid "{service} authentication"
 msgstr "Autentikasi {service}"
 
-#: src/app.rs:1056
+#: src/app.rs
 msgid "VNC framerate"
 msgstr "Frame rate VNC"
 
-#: src/app.rs:1057
+#: src/app.rs
 msgid "{n} fps"
 msgid_plural "{n} fps"
 msgstr[0] "{n} fps"
 
-#: src/app.rs:1062
+#: src/app.rs
 msgid "Disable services in games"
 msgstr "Matikan layanan saat bermain"
 
-#: src/app.rs:1125
+#: src/app.rs
 msgid "{service} on"
 msgstr "{service} nyala"
 
-#: src/app.rs:1127
+#: src/app.rs
 msgid "{service} off"
 msgstr "{service} mati"
 
-#: src/app.rs:1135
+#: src/app.rs
 msgid "Turn on Wi-Fi to manage networks"
 msgstr "Nyalakan Wi-Fi untuk mengelola jaringan"
 
-#: src/app.rs:1140
+#: src/app.rs
 msgid "Starting Wi-Fi…"
 msgstr "Memulai Wi-Fi…"
 
-#: src/app.rs:1145
+#: src/app.rs
 msgid "no address yet"
 msgstr "belum ada alamat"
 
-#: src/app.rs:1149
+#: src/app.rs
 msgid "Connected to {ssid} ({ip})"
 msgstr "Tersambung ke {ssid} ({ip})"
 
-#: src/app.rs:1152
+#: src/app.rs
 msgid "Searching…"
 msgstr "Mencari…"
 
-#: src/app.rs:1154 src/app.rs:2610
+#: src/app.rs
 msgid "Connecting…"
 msgstr "Menyambungkan…"
 
-#: src/app.rs:1160
+#: src/app.rs
 msgid "Saved networks"
 msgstr "Jaringan tersimpan"
 
-#: src/app.rs:1162
+#: src/app.rs
 msgid "No saved networks"
 msgstr "Tidak ada jaringan tersimpan"
 
-#: src/app.rs:1168
+#: src/app.rs
 msgid "Connected"
 msgstr "Tersambung"
 
-#: src/app.rs:1170
+#: src/app.rs
 msgid "Preferred"
 msgstr "Diutamakan"
 
-#: src/app.rs:1177
+#: src/app.rs
 msgid "Available networks"
 msgstr "Jaringan tersedia"
 
-#: src/app.rs:1180 src/i18n/mod.rs:175
+#: src/app.rs src/i18n/mod.rs
 msgctxt "network security"
 msgid "Open"
 msgstr "Terbuka"
 
-#: src/app.rs:1192
+#: src/app.rs
 msgid "Saved"
 msgstr "Tersimpan"
 
-#: src/app.rs:1197
+#: src/app.rs
 msgid "Scanning…"
 msgstr "Memindai…"
 
-#: src/app.rs:1199
+#: src/app.rs
 msgid "Scan again"
 msgstr "Pindai lagi"
 
-#: src/app.rs:1202
+#: src/app.rs
 msgid "Add hidden network"
 msgstr "Tambah jaringan tersembunyi"
 
-#: src/app.rs:1585 src/app.rs:1675 src/app.rs:1690
+#: src/app.rs
 msgid "Turn on Wi-Fi first"
 msgstr "Nyalakan Wi-Fi dulu"
 
-#: src/app.rs:1667
+#: src/app.rs
 msgid "Turning on Wi-Fi…"
 msgstr "Menyalakan Wi-Fi…"
 
-#: src/app.rs:1670
+#: src/app.rs
 msgid "Wi-Fi off"
 msgstr "Wi-Fi mati"
 
-#: src/app.rs:1681
+#: src/app.rs
 msgid "Starting hotspot…"
 msgstr "Memulai hotspot…"
 
-#: src/app.rs:1683
+#: src/app.rs
 msgid "Hotspot off"
 msgstr "Hotspot mati"
 
-#: src/app.rs:1706
+#: src/app.rs
 msgid "{service} authentication on"
 msgstr "Autentikasi {service} nyala"
 
-#: src/app.rs:1708
+#: src/app.rs
 msgid "{service} authentication off"
 msgstr "Autentikasi {service} mati"
 
-#: src/app.rs:1743
+#: src/app.rs
 msgid "Reset settings?"
 msgstr "Atur ulang pengaturan?"
 
-#: src/app.rs:1744
+#: src/app.rs
 msgid ""
 "Volume, display, sleep timer and language go back to their defaults. Wi-Fi "
 "networks and the SD card stay as they are."
@@ -1182,35 +1164,35 @@ msgstr ""
 "Volume, layar, pengatur waktu tidur, dan bahasa kembali ke bawaan. Jaringan "
 "Wi-Fi dan kartu SD tetap seperti semula."
 
-#: src/app.rs:1751
+#: src/app.rs
 msgid "Reset"
 msgstr "Atur ulang"
 
-#: src/app.rs:1779 src/app.rs:2633 src/app.rs:2645
+#: src/app.rs
 msgid "Password for {ssid}"
 msgstr "Kata sandi untuk {ssid}"
 
-#: src/app.rs:1782
+#: src/app.rs
 msgid "This network's security is not supported"
 msgstr "Keamanan jaringan ini tidak didukung"
 
-#: src/app.rs:1791
+#: src/app.rs
 msgid "Network name (SSID)"
 msgstr "Nama jaringan (SSID)"
 
-#: src/app.rs:1831
+#: src/app.rs
 msgid "Wait until {label} is enabled"
 msgstr "Tunggu sampai {label} aktif"
 
-#: src/app.rs:1833
+#: src/app.rs
 msgid "Wait until {label} is disabled"
 msgstr "Tunggu sampai {label} nonaktif"
 
-#: src/app.rs:1847
+#: src/app.rs
 msgid "Enable {label}?"
 msgstr "Aktifkan {label}?"
 
-#: src/app.rs:1848
+#: src/app.rs
 msgid ""
 "Package Manager's \"{package}\" package is copied to the SD card. MainUI "
 "shows it from its next start."
@@ -1218,19 +1200,19 @@ msgstr ""
 "Paket \"{package}\" dari Package Manager disalin ke kartu SD. MainUI "
 "menampilkannya sejak dijalankan berikutnya."
 
-#: src/app.rs:1855 src/app.rs:2439 src/app.rs:2459 src/app.rs:2945
+#: src/app.rs
 msgid "Enable"
 msgstr "Aktifkan"
 
-#: src/app.rs:1867
+#: src/app.rs
 msgid "{system} was not installed by Package Manager"
 msgstr "{system} tidak dipasang oleh Package Manager"
 
-#: src/app.rs:1877
+#: src/app.rs
 msgid "Disable {label}?"
 msgstr "Nonaktifkan {label}?"
 
-#: src/app.rs:1878
+#: src/app.rs
 msgid ""
 "Package Manager's files for this system are removed from the SD card. ROMs, "
 "saves and images stay."
@@ -1238,20 +1220,20 @@ msgstr ""
 "File Package Manager untuk sistem ini dihapus dari kartu SD. ROM, simpanan, "
 "dan gambar tetap ada."
 
-#: src/app.rs:1885 src/app.rs:2437
+#: src/app.rs
 msgid "Disable"
 msgstr "Nonaktifkan"
 
-#: src/app.rs:2223
+#: src/app.rs
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n} file"
 
-#: src/app.rs:2226
+#: src/app.rs
 msgid "Purge {label}?"
 msgstr "Hapus {label} beserta datanya?"
 
-#: src/app.rs:2227
+#: src/app.rs
 msgid ""
 "Deletes {files}: the game and what belongs to it, such as saves, states, its "
 "image, screenshots and per-game settings. It also leaves the favourites and "
@@ -1261,15 +1243,15 @@ msgstr ""
 "gambarnya, tangkapan layar, dan pengaturan per game. Juga menghapusnya dari "
 "favorit dan game terbaru."
 
-#: src/app.rs:2233 src/app.rs:2314
+#: src/app.rs
 msgid "Purge"
 msgstr "Hapus semua"
 
-#: src/app.rs:2237 src/i18n/mod.rs:9
+#: src/app.rs src/i18n/mod.rs
 msgid "Delete {label}?"
 msgstr "Hapus {label}?"
 
-#: src/app.rs:2238
+#: src/app.rs
 msgid ""
 "Deletes {files}: only the game, with its tracks or discs if it has them, and "
 "it leaves the favourites and the recent games. Saves, states, its image and "
@@ -1279,395 +1261,393 @@ msgstr ""
 "menghapusnya dari favorit dan game terbaru. Simpanan, state, gambar, dan "
 "tangkapan layar tetap ada."
 
-#: src/app.rs:2244 src/app.rs:2313 src/app.rs:2895
+#: src/app.rs
 msgid "Delete"
 msgstr "Hapus"
 
-#: src/app.rs:2270
+#: src/app.rs
 msgid "{label} purged"
 msgstr "{label} dihapus beserta datanya"
 
-#: src/app.rs:2271
+#: src/app.rs
 msgid "{label} deleted"
 msgstr "{label} dihapus"
 
-#: src/app.rs:2274
+#: src/app.rs
 msgid "Could not delete {label}"
 msgstr "Tidak dapat menghapus {label}"
 
-#: src/app.rs:2295 src/app.rs:2346 src/app.rs:2375
+#: src/app.rs
 msgid "Remove from favourites"
 msgstr "Hapus dari favorit"
 
-#: src/app.rs:2299 src/app.rs:2350 src/app.rs:2380
+#: src/app.rs
 msgid "Add to favourites"
 msgstr "Tambah ke favorit"
 
-#: src/app.rs:2386
+#: src/app.rs
 msgid "Remove from recent"
 msgstr "Hapus dari riwayat"
 
-#: src/app.rs:2446
+#: src/app.rs
 msgid "Not installed by Package Manager"
 msgstr "Tidak dipasang oleh Package Manager"
 
-#: src/app.rs:2553
+#: src/app.rs
 msgid "No emulator runs this folder: choose one in its settings"
 msgstr ""
 "Tidak ada emulator yang menjalankan folder ini: pilih satu di pengaturannya"
 
-#: src/app.rs:2597
+#: src/app.rs
 msgid "The game is not on the SD card any more"
 msgstr "Game sudah tidak ada di kartu SD"
 
-#: src/app.rs:2607
+#: src/app.rs
 msgid "Already connected"
 msgstr "Sudah tersambung"
 
-#: src/app.rs:2615
+#: src/app.rs
 msgid "Connecting to {ssid}…"
 msgstr "Menyambungkan ke {ssid}…"
 
-#: src/app.rs:2623
+#: src/app.rs
 msgid "Password for {ssid}, empty for an open network"
 msgstr "Kata sandi untuk {ssid}, kosongkan untuk jaringan terbuka"
 
-#: src/app.rs:2644
+#: src/app.rs
 msgid "The password must be 8 to 63 characters"
 msgstr "Kata sandi harus 8 sampai 63 karakter"
 
-#: src/app.rs:2659
+#: src/app.rs
 msgid "Settings reset"
 msgstr "Pengaturan diatur ulang"
 
-#: src/app.rs:2668
+#: src/app.rs
 msgid "Added to favourites"
 msgstr "Ditambahkan ke favorit"
 
-#: src/app.rs:2671 src/app.rs:2679
+#: src/app.rs
 msgid "Could not change the favourites"
 msgstr "Tidak dapat mengubah favorit"
 
-#: src/app.rs:2676
+#: src/app.rs
 msgid "Removed from favourites"
 msgstr "Dihapus dari favorit"
 
-#: src/app.rs:2687
+#: src/app.rs
 msgid "Removed from recent"
 msgstr "Dihapus dari riwayat"
 
-#: src/app.rs:2690
+#: src/app.rs
 msgid "Could not change the recent games"
 msgstr "Tidak dapat mengubah game terbaru"
 
-#: src/app.rs:2832
+#: src/app.rs
 msgid "Forget {ssid}?"
 msgstr "Lupakan {ssid}?"
 
-#: src/app.rs:2833
+#: src/app.rs
 msgid "This deletes its password from the device."
 msgstr "Ini menghapus kata sandinya dari perangkat."
 
-#: src/app.rs:2836 src/app.rs:2911
+#: src/app.rs
 msgid "Forget"
 msgstr "Lupakan"
 
-#: src/app.rs:2894
+#: src/app.rs
 msgid "Type"
 msgstr "Ketik"
 
-#: src/app.rs:2898
+#: src/app.rs
 msgid "Symbols"
 msgstr "Simbol"
 
-#: src/app.rs:2904
+#: src/app.rs
 msgid "Choose"
 msgstr "Pilih"
 
-#: src/app.rs:2910 src/app.rs:2915
+#: src/app.rs
 msgid "Connect"
 msgstr "Sambungkan"
 
-#: src/app.rs:2912
+#: src/app.rs
 msgid "Prefer"
 msgstr "Utamakan"
 
-#: src/app.rs:2918 src/app.rs:2932 src/app.rs:2939 src/app.rs:2941
-#: src/app.rs:2947 src/app.rs:2951
+#: src/app.rs
 msgid "Menu"
 msgstr "Menu"
 
-#: src/app.rs:2943
+#: src/app.rs
 msgid "Options"
 msgstr "Opsi"
 
-#: src/app.rs:2953
+#: src/app.rs
 msgid "Change"
 msgstr "Ubah"
 
-#: src/app.rs:2954
+#: src/app.rs
 msgid "Toggle"
 msgstr "Alihkan"
 
-#: src/app.rs:2956
+#: src/app.rs
 msgid "Select"
 msgstr "Pilih"
 
-#: src/app.rs:2967
+#: src/app.rs
 msgid "Filter"
 msgstr "Saring"
 
-#: src/app.rs:2969
+#: src/app.rs
 msgid "Show all"
 msgstr "Tampilkan semua"
 
-#: src/app.rs:2976
+#: src/app.rs
 msgid "GameSwitcher"
 msgstr "GameSwitcher"
 
-#: src/app.rs:3124
+#: src/app.rs
 msgid "Nothing here"
 msgstr "Tidak ada apa-apa"
 
-#: src/finder/install/patches.rs:130
+#: src/finder/install/patches.rs
 msgid "Translation ({language})"
 msgstr "Terjemahan ({language})"
 
-#: src/finder/install/thumbs.rs:53
+#: src/finder/install/thumbs.rs
 msgid "Box art"
 msgstr "Sampul"
 
-#: src/finder/install/thumbs.rs:54
+#: src/finder/install/thumbs.rs
 msgid "Screenshot"
 msgstr "Tangkapan layar"
 
-#: src/finder/install/thumbs.rs:55
+#: src/finder/install/thumbs.rs
 msgid "Title screen"
 msgstr "Layar judul"
 
-#: src/finder/lists.rs:129
+#: src/finder/lists.rs
 msgid "{language} translation"
 msgstr "Terjemahan ({language})"
 
-#: src/finder/lists.rs:160
+#: src/finder/lists.rs
 msgid "queued"
 msgstr "dalam antrean"
 
-#: src/finder/lists.rs:161
+#: src/finder/lists.rs
 msgid "starting…"
 msgstr "memulai…"
 
-#: src/finder/lists.rs:162
+#: src/finder/lists.rs
 msgid "checking downloaded data…"
 msgstr "memeriksa data yang diunduh…"
 
-#: src/finder/lists.rs:168
+#: src/finder/lists.rs
 msgid "{percent}% · {speed} MiB/s · {n} peer"
 msgid_plural "{percent}% · {speed} MiB/s · {n} peers"
 msgstr[0] "{percent}% · {speed} MiB/s · {n} peer"
 
-#: src/finder/lists.rs:177
+#: src/finder/lists.rs
 msgid "{percent}% · waiting for peers"
 msgstr "{percent}% · menunggu peer"
 
-#: src/finder/lists.rs:179
+#: src/finder/lists.rs
 msgid "waiting to install"
 msgstr "menunggu dipasang"
 
-#: src/finder/lists.rs:180
+#: src/finder/lists.rs
 msgid "waiting for its SD card"
 msgstr "menunggu kartu SD-nya"
 
-#: src/finder/lists.rs:181
+#: src/finder/lists.rs
 msgid "installing…"
 msgstr "memasang…"
 
-#: src/finder/lists.rs:182
+#: src/finder/lists.rs
 msgid "patching… {percent}%"
 msgstr "menerapkan patch… {percent}%"
 
-#: src/finder/lists.rs:186
+#: src/finder/lists.rs
 msgid "failed: {e}"
 msgstr "gagal: {e}"
 
-#: src/finder/lists.rs:201
+#: src/finder/lists.rs
 msgid "Queued"
 msgstr "Dalam antrean"
 
-#: src/finder/lists.rs:202
+#: src/finder/lists.rs
 msgid "Starting"
 msgstr "Memulai"
 
-#: src/finder/lists.rs:210
+#: src/finder/lists.rs
 msgid "Downloading"
 msgstr "Mengunduh"
 
-#: src/finder/lists.rs:214
+#: src/finder/lists.rs
 msgid "Waiting"
 msgstr "Menunggu"
 
-#: src/finder/lists.rs:215
+#: src/finder/lists.rs
 msgid "Waiting to install"
 msgstr "Menunggu dipasang"
 
-#: src/finder/lists.rs:216
+#: src/finder/lists.rs
 msgid "Waiting for its SD card"
 msgstr "Menunggu kartu SD-nya"
 
-#: src/finder/lists.rs:217
+#: src/finder/lists.rs
 msgid "Installing"
 msgstr "Memasang"
 
-#: src/finder/lists.rs:226
+#: src/finder/lists.rs
 msgid "Failed"
 msgstr "Gagal"
 
-#: src/finder/model/names.rs:68
+#: src/finder/model/names.rs
 msgid "betas"
 msgstr "beta"
 
-#: src/finder/model/names.rs:69
+#: src/finder/model/names.rs
 msgid "protos"
 msgstr "prototipe"
 
-#: src/finder/model/names.rs:70
+#: src/finder/model/names.rs
 msgid "demos"
 msgstr "demo"
 
-#: src/finder/model/names.rs:71
+#: src/finder/model/names.rs
 msgid "pirates"
 msgstr "bajakan"
 
-#: src/finder/model/names.rs:72
+#: src/finder/model/names.rs
 msgid "unlicensed"
 msgstr "tanpa lisensi"
 
-#: src/finder/model/names.rs:73
+#: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "pihak ketiga"
 
-#: src/net/networkmanager.rs:91 src/net.rs:372
+#: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
 msgstr "{ssid} dilupakan"
 
-#: src/net/networkmanager.rs:94 src/net.rs:373
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not forget {ssid}"
 msgstr "Tidak dapat melupakan {ssid}"
 
-#: src/net/networkmanager.rs:118 src/net.rs:388
+#: src/net/networkmanager.rs src/net.rs
 msgid "{ssid} is now preferred"
 msgstr "{ssid} sekarang diutamakan"
 
-#: src/net/networkmanager.rs:121 src/net.rs:389
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not save the network list"
 msgstr "Tidak dapat menyimpan daftar jaringan"
 
-#: src/net/networkmanager.rs:132
+#: src/net/networkmanager.rs
 msgid "Could not change Wi-Fi"
 msgstr "Tidak dapat mengubah Wi-Fi"
 
-#: src/net/networkmanager.rs:189 src/net/networkmanager.rs:247 src/net.rs:541
-#: src/net.rs:592
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not connect to {ssid}"
 msgstr "Tidak dapat menyambung ke {ssid}"
 
-#: src/net/networkmanager.rs:243 src/net.rs:567
+#: src/net/networkmanager.rs src/net.rs
 msgid "Connected to {ssid}"
 msgstr "Tersambung ke {ssid}"
 
-#: src/net/networkmanager.rs:245 src/net.rs:590
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not connect to {ssid}: check the password"
 msgstr "Tidak dapat menyambung ke {ssid}: periksa kata sandi"
 
-#: src/net.rs:347
+#: src/net.rs
 msgid "Already connected to {ssid}"
 msgstr "Sudah tersambung ke {ssid}"
 
-#: src/net.rs:362 src/net.rs:461
+#: src/net.rs
 msgid "Could not reach wpa_supplicant"
 msgstr "Tidak dapat menghubungi wpa_supplicant"
 
-#: src/net.rs:440
+#: src/net.rs
 msgid "network {id}"
 msgstr "jaringan {id}"
 
-#: src/net.rs:493
+#: src/net.rs
 msgid "Could not set up {ssid}"
 msgstr "Tidak dapat menyiapkan {ssid}"
 
-#: src/net.rs:568
+#: src/net.rs
 msgid "Connected to {ssid}, but could not save it"
 msgstr "Tersambung ke {ssid}, tetapi tidak dapat menyimpannya"
 
-#: src/os/rg35xxsp/apps.rs:57
+#: src/os/rg35xxsp/apps.rs
 msgid "Music"
 msgstr "Musik"
 
-#: src/os/rg35xxsp/apps.rs:63
+#: src/os/rg35xxsp/apps.rs
 msgid "Video"
 msgstr "Video"
 
-#: src/os/rg35xxsp/apps.rs:70
+#: src/os/rg35xxsp/apps.rs
 msgid "E-book"
 msgstr "E-book"
 
-#: src/os/rg35xxsp/apps.rs:77
+#: src/os/rg35xxsp/apps.rs
 msgid "File Manager"
 msgstr "Pengelola Berkas"
 
-#: src/settings.rs:80
+#: src/settings.rs
 msgid "Icon"
 msgstr "Ikon"
 
-#: src/settings.rs:81
+#: src/settings.rs
 msgid "Percentage and icon"
 msgstr "Persentase dan ikon"
 
-#: src/settings.rs:82
+#: src/settings.rs
 msgid "Percentage in icon"
 msgstr "Persentase di ikon"
 
-#: src/settings.rs:111
+#: src/settings.rs
 msgid "Dark"
 msgstr "Gelap"
 
-#: src/settings.rs:112
+#: src/settings.rs
 msgid "Light"
 msgstr "Terang"
 
-#: src/settings.rs:153
+#: src/settings.rs
 msgid "Orange"
 msgstr "Oranye"
 
-#: src/settings.rs:154
+#: src/settings.rs
 msgid "Yellow"
 msgstr "Kuning"
 
-#: src/settings.rs:155
+#: src/settings.rs
 msgid "Green"
 msgstr "Hijau"
 
-#: src/settings.rs:156
+#: src/settings.rs
 msgid "Teal"
 msgstr "Hijau kebiruan"
 
-#: src/settings.rs:157
+#: src/settings.rs
 msgid "Blue"
 msgstr "Biru"
 
-#: src/settings.rs:158
+#: src/settings.rs
 msgid "Purple"
 msgstr "Ungu"
 
-#: src/settings.rs:159
+#: src/settings.rs
 msgid "Pink"
 msgstr "Merah muda"
 
-#: src/settings.rs:160
+#: src/settings.rs
 msgid "Red"
 msgstr "Merah"
 
-#: src/systems/folders.rs:53
+#: src/systems/folders.rs
 msgid ""
 "MAME romset: games also get their parent and BIOS zips, and their CHD when "
 "they have one"
@@ -1675,7 +1655,7 @@ msgstr ""
 "Romset MAME: game juga mendapat zip induk dan BIOS-nya, serta CHD-nya jika "
 "ada"
 
-#: src/systems/folders.rs:66
+#: src/systems/folders.rs
 msgid ""
 "FBNeo romset: games get the FBNeo core, clones and BIOS-based games their "
 "parent/BIOS zips"
@@ -1683,7 +1663,7 @@ msgstr ""
 "Romset FBNeo: game memakai core FBNeo, klon dan game berbasis BIOS mendapat "
 "zip induk atau BIOS-nya"
 
-#: src/systems/folders.rs:71
+#: src/systems/folders.rs
 msgid ""
 "FBNeo romset, vertical games only: clones and BIOS-based games get their "
 "parent/BIOS zips"
@@ -1691,7 +1671,7 @@ msgstr ""
 "Romset FBNeo, hanya game vertikal: klon dan game berbasis BIOS mendapat zip "
 "induk atau BIOS-nya"
 
-#: src/systems/folders.rs:75
+#: src/systems/folders.rs
 msgid ""
 "HBMAME merged romset: a zip holds the original game, which NebulARM starts, "
 "and its HBMAME hacks, which it does not"
@@ -1699,7 +1679,7 @@ msgstr ""
 "Romset gabungan HBMAME: satu zip berisi game asli, yang dijalankan NebulARM, "
 "dan hack HBMAME-nya, yang tidak dijalankan"
 
-#: src/systems/folders.rs:142
+#: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Cartridge pilihan dari BBS Lexaloffle"
 

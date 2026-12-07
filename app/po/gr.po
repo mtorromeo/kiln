@@ -12,264 +12,251 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/app/finder.rs:41
+#: src/app/finder.rs
 msgid "No supported patch in this archive (IPS, UPS, BPS, PPF or xdelta)"
 msgstr ""
 "Δεν υπάρχει υποστηριζόμενο patch σε αυτό το αρχείο (IPS, UPS, BPS, PPF ή "
 "xdelta)"
 
-#: src/app/finder.rs:166 src/app/folders.rs:199
+#: src/app/finder.rs src/app/folders.rs
 msgid "the download thread did not start"
 msgstr "το νήμα λήψεων δεν ξεκίνησε"
 
-#: src/app/finder.rs:293
+#: src/app/finder.rs
 msgid "by {author}"
 msgstr "από {author}"
 
-#: src/app/finder.rs:623 src/app/folders.rs:371
+#: src/app/finder.rs src/app/folders.rs
 msgid "{label} · {value}"
 msgstr "{label} · {value}"
 
-#: src/app/finder.rs:635
+#: src/app/finder.rs
 msgid "{min} – {max}"
 msgstr "{min} – {max}"
 
-#: src/app/finder.rs:639
+#: src/app/finder.rs
 msgid "{n} version · {size}"
 msgid_plural "{n} versions · {size}"
 msgstr[0] "{n} έκδοση · {size}"
 msgstr[1] "{n} εκδόσεις · {size}"
 
-#: src/app/finder.rs:656
+#: src/app/finder.rs
 msgid "{value} · {n} patch"
 msgid_plural "{value} · {n} patches"
 msgstr[0] "{value} · {n} patch"
 msgstr[1] "{value} · {n} patch"
 
-#: src/app/finder.rs:664
+#: src/app/finder.rs
 msgid "{system} · {value}"
 msgstr "{system} · {value}"
 
-#: src/app/finder.rs:680 src/app/finder.rs:851 src/app/tabs.rs:152
+#: src/app/finder.rs src/app/tabs.rs
 msgid "On SD"
 msgstr "Στην SD"
 
-#: src/app/finder.rs:697 src/app/finder.rs:766 src/app/folders.rs:287
+#: src/app/finder.rs src/app/folders.rs
 msgid "Available to download"
 msgstr "Για λήψη"
 
-#: src/app/finder.rs:702 src/app/folders.rs:293
+#: src/app/finder.rs src/app/folders.rs
 msgid "Some download sources could not be read: {err}"
 msgstr "Δεν ήταν δυνατή η ανάγνωση ορισμένων πηγών λήψης: {err}"
 
-#: src/app/finder.rs:709
+#: src/app/finder.rs
 msgid "Every game of the list is on the SD card"
 msgstr "Όλα τα παιχνίδια της λίστας είναι στην κάρτα SD"
 
-#: src/app/finder.rs:711
+#: src/app/finder.rs
 msgid "No game to download matches"
 msgstr "Κανένα παιχνίδι για λήψη δεν ταιριάζει"
 
-#: src/app/finder.rs:725 src/app/folders.rs:315
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not read the download sources: {err}"
 msgstr "Δεν ήταν δυνατή η ανάγνωση των πηγών λήψης: {err}"
 
-#: src/app/finder.rs:727
+#: src/app/finder.rs
 msgid "Loading the list from the Lexaloffle BBS…"
 msgstr "Φόρτωση της λίστας από το BBS της Lexaloffle…"
 
-#: src/app/finder.rs:729 src/app/folders.rs:317
+#: src/app/finder.rs src/app/folders.rs
 msgid "Loading the list…"
 msgstr "Φόρτωση της λίστας…"
 
-#: src/app/finder.rs:731
+#: src/app/finder.rs
 msgid "Turn on Wi-Fi to see the games to download"
 msgstr "Ενεργοποιήστε το Wi-Fi για να δείτε τα παιχνίδια για λήψη"
 
-#: src/app/finder.rs:733 src/app/folders.rs:321
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not load the list: {err}"
 msgstr "Δεν ήταν δυνατή η φόρτωση της λίστας: {err}"
 
-#: src/app/finder.rs:735 src/app/folders.rs:323
+#: src/app/finder.rs src/app/folders.rs
 msgid "No list yet"
 msgstr "Δεν υπάρχει λίστα ακόμα"
 
-#: src/app/finder.rs:749
+#: src/app/finder.rs
 msgid "Press Y to type what to look for"
 msgstr "Πατήστε Y για να γράψετε τι ψάχνετε"
 
-#: src/app/finder.rs:760
+#: src/app/finder.rs
 msgid "No game on the SD card matches"
 msgstr "Κανένα παιχνίδι της κάρτας SD δεν ταιριάζει"
 
-#: src/app/finder.rs:778
+#: src/app/finder.rs
 msgid "Loading the list of {n} system…"
 msgid_plural "Loading the lists of {n} systems…"
 msgstr[0] "Φόρτωση της λίστας {n} συστήματος…"
 msgstr[1] "Φόρτωση των λιστών {n} συστημάτων…"
 
-#: src/app/finder.rs:788
+#: src/app/finder.rs
 msgid "Download the list of {n} more system"
 msgid_plural "Download the lists of {n} more systems"
 msgstr[0] "Λήψη της λίστας {n} ακόμα συστήματος"
 msgstr[1] "Λήψη των λιστών {n} ακόμα συστημάτων"
 
-#: src/app/finder.rs:837 src/finder/install/patches.rs:125
+#: src/app/finder.rs src/finder/install/patches.rs
 msgid "Hack"
 msgstr "Hack"
 
-#: src/app/finder.rs:838 src/finder/install/patches.rs:127
-#: src/finder/lists.rs:128
+#: src/app/finder.rs src/finder/install/patches.rs src/finder/lists.rs
 msgid "Translation"
 msgstr "Μετάφραση"
 
-#: src/app/finder.rs:842
+#: src/app/finder.rs
 msgid "{kind} · v{version}"
 msgstr "{kind} · v{version}"
 
-#: src/app/finder.rs:853 src/app.rs:1182
+#: src/app/finder.rs src/app.rs
 msgid "Unsupported"
 msgstr "Δεν υποστηρίζεται"
 
-#: src/app/finder.rs:867
+#: src/app/finder.rs
 msgid "{system} · {state}"
 msgstr "{system} · {state}"
 
-#: src/app/finder.rs:882
+#: src/app/finder.rs
 msgid "{n} in queue"
 msgid_plural "{n} in queue"
 msgstr[0] "{n} στην ουρά"
 msgstr[1] "{n} στην ουρά"
 
-#: src/app/finder.rs:906
+#: src/app/finder.rs
 msgid "{n} queued"
 msgid_plural "{n} queued"
 msgstr[0] "{n} στην ουρά"
 msgstr[1] "{n} στην ουρά"
 
-#: src/app/finder.rs:914 src/app/folder_settings.rs:81
-#: src/app/folder_settings.rs:103 src/app/folder_settings.rs:128
-#: src/app/folder_settings.rs:187 src/app/info.rs:379 src/settings.rs:42
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/settings.rs
 msgid "None"
 msgstr "Καμία"
 
-#: src/app/finder.rs:915
+#: src/app/finder.rs
 msgid "{n} of {total}"
 msgstr "{n} από {total}"
 
-#: src/app/finder.rs:919 src/app/tabs.rs:53 src/app.rs:755 src/app.rs:830
+#: src/app/finder.rs src/app/tabs.rs src/app.rs
 msgid "Downloads"
 msgstr "Λήψεις"
 
-#: src/app/finder.rs:920
+#: src/app/finder.rs
 msgid "Download games"
 msgstr "Λήψη παιχνιδιών"
 
-#: src/app/finder.rs:926
+#: src/app/finder.rs
 msgid "Simultaneous downloads"
 msgstr "Ταυτόχρονες λήψεις"
 
-#: src/app/finder.rs:935
+#: src/app/finder.rs
 msgid "Group ROM versions"
 msgstr "Ομαδοποίηση εκδόσεων ROM"
 
-#: src/app/finder.rs:939 src/app.rs:760
+#: src/app/finder.rs src/app.rs
 msgid "Hidden ROMs"
 msgstr "Κρυφά ROM"
 
-#: src/app/finder.rs:944
+#: src/app/finder.rs
 msgid "Images of games to download"
 msgstr "Εικόνες παιχνιδιών για λήψη"
 
-#: src/app/finder.rs:955
+#: src/app/finder.rs
 msgid "Left out of the games to download; X shows them"
 msgstr "Εξαιρούνται από τα παιχνίδια για λήψη· το X τα δείχνει"
 
-#: src/app/finder.rs:960
+#: src/app/finder.rs
 msgid "Hide {category}"
 msgstr "Απόκρυψη: {category}"
 
-#: src/app/finder.rs:991 src/app/finder.rs:1890 src/app/folder_settings.rs:290
-#: src/app/info.rs:195 src/app/info.rs:419 src/app/timezone.rs:106
-#: src/app/timezone.rs:110 src/app/update.rs:126 src/app.rs:1094
-#: src/app.rs:1110 src/app.rs:1459 src/app.rs:1729 src/app.rs:1930
+#: src/app/finder.rs src/app/folder_settings.rs src/app/info.rs src/app/timezone.rs src/app/update.rs src/app.rs
 msgid "Could not save the settings"
 msgstr "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων"
 
-#: src/app/finder.rs:1032
+#: src/app/finder.rs
 msgid "{size} · saved to Roms/{dir}/"
 msgstr "{size} · αποθηκεύεται στο Roms/{dir}/"
 
-#: src/app/finder.rs:1041
+#: src/app/finder.rs
 msgid "Also downloads {games} ({size})"
 msgstr "Κατεβάζει επίσης {games} ({size})"
 
-#: src/app/finder.rs:1049
+#: src/app/finder.rs
 msgid "Needs {games}, which no source has"
 msgstr "Χρειάζεται {games}, που δεν έχει καμία πηγή"
 
-#: src/app/finder.rs:1058 src/app/finder.rs:1388
+#: src/app/finder.rs
 msgid "Already on the SD card: it will be replaced."
 msgstr "Υπάρχει ήδη στην κάρτα SD: θα αντικατασταθεί."
 
-#: src/app/finder.rs:1065 src/app/finder.rs:1108 src/app/folders.rs:433
-#: src/app/folders.rs:452 src/app.rs:2929
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Download"
 msgstr "Λήψη"
 
-#: src/app/finder.rs:1070 src/app/finder.rs:1115 src/app/finder.rs:1171
+#: src/app/finder.rs
 msgid "Hacks & translations ({n})"
 msgstr "Hacks και μεταφράσεις ({n})"
 
-#: src/app/finder.rs:1078 src/app/finder.rs:1273 src/app/finder.rs:1413
-#: src/app/finder.rs:1502 src/app/finder.rs:1580 src/app/finder.rs:1876
-#: src/app/finder.rs:1951 src/app/finder.rs:1991 src/app/finder.rs:2016
-#: src/app/folders.rs:434 src/app/folders.rs:512 src/app/info.rs:549
-#: src/app/interface.rs:110 src/app.rs:1750 src/app.rs:1854 src/app.rs:1884
-#: src/app.rs:2251 src/app.rs:2835 src/app.rs:2900 src/app.rs:2904
+#: src/app/finder.rs src/app/folders.rs src/app/info.rs src/app/interface.rs src/app.rs
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: src/app/finder.rs:1127 src/app.rs:2927
+#: src/app/finder.rs src/app.rs
 msgid "Versions"
 msgstr "Εκδόσεις"
 
-#: src/app/finder.rs:1142 src/app/finder.rs:1517 src/app/folders.rs:457
+#: src/app/finder.rs src/app/folders.rs
 msgid "Move to end of queue"
 msgstr "Μετακίνηση στο τέλος της ουράς"
 
-#: src/app/finder.rs:1145 src/app/finder.rs:1518 src/app/folders.rs:458
+#: src/app/finder.rs src/app/folders.rs
 msgid "Cancel download"
 msgstr "Ακύρωση λήψης"
 
-#: src/app/finder.rs:1194
+#: src/app/finder.rs
 msgid "Download SBI file"
 msgstr "Λήψη αρχείου SBI"
 
-#: src/app/finder.rs:1218 src/app/finder.rs:1618 src/app/finder.rs:1640
-#: src/app/info.rs:494
+#: src/app/finder.rs src/app/info.rs
 msgid "The download thread did not start"
 msgstr "Το νήμα λήψεων δεν ξεκίνησε"
 
-#: src/app/finder.rs:1222
+#: src/app/finder.rs
 msgid "Fetching the patch from the romhacking.net archive…"
 msgstr "Λήψη του patch από το αρχείο του romhacking.net…"
 
-#: src/app/finder.rs:1252
+#: src/app/finder.rs
 msgid "{n} patch files: choose one (first {shown} shown)"
 msgstr "{n} αρχεία patch: επιλέξτε ένα (εμφανίζονται τα πρώτα {shown})"
 
-#: src/app/finder.rs:1258
+#: src/app/finder.rs
 msgid "{n} patch files: choose one"
 msgstr "{n} αρχεία patch: επιλέξτε ένα"
 
-#: src/app/finder.rs:1266
+#: src/app/finder.rs
 msgid "{name} ({n} disc)"
 msgid_plural "{name} ({n} discs)"
 msgstr[0] "{name} ({n} δίσκος)"
 msgstr[1] "{name} ({n} δίσκοι)"
 
-#: src/app/finder.rs:1315
+#: src/app/finder.rs
 msgid ""
 "Saved to Roms/{dir}/ as\n"
 "{stem}"
@@ -277,52 +264,52 @@ msgstr ""
 "Αποθηκεύεται στο Roms/{dir}/ ως\n"
 "{stem}"
 
-#: src/app/finder.rs:1333 src/app/finder.rs:1357
+#: src/app/finder.rs
 msgid "The original game is not on the SD card any more"
 msgstr "Το αρχικό παιχνίδι δεν είναι πια στην κάρτα SD"
 
-#: src/app/finder.rs:1338
+#: src/app/finder.rs
 msgid "Also downloads the original game ({n} disc, {size})"
 msgid_plural "Also downloads the original game ({n} discs, {size})"
 msgstr[0] "Κατεβάζει επίσης το αρχικό παιχνίδι ({n} δίσκος, {size})"
 msgstr[1] "Κατεβάζει επίσης το αρχικό παιχνίδι ({n} δίσκοι, {size})"
 
-#: src/app/finder.rs:1349
+#: src/app/finder.rs
 msgid "Also downloads the original game ({size})"
 msgstr "Κατεβάζει επίσης το αρχικό παιχνίδι ({size})"
 
-#: src/app/finder.rs:1381
+#: src/app/finder.rs
 msgid "Needs about {size} free: the patched copy has all the tracks"
 msgstr ""
 "Χρειάζεται περίπου {size} ελεύθερο χώρο: το αντίγραφο με το patch έχει όλα "
 "τα κομμάτια"
 
-#: src/app/finder.rs:1408 src/app.rs:2938
+#: src/app/finder.rs src/app.rs
 msgid "Install"
 msgstr "Εγκατάσταση"
 
-#: src/app/finder.rs:1410
+#: src/app/finder.rs
 msgid "Install, remove original"
 msgstr "Εγκατάσταση και διαγραφή του αρχικού"
 
-#: src/app/finder.rs:1449
+#: src/app/finder.rs
 msgid "No image source for {system}"
 msgstr "Καμία πηγή εικόνων για {system}"
 
-#: src/app/finder.rs:1454
+#: src/app/finder.rs
 msgid "Both game images are set to None in Settings"
 msgstr ""
 "Και οι δύο εικόνες παιχνιδιών είναι ρυθμισμένες σε Καμία στις Ρυθμίσεις"
 
-#: src/app/finder.rs:1484
+#: src/app/finder.rs
 msgid "Every game in Roms/{dir} has an image"
 msgstr "Όλα τα παιχνίδια στο Roms/{dir} έχουν εικόνα"
 
-#: src/app/finder.rs:1492
+#: src/app/finder.rs
 msgid "Images for {system}"
 msgstr "Εικόνες για {system}"
 
-#: src/app/finder.rs:1493
+#: src/app/finder.rs
 msgid ""
 "{n} game in Roms/{dir} lacks an image. From thumbnails.libretro.com: {types}."
 msgid_plural ""
@@ -334,105 +321,105 @@ msgstr[1] ""
 "{n} παιχνίδια στο Roms/{dir} δεν έχουν εικόνα. Από το "
 "thumbnails.libretro.com: {types}."
 
-#: src/app/finder.rs:1501
+#: src/app/finder.rs
 msgid "Fetch images"
 msgstr "Λήψη εικόνων"
 
-#: src/app/finder.rs:1519 src/app/folders.rs:495 src/app.rs:2974
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Back"
 msgstr "Πίσω"
 
-#: src/app/finder.rs:1532
+#: src/app/finder.rs
 msgid "Downloading the list of {n} system…"
 msgid_plural "Downloading the lists of {n} systems…"
 msgstr[0] "Λήψη της λίστας {n} συστήματος…"
 msgstr[1] "Λήψη των λιστών {n} συστημάτων…"
 
-#: src/app/finder.rs:1548
+#: src/app/finder.rs
 msgid "The file is saved to {dir}/ on the card you choose."
 msgstr "Το αρχείο αποθηκεύεται στο {dir}/ στην κάρτα που επιλέγετε."
 
-#: src/app/finder.rs:1552
+#: src/app/finder.rs
 msgid "The game is saved to Roms/{dir}/ on the card you choose."
 msgstr "Το παιχνίδι αποθηκεύεται στο Roms/{dir}/ στην κάρτα που επιλέγετε."
 
-#: src/app/finder.rs:1562 src/app.rs:975 src/console/device.rs:64
+#: src/app/finder.rs src/app.rs src/console/device.rs
 msgid "unknown"
 msgstr "άγνωστη"
 
-#: src/app/finder.rs:1563
+#: src/app/finder.rs
 msgid "Card {n} ({path}): {free} free"
 msgstr "Κάρτα {n} ({path}): {free} ελεύθερα"
 
-#: src/app/finder.rs:1582 src/app/finder.rs:1993
+#: src/app/finder.rs
 msgid "Which SD card?"
 msgstr "Ποια κάρτα SD;"
 
-#: src/app/finder.rs:1611
+#: src/app/finder.rs
 msgid "Queued {game}"
 msgstr "Το {game} μπήκε στην ουρά"
 
-#: src/app/finder.rs:1638
+#: src/app/finder.rs
 msgid "Downloading the SBI file…"
 msgstr "Λήψη του αρχείου SBI…"
 
-#: src/app/finder.rs:1644
+#: src/app/finder.rs
 msgid "Fetching {n} image for {system}"
 msgid_plural "Fetching {n} images for {system}"
 msgstr[0] "Λήψη {n} εικόνας για {system}"
 msgstr[1] "Λήψη {n} εικόνων για {system}"
 
-#: src/app/finder.rs:1657 src/app/folders.rs:521
+#: src/app/finder.rs src/app/folders.rs
 msgid "Downloading the list of {system}…"
 msgstr "Λήψη της λίστας του {system}…"
 
-#: src/app/finder.rs:1706 src/app/folders.rs:551
+#: src/app/finder.rs src/app/folders.rs
 msgid "List of {system} updated"
 msgstr "Η λίστα του {system} ενημερώθηκε"
 
-#: src/app/finder.rs:1720 src/app/folders.rs:561
+#: src/app/finder.rs src/app/folders.rs
 msgid "Could not load the list of {system}"
 msgstr "Δεν ήταν δυνατή η φόρτωση της λίστας του {system}"
 
-#: src/app/finder.rs:1735
+#: src/app/finder.rs
 msgid "Fetching the patch from the romhacking.net archive… {done} of {total}"
 msgstr "Λήψη του patch από το αρχείο του romhacking.net… {done} από {total}"
 
-#: src/app/finder.rs:1748
+#: src/app/finder.rs
 msgid "Patch not available: {e}"
 msgstr "Το patch δεν είναι διαθέσιμο: {e}"
 
-#: src/app/finder.rs:1761 src/app/folders.rs:577
+#: src/app/finder.rs src/app/folders.rs
 msgid "Installed {game}"
 msgstr "Το {game} εγκαταστάθηκε"
 
-#: src/app/finder.rs:1777
+#: src/app/finder.rs
 msgid "Images for {system} stopped: {err}"
 msgstr "Οι εικόνες για {system} σταμάτησαν: {err}"
 
-#: src/app/finder.rs:1783
+#: src/app/finder.rs
 msgid "Images for {system}: {found} of {total} found"
 msgstr "Εικόνες για {system}: βρέθηκαν {found} από {total}"
 
-#: src/app/finder.rs:1789
+#: src/app/finder.rs
 msgid "Images for {system}: {done} of {total}, {found} found"
 msgstr "Εικόνες για {system}: {done} από {total}, βρέθηκαν {found}"
 
-#: src/app/finder.rs:1810
+#: src/app/finder.rs
 msgid "{n} SBI file saved"
 msgid_plural "{n} SBI files saved"
 msgstr[0] "Αποθηκεύτηκε {n} αρχείο SBI"
 msgstr[1] "Αποθηκεύτηκαν {n} αρχεία SBI"
 
-#: src/app/finder.rs:1811
+#: src/app/finder.rs
 msgid "No SBI file to download"
 msgstr "Κανένα αρχείο SBI για λήψη"
 
-#: src/app/finder.rs:1812
+#: src/app/finder.rs
 msgid "Could not download the SBI file"
 msgstr "Δεν ήταν δυνατή η λήψη του αρχείου SBI"
 
-#: src/app/finder.rs:1867
+#: src/app/finder.rs
 msgid "The queued download stays paused until downloads are turned back on."
 msgid_plural ""
 "{n} queued downloads stay paused until downloads are turned back on."
@@ -441,33 +428,31 @@ msgstr[0] ""
 msgstr[1] ""
 "{n} λήψεις στην ουρά μένουν σε παύση μέχρι να ενεργοποιηθούν ξανά οι λήψεις."
 
-#: src/app/finder.rs:1873
+#: src/app/finder.rs
 msgid "Turn off downloads?"
 msgstr "Απενεργοποίηση λήψεων;"
 
-#: src/app/finder.rs:1877
+#: src/app/finder.rs
 msgid "Turn off"
 msgstr "Απενεργοποίηση"
 
-#: src/app/finder.rs:1910
+#: src/app/finder.rs
 msgid "Open the GameSwitcher?"
 msgstr "Άνοιγμα του GameSwitcher;"
 
-#: src/app/finder.rs:1910 src/app/finder.rs:2017 src/app/folders.rs:507
-#: src/app.rs:2410 src/app.rs:2916 src/app.rs:2941 src/app.rs:2951
-#: src/app.rs:2955
+#: src/app/finder.rs src/app/folders.rs src/app.rs
 msgid "Open"
 msgstr "Άνοιγμα"
 
-#: src/app/finder.rs:1912
+#: src/app/finder.rs
 msgid "Exit Kiln?"
 msgstr "Έξοδος από το Kiln;"
 
-#: src/app/finder.rs:1912 src/app.rs:2978
+#: src/app/finder.rs src/app.rs
 msgid "Exit"
 msgstr "Έξοδος"
 
-#: src/app/finder.rs:1916
+#: src/app/finder.rs
 msgid "The download pauses and goes on the next time Kiln opens."
 msgid_plural "{n} downloads pause and go on the next time Kiln opens."
 msgstr[0] ""
@@ -477,15 +462,15 @@ msgstr[1] ""
 "{n} λήψεις μπαίνουν σε παύση και συνεχίζουν την επόμενη φορά που θα ανοίξει "
 "το Kiln."
 
-#: src/app/finder.rs:1921
+#: src/app/finder.rs
 msgid "Stay"
 msgstr "Παραμονή"
 
-#: src/app/finder.rs:1944
+#: src/app/finder.rs
 msgid "Play {game}?"
 msgstr "Να παιχτεί το {game};"
 
-#: src/app/finder.rs:1945
+#: src/app/finder.rs
 msgid ""
 "The download pauses while you play and goes on the next time Kiln opens."
 msgid_plural ""
@@ -497,24 +482,23 @@ msgstr[1] ""
 "{n} λήψεις μπαίνουν σε παύση όσο παίζετε και συνεχίζουν την επόμενη φορά που "
 "θα ανοίξει το Kiln."
 
-#: src/app/finder.rs:1952 src/app.rs:2306 src/app.rs:2353 src/app.rs:2370
-#: src/app.rs:2918
+#: src/app/finder.rs src/app.rs
 msgid "Play"
 msgstr "Παιχνίδι"
 
-#: src/app/finder.rs:1967
+#: src/app/finder.rs
 msgid "Could not start the game"
 msgstr "Δεν ήταν δυνατή η εκκίνηση του παιχνιδιού"
 
-#: src/app/finder.rs:1987
+#: src/app/finder.rs
 msgid "Card {n} ({path})"
 msgstr "Κάρτα {n} ({path})"
 
-#: src/app/finder.rs:2009
+#: src/app/finder.rs
 msgid "Open {app}?"
 msgstr "Άνοιγμα του {app};"
 
-#: src/app/finder.rs:2010
+#: src/app/finder.rs
 msgid ""
 "The download pauses while the app runs and goes on the next time Kiln opens."
 msgid_plural ""
@@ -526,178 +510,176 @@ msgstr[1] ""
 "{n} λήψεις μπαίνουν σε παύση όσο τρέχει η εφαρμογή και συνεχίζουν την "
 "επόμενη φορά που θα ανοίξει το Kiln."
 
-#: src/app/finder.rs:2032
+#: src/app/finder.rs
 msgid "Could not start the app"
 msgstr "Δεν ήταν δυνατή η εκκίνηση της εφαρμογής"
 
-#: src/app/finder.rs:2049
+#: src/app/finder.rs
 msgid "Pausing downloads…"
 msgstr "Παύση λήψεων…"
 
-#: src/app/folder_settings.rs:23 src/app/folder_settings.rs:107
+#: src/app/folder_settings.rs
 msgid "set here"
 msgstr "ορίστηκε εδώ"
 
-#: src/app/folder_settings.rs:24 src/app/folder_settings.rs:109
+#: src/app/folder_settings.rs
 msgid "default"
 msgstr "προεπιλογή"
 
-#: src/app/folder_settings.rs:25
+#: src/app/folder_settings.rs
 msgid "from the folder name"
 msgstr "από το όνομα του φακέλου"
 
-#: src/app/folder_settings.rs:26
+#: src/app/folder_settings.rs
 msgid "from the folder above"
 msgstr "από τον φάκελο πάνω"
 
-#: src/app/folder_settings.rs:27
+#: src/app/folder_settings.rs
 msgid "none"
 msgstr "κανένα"
 
-#: src/app/folder_settings.rs:87 src/app.rs:761
+#: src/app/folder_settings.rs src/app.rs
 msgid "Systems"
 msgstr "Συστήματα"
 
-#: src/app/folder_settings.rs:112 src/app.rs:762
+#: src/app/folder_settings.rs src/app.rs
 msgid "Emulator"
 msgstr "Εξομοιωτής"
 
-#: src/app/folder_settings.rs:134
+#: src/app/folder_settings.rs
 msgid "Automatic ({systems})"
 msgstr "Αυτόματα ({systems})"
 
-#: src/app/folder_settings.rs:138 src/app/folder_settings.rs:194
-#: src/app/folder_settings.rs:208 src/app/timezone.rs:54 src/app.rs:956
+#: src/app/folder_settings.rs src/app/timezone.rs src/app.rs
 msgid "Current"
 msgstr "Τρέχουσα"
 
-#: src/app/folder_settings.rs:190
+#: src/app/folder_settings.rs
 msgid "Automatic ({emulator})"
 msgstr "Αυτόματα ({emulator})"
 
-#: src/app/folder_settings.rs:236 src/app.rs:861 src/app.rs:887
+#: src/app/folder_settings.rs src/app.rs
 msgid "Enabling"
 msgstr "Ενεργοποίηση"
 
-#: src/app/folder_settings.rs:244 src/app.rs:881
+#: src/app/folder_settings.rs src/app.rs
 msgid "Not installed"
 msgstr "Μη εγκατεστημένα"
 
-#: src/app/folders.rs:241
+#: src/app/folders.rs
 msgid "Queue"
 msgstr "Ουρά"
 
-#: src/app/folders.rs:243
+#: src/app/folders.rs
 msgid "No download in the queue"
 msgstr "Καμία λήψη στην ουρά"
 
-#: src/app/folders.rs:246
+#: src/app/folders.rs
 msgid "Folders"
 msgstr "Φάκελοι"
 
-#: src/app/folders.rs:300
+#: src/app/folders.rs
 msgid "Every file of the list is in the folder"
 msgstr "Όλα τα αρχεία της λίστας είναι στον φάκελο"
 
-#: src/app/folders.rs:302
+#: src/app/folders.rs
 msgid "No file to download matches"
 msgstr "Κανένα αρχείο για λήψη δεν ταιριάζει"
 
-#: src/app/folders.rs:319
+#: src/app/folders.rs
 msgid "Turn on Wi-Fi to see the files to download"
 msgstr "Ενεργοποιήστε το Wi-Fi για να δείτε τα αρχεία για λήψη"
 
-#: src/app/folders.rs:420
+#: src/app/folders.rs
 msgid "Saved to {dir}/"
 msgstr "Αποθηκεύεται στο {dir}/"
 
-#: src/app/folders.rs:422
+#: src/app/folders.rs
 msgid "{size} · saved to {dir}/"
 msgstr "{size} · αποθηκεύεται στο {dir}/"
 
-#: src/app/folders.rs:462 src/app/folders.rs:492 src/app/folders.rs:509
-#: src/app.rs:2424
+#: src/app/folders.rs src/app.rs
 msgid "Refresh download list"
 msgstr "Ανανέωση λίστας λήψεων"
 
-#: src/app/info.rs:202
+#: src/app/info.rs
 msgid "Hide info"
 msgstr "Απόκρυψη πληροφοριών"
 
-#: src/app/info.rs:204
+#: src/app/info.rs
 msgid "Info"
 msgstr "Πληροφορίες"
 
-#: src/app/info.rs:261
+#: src/app/info.rs
 msgid "No information about this game"
 msgstr "Δεν υπάρχουν πληροφορίες για αυτό το παιχνίδι"
 
-#: src/app/info.rs:279
+#: src/app/info.rs
 msgid "Data: {sources}"
 msgstr "Δεδομένα: {sources}"
 
-#: src/app/info.rs:381
+#: src/app/info.rs
 msgid "{user} (Onion's Scraper)"
 msgstr "{user} (Scraper του Onion)"
 
-#: src/app/info.rs:384
+#: src/app/info.rs
 msgid "ScreenScraper account"
 msgstr "Λογαριασμός ScreenScraper"
 
-#: src/app/info.rs:391
+#: src/app/info.rs
 msgid "ScreenScraper user name, empty to use Onion's Scraper account"
 msgstr ""
 "Όνομα χρήστη ScreenScraper, κενό για τον λογαριασμό του Scraper του Onion"
 
-#: src/app/info.rs:405
+#: src/app/info.rs
 msgid "ScreenScraper password for {user}"
 msgstr "Κωδικός ScreenScraper για {user}"
 
-#: src/app/info.rs:453
+#: src/app/info.rs
 msgid "Fetch images and information"
 msgstr "Λήψη εικόνων και πληροφοριών"
 
-#: src/app/info.rs:454 src/app.rs:2414
+#: src/app/info.rs src/app.rs
 msgid "Fetch missing images"
 msgstr "Λήψη εικόνων που λείπουν"
 
-#: src/app/info.rs:455 src/app.rs:2418
+#: src/app/info.rs src/app.rs
 msgid "Fetch game information"
 msgstr "Λήψη πληροφοριών παιχνιδιών"
 
-#: src/app/info.rs:482 src/app/update.rs:115 src/app/update.rs:192
+#: src/app/info.rs src/app/update.rs
 msgid "Connect to Wi-Fi first"
 msgstr "Συνδεθείτε πρώτα στο Wi-Fi"
 
-#: src/app/info.rs:509
+#: src/app/info.rs
 msgid "Fetching {game}…"
 msgstr "Λήψη {game}…"
 
-#: src/app/info.rs:515
+#: src/app/info.rs
 msgid "Information saved for {game}"
 msgstr "Οι πληροφορίες για το {game} αποθηκεύτηκαν"
 
-#: src/app/info.rs:516
+#: src/app/info.rs
 msgid "ScreenScraper does not know {game}"
 msgstr "Το ScreenScraper δεν γνωρίζει το {game}"
 
-#: src/app/info.rs:517
+#: src/app/info.rs
 msgid "Could not get the information: {err}"
 msgstr "Δεν ήταν δυνατή η λήψη των πληροφοριών: {err}"
 
-#: src/app/info.rs:525
+#: src/app/info.rs
 msgid "No information source for {system}"
 msgstr "Καμία πηγή πληροφοριών για {system}"
 
-#: src/app/info.rs:533
+#: src/app/info.rs
 msgid "Every game in Roms/{dir} has its information"
 msgstr "Κάθε παιχνίδι στο Roms/{dir} έχει τις πληροφορίες του"
 
-#: src/app/info.rs:540
+#: src/app/info.rs
 msgid "Information for {system}"
 msgstr "Πληροφορίες για {system}"
 
-#: src/app/info.rs:541
+#: src/app/info.rs
 msgid ""
 "{n} game in Roms/{dir} has no information yet. From ScreenScraper, one game "
 "at a time."
@@ -711,33 +693,33 @@ msgstr[1] ""
 "{n} παιχνίδια στο Roms/{dir} δεν έχουν ακόμη πληροφορίες. Από το "
 "ScreenScraper, ένα παιχνίδι τη φορά."
 
-#: src/app/info.rs:548
+#: src/app/info.rs
 msgid "Fetch information"
 msgstr "Λήψη πληροφοριών"
 
-#: src/app/info.rs:587
+#: src/app/info.rs
 msgid "Fetching information for {n} game of {system}"
 msgid_plural "Fetching information for {n} games of {system}"
 msgstr[0] "Λήψη πληροφοριών για {n} παιχνίδι του {system}"
 msgstr[1] "Λήψη πληροφοριών για {n} παιχνίδια του {system}"
 
-#: src/app/info.rs:606
+#: src/app/info.rs
 msgid "Information for {system} stopped: {err}"
 msgstr "Οι πληροφορίες για {system} σταμάτησαν: {err}"
 
-#: src/app/info.rs:611
+#: src/app/info.rs
 msgid "Information for {system}: {found} of {total} found"
 msgstr "Πληροφορίες για {system}: βρέθηκαν {found} από {total}"
 
-#: src/app/info.rs:617
+#: src/app/info.rs
 msgid "Information for {system}: {done} of {total}, {found} found"
 msgstr "Πληροφορίες για {system}: {done} από {total}, βρέθηκαν {found}"
 
-#: src/app/interface.rs:93
+#: src/app/interface.rs
 msgid "Use Kiln as the main interface?"
 msgstr "Χρήση του Kiln ως κύριας διεπαφής;"
 
-#: src/app/interface.rs:94
+#: src/app/interface.rs
 msgid ""
 "Kiln opens at boot and after every game and app. Hold SELECT at boot to "
 "start MainUI instead."
@@ -745,473 +727,473 @@ msgstr ""
 "Το Kiln ανοίγει κατά την εκκίνηση και μετά από κάθε παιχνίδι και εφαρμογή. "
 "Κρατήστε πατημένο το SELECT κατά την εκκίνηση για να ξεκινήσει το MainUI."
 
-#: src/app/interface.rs:97
+#: src/app/interface.rs
 msgid "Use Kiln"
 msgstr "Χρήση Kiln"
 
-#: src/app/interface.rs:101
+#: src/app/interface.rs
 msgid "Go back to MainUI?"
 msgstr "Επιστροφή στο MainUI;"
 
-#: src/app/interface.rs:102
+#: src/app/interface.rs
 msgid "MainUI opens at boot again. Kiln stays in Apps."
 msgstr ""
 "Το MainUI ανοίγει ξανά κατά την εκκίνηση. Το Kiln μένει στις Εφαρμογές."
 
-#: src/app/interface.rs:103
+#: src/app/interface.rs
 msgid "Use MainUI"
 msgstr "Χρήση MainUI"
 
-#: src/app/interface.rs:123
+#: src/app/interface.rs
 msgid "Could not change the main interface"
 msgstr "Δεν ήταν δυνατή η αλλαγή της κύριας διεπαφής"
 
-#: src/app/interface.rs:129
+#: src/app/interface.rs
 msgid "Kiln is the main interface"
 msgstr "Το Kiln είναι η κύρια διεπαφή"
 
-#: src/app/interface.rs:131
+#: src/app/interface.rs
 msgid "MainUI opens at the next boot"
 msgstr "Το MainUI θα ανοίξει στην επόμενη εκκίνηση"
 
-#: src/app/interface.rs:139
+#: src/app/interface.rs
 msgid "Could not open the GameSwitcher"
 msgstr "Δεν ήταν δυνατό το άνοιγμα του GameSwitcher"
 
-#: src/app/levels.rs:104
+#: src/app/levels.rs
 msgid "Volume {v}/{max}"
 msgstr "Ένταση {v}/{max}"
 
-#: src/app/levels.rs:105
+#: src/app/levels.rs
 msgid "Brightness {v}/{max}"
 msgstr "Οπίσθιος φωτισμός {v}/{max}"
 
-#: src/app/osk.rs:62 src/app.rs:2897
+#: src/app/osk.rs src/app.rs
 msgid "Shift"
 msgstr "Shift"
 
-#: src/app/osk.rs:76 src/app.rs:2896
+#: src/app/osk.rs src/app.rs
 msgid "Space"
 msgstr "Κενό"
 
-#: src/app/osk.rs:77
+#: src/app/osk.rs
 msgid "Del"
 msgstr "Del"
 
-#: src/app/osk.rs:78 src/app.rs:2899
+#: src/app/osk.rs src/app.rs
 msgid "Done"
 msgstr "Τέλος"
 
-#: src/app/tabs.rs:48
+#: src/app/tabs.rs
 msgid "Sound"
 msgstr "Ήχος"
 
-#: src/app/tabs.rs:49
+#: src/app/tabs.rs
 msgid "Display"
 msgstr "Οθόνη"
 
-#: src/app/tabs.rs:50
+#: src/app/tabs.rs
 msgid "Interface"
 msgstr "Διεπαφή"
 
-#: src/app/tabs.rs:51
+#: src/app/tabs.rs
 msgid "Network"
 msgstr "Δίκτυο"
 
-#: src/app/tabs.rs:52
+#: src/app/tabs.rs
 msgid "System"
 msgstr "Σύστημα"
 
-#: src/app/tabs.rs:145 src/app/tabs.rs:147
+#: src/app/tabs.rs
 msgid "To download"
 msgstr "Για λήψη"
 
-#: src/app/tabs.rs:154 src/app.rs:749 src/app.rs:834
+#: src/app/tabs.rs src/app.rs
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: src/app/tabs.rs:233 src/app/tabs.rs:235
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Ένταση"
 
-#: src/app/tabs.rs:239
+#: src/app/tabs.rs
 msgid "Mute"
 msgstr "Σίγαση"
 
-#: src/app/tabs.rs:242
+#: src/app/tabs.rs
 msgid "Background music volume"
 msgstr "Ένταση μουσικής υπόκρουσης"
 
-#: src/app/tabs.rs:244
+#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Διόρθωση ήχου"
 
-#: src/app/tabs.rs:254 src/app/tabs.rs:257
+#: src/app/tabs.rs
 msgid "Brightness"
 msgstr "Οπίσθιος φωτισμός"
 
-#: src/app/tabs.rs:258
+#: src/app/tabs.rs
 msgid "Luminance"
 msgstr "Φωτεινότητα"
 
-#: src/app/tabs.rs:259
+#: src/app/tabs.rs
 msgid "Hue"
 msgstr "Απόχρωση"
 
-#: src/app/tabs.rs:260
+#: src/app/tabs.rs
 msgid "Saturation"
 msgstr "Κορεσμός"
 
-#: src/app/tabs.rs:261
+#: src/app/tabs.rs
 msgid "Contrast"
 msgstr "Αντίθεση"
 
-#: src/app/tabs.rs:270
+#: src/app/tabs.rs
 msgid "Image beside the list"
 msgstr "Εικόνα δίπλα στη λίστα"
 
-#: src/app/tabs.rs:276
+#: src/app/tabs.rs
 msgid "Background image"
 msgstr "Εικόνα φόντου"
 
-#: src/app/tabs.rs:281
+#: src/app/tabs.rs
 msgid "Network name in title bar"
 msgstr "Όνομα δικτύου στη γραμμή τίτλου"
 
-#: src/app/tabs.rs:286
+#: src/app/tabs.rs
 msgid "Systems with games first"
 msgstr "Πρώτα τα συστήματα με παιχνίδια"
 
-#: src/app/tabs.rs:290
+#: src/app/tabs.rs
 msgid "Battery"
 msgstr "Μπαταρία"
 
-#: src/app/tabs.rs:292
+#: src/app/tabs.rs
 msgid "Theme"
 msgstr "Θέμα"
 
-#: src/app/tabs.rs:293
+#: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Χρώμα έμφασης"
 
-#: src/app/tabs.rs:298
+#: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr "Το Kiln ως κύρια διεπαφή"
 
-#: src/app/tabs.rs:311 src/app/tabs.rs:334
+#: src/app/tabs.rs
 msgid "Off"
 msgstr "Ανενεργό"
 
-#: src/app/tabs.rs:315 src/app.rs:1155
+#: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Δεν υπάρχει σύνδεση"
 
-#: src/app/tabs.rs:317 src/app.rs:753 src/app.rs:1133
+#: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/app/tabs.rs:321 src/app.rs:3161
+#: src/app/tabs.rs src/app.rs
 msgid "Hotspot"
 msgstr "Σημείο πρόσβασης"
 
-#: src/app/tabs.rs:335
+#: src/app/tabs.rs
 msgid "{n} min"
 msgid_plural "{n} min"
 msgstr[0] "{n} λεπτό"
 msgstr[1] "{n} λεπτά"
 
-#: src/app/tabs.rs:338
+#: src/app/tabs.rs
 msgid "Sleep timer"
 msgstr "Χρονοδιακόπτης αναστολής"
 
-#: src/app/tabs.rs:348 src/app.rs:750
+#: src/app/tabs.rs src/app.rs
 msgid "Language"
 msgstr "Γλώσσα"
 
-#: src/app/tabs.rs:353
+#: src/app/tabs.rs
 msgid "Reset settings"
 msgstr "Επαναφορά ρυθμίσεων"
 
-#: src/app/tabs.rs:355 src/app.rs:754
+#: src/app/tabs.rs src/app.rs
 msgid "About device"
 msgstr "Σχετικά με τη συσκευή"
 
-#: src/app/timezone.rs:40 src/app.rs:751
+#: src/app/timezone.rs src/app.rs
 msgid "Time zone"
 msgstr "Ζώνη ώρας"
 
-#: src/app/update.rs:70 src/app/update.rs:73 src/app/update.rs:76
+#: src/app/update.rs
 msgid "Check for updates"
 msgstr "Έλεγχος για ενημερώσεις"
 
-#: src/app/update.rs:71
+#: src/app/update.rs
 msgid "Kiln {version}"
 msgstr "Kiln {version}"
 
-#: src/app/update.rs:73
+#: src/app/update.rs
 msgid "Checking…"
 msgstr "Έλεγχος…"
 
-#: src/app/update.rs:76
+#: src/app/update.rs
 msgid "Up to date"
 msgstr "Ενημερωμένο"
 
-#: src/app/update.rs:78 src/app/update.rs:91
+#: src/app/update.rs
 msgid "Update Kiln"
 msgstr "Ενημέρωση του Kiln"
 
-#: src/app/update.rs:79
+#: src/app/update.rs
 msgid "{version} available"
 msgstr "Διαθέσιμη η {version}"
 
-#: src/app/update.rs:87
+#: src/app/update.rs
 msgid "Installing…"
 msgstr "Εγκατάσταση…"
 
-#: src/app/update.rs:89
+#: src/app/update.rs
 msgid "Downloading {percent}%"
 msgstr "Λήψη {percent}%"
 
-#: src/app/update.rs:97
+#: src/app/update.rs
 msgid "Updates"
 msgstr "Ενημερώσεις"
 
-#: src/app/update.rs:100
+#: src/app/update.rs
 msgid "Check for updates automatically"
 msgstr "Αυτόματος έλεγχος για ενημερώσεις"
 
-#: src/app/update.rs:150 src/app/update.rs:245
+#: src/app/update.rs
 msgid "Could not check for updates"
 msgstr "Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις"
 
-#: src/app/update.rs:180
+#: src/app/update.rs
 msgid "Update Kiln to {version}?"
 msgstr "Ενημέρωση του Kiln στην {version};"
 
-#: src/app/update.rs:181
+#: src/app/update.rs
 msgid "Kiln downloads the update ({size}) and starts again."
 msgstr "Το Kiln κατεβάζει την ενημέρωση ({size}) και επανεκκινείται."
 
-#: src/app/update.rs:183
+#: src/app/update.rs
 msgid "Later"
 msgstr "Αργότερα"
 
-#: src/app/update.rs:184 src/app.rs:836
+#: src/app/update.rs src/app.rs
 msgid "Update"
 msgstr "Ενημέρωση"
 
-#: src/app/update.rs:196 src/app/update.rs:265
+#: src/app/update.rs
 msgid "Could not install the update"
 msgstr "Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης"
 
-#: src/app/update.rs:229
+#: src/app/update.rs
 msgid "Kiln {version} is available in Settings"
 msgstr "Το Kiln {version} είναι διαθέσιμο στις Ρυθμίσεις"
 
-#: src/app/update.rs:238
+#: src/app/update.rs
 msgid "Kiln is up to date"
 msgstr "Το Kiln είναι ενημερωμένο"
 
-#: src/app/update.rs:285
+#: src/app/update.rs
 msgid "Kiln updated, starting again…"
 msgstr "Το Kiln ενημερώθηκε, επανεκκίνηση…"
 
-#: src/app.rs:529
+#: src/app.rs
 msgid "Enabling {label}…"
 msgstr "Ενεργοποίηση: {label}…"
 
-#: src/app.rs:531
+#: src/app.rs
 msgid "Disabling {label}…"
 msgstr "Απενεργοποίηση: {label}…"
 
-#: src/app.rs:539
+#: src/app.rs
 msgid "{label} enabled"
 msgstr "{label}: ενεργό"
 
-#: src/app.rs:541
+#: src/app.rs
 msgid "{label} disabled"
 msgstr "{label}: ανενεργό"
 
-#: src/app.rs:549
+#: src/app.rs
 msgid "Could not enable {label}"
 msgstr "Δεν ήταν δυνατή η ενεργοποίηση: {label}"
 
-#: src/app.rs:551
+#: src/app.rs
 msgid "Could not disable {label}"
 msgstr "Δεν ήταν δυνατή η απενεργοποίηση: {label}"
 
-#: src/app.rs:738 src/app.rs:823
+#: src/app.rs
 msgid "Games"
 msgstr "Παιχνίδια"
 
-#: src/app.rs:739 src/app.rs:821
+#: src/app.rs
 msgid "Recent"
 msgstr "Πρόσφατα"
 
-#: src/app.rs:740 src/app.rs:822
+#: src/app.rs
 msgid "Favourites"
 msgstr "Αγαπημένα"
 
-#: src/app.rs:741 src/app.rs:826
+#: src/app.rs
 msgid "Apps"
 msgstr "Εφαρμογές"
 
-#: src/app.rs:757 src/app.rs:1414 src/app.rs:2960
+#: src/app.rs
 msgid "Search"
 msgstr "Αναζήτηση"
 
-#: src/app.rs:759
+#: src/app.rs
 msgid "Hacks & translations"
 msgstr "Hacks και μεταφράσεις"
 
-#: src/app.rs:767
+#: src/app.rs
 msgid "{title} \"{query}\""
 msgstr "{title} «{query}»"
 
-#: src/app.rs:858
+#: src/app.rs
 msgid "Disabling"
 msgstr "Απενεργοποίηση"
 
-#: src/app.rs:979
+#: src/app.rs
 msgid "Onion version"
 msgstr "Έκδοση Onion"
 
-#: src/app.rs:983
+#: src/app.rs
 msgid "Kiln version"
 msgstr "Έκδοση Kiln"
 
-#: src/app.rs:984
+#: src/app.rs
 msgid "Used / total storage"
 msgstr "Χρησιμοποιημένος / συνολικός χώρος"
 
-#: src/app.rs:1033
+#: src/app.rs
 msgid "Share: {name}"
 msgstr "Κοινόχρηστο: {name}"
 
-#: src/app.rs:1045
+#: src/app.rs
 msgid "{service} authentication"
 msgstr "Πιστοποίηση {service}"
 
-#: src/app.rs:1056
+#: src/app.rs
 msgid "VNC framerate"
 msgstr "Ρυθμός καρέ VNC"
 
-#: src/app.rs:1057
+#: src/app.rs
 msgid "{n} fps"
 msgid_plural "{n} fps"
 msgstr[0] "{n} fps"
 msgstr[1] "{n} fps"
 
-#: src/app.rs:1062
+#: src/app.rs
 msgid "Disable services in games"
 msgstr "Απενεργοποίηση υπηρεσιών στα παιχνίδια"
 
-#: src/app.rs:1125
+#: src/app.rs
 msgid "{service} on"
 msgstr "{service} ενεργό"
 
-#: src/app.rs:1127
+#: src/app.rs
 msgid "{service} off"
 msgstr "{service} ανενεργό"
 
-#: src/app.rs:1135
+#: src/app.rs
 msgid "Turn on Wi-Fi to manage networks"
 msgstr "Ενεργοποιήστε το Wi-Fi για να διαχειριστείτε τα δίκτυα"
 
-#: src/app.rs:1140
+#: src/app.rs
 msgid "Starting Wi-Fi…"
 msgstr "Εκκίνηση Wi-Fi…"
 
-#: src/app.rs:1145
+#: src/app.rs
 msgid "no address yet"
 msgstr "χωρίς διεύθυνση ακόμα"
 
-#: src/app.rs:1149
+#: src/app.rs
 msgid "Connected to {ssid} ({ip})"
 msgstr "Συνδέθηκε στο {ssid} ({ip})"
 
-#: src/app.rs:1152
+#: src/app.rs
 msgid "Searching…"
 msgstr "Αναζήτηση…"
 
-#: src/app.rs:1154 src/app.rs:2610
+#: src/app.rs
 msgid "Connecting…"
 msgstr "Σύνδεση…"
 
-#: src/app.rs:1160
+#: src/app.rs
 msgid "Saved networks"
 msgstr "Αποθηκευμένα δίκτυα"
 
-#: src/app.rs:1162
+#: src/app.rs
 msgid "No saved networks"
 msgstr "Δεν υπάρχουν αποθηκευμένα δίκτυα"
 
-#: src/app.rs:1168
+#: src/app.rs
 msgid "Connected"
 msgstr "Συνδεδεμένο"
 
-#: src/app.rs:1170
+#: src/app.rs
 msgid "Preferred"
 msgstr "Προτιμώμενο"
 
-#: src/app.rs:1177
+#: src/app.rs
 msgid "Available networks"
 msgstr "Διαθέσιμα δίκτυα"
 
-#: src/app.rs:1180 src/i18n/mod.rs:175
+#: src/app.rs src/i18n/mod.rs
 msgctxt "network security"
 msgid "Open"
 msgstr "Ανοιχτό"
 
-#: src/app.rs:1192
+#: src/app.rs
 msgid "Saved"
 msgstr "Αποθηκευμένο"
 
-#: src/app.rs:1197
+#: src/app.rs
 msgid "Scanning…"
 msgstr "Σάρωση…"
 
-#: src/app.rs:1199
+#: src/app.rs
 msgid "Scan again"
 msgstr "Νέα σάρωση"
 
-#: src/app.rs:1202
+#: src/app.rs
 msgid "Add hidden network"
 msgstr "Προσθήκη κρυφού δικτύου"
 
-#: src/app.rs:1585 src/app.rs:1675 src/app.rs:1690
+#: src/app.rs
 msgid "Turn on Wi-Fi first"
 msgstr "Ενεργοποιήστε πρώτα το Wi-Fi"
 
-#: src/app.rs:1667
+#: src/app.rs
 msgid "Turning on Wi-Fi…"
 msgstr "Ενεργοποίηση Wi-Fi…"
 
-#: src/app.rs:1670
+#: src/app.rs
 msgid "Wi-Fi off"
 msgstr "Wi-Fi ανενεργό"
 
-#: src/app.rs:1681
+#: src/app.rs
 msgid "Starting hotspot…"
 msgstr "Εκκίνηση σημείου πρόσβασης…"
 
-#: src/app.rs:1683
+#: src/app.rs
 msgid "Hotspot off"
 msgstr "Σημείο πρόσβασης ανενεργό"
 
-#: src/app.rs:1706
+#: src/app.rs
 msgid "{service} authentication on"
 msgstr "Πιστοποίηση {service} ενεργή"
 
-#: src/app.rs:1708
+#: src/app.rs
 msgid "{service} authentication off"
 msgstr "Πιστοποίηση {service} ανενεργή"
 
-#: src/app.rs:1743
+#: src/app.rs
 msgid "Reset settings?"
 msgstr "Επαναφορά ρυθμίσεων;"
 
-#: src/app.rs:1744
+#: src/app.rs
 msgid ""
 "Volume, display, sleep timer and language go back to their defaults. Wi-Fi "
 "networks and the SD card stay as they are."
@@ -1219,35 +1201,35 @@ msgstr ""
 "Η ένταση, η οθόνη, ο χρονοδιακόπτης αναστολής και η γλώσσα επιστρέφουν στις "
 "προεπιλογές. Τα δίκτυα Wi-Fi και η κάρτα SD μένουν όπως είναι."
 
-#: src/app.rs:1751
+#: src/app.rs
 msgid "Reset"
 msgstr "Επαναφορά"
 
-#: src/app.rs:1779 src/app.rs:2633 src/app.rs:2645
+#: src/app.rs
 msgid "Password for {ssid}"
 msgstr "Κωδικός για {ssid}"
 
-#: src/app.rs:1782
+#: src/app.rs
 msgid "This network's security is not supported"
 msgstr "Η ασφάλεια αυτού του δικτύου δεν υποστηρίζεται"
 
-#: src/app.rs:1791
+#: src/app.rs
 msgid "Network name (SSID)"
 msgstr "Όνομα δικτύου (SSID)"
 
-#: src/app.rs:1831
+#: src/app.rs
 msgid "Wait until {label} is enabled"
 msgstr "Περιμένετε να ενεργοποιηθεί: {label}"
 
-#: src/app.rs:1833
+#: src/app.rs
 msgid "Wait until {label} is disabled"
 msgstr "Περιμένετε να απενεργοποιηθεί: {label}"
 
-#: src/app.rs:1847
+#: src/app.rs
 msgid "Enable {label}?"
 msgstr "Ενεργοποίηση: {label};"
 
-#: src/app.rs:1848
+#: src/app.rs
 msgid ""
 "Package Manager's \"{package}\" package is copied to the SD card. MainUI "
 "shows it from its next start."
@@ -1255,19 +1237,19 @@ msgstr ""
 "Το πακέτο «{package}» του Package Manager αντιγράφεται στην κάρτα SD. Το "
 "MainUI το δείχνει από την επόμενη εκκίνηση."
 
-#: src/app.rs:1855 src/app.rs:2439 src/app.rs:2459 src/app.rs:2945
+#: src/app.rs
 msgid "Enable"
 msgstr "Ενεργοποίηση"
 
-#: src/app.rs:1867
+#: src/app.rs
 msgid "{system} was not installed by Package Manager"
 msgstr "Το {system} δεν εγκαταστάθηκε από το Package Manager"
 
-#: src/app.rs:1877
+#: src/app.rs
 msgid "Disable {label}?"
 msgstr "Απενεργοποίηση: {label};"
 
-#: src/app.rs:1878
+#: src/app.rs
 msgid ""
 "Package Manager's files for this system are removed from the SD card. ROMs, "
 "saves and images stay."
@@ -1275,21 +1257,21 @@ msgstr ""
 "Τα αρχεία του Package Manager για αυτό το σύστημα αφαιρούνται από την κάρτα "
 "SD. Τα ROM, οι αποθηκεύσεις και οι εικόνες μένουν."
 
-#: src/app.rs:1885 src/app.rs:2437
+#: src/app.rs
 msgid "Disable"
 msgstr "Απενεργοποίηση"
 
-#: src/app.rs:2223
+#: src/app.rs
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n} αρχείο"
 msgstr[1] "{n} αρχεία"
 
-#: src/app.rs:2226
+#: src/app.rs
 msgid "Purge {label}?"
 msgstr "Διαγραφή του {label} με όλα τα δεδομένα;"
 
-#: src/app.rs:2227
+#: src/app.rs
 msgid ""
 "Deletes {files}: the game and what belongs to it, such as saves, states, its "
 "image, screenshots and per-game settings. It also leaves the favourites and "
@@ -1299,15 +1281,15 @@ msgstr ""
 "καταστάσεις, την εικόνα του, στιγμιότυπα οθόνης και ρυθμίσεις παιχνιδιού. Το "
 "αφαιρεί επίσης από τα αγαπημένα και τα πρόσφατα παιχνίδια."
 
-#: src/app.rs:2233 src/app.rs:2314
+#: src/app.rs
 msgid "Purge"
 msgstr "Διαγραφή όλων"
 
-#: src/app.rs:2237 src/i18n/mod.rs:9
+#: src/app.rs src/i18n/mod.rs
 msgid "Delete {label}?"
 msgstr "Διαγραφή του {label};"
 
-#: src/app.rs:2238
+#: src/app.rs
 msgid ""
 "Deletes {files}: only the game, with its tracks or discs if it has them, and "
 "it leaves the favourites and the recent games. Saves, states, its image and "
@@ -1317,397 +1299,395 @@ msgstr ""
 "έχει, και το αφαιρεί από τα αγαπημένα και τα πρόσφατα παιχνίδια. Οι "
 "αποθηκεύσεις, οι καταστάσεις, η εικόνα και τα στιγμιότυπα οθόνης μένουν."
 
-#: src/app.rs:2244 src/app.rs:2313 src/app.rs:2895
+#: src/app.rs
 msgid "Delete"
 msgstr "Διαγραφή"
 
-#: src/app.rs:2270
+#: src/app.rs
 msgid "{label} purged"
 msgstr "Το {label} διαγράφηκε με όλα τα δεδομένα"
 
-#: src/app.rs:2271
+#: src/app.rs
 msgid "{label} deleted"
 msgstr "Το {label} διαγράφηκε"
 
-#: src/app.rs:2274
+#: src/app.rs
 msgid "Could not delete {label}"
 msgstr "Δεν ήταν δυνατή η διαγραφή του {label}"
 
-#: src/app.rs:2295 src/app.rs:2346 src/app.rs:2375
+#: src/app.rs
 msgid "Remove from favourites"
 msgstr "Αφαίρεση από τα αγαπημένα"
 
-#: src/app.rs:2299 src/app.rs:2350 src/app.rs:2380
+#: src/app.rs
 msgid "Add to favourites"
 msgstr "Προσθήκη στα αγαπημένα"
 
-#: src/app.rs:2386
+#: src/app.rs
 msgid "Remove from recent"
 msgstr "Αφαίρεση από τα πρόσφατα"
 
-#: src/app.rs:2446
+#: src/app.rs
 msgid "Not installed by Package Manager"
 msgstr "Δεν εγκαταστάθηκε από το Package Manager"
 
-#: src/app.rs:2553
+#: src/app.rs
 msgid "No emulator runs this folder: choose one in its settings"
 msgstr ""
 "Κανένας εξομοιωτής δεν εκτελεί αυτόν τον φάκελο: επιλέξτε έναν στις "
 "ρυθμίσεις του"
 
-#: src/app.rs:2597
+#: src/app.rs
 msgid "The game is not on the SD card any more"
 msgstr "Το παιχνίδι δεν είναι πια στην κάρτα SD"
 
-#: src/app.rs:2607
+#: src/app.rs
 msgid "Already connected"
 msgstr "Ήδη συνδεδεμένο"
 
-#: src/app.rs:2615
+#: src/app.rs
 msgid "Connecting to {ssid}…"
 msgstr "Σύνδεση στο {ssid}…"
 
-#: src/app.rs:2623
+#: src/app.rs
 msgid "Password for {ssid}, empty for an open network"
 msgstr "Κωδικός για {ssid}, κενός για ανοιχτό δίκτυο"
 
-#: src/app.rs:2644
+#: src/app.rs
 msgid "The password must be 8 to 63 characters"
 msgstr "Ο κωδικός πρέπει να έχει από 8 έως 63 χαρακτήρες"
 
-#: src/app.rs:2659
+#: src/app.rs
 msgid "Settings reset"
 msgstr "Οι ρυθμίσεις επανήλθαν"
 
-#: src/app.rs:2668
+#: src/app.rs
 msgid "Added to favourites"
 msgstr "Προστέθηκε στα αγαπημένα"
 
-#: src/app.rs:2671 src/app.rs:2679
+#: src/app.rs
 msgid "Could not change the favourites"
 msgstr "Δεν ήταν δυνατή η αλλαγή των αγαπημένων"
 
-#: src/app.rs:2676
+#: src/app.rs
 msgid "Removed from favourites"
 msgstr "Αφαιρέθηκε από τα αγαπημένα"
 
-#: src/app.rs:2687
+#: src/app.rs
 msgid "Removed from recent"
 msgstr "Αφαιρέθηκε από τα πρόσφατα"
 
-#: src/app.rs:2690
+#: src/app.rs
 msgid "Could not change the recent games"
 msgstr "Δεν ήταν δυνατή η αλλαγή των πρόσφατων παιχνιδιών"
 
-#: src/app.rs:2832
+#: src/app.rs
 msgid "Forget {ssid}?"
 msgstr "Διαγραφή του {ssid};"
 
-#: src/app.rs:2833
+#: src/app.rs
 msgid "This deletes its password from the device."
 msgstr "Ο κωδικός του διαγράφεται από τη συσκευή."
 
-#: src/app.rs:2836 src/app.rs:2911
+#: src/app.rs
 msgid "Forget"
 msgstr "Διαγραφή"
 
-#: src/app.rs:2894
+#: src/app.rs
 msgid "Type"
 msgstr "Πληκτρολόγηση"
 
-#: src/app.rs:2898
+#: src/app.rs
 msgid "Symbols"
 msgstr "Σύμβολα"
 
-#: src/app.rs:2904
+#: src/app.rs
 msgid "Choose"
 msgstr "Επιλογή"
 
-#: src/app.rs:2910 src/app.rs:2915
+#: src/app.rs
 msgid "Connect"
 msgstr "Σύνδεση"
 
-#: src/app.rs:2912
+#: src/app.rs
 msgid "Prefer"
 msgstr "Προτίμηση"
 
-#: src/app.rs:2918 src/app.rs:2932 src/app.rs:2939 src/app.rs:2941
-#: src/app.rs:2947 src/app.rs:2951
+#: src/app.rs
 msgid "Menu"
 msgstr "Μενού"
 
-#: src/app.rs:2943
+#: src/app.rs
 msgid "Options"
 msgstr "Επιλογές"
 
-#: src/app.rs:2953
+#: src/app.rs
 msgid "Change"
 msgstr "Αλλαγή"
 
-#: src/app.rs:2954
+#: src/app.rs
 msgid "Toggle"
 msgstr "Εναλλαγή"
 
-#: src/app.rs:2956
+#: src/app.rs
 msgid "Select"
 msgstr "Επιλογή"
 
-#: src/app.rs:2967
+#: src/app.rs
 msgid "Filter"
 msgstr "Φίλτρο"
 
-#: src/app.rs:2969
+#: src/app.rs
 msgid "Show all"
 msgstr "Εμφάνιση όλων"
 
-#: src/app.rs:2976
+#: src/app.rs
 msgid "GameSwitcher"
 msgstr "GameSwitcher"
 
-#: src/app.rs:3124
+#: src/app.rs
 msgid "Nothing here"
 msgstr "Δεν υπάρχει τίποτα εδώ"
 
-#: src/finder/install/patches.rs:130
+#: src/finder/install/patches.rs
 msgid "Translation ({language})"
 msgstr "Μετάφραση ({language})"
 
-#: src/finder/install/thumbs.rs:53
+#: src/finder/install/thumbs.rs
 msgid "Box art"
 msgstr "Εξώφυλλο"
 
-#: src/finder/install/thumbs.rs:54
+#: src/finder/install/thumbs.rs
 msgid "Screenshot"
 msgstr "Στιγμιότυπο οθόνης"
 
-#: src/finder/install/thumbs.rs:55
+#: src/finder/install/thumbs.rs
 msgid "Title screen"
 msgstr "Οθόνη τίτλου"
 
-#: src/finder/lists.rs:129
+#: src/finder/lists.rs
 msgid "{language} translation"
 msgstr "Μετάφραση ({language})"
 
-#: src/finder/lists.rs:160
+#: src/finder/lists.rs
 msgid "queued"
 msgstr "στην ουρά"
 
-#: src/finder/lists.rs:161
+#: src/finder/lists.rs
 msgid "starting…"
 msgstr "εκκίνηση…"
 
-#: src/finder/lists.rs:162
+#: src/finder/lists.rs
 msgid "checking downloaded data…"
 msgstr "έλεγχος δεδομένων που κατέβηκαν…"
 
-#: src/finder/lists.rs:168
+#: src/finder/lists.rs
 msgid "{percent}% · {speed} MiB/s · {n} peer"
 msgid_plural "{percent}% · {speed} MiB/s · {n} peers"
 msgstr[0] "{percent}% · {speed} MiB/s · {n} peer"
 msgstr[1] "{percent}% · {speed} MiB/s · {n} peers"
 
-#: src/finder/lists.rs:177
+#: src/finder/lists.rs
 msgid "{percent}% · waiting for peers"
 msgstr "{percent}% · αναμονή για peers"
 
-#: src/finder/lists.rs:179
+#: src/finder/lists.rs
 msgid "waiting to install"
 msgstr "αναμονή για εγκατάσταση"
 
-#: src/finder/lists.rs:180
+#: src/finder/lists.rs
 msgid "waiting for its SD card"
 msgstr "αναμονή για την κάρτα SD του"
 
-#: src/finder/lists.rs:181
+#: src/finder/lists.rs
 msgid "installing…"
 msgstr "εγκατάσταση…"
 
-#: src/finder/lists.rs:182
+#: src/finder/lists.rs
 msgid "patching… {percent}%"
 msgstr "εφαρμογή patch… {percent}%"
 
-#: src/finder/lists.rs:186
+#: src/finder/lists.rs
 msgid "failed: {e}"
 msgstr "απέτυχε: {e}"
 
-#: src/finder/lists.rs:201
+#: src/finder/lists.rs
 msgid "Queued"
 msgstr "Στην ουρά"
 
-#: src/finder/lists.rs:202
+#: src/finder/lists.rs
 msgid "Starting"
 msgstr "Εκκίνηση"
 
-#: src/finder/lists.rs:210
+#: src/finder/lists.rs
 msgid "Downloading"
 msgstr "Λήψη"
 
-#: src/finder/lists.rs:214
+#: src/finder/lists.rs
 msgid "Waiting"
 msgstr "Αναμονή"
 
-#: src/finder/lists.rs:215
+#: src/finder/lists.rs
 msgid "Waiting to install"
 msgstr "Αναμονή για εγκατάσταση"
 
-#: src/finder/lists.rs:216
+#: src/finder/lists.rs
 msgid "Waiting for its SD card"
 msgstr "Αναμονή για την κάρτα SD του"
 
-#: src/finder/lists.rs:217
+#: src/finder/lists.rs
 msgid "Installing"
 msgstr "Εγκατάσταση"
 
-#: src/finder/lists.rs:226
+#: src/finder/lists.rs
 msgid "Failed"
 msgstr "Απέτυχε"
 
-#: src/finder/model/names.rs:68
+#: src/finder/model/names.rs
 msgid "betas"
 msgstr "beta"
 
-#: src/finder/model/names.rs:69
+#: src/finder/model/names.rs
 msgid "protos"
 msgstr "πρωτότυπα"
 
-#: src/finder/model/names.rs:70
+#: src/finder/model/names.rs
 msgid "demos"
 msgstr "demo"
 
-#: src/finder/model/names.rs:71
+#: src/finder/model/names.rs
 msgid "pirates"
 msgstr "πειρατικά"
 
-#: src/finder/model/names.rs:72
+#: src/finder/model/names.rs
 msgid "unlicensed"
 msgstr "χωρίς άδεια"
 
-#: src/finder/model/names.rs:73
+#: src/finder/model/names.rs
 msgid "aftermarket"
 msgstr "τρίτων"
 
-#: src/net/networkmanager.rs:91 src/net.rs:372
+#: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
 msgstr "Το {ssid} διαγράφηκε"
 
-#: src/net/networkmanager.rs:94 src/net.rs:373
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not forget {ssid}"
 msgstr "Δεν ήταν δυνατή η διαγραφή του {ssid}"
 
-#: src/net/networkmanager.rs:118 src/net.rs:388
+#: src/net/networkmanager.rs src/net.rs
 msgid "{ssid} is now preferred"
 msgstr "Το {ssid} είναι πλέον το προτιμώμενο"
 
-#: src/net/networkmanager.rs:121 src/net.rs:389
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not save the network list"
 msgstr "Δεν ήταν δυνατή η αποθήκευση της λίστας δικτύων"
 
-#: src/net/networkmanager.rs:132
+#: src/net/networkmanager.rs
 msgid "Could not change Wi-Fi"
 msgstr "Δεν ήταν δυνατή η αλλαγή του Wi-Fi"
 
-#: src/net/networkmanager.rs:189 src/net/networkmanager.rs:247 src/net.rs:541
-#: src/net.rs:592
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not connect to {ssid}"
 msgstr "Δεν ήταν δυνατή η σύνδεση στο {ssid}"
 
-#: src/net/networkmanager.rs:243 src/net.rs:567
+#: src/net/networkmanager.rs src/net.rs
 msgid "Connected to {ssid}"
 msgstr "Συνδέθηκε στο {ssid}"
 
-#: src/net/networkmanager.rs:245 src/net.rs:590
+#: src/net/networkmanager.rs src/net.rs
 msgid "Could not connect to {ssid}: check the password"
 msgstr "Δεν ήταν δυνατή η σύνδεση στο {ssid}: ελέγξτε τον κωδικό"
 
-#: src/net.rs:347
+#: src/net.rs
 msgid "Already connected to {ssid}"
 msgstr "Ήδη συνδεδεμένο στο {ssid}"
 
-#: src/net.rs:362 src/net.rs:461
+#: src/net.rs
 msgid "Could not reach wpa_supplicant"
 msgstr "Δεν ήταν δυνατή η επικοινωνία με το wpa_supplicant"
 
-#: src/net.rs:440
+#: src/net.rs
 msgid "network {id}"
 msgstr "δίκτυο {id}"
 
-#: src/net.rs:493
+#: src/net.rs
 msgid "Could not set up {ssid}"
 msgstr "Δεν ήταν δυνατή η ρύθμιση του {ssid}"
 
-#: src/net.rs:568
+#: src/net.rs
 msgid "Connected to {ssid}, but could not save it"
 msgstr "Συνδέθηκε στο {ssid}, αλλά δεν ήταν δυνατή η αποθήκευση"
 
-#: src/os/rg35xxsp/apps.rs:57
+#: src/os/rg35xxsp/apps.rs
 msgid "Music"
 msgstr "Μουσική"
 
-#: src/os/rg35xxsp/apps.rs:63
+#: src/os/rg35xxsp/apps.rs
 msgid "Video"
 msgstr "Βίντεο"
 
-#: src/os/rg35xxsp/apps.rs:70
+#: src/os/rg35xxsp/apps.rs
 msgid "E-book"
 msgstr "Ηλεκτρονικά βιβλία"
 
-#: src/os/rg35xxsp/apps.rs:77
+#: src/os/rg35xxsp/apps.rs
 msgid "File Manager"
 msgstr "Διαχείριση αρχείων"
 
-#: src/settings.rs:80
+#: src/settings.rs
 msgid "Icon"
 msgstr "Εικονίδιο"
 
-#: src/settings.rs:81
+#: src/settings.rs
 msgid "Percentage and icon"
 msgstr "Ποσοστό και εικονίδιο"
 
-#: src/settings.rs:82
+#: src/settings.rs
 msgid "Percentage in icon"
 msgstr "Ποσοστό στο εικονίδιο"
 
-#: src/settings.rs:111
+#: src/settings.rs
 msgid "Dark"
 msgstr "Σκούρο"
 
-#: src/settings.rs:112
+#: src/settings.rs
 msgid "Light"
 msgstr "Φωτεινό"
 
-#: src/settings.rs:153
+#: src/settings.rs
 msgid "Orange"
 msgstr "Πορτοκαλί"
 
-#: src/settings.rs:154
+#: src/settings.rs
 msgid "Yellow"
 msgstr "Κίτρινο"
 
-#: src/settings.rs:155
+#: src/settings.rs
 msgid "Green"
 msgstr "Πράσινο"
 
-#: src/settings.rs:156
+#: src/settings.rs
 msgid "Teal"
 msgstr "Γαλαζοπράσινο"
 
-#: src/settings.rs:157
+#: src/settings.rs
 msgid "Blue"
 msgstr "Μπλε"
 
-#: src/settings.rs:158
+#: src/settings.rs
 msgid "Purple"
 msgstr "Μωβ"
 
-#: src/settings.rs:159
+#: src/settings.rs
 msgid "Pink"
 msgstr "Ροζ"
 
-#: src/settings.rs:160
+#: src/settings.rs
 msgid "Red"
 msgstr "Κόκκινο"
 
-#: src/systems/folders.rs:53
+#: src/systems/folders.rs
 msgid ""
 "MAME romset: games also get their parent and BIOS zips, and their CHD when "
 "they have one"
@@ -1715,7 +1695,7 @@ msgstr ""
 "Romset MAME: τα παιχνίδια παίρνουν και τα zip του γονικού και του BIOS, και "
 "το CHD τους όταν έχουν"
 
-#: src/systems/folders.rs:66
+#: src/systems/folders.rs
 msgid ""
 "FBNeo romset: games get the FBNeo core, clones and BIOS-based games their "
 "parent/BIOS zips"
@@ -1723,7 +1703,7 @@ msgstr ""
 "Romset FBNeo: τα παιχνίδια παίρνουν τον πυρήνα FBNeo, οι κλώνοι και τα "
 "παιχνίδια με BIOS τα zip του γονικού ή του BIOS"
 
-#: src/systems/folders.rs:71
+#: src/systems/folders.rs
 msgid ""
 "FBNeo romset, vertical games only: clones and BIOS-based games get their "
 "parent/BIOS zips"
@@ -1731,7 +1711,7 @@ msgstr ""
 "Romset FBNeo, μόνο κάθετα παιχνίδια: οι κλώνοι και τα παιχνίδια με BIOS "
 "παίρνουν τα zip του γονικού ή του BIOS"
 
-#: src/systems/folders.rs:75
+#: src/systems/folders.rs
 msgid ""
 "HBMAME merged romset: a zip holds the original game, which NebulARM starts, "
 "and its HBMAME hacks, which it does not"
@@ -1739,7 +1719,7 @@ msgstr ""
 "Συγχωνευμένο romset HBMAME: ένα zip περιέχει το αρχικό παιχνίδι, που το "
 "NebulARM ξεκινά, και τα hack HBMAME του, που δεν τα ξεκινά"
 
-#: src/systems/folders.rs:142
+#: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Επιλεγμένες κασέτες από το BBS της Lexaloffle"
 
