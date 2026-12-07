@@ -1,6 +1,6 @@
 //! The transports against real servers, which `app/tools/test-servers.sh`
-//! starts in containers: Samba, Apache's WebDAV, nginx, vsftpd, ProFTPD
-//! and OpenSSH. The tests of each transport's own module
+//! starts in containers: Samba, Apache's WebDAV, rclone's WebDAV, nginx,
+//! vsftpd, ProFTPD and OpenSSH. The tests of each transport's own module
 //! talk to servers written for the test, which answer as the client
 //! expects; these find what real servers do otherwise.
 //!
@@ -246,6 +246,51 @@ fn reads_the_tree(url: &str, credentials: &str, versions: bool) {
     });
 }
 
+/// Writes a new file in folders that do not exist yet on the share `url`,
+/// replaces it at its version, refuses a write at an old version or over a
+/// file expected to be absent, and deletes the file twice.
+#[cfg(any(feature = "webdav", feature = "smb"))]
+fn writes_renames_and_deletes(url: &str, credentials: &str) {
+    use crate::finder::transport::share::{Changed, Expect};
+
+    let ctx = context(credentials);
+    let share = opener::open_share(url, &ctx).unwrap_or_else(|e| panic!("opening {url}: {e:#}"));
+    let dir = format!("{}/Saves/gba/", unique("share"));
+    let path = format!("{dir}Game #1.srm");
+    run(async {
+        assert_eq!(share.version(&path).await.unwrap(), None);
+        let first = share.put(&path, b"one", Expect::Absent).await.unwrap();
+        assert_eq!(share.version(&path).await.unwrap().as_ref(), Some(&first));
+        let listed = share.list(&dir).await.unwrap();
+        assert_eq!(listed.len(), 1, "{listed:?}");
+        assert_eq!(listed[0].version.as_ref(), Some(&first));
+
+        let err = share.put(&path, b"two", Expect::Absent).await.unwrap_err();
+        assert!(err.is::<Changed>(), "{err:#}");
+        let second = share
+            .put(&path, b"two", Expect::Version(first.clone()))
+            .await
+            .unwrap();
+        // A file of the same size has a version of its own.
+        assert_ne!(second, first);
+        let err = share
+            .put(&path, b"third", Expect::Version(first))
+            .await
+            .unwrap_err();
+        assert!(err.is::<Changed>(), "{err:#}");
+        let listed = share.list(&dir).await.unwrap();
+        assert_eq!(listed.len(), 1, "a temporary file is left: {listed:?}");
+        assert_eq!(listed[0].version.as_ref(), Some(&second));
+        let progress = Progress::default();
+        let data = share.read_range(&listed[0], 0, 3, &progress).await.unwrap();
+        assert_eq!(data, b"two");
+
+        share.delete(&path).await.unwrap();
+        assert_eq!(share.version(&path).await.unwrap(), None);
+        share.delete(&path).await.unwrap();
+    });
+}
+
 /// A pin that no certificate or host key has.
 #[cfg(any(feature = "http", feature = "webdav", feature = "ftp"))]
 const WRONG_PIN: &str = "sha256:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF";
@@ -326,6 +371,12 @@ mod samba {
         let err = run(refused(&*open(&format!("{}/pub/", base()), &ctx)));
         assert!(err.contains("refused"), "{err}");
     }
+
+    #[test]
+    #[ignore = "needs the servers of app/tools/test-servers.sh"]
+    fn writes_renames_and_deletes() {
+        super::writes_renames_and_deletes(&format!("{}/rw/", base()), &login(&base(), ""));
+    }
 }
 
 #[cfg(feature = "webdav")]
@@ -370,6 +421,22 @@ mod apache {
     fn pins_the_certificate() {
         let base = var("KILN_TEST_WEBDAVS");
         super::pins_the_certificate(&base, &format!("{base}/auth/"), true);
+    }
+
+    #[test]
+    #[ignore = "needs the servers of app/tools/test-servers.sh"]
+    fn writes_renames_and_deletes() {
+        super::writes_renames_and_deletes(&format!("{}/rw/", base()), "");
+    }
+}
+
+/// `rclone serve webdav` ignores If-Match and writes a PUT in place.
+#[cfg(feature = "webdav")]
+mod rclone {
+    #[test]
+    #[ignore = "needs the servers of app/tools/test-servers.sh"]
+    fn writes_renames_and_deletes() {
+        super::writes_renames_and_deletes(&format!("{}/", super::var("KILN_TEST_RCLONE")), "");
     }
 }
 

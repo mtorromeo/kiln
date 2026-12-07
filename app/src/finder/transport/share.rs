@@ -1,0 +1,439 @@
+//! Writes to a file share: the transports that can change files on their
+//! server, beside the read-only [`Transport`].
+//!
+//! A [`Share`] is a transport whose root is a folder it can write to. It
+//! reads a file's version, writes a whole file, and deletes a file. Paths
+//! are relative to the root, as for [`Transport`].
+//!
+//! [`Share::put`] never leaves a partial file under the file's own name.
+//! It writes the data to a temporary file in the same folder, then renames
+//! that file over the old one. A server that writes a request's body in
+//! place, as `rclone serve webdav` does, would otherwise keep the first
+//! bytes of a cut upload, with a new version, as the file itself. The
+//! folders missing on the way to the file are made first.
+//!
+//! The write is conditional on what the caller last saw at the path, an
+//! [`Expect`]:
+//! - [`Expect::Absent`] renames without replacing, so the server refuses
+//!   the rename when a file has come in the meantime. WebDAV sends
+//!   `Overwrite: F` and SMB leaves out `ReplaceIfExists`.
+//! - [`Expect::Version`] reads the file's version again just before the
+//!   rename, and renames over the file only when the version is the one
+//!   expected. A write by another client between that read and the rename
+//!   goes unnoticed. WebDAV's `If-Match` does not close that gap. On a
+//!   `PUT` it would apply to the final name, where some servers write the
+//!   body in place, and on a `MOVE` it applies to the source.
+//!   `rclone serve webdav` ignores `If-Match` and `If-None-Match` on a
+//!   `PUT`, and answers 412 to an `If` header with an ETag even when the
+//!   ETag matches.
+//!
+//! A failed condition is the error [`Changed`]. A version is a string that
+//! compares equal for the same file, as [`RemoteFile::version`] in a
+//! listing gives it.
+//!
+//! WebDAV and SMB are shares. Each implements [`FileOps`], the few
+//! operations on its server, and [`Share::put`] is built on them.
+//!
+//! [`RemoteFile::version`]: super::RemoteFile::version
+
+use std::future::Future;
+use std::sync::atomic::{AtomicU32, Ordering};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+use anyhow::{Context as _, Result};
+
+use super::{BoxFuture, Transport};
+
+/// What a write expects to find at its path.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Expect {
+    /// No file.
+    Absent,
+    /// The file with this version.
+    Version(String),
+}
+
+/// The file at the path of a write was not the one the write expected.
+#[derive(Debug, thiserror::Error)]
+#[error("the file changed on the server")]
+pub struct Changed;
+
+/// The error of a write whose folder does not exist. [`Share::put`] makes
+/// the folders and writes again.
+#[derive(Debug, thiserror::Error)]
+#[error("the folder does not exist")]
+pub struct MissingFolder;
+
+/// A transport that writes to its root folder.
+pub trait Share: Transport {
+    /// The version of the file at `path`, or `None` when there is none.
+    fn version<'a>(&'a self, path: &'a str) -> BoxFuture<'a, Result<Option<String>>>;
+
+    /// Writes `data` as the file at `path`, when the file there is the one
+    /// `expect` names, and gives the new file's version. Another file
+    /// there is the error [`Changed`], and leaves it as it was.
+    fn put<'a>(
+        &'a self,
+        path: &'a str,
+        data: &'a [u8],
+        expect: Expect,
+    ) -> BoxFuture<'a, Result<String>>;
+
+    /// Deletes the file at `path`. A file that is not there is no error.
+    fn delete<'a>(&'a self, path: &'a str) -> BoxFuture<'a, Result<()>>;
+}
+
+/// The operations on a share's server that [`Share`] is made of. Paths
+/// are relative to the root.
+pub trait FileOps: Send + Sync {
+    /// The version of the file at `path`, or `None` when there is none.
+    fn version(&self, path: &str) -> impl Future<Output = Result<Option<String>>> + Send;
+
+    /// Writes `data` as the file at `path`, replacing any file there. A
+    /// folder of the path that does not exist is the error
+    /// [`MissingFolder`].
+    fn write(&self, path: &str, data: &[u8]) -> impl Future<Output = Result<()>> + Send;
+
+    /// Makes the folder `path`, whose parent exists. A folder already
+    /// there is no error.
+    fn make_folder(&self, path: &str) -> impl Future<Output = Result<()>> + Send;
+
+    /// Renames the file `from` to `to`, in the same folder. With `replace`
+    /// a file at `to` is replaced, else it is the error [`Changed`].
+    fn rename(
+        &self,
+        from: &str,
+        to: &str,
+        replace: bool,
+    ) -> impl Future<Output = Result<()>> + Send;
+
+    /// Deletes the file at `path`. A file that is not there is no error.
+    fn delete(&self, path: &str) -> impl Future<Output = Result<()>> + Send;
+}
+
+impl<T: FileOps + Transport> Share for T {
+    fn version<'a>(&'a self, path: &'a str) -> BoxFuture<'a, Result<Option<String>>> {
+        Box::pin(FileOps::version(self, path))
+    }
+
+    fn put<'a>(
+        &'a self,
+        path: &'a str,
+        data: &'a [u8],
+        expect: Expect,
+    ) -> BoxFuture<'a, Result<String>> {
+        Box::pin(put(self, path, data, expect))
+    }
+
+    fn delete<'a>(&'a self, path: &'a str) -> BoxFuture<'a, Result<()>> {
+        Box::pin(FileOps::delete(self, path))
+    }
+}
+
+/// The prefix of the temporary files. The downloads name their partial
+/// files the same way.
+const TEMP_PREFIX: &str = ".kiln-";
+
+/// A name for the temporary file of a write to `path`, in its folder. The
+/// time in nanoseconds, the process and a counter make it differ from the
+/// name of any other write, also one from another console.
+fn temp_path(path: &str) -> String {
+    static COUNT: AtomicU32 = AtomicU32::new(0);
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| d.as_nanos());
+    let n = COUNT.fetch_add(1, Ordering::Relaxed);
+    let (dir, name) = split(path);
+    format!(
+        "{dir}{TEMP_PREFIX}{nanos:x}-{:x}-{n}-{name}",
+        std::process::id()
+    )
+}
+
+/// The folder of `path`, with its trailing `/` or empty, and the name.
+fn split(path: &str) -> (&str, &str) {
+    match path.rfind('/') {
+        Some(i) => path.split_at(i + 1),
+        None => ("", path),
+    }
+}
+
+/// The folders of `path` below the root, the outermost first.
+fn folders(path: &str) -> impl Iterator<Item = &str> {
+    path.match_indices('/').map(|(i, _)| &path[..i])
+}
+
+/// Writes `data` to `path` through a temporary file, as [`Share::put`]
+/// says.
+async fn put(ops: &impl FileOps, path: &str, data: &[u8], expect: Expect) -> Result<String> {
+    let temp = temp_path(path);
+    let written = async {
+        match ops.write(&temp, data).await {
+            Err(e) if e.is::<MissingFolder>() => {
+                for dir in folders(path) {
+                    ops.make_folder(dir)
+                        .await
+                        .with_context(|| format!("making the folder {dir}"))?;
+                }
+                ops.write(&temp, data).await?;
+            }
+            other => other?,
+        }
+        let mut version = ops
+            .version(&temp)
+            .await?
+            .with_context(|| format!("{temp}: the server gives no version of the file"))?;
+        // FTP and SFTP count a file's version in whole seconds, and so does
+        // nginx's ETag. A write of a file of the same size in the same second
+        // would get the version it replaces, so it waits a second and writes
+        // the temporary file again. ProFTPD without AllowOverwrite refuses to
+        // write over a file, hence the delete.
+        if let Expect::Version(old) = &expect
+            && *old == version
+        {
+            tokio::time::sleep(Duration::from_secs(1)).await;
+            ops.delete(&temp).await?;
+            ops.write(&temp, data).await?;
+            version = ops
+                .version(&temp)
+                .await?
+                .with_context(|| format!("{temp}: the server gives no version of the file"))?;
+            if *old == version {
+                anyhow::bail!("{temp}: the server keeps the version {version}");
+            }
+        }
+        match &expect {
+            Expect::Absent => ops.rename(&temp, path, false).await?,
+            Expect::Version(v) => {
+                if ops.version(path).await?.as_ref() != Some(v) {
+                    return Err(Changed.into());
+                }
+                ops.rename(&temp, path, true).await?;
+            }
+        }
+        // Only this write wrote the temporary file, while a read of `path`
+        // after the rename could find a later write by another client.
+        // Samba and `rclone serve webdav` keep the version through the
+        // rename. A server that gives the renamed file a new ETag makes the
+        // next read of the file find a change.
+        Ok(version)
+    }
+    .await;
+    // A write cut halfway may have left part of the temporary file.
+    if written.is_err()
+        && let Err(e) = ops.delete(&temp).await
+    {
+        tracing::debug!("deleting {temp}: {e:#}");
+    }
+    written
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::{BTreeMap, BTreeSet};
+    use std::sync::Mutex;
+    use std::sync::atomic::AtomicBool;
+
+    use super::*;
+
+    /// Files and folders in memory, with a version that grows at each
+    /// write, or with `coarse` the time of the write in whole seconds.
+    #[derive(Default)]
+    struct Memory {
+        files: Mutex<BTreeMap<String, (Vec<u8>, u32)>>,
+        folders: Mutex<BTreeSet<String>>,
+        next: AtomicU32,
+        coarse: AtomicBool,
+        /// A file another client writes when the next rename comes.
+        race: Mutex<Option<String>>,
+    }
+
+    impl Memory {
+        fn with(files: &[&str]) -> Memory {
+            let m = Memory::default();
+            for f in files {
+                m.add(f, b"old");
+            }
+            m
+        }
+
+        fn add(&self, path: &str, data: &[u8]) {
+            let v = if self.coarse.load(Ordering::Relaxed) {
+                let secs = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
+                u32::try_from(secs.as_secs()).unwrap()
+            } else {
+                self.next.fetch_add(1, Ordering::Relaxed)
+            };
+            let mut folders = self.folders.lock().unwrap();
+            for dir in folders_of(path) {
+                folders.insert(dir.to_owned());
+            }
+            self.files
+                .lock()
+                .unwrap()
+                .insert(path.to_owned(), (data.to_vec(), v));
+        }
+
+        fn names(&self) -> Vec<String> {
+            self.files.lock().unwrap().keys().cloned().collect()
+        }
+
+        fn data(&self, path: &str) -> Option<Vec<u8>> {
+            self.files.lock().unwrap().get(path).map(|f| f.0.clone())
+        }
+
+        fn version_now(&self, path: &str) -> Option<String> {
+            self.files
+                .lock()
+                .unwrap()
+                .get(path)
+                .map(|f| format!("v{}", f.1))
+        }
+    }
+
+    fn folders_of(path: &str) -> Vec<&str> {
+        folders(path).collect()
+    }
+
+    impl FileOps for Memory {
+        async fn version(&self, path: &str) -> Result<Option<String>> {
+            Ok(self.version_now(path))
+        }
+
+        async fn write(&self, path: &str, data: &[u8]) -> Result<()> {
+            let (dir, _) = split(path);
+            let dir = dir.trim_end_matches('/');
+            if !dir.is_empty() && !self.folders.lock().unwrap().contains(dir) {
+                return Err(MissingFolder.into());
+            }
+            self.add(path, data);
+            Ok(())
+        }
+
+        async fn make_folder(&self, path: &str) -> Result<()> {
+            let (parent, _) = split(path);
+            let parent = parent.trim_end_matches('/');
+            let mut folders = self.folders.lock().unwrap();
+            anyhow::ensure!(parent.is_empty() || folders.contains(parent), "no parent");
+            folders.insert(path.to_owned());
+            Ok(())
+        }
+
+        async fn rename(&self, from: &str, to: &str, replace: bool) -> Result<()> {
+            if let Some(other) = self.race.lock().unwrap().take() {
+                self.add(&other, b"theirs");
+            }
+            let mut files = self.files.lock().unwrap();
+            if !replace && files.contains_key(to) {
+                return Err(Changed.into());
+            }
+            let file = files.remove(from).context("no file")?;
+            files.insert(to.to_owned(), file);
+            Ok(())
+        }
+
+        async fn delete(&self, path: &str) -> Result<()> {
+            self.files.lock().unwrap().remove(path);
+            Ok(())
+        }
+    }
+
+    fn run<F: Future>(f: F) -> F::Output {
+        tokio::runtime::Builder::new_current_thread()
+            .enable_time()
+            .build()
+            .unwrap()
+            .block_on(f)
+    }
+
+    #[test]
+    fn a_temporary_name_is_in_the_folder_and_differs_each_time() {
+        let a = temp_path("Saves/gba/Game.srm");
+        let b = temp_path("Saves/gba/Game.srm");
+        assert_ne!(a, b);
+        assert!(a.starts_with("Saves/gba/.kiln-"), "{a}");
+        assert!(a.ends_with("-Game.srm"), "{a}");
+        assert!(!a["Saves/gba/".len()..].contains('/'));
+        assert!(temp_path("x.srm").starts_with(".kiln-"));
+    }
+
+    #[test]
+    fn the_folders_of_a_path_start_at_the_root() {
+        assert_eq!(folders_of("Saves/gba/Game.srm"), ["Saves", "Saves/gba"]);
+        assert!(folders_of("Game.srm").is_empty());
+    }
+
+    #[test]
+    fn writes_a_new_file_and_makes_its_folders() {
+        let m = Memory::default();
+        let v = run(put(&m, "Saves/gba/Game.srm", b"new", Expect::Absent)).unwrap();
+        assert_eq!(m.names(), ["Saves/gba/Game.srm"]);
+        assert_eq!(m.data("Saves/gba/Game.srm").unwrap(), b"new");
+        assert_eq!(m.version_now("Saves/gba/Game.srm"), Some(v));
+    }
+
+    #[test]
+    fn a_new_file_does_not_replace_one_already_there() {
+        let m = Memory::with(&["Saves/Game.srm"]);
+        let err = run(put(&m, "Saves/Game.srm", b"new", Expect::Absent)).unwrap_err();
+        assert!(err.is::<Changed>(), "{err:#}");
+        assert_eq!(m.names(), ["Saves/Game.srm"]);
+        assert_eq!(m.data("Saves/Game.srm").unwrap(), b"old");
+    }
+
+    #[test]
+    fn replaces_the_version_expected() {
+        let m = Memory::with(&["Saves/Game.srm"]);
+        let old = m.version_now("Saves/Game.srm").unwrap();
+        let new = run(put(
+            &m,
+            "Saves/Game.srm",
+            b"new",
+            Expect::Version(old.clone()),
+        ))
+        .unwrap();
+        assert_ne!(new, old);
+        assert_eq!(m.names(), ["Saves/Game.srm"]);
+        assert_eq!(m.data("Saves/Game.srm").unwrap(), b"new");
+        assert_eq!(m.version_now("Saves/Game.srm"), Some(new));
+    }
+
+    #[test]
+    fn another_version_is_a_change_and_stays() {
+        let m = Memory::with(&["Saves/Game.srm"]);
+        let err = run(put(
+            &m,
+            "Saves/Game.srm",
+            b"new",
+            Expect::Version("v99".into()),
+        ))
+        .unwrap_err();
+        assert!(err.is::<Changed>(), "{err:#}");
+        assert_eq!(m.names(), ["Saves/Game.srm"]);
+        assert_eq!(m.data("Saves/Game.srm").unwrap(), b"old");
+    }
+
+    #[test]
+    fn a_file_gone_is_a_change() {
+        let m = Memory::with(&["Saves/Other.srm"]);
+        let err = run(put(
+            &m,
+            "Saves/Game.srm",
+            b"new",
+            Expect::Version("v0".into()),
+        ))
+        .unwrap_err();
+        assert!(err.is::<Changed>(), "{err:#}");
+        assert_eq!(m.names(), ["Saves/Other.srm"]);
+    }
+
+    #[test]
+    fn a_file_that_comes_before_the_rename_stops_a_new_file() {
+        let m = Memory::default();
+        *m.race.lock().unwrap() = Some("Game.srm".into());
+        let err = run(put(&m, "Game.srm", b"new", Expect::Absent)).unwrap_err();
+        assert!(err.is::<Changed>(), "{err:#}");
+        assert_eq!(m.names(), ["Game.srm"]);
+        assert_eq!(m.data("Game.srm").unwrap(), b"theirs");
+    }
+}

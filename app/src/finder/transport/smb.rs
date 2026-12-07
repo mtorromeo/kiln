@@ -16,19 +16,29 @@
 //! ([`smb2::FileReader`]) in chunks of [`CHUNK`] bytes, so a download holds
 //! one chunk in memory at a time.
 //!
+//! A folder root is also a [`Share`]. A write goes to a temporary file,
+//! and a rename puts that file in place. The rename has `ReplaceIfExists`
+//! when it replaces the old file. For a file that must not exist yet it
+//! leaves the flag out, so the server refuses it when the name is taken.
+//! A version is the file's size and last-write time, which a rename
+//! keeps.
+//!
 //! [`Credentials::login`]: crate::finder::model::credentials::Credentials::login
 
 use std::io::SeekFrom;
 use std::path::Path;
 use std::time::Duration;
 
-use anyhow::{Context as _, Result, bail};
+use anyhow::{Context as _, Result, bail, ensure};
 use smb2::pack::FileTime;
-use smb2::{ClientConfig, DirectoryEntry, ErrorKind, FileInfo, FileReader, SmbClient, Tree};
+use smb2::{
+    ClientConfig, DirectoryEntry, ErrorKind, FileInfo, FileReader, RenameOptions, SmbClient, Tree,
+};
 use tokio::io::{AsyncSeekExt, AsyncWriteExt};
 use tokio::sync::Mutex;
 use url::Url;
 
+use super::share::{Changed, FileOps, MissingFolder, Share};
 use super::{BoxFuture, Context, Control, Downloaded, RemoteFile, Resume, Support, Transport};
 use crate::finder::transport::Progress;
 
@@ -152,27 +162,38 @@ pub struct SmbTransport {
 /// Opens the transport on `url`, its root. It connects on the first
 /// operation.
 pub fn open(url: &str, ctx: &Context) -> Result<Box<dyn Transport>> {
-    let target = Target::parse(url)?;
-    let login = ctx.credentials.login(url)?;
-    let user = login.user.unwrap_or_default();
-    let (domain, user) = split_domain(&user);
-    let config = ClientConfig {
-        addr: target.addr(),
-        timeout: CONNECT_TIMEOUT,
-        username: user.to_owned(),
-        password: login.password.unwrap_or_default(),
-        domain: domain.to_owned(),
-        auto_reconnect: true,
-        ..ClientConfig::default()
-    };
-    Ok(Box::new(SmbTransport {
-        target,
-        config,
-        session: Mutex::new(None),
-    }))
+    Ok(Box::new(SmbTransport::new(url, ctx)?))
+}
+
+/// Opens a [`Share`] on the folder `url`, its root, which ends with `/`.
+/// It connects on the first operation.
+#[cfg_attr(not(test), expect(dead_code, reason = "nothing writes to a share yet"))]
+pub fn open_share(url: &str, ctx: &Context) -> Result<Box<dyn Share>> {
+    Ok(Box::new(SmbTransport::new(url, ctx)?))
 }
 
 impl SmbTransport {
+    fn new(url: &str, ctx: &Context) -> Result<SmbTransport> {
+        let target = Target::parse(url)?;
+        let login = ctx.credentials.login(url)?;
+        let user = login.user.unwrap_or_default();
+        let (domain, user) = split_domain(&user);
+        let config = ClientConfig {
+            addr: target.addr(),
+            timeout: CONNECT_TIMEOUT,
+            username: user.to_owned(),
+            password: login.password.unwrap_or_default(),
+            domain: domain.to_owned(),
+            auto_reconnect: true,
+            ..ClientConfig::default()
+        };
+        Ok(SmbTransport {
+            target,
+            config,
+            session: Mutex::new(None),
+        })
+    }
+
     /// Runs `op` on the session, connecting first when there is none. A
     /// failed operation drops the session, so the next one connects again.
     async fn with_session<T>(
@@ -437,6 +458,77 @@ impl Transport for SmbTransport {
         ctl: Control<'a>,
     ) -> BoxFuture<'a, Result<Downloaded>> {
         Box::pin(self.run_download(file, dest, resume, ctl))
+    }
+}
+
+/// The writes of a share. `smb2` names a missing file or folder
+/// [`ErrorKind::NotFound`], and a name already taken
+/// [`ErrorKind::AlreadyExists`].
+impl FileOps for SmbTransport {
+    async fn version(&self, path: &str) -> Result<Option<String>> {
+        let path = self.join(path);
+        self.with_session(async |s| match s.client.stat(&mut s.tree, &path).await {
+            Ok(info) => Ok(Some(info_version(&info))),
+            Err(e) if e.kind() == ErrorKind::NotFound => Ok(None),
+            Err(e) => Err(e),
+        })
+        .await
+        .with_context(|| format!("reading {path}"))
+    }
+
+    async fn write(&self, path: &str, data: &[u8]) -> Result<()> {
+        let path = self.join(path);
+        let written = self
+            .with_session(
+                async |s| match s.client.write_file(&s.tree, &path, data).await {
+                    Ok(_) => Ok(true),
+                    Err(e) if e.kind() == ErrorKind::NotFound => Ok(false),
+                    Err(e) => Err(e),
+                },
+            )
+            .await
+            .with_context(|| format!("writing {path}"))?;
+        ensure!(written, MissingFolder);
+        Ok(())
+    }
+
+    async fn make_folder(&self, path: &str) -> Result<()> {
+        let path = self.join(path);
+        self.with_session(
+            async |s| match s.client.create_directory(&s.tree, &path).await {
+                Err(e) if e.kind() != ErrorKind::AlreadyExists => Err(e),
+                _ => Ok(()),
+            },
+        )
+        .await
+        .with_context(|| format!("making the folder {path}"))
+    }
+
+    async fn rename(&self, from: &str, to: &str, replace: bool) -> Result<()> {
+        let (from, to) = (self.join(from), self.join(to));
+        let options = RenameOptions::new().replace_if_exists(replace);
+        let renamed = self
+            .with_session(async |s| {
+                match s.client.rename_with(&s.tree, &from, &to, options).await {
+                    Ok(()) => Ok(true),
+                    Err(e) if !replace && e.kind() == ErrorKind::AlreadyExists => Ok(false),
+                    Err(e) => Err(e),
+                }
+            })
+            .await
+            .with_context(|| format!("renaming {from} to {to}"))?;
+        ensure!(renamed, Changed);
+        Ok(())
+    }
+
+    async fn delete(&self, path: &str) -> Result<()> {
+        let path = self.join(path);
+        self.with_session(async |s| match s.client.delete_file(&s.tree, &path).await {
+            Err(e) if e.kind() != ErrorKind::NotFound => Err(e),
+            _ => Ok(()),
+        })
+        .await
+        .with_context(|| format!("deleting {path}"))
     }
 }
 

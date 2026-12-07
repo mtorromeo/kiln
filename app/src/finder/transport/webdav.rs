@@ -16,6 +16,12 @@
 //! replaces it with a pin (`transport::tls`). A server with neither uses
 //! the worker's client.
 //!
+//! A folder root is also a [`Share`]. A write is a `PUT` of a temporary
+//! file and a `MOVE` to the file's name, with `Overwrite: F` for a file
+//! that must not exist yet. A missing folder is made with `MKCOL`. A
+//! version read before a write is a `PROPFIND` with `Depth: 0`, so it has
+//! the form of a listing's version.
+//!
 //! A root whose URL does not end with `/` is a single file. Its listing is
 //! that one file, with an empty path, and an empty path names it in the
 //! other operations.
@@ -32,6 +38,7 @@ use reqwest::{Method, RequestBuilder, Response, StatusCode};
 use tokio::io::{AsyncSeekExt, AsyncWriteExt, BufWriter};
 use url::Url;
 
+use super::share::{Changed, FileOps, MissingFolder, Share};
 use super::{BoxFuture, Context, Control, Downloaded, RemoteFile, Resume, Support, Transport, tls};
 use crate::finder::model::credentials::Login;
 use crate::finder::model::sources::Scheme;
@@ -59,16 +66,14 @@ pub struct WebdavTransport {
 
 /// Opens the transport on `url`, its root. It sends no request.
 pub fn open(url: &str, ctx: &Context) -> Result<Box<dyn Transport>> {
-    let scheme = Scheme::of(url)?;
-    let login = ctx.credentials.login(url)?;
-    let root = http_url(url, scheme)?;
-    let http = client(scheme, &login, &ctx.http)?;
-    Ok(Box::new(WebdavTransport {
-        root,
-        http,
-        user: login.user,
-        password: login.password,
-    }))
+    Ok(Box::new(WebdavTransport::new(url, ctx)?))
+}
+
+/// Opens a [`Share`] on the folder `url`, its root, which ends with `/`.
+/// It sends no request.
+#[cfg_attr(not(test), expect(dead_code, reason = "nothing writes to a share yet"))]
+pub fn open_share(url: &str, ctx: &Context) -> Result<Box<dyn Share>> {
+    Ok(Box::new(WebdavTransport::new(url, ctx)?))
 }
 
 /// `url` with `http` or `https` in place of `webdav` or `webdavs`, and with
@@ -347,6 +352,19 @@ fn trimmed(path: &str) -> &str {
 }
 
 impl WebdavTransport {
+    fn new(url: &str, ctx: &Context) -> Result<WebdavTransport> {
+        let scheme = Scheme::of(url)?;
+        let login = ctx.credentials.login(url)?;
+        let root = http_url(url, scheme)?;
+        let http = client(scheme, &login, &ctx.http)?;
+        Ok(WebdavTransport {
+            root,
+            http,
+            user: login.user,
+            password: login.password,
+        })
+    }
+
     /// Whether the root is a single file.
     fn file_root(&self) -> bool {
         !self.root.path().ends_with('/')
@@ -405,6 +423,19 @@ impl WebdavTransport {
     }
 
     async fn propfind(&self, url: Url, depth: &str, what: &str) -> Result<Vec<Entry>> {
+        self.propfind_found(url, depth, what)
+            .await?
+            .ok_or_else(|| refused(StatusCode::NOT_FOUND, what))
+    }
+
+    /// The entries of a `PROPFIND`, or `None` when the server has nothing
+    /// at `url`.
+    async fn propfind_found(
+        &self,
+        url: Url,
+        depth: &str,
+        what: &str,
+    ) -> Result<Option<Vec<Entry>>> {
         let resp = self
             .request(Method::from_bytes(b"PROPFIND")?, url)
             .header("Depth", depth)
@@ -413,14 +444,18 @@ impl WebdavTransport {
             .send()
             .await
             .with_context(|| format!("listing {what}"))?;
-        if resp.status() != StatusCode::MULTI_STATUS {
-            return Err(refused(resp.status(), what));
+        match resp.status() {
+            StatusCode::MULTI_STATUS => {}
+            StatusCode::NOT_FOUND => return Ok(None),
+            s => return Err(refused(s, what)),
         }
         let body = resp
             .bytes()
             .await
             .with_context(|| format!("listing {what}"))?;
-        parse_multistatus(&body).with_context(|| format!("listing {what}"))
+        parse_multistatus(&body)
+            .map(Some)
+            .with_context(|| format!("listing {what}"))
     }
 
     async fn list_dir(&self, dir: &str) -> Result<Vec<RemoteFile>> {
@@ -772,6 +807,78 @@ impl Transport for WebdavTransport {
     }
 }
 
+/// The writes of a share. A request that the server answers with 409
+/// names a folder that does not exist, and a `MOVE` answered with 412
+/// found a file at its destination.
+impl FileOps for WebdavTransport {
+    async fn version(&self, path: &str) -> Result<Option<String>> {
+        let entries = self.propfind_found(self.url_of(path)?, "0", path).await?;
+        let Some(entry) = entries.and_then(|e| e.into_iter().next()) else {
+            return Ok(None);
+        };
+        Ok(entry.etag.or(entry.modified))
+    }
+
+    async fn write(&self, path: &str, data: &[u8]) -> Result<()> {
+        let resp = self
+            .request(Method::PUT, self.url_of(path)?)
+            .body(bytes::Bytes::copy_from_slice(data))
+            .send()
+            .await
+            .with_context(|| format!("writing {path}"))?;
+        match resp.status() {
+            s if s.is_success() => Ok(()),
+            StatusCode::CONFLICT => Err(MissingFolder.into()),
+            s => Err(refused(s, path)),
+        }
+    }
+
+    async fn make_folder(&self, path: &str) -> Result<()> {
+        // nginx answers 409 to a MKCOL whose URL does not end with `/`.
+        let mut url = self.url_of(path)?;
+        url.path_segments_mut()
+            .map_err(|()| anyhow!("{path} has no URL path"))?
+            .push("");
+        let resp = self
+            .request(Method::from_bytes(b"MKCOL")?, url)
+            .send()
+            .await
+            .with_context(|| format!("making the folder {path}"))?;
+        match resp.status() {
+            // 405 is the answer for a folder already there.
+            s if s.is_success() || s == StatusCode::METHOD_NOT_ALLOWED => Ok(()),
+            s => Err(refused(s, path)),
+        }
+    }
+
+    async fn rename(&self, from: &str, to: &str, replace: bool) -> Result<()> {
+        let resp = self
+            .request(Method::from_bytes(b"MOVE")?, self.url_of(from)?)
+            .header("Destination", self.url_of(to)?.as_str())
+            .header("Overwrite", if replace { "T" } else { "F" })
+            .send()
+            .await
+            .with_context(|| format!("renaming {from} to {to}"))?;
+        match resp.status() {
+            s if s.is_success() => Ok(()),
+            StatusCode::PRECONDITION_FAILED => Err(Changed.into()),
+            s => Err(refused(s, from)),
+        }
+    }
+
+    async fn delete(&self, path: &str) -> Result<()> {
+        let resp = self
+            .request(Method::DELETE, self.url_of(path)?)
+            .send()
+            .await
+            .with_context(|| format!("deleting {path}"))?;
+        match resp.status() {
+            s if s.is_success() || s == StatusCode::NOT_FOUND => Ok(()),
+            s => Err(refused(s, path)),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use std::io::{BufRead, BufReader, Read, Write};
@@ -783,6 +890,7 @@ mod tests {
     use crate::finder::model::credentials::Credentials;
     use crate::finder::model::paths::Paths;
     use crate::finder::transport::Stopped;
+    use crate::finder::transport::share::Expect;
 
     /// A request the test server got.
     #[derive(Debug, Clone)]
@@ -1364,5 +1472,233 @@ mod tests {
         let u = http_url("WebDAV://nas.local/", Scheme::Webdav).unwrap();
         assert_eq!(u.as_str(), "http://nas.local/");
         assert!(http_url("webdav://", Scheme::Webdav).is_err());
+    }
+
+    /// The files and folders of a WebDAV server below `/dav/`, by their
+    /// percent-encoded paths, with an ETag that grows at each write.
+    #[derive(Default)]
+    struct Dav {
+        files: std::collections::BTreeMap<String, (String, u32)>,
+        folders: std::collections::BTreeSet<String>,
+        next: u32,
+    }
+
+    impl Dav {
+        fn parent_exists(&self, path: &str) -> bool {
+            let parent = &path[..path.trim_end_matches('/').rfind('/').unwrap()];
+            parent == "/dav" || self.folders.contains(parent)
+        }
+
+        fn answer(&mut self, req: &Request) -> Reply {
+            let path = req.target.trim_end_matches('/').to_owned();
+            match req.method.as_str() {
+                "PROPFIND" => match self.files.get(&path) {
+                    Some((_, tag)) => reply(
+                        207,
+                        &[],
+                        format!(
+                            r#"<D:multistatus xmlns:D="DAV:"><D:response><D:href>{path}</D:href>
+<D:propstat><D:prop><D:getetag>"e{tag}"</D:getetag></D:prop>
+<D:status>HTTP/1.1 200 OK</D:status></D:propstat></D:response></D:multistatus>"#
+                        ),
+                    ),
+                    None => reply(404, &[], ""),
+                },
+                "PUT" if !self.parent_exists(&path) => reply(409, &[], ""),
+                "PUT" => {
+                    self.next += 1;
+                    self.files.insert(path, (req.body.clone(), self.next));
+                    reply(201, &[], "")
+                }
+                "MKCOL" if self.folders.contains(&path) => reply(405, &[], ""),
+                "MKCOL" if !self.parent_exists(&path) => reply(409, &[], ""),
+                "MKCOL" => {
+                    self.folders.insert(path);
+                    reply(201, &[], "")
+                }
+                "MOVE" => {
+                    let dest = req.header("destination").unwrap();
+                    let dest = Url::parse(dest).unwrap().path().to_owned();
+                    if req.header("overwrite") == Some("F") && self.files.contains_key(&dest) {
+                        return reply(412, &[], "");
+                    }
+                    match self.files.remove(&path) {
+                        Some(file) => {
+                            self.files.insert(dest, file);
+                            reply(201, &[], "")
+                        }
+                        None => reply(404, &[], ""),
+                    }
+                }
+                "DELETE" => match self.files.remove(&path) {
+                    Some(_) => reply(204, &[], ""),
+                    None => reply(404, &[], ""),
+                },
+                _ => reply(405, &[], ""),
+            }
+        }
+    }
+
+    fn dav_server() -> (Server, Arc<Mutex<Dav>>) {
+        let dav = Arc::new(Mutex::new(Dav::default()));
+        let state = dav.clone();
+        let server = Server::start(move |req| state.lock().unwrap().answer(req));
+        (server, dav)
+    }
+
+    fn methods(server: &Server) -> Vec<String> {
+        server.requests().into_iter().map(|r| r.method).collect()
+    }
+
+    #[test]
+    fn puts_a_new_file_in_folders_it_makes() {
+        let (server, dav) = dav_server();
+        let (ctx, dir) = ctx(Credentials::default());
+        let url = format!("webdav://dora:pw@127.0.0.1:{}/dav", server.port);
+        let path = "Saves/gba/Game One.srm";
+        run(async {
+            let share = crate::finder::opener::open_share(&url, &ctx).unwrap();
+            assert_eq!(share.version(path).await.unwrap(), None);
+            let version = share.put(path, b"save", Expect::Absent).await.unwrap();
+            assert_eq!(share.version(path).await.unwrap(), Some(version));
+        });
+        let dav = dav.lock().unwrap();
+        let names: Vec<&str> = dav.files.keys().map(String::as_str).collect();
+        assert_eq!(names, ["/dav/Saves/gba/Game%20One.srm"]);
+        assert_eq!(dav.files["/dav/Saves/gba/Game%20One.srm"].0, "save");
+        assert_eq!(
+            methods(&server),
+            [
+                "PROPFIND", "PUT", "MKCOL", "MKCOL", "PUT", "PROPFIND", "MOVE", "PROPFIND"
+            ]
+        );
+        let requests = server.requests();
+        assert_eq!(requests[2].target, "/dav/Saves/");
+        assert_eq!(requests[3].target, "/dav/Saves/gba/");
+        let temp = &requests[1].target;
+        assert!(temp.starts_with("/dav/Saves/gba/.kiln-"), "{temp}");
+        let mv = &requests[6];
+        assert_eq!(&mv.target, temp);
+        assert_eq!(mv.header("overwrite"), Some("F"));
+        assert_eq!(
+            mv.header("destination"),
+            Some(
+                format!(
+                    "http://127.0.0.1:{}/dav/Saves/gba/Game%20One.srm",
+                    server.port
+                )
+                .as_str()
+            )
+        );
+        for r in &requests {
+            assert_eq!(r.header("authorization"), Some("Basic ZG9yYTpwdw=="));
+        }
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn replaces_a_file_only_at_the_version_expected() {
+        let (server, dav) = dav_server();
+        let (ctx, dir) = ctx(Credentials::default());
+        let url = format!("webdav://127.0.0.1:{}/dav/", server.port);
+        run(async {
+            let share = crate::finder::opener::open_share(&url, &ctx).unwrap();
+            let first = share.put("a.srm", b"one", Expect::Absent).await.unwrap();
+            let err = share
+                .put("a.srm", b"two", Expect::Absent)
+                .await
+                .unwrap_err();
+            assert!(err.is::<Changed>(), "{err:#}");
+            let err = share
+                .put("a.srm", b"two", Expect::Version("\"e0\"".into()))
+                .await
+                .unwrap_err();
+            assert!(err.is::<Changed>(), "{err:#}");
+            let second = share
+                .put("a.srm", b"two", Expect::Version(first.clone()))
+                .await
+                .unwrap();
+            assert_ne!(first, second);
+            let err = share
+                .put("gone.srm", b"x", Expect::Version(second))
+                .await
+                .unwrap_err();
+            assert!(err.is::<Changed>(), "{err:#}");
+        });
+        // Each write that found another file deleted its temporary file.
+        let dav = dav.lock().unwrap();
+        let files: Vec<(&str, &str)> = dav
+            .files
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.0.as_str()))
+            .collect();
+        assert_eq!(files, [("/dav/a.srm", "two")]);
+        let overwrite: Vec<_> = server
+            .requests()
+            .into_iter()
+            .filter(|r| r.method == "MOVE")
+            .map(|r| r.header("overwrite").map(str::to_owned))
+            .collect();
+        assert_eq!(
+            overwrite,
+            [Some("F".into()), Some("F".into()), Some("T".into())]
+        );
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn deletes_a_file_also_when_it_is_not_there() {
+        let (server, dav) = dav_server();
+        let (ctx, dir) = ctx(Credentials::default());
+        let url = format!("webdav://127.0.0.1:{}/dav/", server.port);
+        run(async {
+            let share = crate::finder::opener::open_share(&url, &ctx).unwrap();
+            share.put("a.state1", b"s", Expect::Absent).await.unwrap();
+            share.delete("a.state1").await.unwrap();
+            share.delete("a.state1").await.unwrap();
+        });
+        assert!(dav.lock().unwrap().files.is_empty());
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn a_refused_write_is_an_error_and_no_change() {
+        // A server that answers every write with 409, also after MKCOL:
+        // the folder it says is missing never comes.
+        let server = Server::start(|req| match req.method.as_str() {
+            "MKCOL" => reply(201, &[], ""),
+            "PUT" => reply(409, &[], ""),
+            "MOVE" | "DELETE" => reply(403, &[], ""),
+            _ => reply(404, &[], ""),
+        });
+        let (ctx, dir) = ctx(Credentials::default());
+        let url = format!("webdav://127.0.0.1:{}/dav/", server.port);
+        run(async {
+            let share = crate::finder::opener::open_share(&url, &ctx).unwrap();
+            let err = share
+                .put("S/a.srm", b"x", Expect::Absent)
+                .await
+                .unwrap_err();
+            assert!(!err.is::<Changed>(), "{err:#}");
+            let err = share.delete("a.srm").await.unwrap_err();
+            assert!(format!("{err:#}").contains("403"), "{err:#}");
+        });
+        // The last write's temporary file is deleted too.
+        assert_eq!(
+            methods(&server),
+            ["PUT", "MKCOL", "PUT", "DELETE", "DELETE"]
+        );
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn opens_a_webdav_url_without_a_slash_and_refuses_ftp() {
+        let (ctx, dir) = ctx(Credentials::default());
+        let opened = crate::finder::opener::open_share("webdav://nas.local/dav/index.tsv", &ctx);
+        // A URL without a final `/` is a folder.
+        assert!(opened.is_ok());
+        let err = crate::finder::opener::open_share("ftp://nas.local/saves/", &ctx).err();
+        assert!(format!("{:#}", err.unwrap()).contains("WebDAV and SMB"));
+        std::fs::remove_dir_all(&dir).ok();
     }
 }
