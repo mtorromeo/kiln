@@ -1,0 +1,2 @@
+app/po/*.po  filter=po-nolines
+app/po/*.pot filter=po-nolines
