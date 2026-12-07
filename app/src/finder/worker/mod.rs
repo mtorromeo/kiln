@@ -1550,24 +1550,12 @@ impl Worker {
 
 /// The error of a card without room for a job's file. Another source of
 /// the file would fail the same way, so the job tries none.
-#[derive(Debug)]
+#[derive(Debug, thiserror::Error)]
+#[error("not enough free space: {} MB needed, {} MB free", .needed >> 20, .free >> 20)]
 struct NoSpace {
     needed: u64,
     free: u64,
 }
-
-impl std::fmt::Display for NoSpace {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "not enough free space: {} MB needed, {} MB free",
-            self.needed >> 20,
-            self.free >> 20
-        )
-    }
-}
-
-impl std::error::Error for NoSpace {}
 
 /// Installs the downloaded file of `job`, which is in `dir`, then fetches
 /// its SBI files. Here and not on the images thread: a patch job queued

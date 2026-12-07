@@ -197,16 +197,9 @@ pub struct Context {
 }
 
 /// The patch was stopped through [`Control::stop`].
-#[derive(Debug)]
+#[derive(Debug, thiserror::Error)]
+#[error("stopped")]
 pub struct Stopped;
-
-impl std::fmt::Display for Stopped {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("stopped")
-    }
-}
-
-impl std::error::Error for Stopped {}
 
 /// Received bytes of a running fetch, for progress reports.
 #[derive(Debug, Default)]

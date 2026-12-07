@@ -3312,6 +3312,7 @@ dependencies = [
  "slint-build",
  "smb2",
  "suppaftp",
+ "thiserror 2.0.21",
  "tokio",
  "toml",
  "tracing",

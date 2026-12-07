@@ -12,6 +12,7 @@ repository = "https://github.com/mtorromeo/kiln"
 [workspace.dependencies]
 anyhow = "1"
 libc = "0.2"
+thiserror = "2"
 slint = { git = "https://github.com/mtorromeo/slint.git", rev = "bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8", default-features = false, features = ["compat-1-2", "std", "renderer-software", "software-renderer-path", "software-renderer-systemfonts", "unstable-fontique-012"] }
 slint-build = { git = "https://github.com/mtorromeo/slint.git", rev = "bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8", features = ["renderer-software"] }
 tracing = "0.1"

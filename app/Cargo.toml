@@ -12,6 +12,7 @@ bytes = "1"
 crc32fast = "1"
 flate2 = "1"
 libc.workspace = true
+thiserror.workspace = true
 # BitTorrent client for torrent sources. No seeding.
 librqbit = { version = "9.1", default-features = false, features = ["rust-tls", "disable-upload"] }
 kiln-slintui = { path = "../kiln-slintui", default-features = false }
