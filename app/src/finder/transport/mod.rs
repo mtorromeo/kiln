@@ -53,7 +53,7 @@ pub mod share;
 #[cfg(feature = "smb")]
 pub mod smb;
 #[cfg(test)]
-mod test;
+pub mod test;
 #[cfg(any(feature = "http", feature = "webdav", feature = "ftp"))]
 pub mod tls;
 

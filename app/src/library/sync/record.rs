@@ -1,0 +1,220 @@
+//! The record of one Sync storage: what Kiln knew of each file at the last
+//! Sync that brought it in step.
+//!
+//! An entry has the local file's size and modification time, the SHA-256
+//! of its bytes (uncompressed, for a Save), and the remote file's version.
+//! The size and time tell cheaply whether the local file may have changed.
+//! The hash tells whether it did. An entry whose time is too close to the
+//! Sync that wrote it is racy (see [`is_racy`]) and is checked by its
+//! hash. The record also has the files in Conflict.
+//!
+//! Each Sync storage has its own file, `sync/<key>.json` in Kiln's folder,
+//! where `<key>` comes from the storage's URL. Going back to a storage
+//! finds its record again. A record that cannot be read is empty, and the
+//! next Sync follows the rules of a first Sync, which copy nothing over a
+//! file that differs.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::{Path, PathBuf};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+use serde::{Deserialize, Serialize};
+use sha2::Digest as _;
+
+/// The time step of a FAT card, the storage of the consoles' Saves: a file
+/// written within one step keeps the same modification time.
+const TIME_STEP_NS: u64 = 2_000_000_000;
+
+/// The current time, in nanoseconds since 1970.
+pub fn now() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| u64::try_from(d.as_nanos()).unwrap_or(u64::MAX))
+}
+
+/// Whether a file with `stamp`, taken at `now`, may keep its stamp after
+/// another write in the same time step. Such an entry is checked by its
+/// hash at the next Sync, so a Save rewritten within the step is found.
+pub fn is_racy(stamp: Stamp, now: u64) -> bool {
+    now.saturating_sub(stamp.mtime) < TIME_STEP_NS
+}
+
+/// The size and modification time of a local file.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Stamp {
+    pub size: u64,
+    /// Nanoseconds since 1970.
+    pub mtime: u64,
+}
+
+impl Stamp {
+    pub fn of(meta: &std::fs::Metadata) -> Stamp {
+        let mtime = meta
+            .modified()
+            .ok()
+            .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+            .map_or(0, |d| u64::try_from(d.as_nanos()).unwrap_or(u64::MAX));
+        Stamp {
+            size: meta.len(),
+            mtime,
+        }
+    }
+}
+
+/// The SHA-256 of `data`, in hex.
+pub fn hash(data: &[u8]) -> String {
+    sha2::Sha256::digest(data)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
+
+/// A file at its last Sync.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Entry {
+    #[serde(flatten)]
+    pub stamp: Stamp,
+    pub hash: String,
+    /// The remote file's version.
+    pub version: String,
+    /// The stamp is racy: see [`is_racy`].
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub racy: bool,
+}
+
+/// What the record file holds.
+#[derive(Debug, Default, Serialize, Deserialize)]
+struct Data {
+    /// The files by their path on the Sync storage.
+    files: BTreeMap<String, Entry>,
+    conflicts: BTreeSet<String>,
+}
+
+/// The record of one Sync storage.
+#[derive(Debug)]
+pub struct Record {
+    file: PathBuf,
+    data: Data,
+}
+
+impl Record {
+    /// The record of the storage at `url`, in `dir`. It is empty when the
+    /// file is missing or cannot be read.
+    pub fn open(dir: &Path, url: &str) -> Record {
+        let key = &hash(url.as_bytes())[..16];
+        let file = dir.join(format!("{key}.json"));
+        let data = match std::fs::read(&file) {
+            Ok(bytes) => serde_json::from_slice(&bytes).unwrap_or_else(|e| {
+                tracing::warn!("{}: {e}", file.display());
+                Data::default()
+            }),
+            Err(_) => Data::default(),
+        };
+        Record { file, data }
+    }
+
+    /// Writes the record to its file. The data is flushed to the card before
+    /// the rename, and the folder after it, so a power cut leaves either the
+    /// old record or the new one, never a rename that was lost.
+    pub fn save(&self) -> anyhow::Result<()> {
+        use std::io::Write as _;
+        let json = serde_json::to_vec_pretty(&self.data)?;
+        let dir = self.file.parent().unwrap_or(Path::new("."));
+        std::fs::create_dir_all(dir)?;
+        let tmp = self.file.with_extension("json.tmp");
+        let mut file = std::fs::File::create(&tmp)?;
+        file.write_all(&json)?;
+        file.sync_all()?;
+        drop(file);
+        std::fs::rename(&tmp, &self.file)?;
+        std::fs::File::open(dir)?.sync_all()?;
+        Ok(())
+    }
+
+    pub fn get(&self, path: &str) -> Option<&Entry> {
+        self.data.files.get(path)
+    }
+
+    /// Records the file at `path` as in step, out of Conflict.
+    pub fn set(&mut self, path: &str, entry: Entry) {
+        self.data.conflicts.remove(path);
+        self.data.files.insert(path.to_owned(), entry);
+    }
+
+    /// Keeps a new stamp of a local file whose bytes did not change. The
+    /// entry is racy again when the new stamp is within a time step of now.
+    pub fn restamp(&mut self, path: &str, stamp: Stamp) {
+        if let Some(e) = self.data.files.get_mut(path) {
+            e.stamp = stamp;
+            e.racy = is_racy(stamp, now());
+        }
+    }
+
+    pub fn forget(&mut self, path: &str) {
+        self.data.files.remove(path);
+        self.data.conflicts.remove(path);
+    }
+
+    pub fn in_conflict(&self, path: &str) -> bool {
+        self.data.conflicts.contains(path)
+    }
+
+    pub fn mark_conflict(&mut self, path: &str) {
+        self.data.conflicts.insert(path.to_owned());
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_record_comes_back_from_its_file() {
+        let dir = std::env::temp_dir().join(format!("kiln-test-record-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let url = "webdav://nas/saves/";
+        let mut r = Record::open(&dir, url);
+        assert!(r.get("Saves/gba/Game.srm").is_none());
+        let entry = Entry {
+            stamp: Stamp {
+                size: 512,
+                mtime: 1_700_000_000_000_000_000,
+            },
+            hash: hash(b"sram"),
+            version: "\"abc\"".into(),
+            racy: true,
+        };
+        r.set("Saves/gba/Game.srm", entry.clone());
+        r.mark_conflict("Saves/gb/Other.srm");
+        r.save().expect("save");
+        let r = Record::open(&dir, url);
+        assert_eq!(r.get("Saves/gba/Game.srm"), Some(&entry));
+        assert!(r.in_conflict("Saves/gb/Other.srm"));
+        // Another storage has its own record.
+        assert!(
+            Record::open(&dir, "smb://nas/saves/")
+                .get("Saves/gba/Game.srm")
+                .is_none()
+        );
+        std::fs::write(&r.file, "{").expect("damage");
+        assert!(Record::open(&dir, url).get("Saves/gba/Game.srm").is_none());
+        std::fs::remove_dir_all(&dir).expect("clean up");
+    }
+
+    #[test]
+    fn a_stamp_of_the_time_step_of_its_sync_is_racy() {
+        let t = 1_700_000_000_000_000_000;
+        let stamp = Stamp { size: 1, mtime: t };
+        assert!(is_racy(stamp, t));
+        assert!(is_racy(stamp, t + TIME_STEP_NS - 1));
+        assert!(!is_racy(stamp, t + TIME_STEP_NS));
+    }
+
+    #[test]
+    fn hashes_in_hex() {
+        assert_eq!(
+            hash(b""),
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+    }
+}

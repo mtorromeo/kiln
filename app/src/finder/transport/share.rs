@@ -230,112 +230,19 @@ async fn put(ops: &impl FileOps, path: &str, data: &[u8], expect: Expect) -> Res
 
 #[cfg(test)]
 mod tests {
-    use std::collections::{BTreeMap, BTreeSet};
-    use std::sync::Mutex;
-    use std::sync::atomic::AtomicBool;
-
     use super::*;
+    use crate::finder::transport::test::memory::Memory;
 
-    /// Files and folders in memory, with a version that grows at each
-    /// write, or with `coarse` the time of the write in whole seconds.
-    #[derive(Default)]
-    struct Memory {
-        files: Mutex<BTreeMap<String, (Vec<u8>, u32)>>,
-        folders: Mutex<BTreeSet<String>>,
-        next: AtomicU32,
-        coarse: AtomicBool,
-        /// A file another client writes when the next rename comes.
-        race: Mutex<Option<String>>,
-    }
-
-    impl Memory {
-        fn with(files: &[&str]) -> Memory {
-            let m = Memory::default();
-            for f in files {
-                m.add(f, b"old");
-            }
-            m
+    fn with(files: &[&str]) -> Memory {
+        let m = Memory::default();
+        for f in files {
+            m.add(f, b"old");
         }
-
-        fn add(&self, path: &str, data: &[u8]) {
-            let v = if self.coarse.load(Ordering::Relaxed) {
-                let secs = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
-                u32::try_from(secs.as_secs()).unwrap()
-            } else {
-                self.next.fetch_add(1, Ordering::Relaxed)
-            };
-            let mut folders = self.folders.lock().unwrap();
-            for dir in folders_of(path) {
-                folders.insert(dir.to_owned());
-            }
-            self.files
-                .lock()
-                .unwrap()
-                .insert(path.to_owned(), (data.to_vec(), v));
-        }
-
-        fn names(&self) -> Vec<String> {
-            self.files.lock().unwrap().keys().cloned().collect()
-        }
-
-        fn data(&self, path: &str) -> Option<Vec<u8>> {
-            self.files.lock().unwrap().get(path).map(|f| f.0.clone())
-        }
-
-        fn version_now(&self, path: &str) -> Option<String> {
-            self.files
-                .lock()
-                .unwrap()
-                .get(path)
-                .map(|f| format!("v{}", f.1))
-        }
+        m
     }
 
     fn folders_of(path: &str) -> Vec<&str> {
         folders(path).collect()
-    }
-
-    impl FileOps for Memory {
-        async fn version(&self, path: &str) -> Result<Option<String>> {
-            Ok(self.version_now(path))
-        }
-
-        async fn write(&self, path: &str, data: &[u8]) -> Result<()> {
-            let (dir, _) = split(path);
-            let dir = dir.trim_end_matches('/');
-            if !dir.is_empty() && !self.folders.lock().unwrap().contains(dir) {
-                return Err(MissingFolder.into());
-            }
-            self.add(path, data);
-            Ok(())
-        }
-
-        async fn make_folder(&self, path: &str) -> Result<()> {
-            let (parent, _) = split(path);
-            let parent = parent.trim_end_matches('/');
-            let mut folders = self.folders.lock().unwrap();
-            anyhow::ensure!(parent.is_empty() || folders.contains(parent), "no parent");
-            folders.insert(path.to_owned());
-            Ok(())
-        }
-
-        async fn rename(&self, from: &str, to: &str, replace: bool) -> Result<()> {
-            if let Some(other) = self.race.lock().unwrap().take() {
-                self.add(&other, b"theirs");
-            }
-            let mut files = self.files.lock().unwrap();
-            if !replace && files.contains_key(to) {
-                return Err(Changed.into());
-            }
-            let file = files.remove(from).context("no file")?;
-            files.insert(to.to_owned(), file);
-            Ok(())
-        }
-
-        async fn delete(&self, path: &str) -> Result<()> {
-            self.files.lock().unwrap().remove(path);
-            Ok(())
-        }
     }
 
     fn run<F: Future>(f: F) -> F::Output {
@@ -374,7 +281,7 @@ mod tests {
 
     #[test]
     fn a_new_file_does_not_replace_one_already_there() {
-        let m = Memory::with(&["Saves/Game.srm"]);
+        let m = with(&["Saves/Game.srm"]);
         let err = run(put(&m, "Saves/Game.srm", b"new", Expect::Absent)).unwrap_err();
         assert!(err.is::<Changed>(), "{err:#}");
         assert_eq!(m.names(), ["Saves/Game.srm"]);
@@ -383,7 +290,7 @@ mod tests {
 
     #[test]
     fn replaces_the_version_expected() {
-        let m = Memory::with(&["Saves/Game.srm"]);
+        let m = with(&["Saves/Game.srm"]);
         let old = m.version_now("Saves/Game.srm").unwrap();
         let new = run(put(
             &m,
@@ -400,7 +307,7 @@ mod tests {
 
     #[test]
     fn another_version_is_a_change_and_stays() {
-        let m = Memory::with(&["Saves/Game.srm"]);
+        let m = with(&["Saves/Game.srm"]);
         let err = run(put(
             &m,
             "Saves/Game.srm",
@@ -415,7 +322,7 @@ mod tests {
 
     #[test]
     fn a_file_gone_is_a_change() {
-        let m = Memory::with(&["Saves/Other.srm"]);
+        let m = with(&["Saves/Other.srm"]);
         let err = run(put(
             &m,
             "Saves/Game.srm",
@@ -430,7 +337,7 @@ mod tests {
     #[test]
     fn a_file_that_comes_before_the_rename_stops_a_new_file() {
         let m = Memory::default();
-        *m.race.lock().unwrap() = Some("Game.srm".into());
+        *m.race.lock().unwrap() = Some(("Game.srm".into(), b"theirs".to_vec()));
         let err = run(put(&m, "Game.srm", b"new", Expect::Absent)).unwrap_err();
         assert!(err.is::<Changed>(), "{err:#}");
         assert_eq!(m.names(), ["Game.srm"]);
