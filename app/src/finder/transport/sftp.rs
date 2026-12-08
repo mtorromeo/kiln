@@ -762,7 +762,8 @@ mod tests {
     use russh::server::{self, Auth, Msg, Session, VerifiedPublicKey};
     use russh::{Channel, ChannelId};
     use russh_sftp::protocol::{
-        Attrs, Data, File, FileAttributes, Handle, Name, OpenFlags, Status, StatusCode, Version,
+        Attrs, Data, File, FileAttributes, Handle, Name, OpenFlags, SftpHandle, Status, StatusCode,
+        Version,
     };
 
     use super::*;
@@ -860,7 +861,7 @@ mod tests {
     /// The SFTP server, on the files of `root`.
     struct Fs {
         root: PathBuf,
-        handles: HashMap<String, Open>,
+        handles: HashMap<Vec<u8>, Open>,
         next: u32,
     }
 
@@ -878,9 +879,12 @@ mod tests {
 
         fn handle(&mut self, id: u32, open: Open) -> Handle {
             self.next += 1;
-            let handle = self.next.to_string();
+            let handle = self.next.to_string().into_bytes();
             self.handles.insert(handle.clone(), open);
-            Handle { id, handle }
+            Handle {
+                id,
+                handle: handle.into(),
+            }
         }
 
         fn attrs(&self, id: u32, path: &Path, follow: bool) -> Result<Attrs, StatusCode> {
@@ -944,11 +948,11 @@ mod tests {
         async fn read(
             &mut self,
             id: u32,
-            handle: String,
+            handle: SftpHandle,
             offset: u64,
             len: u32,
         ) -> Result<Data, StatusCode> {
-            let Some(Open::File(file)) = self.handles.get(&handle) else {
+            let Some(Open::File(file)) = self.handles.get(handle.as_bytes()) else {
                 return Err(StatusCode::Failure);
             };
             let mut data = vec![0; len as usize];
@@ -960,8 +964,8 @@ mod tests {
             Ok(Data { id, data })
         }
 
-        async fn close(&mut self, id: u32, handle: String) -> Result<Status, StatusCode> {
-            self.handles.remove(&handle);
+        async fn close(&mut self, id: u32, handle: SftpHandle) -> Result<Status, StatusCode> {
+            self.handles.remove(handle.as_bytes());
             Ok(ok(id))
         }
 
@@ -976,8 +980,8 @@ mod tests {
             Ok(self.handle(id, Open::Dir(Some(files))))
         }
 
-        async fn readdir(&mut self, id: u32, handle: String) -> Result<Name, StatusCode> {
-            let Some(Open::Dir(files)) = self.handles.get_mut(&handle) else {
+        async fn readdir(&mut self, id: u32, handle: SftpHandle) -> Result<Name, StatusCode> {
+            let Some(Open::Dir(files)) = self.handles.get_mut(handle.as_bytes()) else {
                 return Err(StatusCode::Failure);
             };
             match files.take() {

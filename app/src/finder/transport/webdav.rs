@@ -258,47 +258,47 @@ fn parse_multistatus(body: &[u8]) -> Result<Vec<Entry>> {
     let mut reader = quick_xml::Reader::from_reader(body);
     let mut out = Vec::new();
     // The local names of the open elements.
-    let mut open: Vec<Vec<u8>> = Vec::new();
+    let mut open: Vec<String> = Vec::new();
     let mut text = String::new();
     let mut entry = Entry::default();
     let mut entry_ok = true;
     let mut props = Props::default();
     let mut props_status: Option<String> = None;
-    let parent = |open: &[Vec<u8>]| open.last().cloned().unwrap_or_default();
+    let parent = |open: &[String]| open.last().cloned().unwrap_or_default();
     loop {
         let event = reader
             .read_event()
             .context("reading the server's PROPFIND answer")?;
         match event {
             Event::Start(e) => {
-                let name = e.local_name().as_ref().to_vec();
-                match name.as_slice() {
-                    b"response" => {
+                let name = e.local_name().as_ref().to_owned();
+                match name.as_str() {
+                    "response" => {
                         entry = Entry::default();
                         entry_ok = true;
                     }
-                    b"propstat" => {
+                    "propstat" => {
                         props = Props::default();
                         props_status = None;
                     }
-                    b"collection" if parent(&open) == b"resourcetype" => props.collection = true,
+                    "collection" if parent(&open) == "resourcetype" => props.collection = true,
                     _ => {}
                 }
                 open.push(name);
                 text.clear();
             }
             Event::Empty(e) => {
-                if e.local_name().as_ref() == b"collection" && parent(&open) == b"resourcetype" {
+                if e.local_name().as_ref() == "collection" && parent(&open) == "resourcetype" {
                     props.collection = true;
                 }
             }
-            Event::Text(e) => text.push_str(&e.decode()?),
-            Event::CData(e) => text.push_str(&e.decode()?),
+            Event::Text(e) => text.push_str(&e.xml10_content()),
+            Event::CData(e) => text.push_str(&e.xml10_content()),
             Event::GeneralRef(e) => {
                 if let Some(c) = e.resolve_char_ref()? {
                     text.push(c);
                 } else {
-                    let name = e.decode()?;
+                    let name = e.xml10_content();
                     let value = quick_xml::escape::resolve_xml_entity(&name)
                         .with_context(|| format!("unknown entity &{name}; in the answer"))?;
                     text.push_str(value);
@@ -309,17 +309,17 @@ fn parse_multistatus(body: &[u8]) -> Result<Vec<Entry>> {
                 let value = text.trim();
                 let up = parent(&open);
                 match e.local_name().as_ref() {
-                    b"href" if up == b"response" => entry.href = value.to_owned(),
-                    b"getcontentlength" => props.size = value.parse().ok(),
-                    b"getetag" if !value.is_empty() => props.etag = Some(quoted_etag(value)),
-                    b"getlastmodified" if !value.is_empty() => {
+                    "href" if up == "response" => entry.href = value.to_owned(),
+                    "getcontentlength" => props.size = value.parse().ok(),
+                    "getetag" if !value.is_empty() => props.etag = Some(quoted_etag(value)),
+                    "getlastmodified" if !value.is_empty() => {
                         props.modified = Some(value.to_owned());
                     }
-                    b"status" if up == b"propstat" => props_status = Some(value.to_owned()),
+                    "status" if up == "propstat" => props_status = Some(value.to_owned()),
                     // A whole response with a status of its own is an
                     // entry the server could not read.
-                    b"status" if up == b"response" => entry_ok = status_ok(value),
-                    b"propstat" => {
+                    "status" if up == "response" => entry_ok = status_ok(value),
+                    "propstat" => {
                         if props_status.as_deref().is_none_or(status_ok) {
                             let p = std::mem::take(&mut props);
                             entry.collection |= p.collection;
@@ -328,7 +328,7 @@ fn parse_multistatus(body: &[u8]) -> Result<Vec<Entry>> {
                             entry.modified = entry.modified.take().or(p.modified);
                         }
                     }
-                    b"response" => {
+                    "response" => {
                         let done = std::mem::take(&mut entry);
                         if entry_ok && !done.href.is_empty() {
                             out.push(done);
