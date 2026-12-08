@@ -94,7 +94,6 @@ pub fn paths() -> Paths {
         smb_conf: none.join("smb.conf"),
         vncserver: none.join("vncserver"),
         hotspot_flag: none.join(".hotspotState"),
-        mute_flag: none.join(".muteVolume"),
         // The zone's name, such as `Europe/Rome`: musl reads its file from
         // /usr/share/zoneinfo (see `timezone`).
         tz: PathBuf::from("/etc/timezone"),

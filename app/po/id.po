@@ -1160,20 +1160,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Ketik kata sandi di barisnya sendiri, jangan di URL"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Suara"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Layar"
+msgid "Device"
+msgstr "Perangkat"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Antarmuka"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Jaringan"
+msgid "Services"
+msgstr "Layanan"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1188,20 +1184,20 @@ msgid "Settings"
 msgstr "Pengaturan"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Volume"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Bisukan"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Volume musik latar"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Perbaikan audio"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Layar"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1258,6 +1254,10 @@ msgstr "Kiln sebagai antarmuka utama"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Tidak tersambung"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Jaringan"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2086,6 +2086,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Cartridge pilihan dari BBS Lexaloffle"
+
+#~ msgid "Sound"
+#~ msgstr "Suara"
+
+#~ msgid "Mute"
+#~ msgstr "Bisukan"
+
+#~ msgid "Background music volume"
+#~ msgstr "Volume musik latar"
 
 #~ msgid "Game images"
 #~ msgstr "Gambar game"

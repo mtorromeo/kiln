@@ -53,9 +53,7 @@ impl App {
             return;
         }
         if !self.settings().system_imported() {
-            let mute_flag = (CAPS.system_settings == SystemSettings::Onion)
-                .then_some(self.paths.mute_flag.as_path());
-            let (values, language) = Values::import(&self.paths.system, mute_flag);
+            let (values, language) = Values::import(&self.paths.system);
             tracing::info!(?values, "system values taken from system.json");
             // Onion's language was Kiln's until Kiln kept its own.
             let keep_language = CAPS.system_settings == SystemSettings::Onion
@@ -85,8 +83,6 @@ impl App {
                 self.pushed.push(key);
             }
         }
-        let mute = self.muted();
-        self.set_mute_flag(mute);
         self.apply_volume();
         self.apply_level(Level::Brightness);
         self.apply_colors();

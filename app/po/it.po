@@ -1223,20 +1223,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Scrivi la password nella sua riga, non nell'URL"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Audio"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Schermo"
+msgid "Device"
+msgstr "Dispositivo"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Interfaccia"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Rete"
+msgid "Services"
+msgstr "Servizi"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1251,20 +1247,20 @@ msgid "Settings"
 msgstr "Impostazioni"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Volume"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Muto"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Volume della musica di sottofondo"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Correzione audio"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Schermo"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1321,6 +1317,10 @@ msgstr "Kiln come interfaccia principale"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Non connesso"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Rete"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -1997,8 +1997,8 @@ msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
 msgstr ""
-"Su questa console non c'è una copia da tenere. Scegli la copia "
-"dell'archivio di sincronizzazione."
+"Su questa console non c'è una copia da tenere. Scegli la copia dell'archivio "
+"di sincronizzazione."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2155,6 +2155,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Cartucce in evidenza dal BBS di Lexaloffle"
+
+#~ msgid "Sound"
+#~ msgstr "Audio"
+
+#~ msgid "Mute"
+#~ msgstr "Muto"
+
+#~ msgid "Background music volume"
+#~ msgstr "Volume della musica di sottofondo"
 
 #~ msgid "this console {date}"
 #~ msgstr "questa console {date}"

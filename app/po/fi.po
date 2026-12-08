@@ -1195,20 +1195,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Kirjoita salasana omalle rivilleen, älä URL-osoitteeseen"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Ääni"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Näyttö"
+msgid "Device"
+msgstr "Laite"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Käyttöliittymä"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Verkko"
+msgid "Services"
+msgstr "Palvelut"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1223,20 +1219,20 @@ msgid "Settings"
 msgstr "Asetukset"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Ääni"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Äänenvoimakkuus"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Mykistä"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Taustamusiikin äänenvoimakkuus"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Äänikorjaus"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Näyttö"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1293,6 +1289,10 @@ msgstr "Kiln pääkäyttöliittymänä"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Ei yhdistetty"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Verkko"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2126,6 +2126,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Lexaloffle-BBS:n esitellyt kasetit"
+
+#~ msgid "Sound"
+#~ msgstr "Ääni"
+
+#~ msgid "Mute"
+#~ msgstr "Mykistä"
+
+#~ msgid "Background music volume"
+#~ msgstr "Taustamusiikin äänenvoimakkuus"
 
 #~ msgid "Game images"
 #~ msgstr "Pelien kuvat"

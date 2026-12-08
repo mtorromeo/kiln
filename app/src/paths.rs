@@ -25,8 +25,6 @@ pub struct Paths {
     pub vncserver: PathBuf,
     /// Present while the hotspot is on.
     pub hotspot_flag: PathBuf,
-    /// keymon reads mute from this flag, not from system.json.
-    pub mute_flag: PathBuf,
     /// Onion's TZ string, chosen in Tweaks. Elsewhere Kiln keeps the zone
     /// in `settings.json` (`os::timezone`).
     pub tz: PathBuf,

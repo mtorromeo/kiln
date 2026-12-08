@@ -1182,20 +1182,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "পাসওয়ার্ড আলাদা লাইনে লিখুন, URL-এ নয়"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "শব্দ"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "স্ক্রিন"
+msgid "Device"
+msgstr "ডিভাইস"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "ইন্টারফেস"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "নেটওয়ার্ক"
+msgid "Services"
+msgstr "পরিষেবা"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1210,20 +1206,20 @@ msgid "Settings"
 msgstr "সেটিংস"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "অডিও"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "ভলিউম"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "নিঃশব্দ"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "পটভূমি সংগীতের ভলিউম"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "অডিও সংশোধন"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "স্ক্রিন"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1280,6 +1276,10 @@ msgstr "প্রধান ইন্টারফেস হিসেবে Kiln"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "সংযুক্ত নয়"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "নেটওয়ার্ক"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2107,6 +2107,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Lexaloffle BBS-এর বাছাই করা কার্ট"
+
+#~ msgid "Sound"
+#~ msgstr "শব্দ"
+
+#~ msgid "Mute"
+#~ msgstr "নিঃশব্দ"
+
+#~ msgid "Background music volume"
+#~ msgstr "পটভূমি সংগীতের ভলিউম"
 
 #~ msgid "Game images"
 #~ msgstr "গেমের ছবি"

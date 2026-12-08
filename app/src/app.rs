@@ -155,7 +155,6 @@ pub enum Page {
 pub enum Level {
     Volume,
     Brightness,
-    BgmVolume,
     Lumination,
     Hue,
     Saturation,
@@ -167,7 +166,6 @@ impl Level {
         match self {
             Level::Volume => "vol",
             Level::Brightness => "brightness",
-            Level::BgmVolume => "bgmvol",
             Level::Lumination => "lumination",
             Level::Hue => "hue",
             Level::Saturation => "saturation",
@@ -185,7 +183,7 @@ impl Level {
             }
         }
         match self {
-            Level::Volume | Level::BgmVolume => hw::MAX_VOLUME,
+            Level::Volume => hw::MAX_VOLUME,
             Level::Brightness => hw::MAX_BRIGHTNESS,
             _ => hw::MAX_COLOR,
         }
@@ -197,7 +195,6 @@ pub enum Action {
     None,
     Open(Page),
     Level(Level),
-    Mute,
     AudioFix,
     SleepTimer,
     Wifi,
@@ -1548,7 +1545,7 @@ impl App {
             crate::os::miyoo::stock::set_volume(self.value("vol"));
             return;
         }
-        let r = hw::set_volume(self.value("vol"), self.muted());
+        let r = hw::set_volume(self.value("vol"));
         if let Err(e) = r {
             tracing::warn!("volume: {e}");
         }
@@ -1591,8 +1588,6 @@ impl App {
                     tracing::warn!("brightness: {e}");
                 }
             }
-            // MainUI plays the background music, so there is nothing to apply.
-            Level::BgmVolume => {}
             Level::Lumination | Level::Hue | Level::Saturation | Level::Contrast => {
                 self.apply_colors()
             }
@@ -1612,11 +1607,6 @@ impl App {
                 let v = (self.value(level.key()) + delta).clamp(0, level.max());
                 if self.set_value(level.key(), v) {
                     self.apply_level(level);
-                    // The stock MainUI unmutes when the volume changes.
-                    #[cfg(feature = "miyoo")]
-                    if level == Level::Volume && CAPS.system_settings == SystemSettings::Stock {
-                        self.set_value("mute", 0);
-                    }
                     self.changed();
                 }
             }
@@ -1634,8 +1624,7 @@ impl App {
                     self.changed();
                 }
             }
-            Action::Mute
-            | Action::AudioFix
+            Action::AudioFix
             | Action::Wifi
             | Action::Hotspot
             | Action::GroupVariants
@@ -1673,40 +1662,6 @@ impl App {
         }
     }
 
-    fn muted(&self) -> bool {
-        self.value("mute") != 0
-    }
-
-    /// Onion's keymon reads mute from its flag file and ignores the `mute`
-    /// key of system.json, so Kiln sets both.
-    fn set_mute(&mut self, mute: bool) {
-        self.set_value("mute", i64::from(mute));
-        self.set_mute_flag(mute);
-        self.apply_volume();
-        self.changed();
-    }
-
-    fn set_mute_flag(&self, mute: bool) {
-        if CAPS.system_settings != SystemSettings::Onion {
-            return;
-        }
-        let flag = &self.paths.mute_flag;
-        let r = if mute {
-            std::fs::File::create(flag).map(drop)
-        } else {
-            std::fs::remove_file(flag).or_else(|e| {
-                if e.kind() == std::io::ErrorKind::NotFound {
-                    Ok(())
-                } else {
-                    Err(e)
-                }
-            })
-        };
-        if let Err(e) = r {
-            tracing::warn!("{}: {e}", flag.display());
-        }
-    }
-
     fn activate(&mut self) {
         let Some(action) = self.current().map(|i| i.action.clone()) else {
             return;
@@ -1714,7 +1669,6 @@ impl App {
         match action {
             Action::None | Action::Level(_) | Action::SleepTimer => {}
             Action::Open(page) => self.open(page),
-            Action::Mute => self.set_mute(!self.muted()),
             Action::AudioFix => {
                 let v = i64::from(self.value("audiofix") == 0);
                 self.set_value("audiofix", v);

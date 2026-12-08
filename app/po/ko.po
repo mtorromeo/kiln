@@ -1159,20 +1159,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "비밀번호는 URL이 아니라 별도의 줄에 입력하세요"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "소리"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "화면"
+msgid "Device"
+msgstr "장치"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "인터페이스"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "네트워크"
+msgid "Services"
+msgstr "서비스"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1187,20 +1183,20 @@ msgid "Settings"
 msgstr "설정"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "오디오"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "볼륨"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "음소거"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "배경 음악 볼륨"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "오디오 수정"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "화면"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1257,6 +1253,10 @@ msgstr "Kiln을 기본 화면으로"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "연결 안 됨"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "네트워크"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2083,6 +2083,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Lexaloffle BBS 추천 카트"
+
+#~ msgid "Sound"
+#~ msgstr "소리"
+
+#~ msgid "Mute"
+#~ msgstr "음소거"
+
+#~ msgid "Background music volume"
+#~ msgstr "배경 음악 볼륨"
 
 #~ msgid "Game images"
 #~ msgstr "게임 이미지"

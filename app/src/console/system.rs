@@ -1,5 +1,4 @@
-//! The system values on the Miyoo: volume, mute, background music, audio
-//! fix, brightness, display colours, sleep timer and Wi-Fi.
+//! The system values on the Miyoo: volume, audio fix, brightness, display colours, sleep timer and Wi-Fi.
 //!
 //! Kiln keeps them in its own `settings.json` ([`Values`]) and reads them
 //! only from there. The firmware's keymon and MainUI keep their own copy in
@@ -19,7 +18,7 @@
 use std::fmt::Write as _;
 use std::fs;
 use std::io::{self, Write as _};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
@@ -27,8 +26,6 @@ use serde_json::{Map, Value};
 /// The keys of `system.json` that [`Values`] holds.
 pub const KEYS: &[&str] = &[
     "vol",
-    "mute",
-    "bgmvol",
     "audiofix",
     "brightness",
     "lumination",
@@ -46,9 +43,6 @@ pub const KEYS: &[&str] = &[
 pub struct Values {
     /// 0 to 20.
     pub volume: i64,
-    pub mute: bool,
-    /// MainUI's background music, 0 to 20.
-    pub bgm_volume: i64,
     pub audio_fix: bool,
     /// 0 to 10.
     pub brightness: i64,
@@ -68,8 +62,6 @@ impl Default for Values {
     fn default() -> Self {
         Self {
             volume: 20,
-            mute: false,
-            bgm_volume: 20,
             audio_fix: true,
             brightness: 7,
             lumination: 7,
@@ -88,8 +80,6 @@ impl Values {
     pub fn get(&self, key: &str) -> i64 {
         match key {
             "vol" => self.volume,
-            "mute" => i64::from(self.mute),
-            "bgmvol" => self.bgm_volume,
             "audiofix" => i64::from(self.audio_fix),
             "brightness" => self.brightness,
             "lumination" => self.lumination,
@@ -106,7 +96,6 @@ impl Values {
     pub fn set(&mut self, key: &str, value: i64) -> bool {
         let field = match key {
             "vol" => &mut self.volume,
-            "bgmvol" => &mut self.bgm_volume,
             "brightness" => &mut self.brightness,
             "lumination" => &mut self.lumination,
             "hue" => &mut self.hue,
@@ -115,7 +104,6 @@ impl Values {
             "hibernate" => &mut self.sleep,
             _ => {
                 let flag = match key {
-                    "mute" => &mut self.mute,
                     "audiofix" => &mut self.audio_fix,
                     "wifi" => &mut self.wifi,
                     _ => return false,
@@ -141,20 +129,13 @@ impl Values {
 
     /// The values and the language that `system.json` has now, for a
     /// `settings.json` that has none yet. A missing or broken file gives
-    /// the defaults and no language. On Onion keymon ignores the `mute`
-    /// key and follows its flag file, so `mute_flag` decides there.
-    pub fn import(paths: &SystemPaths, mute_flag: Option<&Path>) -> (Self, Option<String>) {
+    /// the defaults and no language.
+    pub fn import(paths: &SystemPaths) -> (Self, Option<String>) {
         let mut values = Self::default();
-        if let Some(flag) = mute_flag {
-            values.mute = flag.exists();
-        }
         let Some(map) = read(paths) else {
             return (values, None);
         };
         for key in KEYS {
-            if *key == "mute" && mute_flag.is_some() {
-                continue;
-            }
             if let Some(v) = map.get(*key).and_then(Value::as_i64) {
                 values.set(key, v);
             }
@@ -309,26 +290,18 @@ mod tests {
     fn imports_the_file_once() {
         let dir = tempdir("import");
         let p = paths(&dir);
-        assert_eq!(Values::import(&p, None), (Values::default(), None));
+        assert_eq!(Values::import(&p), (Values::default(), None));
         fs::write(
             &p.file,
             "{\n\t\"vol\":\t13,\n\t\"hibernate\":\t0,\n\t\"wifi\":\t1,\n\t\"language\":\t\"it.lang\"\n}\t\"x\":\t1\n}",
         )
         .unwrap();
-        let (values, language) = Values::import(&p, None);
+        let (values, language) = Values::import(&p);
         assert_eq!(values.volume, 13);
         assert_eq!(values.sleep, 0);
         assert!(values.wifi);
         assert_eq!(values.brightness, 7);
         assert_eq!(language.as_deref(), Some("it.lang"));
-        // On Onion the flag file decides, not the key.
-        fs::write(&p.file, "{\n\t\"mute\":\t1\n}").unwrap();
-        let flag = dir.join(".muteVolume");
-        assert!(!Values::import(&p, Some(&flag)).0.mute);
-        assert!(Values::import(&p, None).0.mute);
-        fs::write(&flag, "").unwrap();
-        fs::write(&p.file, "{\n\t\"mute\":\t0\n}").unwrap();
-        assert!(Values::import(&p, Some(&flag)).0.mute);
         fs::remove_dir_all(dir).unwrap();
     }
 

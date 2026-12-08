@@ -1149,20 +1149,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "請在單獨一行輸入密碼，不要寫在 URL 中"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "聲音"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "螢幕"
+msgid "Device"
+msgstr "裝置"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "介面"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "網路"
+msgid "Services"
+msgstr "服務"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1177,20 +1173,20 @@ msgid "Settings"
 msgstr "設定"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "音訊"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "音量"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "靜音"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "背景音樂音量"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "音訊修正"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "螢幕"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1247,6 +1243,10 @@ msgstr "將 Kiln 作為主介面"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "未連線"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "網路"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2065,6 +2065,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Lexaloffle BBS 精選卡帶"
+
+#~ msgid "Sound"
+#~ msgstr "聲音"
+
+#~ msgid "Mute"
+#~ msgstr "靜音"
+
+#~ msgid "Background music volume"
+#~ msgstr "背景音樂音量"
 
 #~ msgid "Game images"
 #~ msgstr "遊戲圖片"

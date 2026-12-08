@@ -1190,20 +1190,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Parolayı URL'ye değil, kendi satırına yazın"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Ses"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Ekran"
+msgid "Device"
+msgstr "Cihaz"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Arayüz"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Ağ"
+msgid "Services"
+msgstr "Hizmetler"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1218,20 +1214,20 @@ msgid "Settings"
 msgstr "Ayarlar"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Ses"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Ses düzeyi"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Sessiz"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Arka plan müziği ses düzeyi"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Ses düzeltmesi"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Ekran"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1288,6 +1284,10 @@ msgstr "Ana arayüz olarak Kiln"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Bağlı değil"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Ağ"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2119,6 +2119,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Lexaloffle BBS'ten öne çıkan kartuşlar"
+
+#~ msgid "Sound"
+#~ msgstr "Ses"
+
+#~ msgid "Mute"
+#~ msgstr "Sessiz"
+
+#~ msgid "Background music volume"
+#~ msgstr "Arka plan müziği ses düzeyi"
 
 #~ msgid "Game images"
 #~ msgstr "Oyun görselleri"

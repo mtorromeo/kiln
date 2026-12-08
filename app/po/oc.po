@@ -1200,20 +1200,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Escrivètz lo senhal sa pròpria linha, pas dins l'URL"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Son"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Ecran"
+msgid "Device"
+msgstr "Periferic"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Interfàcia"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Ret"
+msgid "Services"
+msgstr "Servicis"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1228,20 +1224,20 @@ msgid "Settings"
 msgstr "Paramètres"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Àudio"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Volum"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Mut"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Volum de la musica de fons"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Correccion àudio"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Ecran"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1298,6 +1294,10 @@ msgstr "Kiln coma interfàcia principala"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Pas connectat"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Ret"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2131,6 +2131,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Cartuchas en avant del BBS de Lexaloffle"
+
+#~ msgid "Sound"
+#~ msgstr "Son"
+
+#~ msgid "Mute"
+#~ msgstr "Mut"
+
+#~ msgid "Background music volume"
+#~ msgstr "Volum de la musica de fons"
 
 #~ msgid "Game images"
 #~ msgstr "Imatges dels jòcs"

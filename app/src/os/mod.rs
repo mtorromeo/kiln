@@ -74,8 +74,7 @@ pub enum SystemSettings {
     /// None. Kiln shows no system values but its own levels.
     None,
     /// Onion's keymon, which reads `system.json` again when
-    /// `/tmp/settings_changed` appears, and its mute flag file. Settings
-    /// has Mute.
+    /// `/tmp/settings_changed` appears.
     Onion,
     /// The stock keymon, which reads `system.json` at boot only and keeps
     /// the values in its shared memory (`miyoo::keymon`). Kiln writes both

@@ -1236,20 +1236,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Scrie parola pe rândul ei, nu în URL"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Sunet"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Ecran"
+msgid "Device"
+msgstr "Dispozitiv"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Interfață"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Rețea"
+msgid "Services"
+msgstr "Servicii"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1264,20 +1260,20 @@ msgid "Settings"
 msgstr "Setări"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Volum"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Fără sunet"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Volumul muzicii de fundal"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Corecție audio"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Ecran"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1334,6 +1330,10 @@ msgstr "Kiln ca interfață principală"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Neconectat"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Rețea"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2169,6 +2169,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Cartușe recomandate de pe BBS-ul Lexaloffle"
+
+#~ msgid "Sound"
+#~ msgstr "Sunet"
+
+#~ msgid "Mute"
+#~ msgstr "Fără sunet"
+
+#~ msgid "Background music volume"
+#~ msgstr "Volumul muzicii de fundal"
 
 #~ msgid "Game images"
 #~ msgstr "Imaginile jocurilor"

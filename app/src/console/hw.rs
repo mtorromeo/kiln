@@ -40,8 +40,8 @@ pub fn volume_raw(volume: i64) -> i32 {
     (raw + MIN_RAW_VOLUME).clamp(MIN_RAW_VOLUME, MAX_RAW_VOLUME)
 }
 
-pub fn set_volume(volume: i64, mute: bool) -> io::Result<()> {
-    let value = volume_raw(if mute { 0 } else { volume });
+pub fn set_volume(volume: i64) -> io::Result<()> {
+    let value = volume_raw(volume);
     let f = fs::OpenOptions::new().read(true).write(true).open(MI_AO)?;
     let fd = f.as_raw_fd();
     let mut arg = [0i32; 2];

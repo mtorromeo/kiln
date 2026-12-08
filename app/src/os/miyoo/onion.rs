@@ -149,7 +149,6 @@ pub fn paths() -> Paths {
         smb_conf: config.join("smb.conf"),
         vncserver: sysdir.join("bin/vncserver"),
         hotspot_flag: config.join(".hotspotState"),
-        mute_flag: config.join(".muteVolume"),
         tz: config.join(".tz"),
         battery: PathBuf::from("/tmp/percBat"),
         axp_test: PathBuf::from("/customer/app/axp_test"),

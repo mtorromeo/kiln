@@ -1229,20 +1229,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Įveskite slaptažodį atskiroje eilutėje, o ne URL"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Garsas"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Ekranas"
+msgid "Device"
+msgstr "Įrenginys"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Sąsaja"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Tinklas"
+msgid "Services"
+msgstr "Paslaugos"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1257,20 +1253,20 @@ msgid "Settings"
 msgstr "Nustatymai"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Garsas"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Garsumas"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Nutildyti"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Foninės muzikos garsumas"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Garso pataisa"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Ekranas"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1327,6 +1323,10 @@ msgstr "Kiln kaip pagrindinė sąsaja"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Neprisijungta"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Tinklas"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2164,6 +2164,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Rekomenduojamos kasetės iš Lexaloffle BBS"
+
+#~ msgid "Sound"
+#~ msgstr "Garsas"
+
+#~ msgid "Mute"
+#~ msgstr "Nutildyti"
+
+#~ msgid "Background music volume"
+#~ msgstr "Foninės muzikos garsumas"
 
 #~ msgid "Game images"
 #~ msgstr "Žaidimų vaizdai"

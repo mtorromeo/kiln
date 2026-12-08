@@ -1311,20 +1311,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "اكتب كلمة المرور في سطرها الخاص، لا في عنوان URL"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "الصوت"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "الشاشة"
+msgid "Device"
+msgstr "الجهاز"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "الواجهة"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "الشبكة"
+msgid "Services"
+msgstr "الخدمات"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1339,20 +1335,20 @@ msgid "Settings"
 msgstr "الإعدادات"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "الصوت"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "مستوى الصوت"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "كتم"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "مستوى صوت الموسيقى الخلفية"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "إصلاح الصوت"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "الشاشة"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1409,6 +1405,10 @@ msgstr "Kiln كواجهة رئيسية"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "غير متصل"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "الشبكة"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2254,6 +2254,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "خراطيش مختارة من منتدى Lexaloffle"
+
+#~ msgid "Sound"
+#~ msgstr "الصوت"
+
+#~ msgid "Mute"
+#~ msgstr "كتم"
+
+#~ msgid "Background music volume"
+#~ msgstr "مستوى صوت الموسيقى الخلفية"
 
 #~ msgid "Game images"
 #~ msgstr "صور الألعاب"

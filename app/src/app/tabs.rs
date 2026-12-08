@@ -25,21 +25,21 @@ pub(super) enum FolderTab {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Tab {
-    Sound,
-    Display,
+    /// Audio, display and network, each under its own header.
+    Device,
     Interface,
-    Network,
+    /// The network services, on Onion only.
+    Services,
     System,
     Downloads,
     Sync,
 }
 
 impl Tab {
-    const ALL: [Tab; 7] = [
-        Tab::Sound,
-        Tab::Display,
+    const ALL: [Tab; 6] = [
+        Tab::Device,
         Tab::Interface,
-        Tab::Network,
+        Tab::Services,
         Tab::System,
         Tab::Downloads,
         Tab::Sync,
@@ -47,10 +47,9 @@ impl Tab {
 
     pub(super) fn label(self) -> &'static str {
         match self {
-            Tab::Sound => tr!("Sound"),
-            Tab::Display => tr!("Display"),
+            Tab::Device => tr!("Device"),
             Tab::Interface => tr!("Interface"),
-            Tab::Network => tr!("Network"),
+            Tab::Services => tr!("Services"),
             Tab::System => tr!("System"),
             Tab::Downloads => tr!("Downloads"),
             Tab::Sync => tr!("Save sync"),
@@ -60,8 +59,12 @@ impl Tab {
     /// Whether the tab has rows on this console.
     fn shown(self) -> bool {
         match self {
-            Tab::Sound | Tab::Display => CAPS.system_settings != SystemSettings::None || levels(),
-            Tab::Network => CAPS.wifi != WifiControl::None || CAPS.services,
+            Tab::Device => {
+                CAPS.system_settings != SystemSettings::None
+                    || levels()
+                    || CAPS.wifi != WifiControl::None
+            }
+            Tab::Services => CAPS.services,
             Tab::Interface | Tab::System | Tab::Downloads => true,
             Tab::Sync => CAPS.save_sync,
         }
@@ -218,10 +221,9 @@ impl App {
 
     pub(super) fn settings_items(&self) -> Vec<Item> {
         let mut items = match self.settings_tab() {
-            Tab::Sound => self.sound_items(),
-            Tab::Display => self.display_items(),
+            Tab::Device => return self.device_items(),
+            Tab::Services => self.service_items(self.wifi_on()),
             Tab::Interface => self.interface_items(),
-            Tab::Network => self.network_items(),
             Tab::System => self.system_items(),
             Tab::Downloads => self.download_settings_items(),
             Tab::Sync => self.sync_items(),
@@ -233,38 +235,44 @@ impl App {
         items
     }
 
-    fn sound_items(&self) -> Vec<Item> {
-        if levels() {
-            return vec![self.slider(tr!("Volume"), Level::Volume)];
-        }
-        let mut items = vec![self.slider(tr!("Volume"), Level::Volume)];
-        // The stock keymon has no mute key. It creates /tmp/volume_zero at
-        // volume 0.
-        if CAPS.system_settings == SystemSettings::Onion {
-            items.push(Item::toggle(tr!("Mute"), self.muted(), Action::Mute));
-        }
-        items.extend([
-            self.slider(tr!("Background music volume"), Level::BgmVolume),
-            Item::toggle(
+    /// Audio, display and network. Each section has a header, and only the
+    /// sections with rows on this console.
+    fn device_items(&self) -> Vec<Item> {
+        let mut items = self.audio_items();
+        items.extend(self.display_items());
+        items.extend(self.network_items());
+        items
+    }
+
+    fn audio_items(&self) -> Vec<Item> {
+        let mut items = vec![
+            Item::header(tr!("Audio")),
+            self.slider(tr!("Volume"), Level::Volume),
+        ];
+        if !levels() {
+            items.push(Item::toggle(
                 tr!("Audio fix"),
                 self.value("audiofix") != 0,
                 Action::AudioFix,
-            ),
-        ]);
+            ));
+        }
         items
     }
 
     fn display_items(&self) -> Vec<Item> {
-        if levels() {
-            return vec![self.slider(tr!("Brightness"), Level::Brightness)];
-        }
-        vec![
+        let mut items = vec![
+            Item::header(tr!("Display")),
             self.slider(tr!("Brightness"), Level::Brightness),
-            self.slider(tr!("Luminance"), Level::Lumination),
-            self.slider(tr!("Hue"), Level::Hue),
-            self.slider(tr!("Saturation"), Level::Saturation),
-            self.slider(tr!("Contrast"), Level::Contrast),
-        ]
+        ];
+        if !levels() {
+            items.extend([
+                self.slider(tr!("Luminance"), Level::Lumination),
+                self.slider(tr!("Hue"), Level::Hue),
+                self.slider(tr!("Saturation"), Level::Saturation),
+                self.slider(tr!("Contrast"), Level::Contrast),
+            ]);
+        }
+        items
     }
 
     fn interface_items(&self) -> Vec<Item> {
@@ -319,15 +327,13 @@ impl App {
             } else {
                 tr!("Not connected").to_owned()
             };
+            items.push(Item::header(tr!("Network")));
             items.push(Item::link(tr!("Wi-Fi"), Action::Open(Page::Wifi)).value(network));
         }
         if CAPS.wifi == WifiControl::Onion {
             items.push(
                 Item::toggle(tr!("Hotspot"), self.status.hotspot, Action::Hotspot).dim(!wifi_on),
             );
-        }
-        if CAPS.services {
-            items.extend(self.service_items(wifi_on));
         }
         items
     }

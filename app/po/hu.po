@@ -1196,20 +1196,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "A jelszót a saját sorába írd, ne az URL-be"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Hang"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Kijelző"
+msgid "Device"
+msgstr "Eszköz"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Felület"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Hálózat"
+msgid "Services"
+msgstr "Szolgáltatások"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1224,20 +1220,20 @@ msgid "Settings"
 msgstr "Beállítások"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Hang"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Hangerő"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Némítás"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Háttérzene hangereje"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Hangjavítás"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Kijelző"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1294,6 +1290,10 @@ msgstr "Kiln mint fő felület"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Nincs csatlakozva"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Hálózat"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2125,6 +2125,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Kiemelt kazetták a Lexaloffle BBS-ről"
+
+#~ msgid "Sound"
+#~ msgstr "Hang"
+
+#~ msgid "Mute"
+#~ msgstr "Némítás"
+
+#~ msgid "Background music volume"
+#~ msgstr "Háttérzene hangereje"
 
 #~ msgid "Game images"
 #~ msgstr "Játékképek"

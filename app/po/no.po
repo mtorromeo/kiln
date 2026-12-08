@@ -1191,20 +1191,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Skriv passordet på sin egen rad, ikke i URL-en"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Lyd"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Skjerm"
+msgid "Device"
+msgstr "Enhet"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Grensesnitt"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Nettverk"
+msgid "Services"
+msgstr "Tjenester"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1219,20 +1215,20 @@ msgid "Settings"
 msgstr "Innstillinger"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Lyd"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Volum"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Demp"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Volum for bakgrunnsmusikk"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Lydkorrigering"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Skjerm"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1289,6 +1285,10 @@ msgstr "Kiln som hovedgrensesnitt"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Ikke tilkoblet"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Nettverk"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2120,6 +2120,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Utvalgte kassetter fra Lexaloffle-BBS"
+
+#~ msgid "Sound"
+#~ msgstr "Lyd"
+
+#~ msgid "Mute"
+#~ msgstr "Demp"
+
+#~ msgid "Background music volume"
+#~ msgstr "Volum for bakgrunnsmusikk"
 
 #~ msgid "Game images"
 #~ msgstr "Spillbilder"

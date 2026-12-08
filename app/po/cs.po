@@ -1229,20 +1229,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Heslo napište na vlastní řádek, ne do URL"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Zvuk"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Displej"
+msgid "Device"
+msgstr "Zařízení"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Rozhraní"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Síť"
+msgid "Services"
+msgstr "Služby"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1257,20 +1253,20 @@ msgid "Settings"
 msgstr "Nastavení"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Zvuk"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Hlasitost"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Ztlumit"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Hlasitost hudby na pozadí"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Oprava zvuku"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Displej"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1327,6 +1323,10 @@ msgstr "Kiln jako hlavní rozhraní"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Nepřipojeno"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Síť"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2162,6 +2162,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Doporučené kazety z BBS Lexaloffle"
+
+#~ msgid "Sound"
+#~ msgstr "Zvuk"
+
+#~ msgid "Mute"
+#~ msgstr "Ztlumit"
+
+#~ msgid "Background music volume"
+#~ msgstr "Hlasitost hudby na pozadí"
 
 #~ msgid "Game images"
 #~ msgstr "Obrázky her"

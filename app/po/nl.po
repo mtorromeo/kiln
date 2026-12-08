@@ -1193,20 +1193,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Typ het wachtwoord op de eigen regel, niet in de URL"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Geluid"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Scherm"
+msgid "Device"
+msgstr "Apparaat"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Interface"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Netwerk"
+msgid "Services"
+msgstr "Diensten"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1221,20 +1217,20 @@ msgid "Settings"
 msgstr "Instellingen"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Volume"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Dempen"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Volume achtergrondmuziek"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Audiocorrectie"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Scherm"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1291,6 +1287,10 @@ msgstr "Kiln als hoofdinterface"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Niet verbonden"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Netwerk"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2122,6 +2122,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Uitgelichte carts van het Lexaloffle-BBS"
+
+#~ msgid "Sound"
+#~ msgstr "Geluid"
+
+#~ msgid "Mute"
+#~ msgstr "Dempen"
+
+#~ msgid "Background music volume"
+#~ msgstr "Volume achtergrondmuziek"
 
 #~ msgid "Game images"
 #~ msgstr "Game-afbeeldingen"

@@ -28,8 +28,6 @@ fn slot(key: &str) -> Option<usize> {
     Some(match key {
         "vol" => 0,
         "brightness" => 1,
-        "mute" => 3,
-        "bgmvol" => 5,
         "hibernate" => 6,
         "lumination" => 8,
         "hue" => 9,

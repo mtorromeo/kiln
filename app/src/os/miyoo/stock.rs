@@ -191,7 +191,6 @@ pub fn paths() -> Paths {
         smb_conf: none.join("smb.conf"),
         vncserver: none.join("vncserver"),
         hotspot_flag: none.join(".hotspotState"),
-        mute_flag: none.join(".muteVolume"),
         tz: none.join(".tz"),
         battery: none.join("percBat"),
         axp_test: PathBuf::from("/customer/app/axp_test"),

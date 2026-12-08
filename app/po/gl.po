@@ -1194,20 +1194,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Escribe o contrasinal na súa propia fila, non no URL"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Son"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Pantalla"
+msgid "Device"
+msgstr "Dispositivo"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Interface"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Rede"
+msgid "Services"
+msgstr "Servizos"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1222,20 +1218,20 @@ msgid "Settings"
 msgstr "Configuración"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Volume"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Silencio"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Volume da música de fondo"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Corrección de audio"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Pantalla"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1292,6 +1288,10 @@ msgstr "Kiln como interface principal"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Non conectado"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Rede"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2123,6 +2123,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Cartuchos destacados do BBS de Lexaloffle"
+
+#~ msgid "Sound"
+#~ msgstr "Son"
+
+#~ msgid "Mute"
+#~ msgstr "Silencio"
+
+#~ msgid "Background music volume"
+#~ msgstr "Volume da música de fondo"
 
 #~ msgid "Game images"
 #~ msgstr "Imaxes dos xogos"

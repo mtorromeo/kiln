@@ -1229,20 +1229,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Увядзіце пароль у асобным радку, а не ў URL"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Гук"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Экран"
+msgid "Device"
+msgstr "Прылада"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Інтэрфейс"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Сетка"
+msgid "Services"
+msgstr "Службы"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1257,20 +1253,20 @@ msgid "Settings"
 msgstr "Налады"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Аўдыё"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Гучнасць"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Без гуку"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Гучнасць фонавай музыкі"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Выпраўленне гуку"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Экран"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1327,6 +1323,10 @@ msgstr "Kiln як асноўны інтэрфейс"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Не падключана"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Сетка"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2162,6 +2162,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Выбраныя картрыджы з BBS Lexaloffle"
+
+#~ msgid "Sound"
+#~ msgstr "Гук"
+
+#~ msgid "Mute"
+#~ msgstr "Без гуку"
+
+#~ msgid "Background music volume"
+#~ msgstr "Гучнасць фонавай музыкі"
 
 #~ msgid "Game images"
 #~ msgstr "Выявы гульняў"

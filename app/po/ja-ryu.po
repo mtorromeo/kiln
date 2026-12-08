@@ -1168,20 +1168,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "パスワードや、URLぬなかやあらん、べちぇーぬぎょうかい打ちみそーれー"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "うとぅ"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "やしがみん"
+msgid "Device"
+msgstr "でばいす"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "インターフェース"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "ネットワーク"
+msgid "Services"
+msgstr "さーびす"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1196,20 +1192,20 @@ msgid "Settings"
 msgstr "しってい"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "オーディオ"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "うんりょう"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "ミュート"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "BGMぬうんりょう"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "オーディオぬしゅうせい"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "やしがみん"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1266,6 +1262,10 @@ msgstr "Kilnメインがみん"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "しちずくさっとーらん"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "ネットワーク"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2094,6 +2094,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Lexaloffle BBSぬおすすめカート"
+
+#~ msgid "Sound"
+#~ msgstr "うとぅ"
+
+#~ msgid "Mute"
+#~ msgstr "ミュート"
+
+#~ msgid "Background music volume"
+#~ msgstr "BGMぬうんりょう"
 
 #~ msgid "Game images"
 #~ msgstr "ゲームぬえー"

@@ -1158,20 +1158,16 @@ msgid "Type the password in its own row, not in the URL"
 msgstr "Nhập mật khẩu ở dòng riêng, không nhập vào URL"
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr "Âm thanh"
-
-#: src/app/tabs.rs
-msgid "Display"
-msgstr "Màn hình"
+msgid "Device"
+msgstr "Thiết bị"
 
 #: src/app/tabs.rs
 msgid "Interface"
 msgstr "Giao diện"
 
 #: src/app/tabs.rs
-msgid "Network"
-msgstr "Mạng"
+msgid "Services"
+msgstr "Dịch vụ"
 
 #: src/app/tabs.rs
 msgid "System"
@@ -1186,20 +1182,20 @@ msgid "Settings"
 msgstr "Cài đặt"
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr "Âm thanh"
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr "Âm lượng"
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr "Tắt tiếng"
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr "Âm lượng nhạc nền"
-
-#: src/app/tabs.rs
 msgid "Audio fix"
 msgstr "Sửa âm thanh"
+
+#: src/app/tabs.rs
+msgid "Display"
+msgstr "Màn hình"
 
 #: src/app/tabs.rs
 msgid "Brightness"
@@ -1256,6 +1252,10 @@ msgstr "Kiln làm giao diện chính"
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
 msgstr "Chưa kết nối"
+
+#: src/app/tabs.rs
+msgid "Network"
+msgstr "Mạng"
 
 #: src/app/tabs.rs src/app.rs
 msgid "Wi-Fi"
@@ -2084,6 +2084,15 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Băng nổi bật từ BBS Lexaloffle"
+
+#~ msgid "Sound"
+#~ msgstr "Âm thanh"
+
+#~ msgid "Mute"
+#~ msgstr "Tắt tiếng"
+
+#~ msgid "Background music volume"
+#~ msgstr "Âm lượng nhạc nền"
 
 #~ msgid "Game images"
 #~ msgstr "Hình ảnh trò chơi"

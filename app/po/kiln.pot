@@ -1129,11 +1129,7 @@ msgid "Type the password in its own row, not in the URL"
 msgstr ""
 
 #: src/app/tabs.rs
-msgid "Sound"
-msgstr ""
-
-#: src/app/tabs.rs
-msgid "Display"
+msgid "Device"
 msgstr ""
 
 #: src/app/tabs.rs
@@ -1141,7 +1137,7 @@ msgid "Interface"
 msgstr ""
 
 #: src/app/tabs.rs
-msgid "Network"
+msgid "Services"
 msgstr ""
 
 #: src/app/tabs.rs
@@ -1157,19 +1153,19 @@ msgid "Settings"
 msgstr ""
 
 #: src/app/tabs.rs
+msgid "Audio"
+msgstr ""
+
+#: src/app/tabs.rs
 msgid "Volume"
 msgstr ""
 
 #: src/app/tabs.rs
-msgid "Mute"
-msgstr ""
-
-#: src/app/tabs.rs
-msgid "Background music volume"
-msgstr ""
-
-#: src/app/tabs.rs
 msgid "Audio fix"
+msgstr ""
+
+#: src/app/tabs.rs
+msgid "Display"
 msgstr ""
 
 #: src/app/tabs.rs
@@ -1226,6 +1222,10 @@ msgstr ""
 
 #: src/app/tabs.rs src/app.rs
 msgid "Not connected"
+msgstr ""
+
+#: src/app/tabs.rs
+msgid "Network"
 msgstr ""
 
 #: src/app/tabs.rs src/app.rs
