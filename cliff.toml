@@ -26,6 +26,12 @@ trim = true
 
 [git]
 conventional_commits = true
+# A fix of code that no release has shipped yet (a bug introduced since the
+# last tag) ends with the trailer `Unreleased: yes`. The preprocessor turns
+# such a fix into a chore that the first skip rule below drops.
+commit_preprocessors = [
+    { pattern = '(?s)^(fix[^\n]*)\n(?:.*\n)?Unreleased: yes\s*$', replace = 'chore(unreleased): $1' },
+]
 # A commit that is not `type(scope): subject` is left out of the changelog,
 # with a warning. Commits before the rule was adopted are left out this way.
 filter_unconformant = true
@@ -36,6 +42,7 @@ tag_pattern = "v[0-9].*"
 sort_commits = "oldest"
 
 commit_parsers = [
+    { message = '^chore\(unreleased\)', skip = true },
     { message = "^chore\\(release\\)", skip = true },
     { message = "^feat", group = "Features" },
     { message = "^fix", group = "Bug fixes" },
