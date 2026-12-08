@@ -209,6 +209,21 @@ tests, builds both consoles, makes one zip per console with
 zip for its console. It downloads the release without a token, so the
 repository has to be public.
 
+## Other consoles
+
+Kiln supports only the consoles listed above, because only those were
+available to test on the hardware. Donations of other handheld consoles are
+welcome: a donated console lets Kiln be tested and supported on that model.
+Write to the author on GitHub, at <https://github.com/mtorromeo>, or open an
+issue at <https://github.com/mtorromeo/kiln/issues>, to talk about a donation
+or about a console you would like Kiln to support.
+
+## Contact
+
+The author can be reached on GitHub, at <https://github.com/mtorromeo>.
+Questions, bug reports and ideas go to the
+[issues](https://github.com/mtorromeo/kiln/issues) of this repository.
+
 ## License
 
 Kiln is free software under the GNU General Public License, version 3 or any
