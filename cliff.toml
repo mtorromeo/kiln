@@ -42,18 +42,10 @@ tag_pattern = "v[0-9].*"
 sort_commits = "oldest"
 
 commit_parsers = [
-    { message = '^chore\(unreleased\)', skip = true },
-    { message = "^chore\\(release\\)", skip = true },
+    { message = "^(refactor|test|build|ci|style|revert|chore)", skip = true },
     { message = "^feat", group = "Features" },
     { message = "^fix", group = "Bug fixes" },
     { message = "^perf", group = "Performance" },
-    { message = "^refactor", group = "Refactoring" },
     { message = "^docs", group = "Documentation" },
-    { message = "^test", group = "Tests" },
-    { message = "^build", group = "Build" },
-    { message = "^ci", group = "Continuous integration" },
-    { message = "^style", group = "Style" },
-    { message = "^revert", group = "Reverts" },
-    { message = "^chore", group = "Miscellaneous" },
     { message = ".*", group = "Other" },
 ]
