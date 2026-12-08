@@ -14,7 +14,10 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      # Full history and tags: git-cliff builds the notes from them.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Check the tag against the package version
         run: |
@@ -68,7 +71,16 @@ jobs:
             target/aarch64-unknown-linux-musl/release/kiln "$rg"
           echo "ASSETS=$miyoo $rg" >> "$GITHUB_ENV"
 
+      # The notes are this tag's section of CHANGELOG.md, built by git-cliff
+      # from the commits since the previous tag (cliff.toml).
+      - name: Release notes
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          args: --latest --strip header
+          output: RELEASE_NOTES.md
+
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" $ASSETS --title "Kiln $GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" $ASSETS --title "Kiln $GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md
