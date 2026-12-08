@@ -1025,8 +1025,8 @@ msgid "Sync emulator savestates"
 msgstr "مزامنة حالات حفظ المحاكي"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "مزامنة الكل"
+msgid "Run full sync"
+msgstr "تشغيل المزامنة الكاملة"
 
 #: src/app/sync.rs
 msgid "Conflicts"

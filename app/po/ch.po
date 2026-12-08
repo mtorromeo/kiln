@@ -881,8 +881,8 @@ msgid "Sync emulator savestates"
 msgstr "同步模拟器即时存档"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "全部同步"
+msgid "Run full sync"
+msgstr "执行完整同步"
 
 #: src/app/sync.rs
 msgid "Conflicts"

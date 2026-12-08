@@ -920,8 +920,8 @@ msgid "Sync emulator savestates"
 msgstr "Emülatörün kayıt durumlarını eşitle"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "Tümünü eşitle"
+msgid "Run full sync"
+msgstr "Tam eşitlemeyi çalıştır"
 
 #: src/app/sync.rs
 msgid "Conflicts"

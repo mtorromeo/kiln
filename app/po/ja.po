@@ -895,8 +895,8 @@ msgid "Sync emulator savestates"
 msgstr "エミュレーターのステートを同期"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "すべて同期"
+msgid "Run full sync"
+msgstr "完全同期を実行"
 
 #: src/app/sync.rs
 msgid "Conflicts"

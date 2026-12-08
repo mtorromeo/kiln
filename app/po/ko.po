@@ -895,8 +895,8 @@ msgid "Sync emulator savestates"
 msgstr "에뮬레이터 세이브 스테이트 동기화"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "모두 동기화"
+msgid "Run full sync"
+msgstr "전체 동기화 실행"
 
 #: src/app/sync.rs
 msgid "Conflicts"

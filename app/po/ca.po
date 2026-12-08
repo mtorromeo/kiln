@@ -932,8 +932,8 @@ msgid "Sync emulator savestates"
 msgstr "Sincronitza els desats d'estat de l'emulador"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "Sincronitza-ho tot"
+msgid "Run full sync"
+msgstr "Executa la sincronització completa"
 
 #: src/app/sync.rs
 msgid "Conflicts"

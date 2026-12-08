@@ -14,7 +14,7 @@
 //! dialog: the Sync thread sets it from the network before the Game sync,
 //! or the game starts without one.
 //!
-//! "Sync all" in Settings and "Sync saves" in a system's SELECT menu start
+//! "Run full sync" in Settings and "Sync saves" in a system's SELECT menu start
 //! a Bulk sync. It shows no dialog of a Conflict: its Conflicts go to the
 //! list in Settings and to the games' rows.
 //!
@@ -303,7 +303,7 @@ impl App {
         true
     }
 
-    /// "Sync all" in Settings: a Bulk sync of every game.
+    /// "Run full sync" in Settings: a Bulk sync of every game.
     pub(super) fn sync_all(&mut self) {
         self.bulk_sync(None);
     }
@@ -741,7 +741,7 @@ impl App {
             Action::SyncStates,
         ));
         if url.is_some() {
-            items.push(Item::link(tr!("Sync all"), Action::SyncAll));
+            items.push(Item::link(tr!("Run full sync"), Action::SyncAll));
         }
         if url.is_some() && !self.sync.conflicts.is_empty() {
             items.push(Item::header(tr!("Conflicts")));

@@ -933,8 +933,8 @@ msgid "Sync emulator savestates"
 msgstr "Savestates des Emulators synchronisieren"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "Alles synchronisieren"
+msgid "Run full sync"
+msgstr "Vollständige Synchronisierung starten"
 
 #: src/app/sync.rs
 msgid "Conflicts"

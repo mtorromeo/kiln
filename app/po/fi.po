@@ -931,8 +931,8 @@ msgid "Sync emulator savestates"
 msgstr "Synkronoi emulaattorin pikatallennukset"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "Synkronoi kaikki"
+msgid "Run full sync"
+msgstr "Suorita täysi synkronointi"
 
 #: src/app/sync.rs
 msgid "Conflicts"

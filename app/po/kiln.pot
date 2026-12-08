@@ -877,7 +877,7 @@ msgid "Sync emulator savestates"
 msgstr ""
 
 #: src/app/sync.rs
-msgid "Sync all"
+msgid "Run full sync"
 msgstr ""
 
 #: src/app/sync.rs

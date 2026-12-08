@@ -892,8 +892,8 @@ msgid "Sync emulator savestates"
 msgstr "Đồng bộ trạng thái đã lưu của trình giả lập"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "Đồng bộ tất cả"
+msgid "Run full sync"
+msgstr "Chạy đồng bộ đầy đủ"
 
 #: src/app/sync.rs
 msgid "Conflicts"

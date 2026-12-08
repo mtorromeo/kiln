@@ -963,8 +963,8 @@ msgid "Sync emulator savestates"
 msgstr "Sinchronizuoti emuliatoriaus būsenos įrašus"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "Sinchronizuoti viską"
+msgid "Run full sync"
+msgstr "Vykdyti visą sinchronizavimą"
 
 #: src/app/sync.rs
 msgid "Conflicts"

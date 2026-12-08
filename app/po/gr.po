@@ -941,8 +941,8 @@ msgid "Sync emulator savestates"
 msgstr "Συγχρονισμός αποθηκεύσεων κατάστασης του εξομοιωτή"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "Συγχρονισμός όλων"
+msgid "Run full sync"
+msgstr "Εκτέλεση πλήρους συγχρονισμού"
 
 #: src/app/sync.rs
 msgid "Conflicts"

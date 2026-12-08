@@ -928,8 +928,8 @@ msgid "Sync emulator savestates"
 msgstr "Emulátor mentésállapotainak szinkronizálása"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "Mindent szinkronizál"
+msgid "Run full sync"
+msgstr "Teljes szinkronizálás indítása"
 
 #: src/app/sync.rs
 msgid "Conflicts"

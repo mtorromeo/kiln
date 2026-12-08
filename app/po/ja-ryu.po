@@ -904,8 +904,8 @@ msgid "Sync emulator savestates"
 msgstr "えみゅれーたーぬステートどうき"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "ぜんぶどうき"
+msgid "Run full sync"
+msgstr "ぜんぶどうきをじっこう"
 
 #: src/app/sync.rs
 msgid "Conflicts"

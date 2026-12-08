@@ -912,8 +912,8 @@ msgid "Sync emulator savestates"
 msgstr "এমুলেটরের সেভস্টেট সিঙ্ক করুন"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "সব সিঙ্ক করুন"
+msgid "Run full sync"
+msgstr "সম্পূর্ণ সিঙ্ক চালান"
 
 #: src/app/sync.rs
 msgid "Conflicts"

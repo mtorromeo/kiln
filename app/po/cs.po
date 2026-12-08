@@ -955,8 +955,8 @@ msgid "Sync emulator savestates"
 msgstr "Synchronizovat uložené stavy emulátoru"
 
 #: src/app/sync.rs
-msgid "Sync all"
-msgstr "Synchronizovat vše"
+msgid "Run full sync"
+msgstr "Spustit úplnou synchronizaci"
 
 #: src/app/sync.rs
 msgid "Conflicts"
