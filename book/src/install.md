@@ -38,7 +38,7 @@ in place of its own frontend, so Kiln opens at the next boot.
 
 ## Next steps
 
-- Turn on Wi-Fi in Settings, Network, Wi-Fi. Kiln needs it for downloads,
+- Turn on Wi-Fi in Settings, Device, Network, Wi-Fi. Kiln needs it for downloads,
   images, game information and updates.
 - To download games, add a `.kiln.toml` file to each folder you want to
   download into. [Your first source file](sources/basics.md) shows how.

@@ -5,7 +5,7 @@ sources that each folder's `.kiln.toml` file lists. Kiln has no sources
 of its own. A folder without that file offers no downloads, and Kiln
 shows its games as usual. Download only what you have the right to.
 
-Downloads need Wi-Fi. Turn it on in Settings, Network, Wi-Fi.
+Downloads need Wi-Fi. Turn it on in Settings, Device, Network, Wi-Fi.
 
 ## The queue
 

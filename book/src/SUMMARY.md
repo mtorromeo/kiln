@@ -43,9 +43,10 @@
 
 # Settings
 
-- [Sound and Display](settings/sound-display.md)
+- [Device](settings/device.md)
 - [Interface](settings/interface.md)
-- [Network](settings/network.md)
+- [Wi-Fi and hotspot](settings/wifi.md)
+- [Services](settings/services.md)
 - [System](settings/system.md)
 - [Downloads](settings/downloads.md)
 
