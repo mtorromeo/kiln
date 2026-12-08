@@ -789,7 +789,9 @@ msgstr "El rellotge és erroni"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "El rellotge d'aquesta consola marca un any abans del 2026. Voleu ajustar-lo des de la xarxa abans de sincronitzar les partides desades d'aquest joc?"
+msgstr ""
+"El rellotge d'aquesta consola marca un any abans del 2026. Voleu ajustar-lo "
+"des de la xarxa abans de sincronitzar les partides desades d'aquest joc?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -859,8 +861,11 @@ msgstr "Mantenir-ho tot d'aquesta consola?"
 msgid "The copy on the Sync storage of the game in conflict is lost."
 msgid_plural ""
 "The copies on the Sync storage of the {n} games in conflict are lost."
-msgstr[0] "La còpia a l'emmagatzematge de sincronització del joc en conflicte es perd."
-msgstr[1] "Les còpies a l'emmagatzematge de sincronització dels {n} jocs en conflicte es perden."
+msgstr[0] ""
+"La còpia a l'emmagatzematge de sincronització del joc en conflicte es perd."
+msgstr[1] ""
+"Les còpies a l'emmagatzematge de sincronització dels {n} jocs en conflicte "
+"es perden."
 
 #: src/app/sync.rs
 msgid "Keep all from the Sync storage?"
@@ -887,8 +892,12 @@ msgstr "S'han esborrat els desats d'estat de {label}"
 #: src/app/sync.rs
 msgid "Saves synchronised. A game is in conflict: see Settings."
 msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
-msgstr[0] "Partides desades sincronitzades. Un joc està en conflicte: vegeu la configuració."
-msgstr[1] "Partides desades sincronitzades. {n} jocs estan en conflicte: vegeu la configuració."
+msgstr[0] ""
+"Partides desades sincronitzades. Un joc està en conflicte: vegeu la "
+"configuració."
+msgstr[1] ""
+"Partides desades sincronitzades. {n} jocs estan en conflicte: vegeu la "
+"configuració."
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -954,7 +963,9 @@ msgstr "Esborra aquí i a l'emmagatzematge de sincronització"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Esborra els desats d'estat de {core} per a aquest joc. Els que queden a l'emmagatzematge de sincronització no tornen a aquesta consola."
+msgstr ""
+"Esborra els desats d'estat de {core} per a aquest joc. Els que queden a "
+"l'emmagatzematge de sincronització no tornen a aquesta consola."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -978,7 +989,8 @@ msgstr "S'esborren els desats d'estat de l'emmagatzematge de sincronització…"
 
 #: src/app/sync.rs
 msgid "Folder on a file server, such as webdav://nas.local/saves/"
-msgstr "Carpeta en un servidor de fitxers, per exemple webdav://nas.local/saves/"
+msgstr ""
+"Carpeta en un servidor de fitxers, per exemple webdav://nas.local/saves/"
 
 #: src/app/sync.rs
 msgid "Password for {url}, empty for none"
@@ -1016,19 +1028,26 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "La partida desada i els desats d'estat d'aquest joc han canviat en aquesta consola i a l'emmagatzematge de sincronització des de l'última sincronització:"
+msgstr ""
+"La partida desada i els desats d'estat d'aquest joc han canviat en aquesta "
+"consola i a l'emmagatzematge de sincronització des de l'última "
+"sincronització:"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "La partida desada d'aquest joc ha canviat en aquesta consola i a l'emmagatzematge de sincronització des de l'última sincronització:"
+msgstr ""
+"La partida desada d'aquest joc ha canviat en aquesta consola i a "
+"l'emmagatzematge de sincronització des de l'última sincronització:"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "Els desats d'estat d'aquest joc han canviat en aquesta consola i a l'emmagatzematge de sincronització des de l'última sincronització:"
+msgstr ""
+"Els desats d'estat d'aquest joc han canviat en aquesta consola i a "
+"l'emmagatzematge de sincronització des de l'última sincronització:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1044,7 +1063,9 @@ msgstr "Mantén una còpia. L'altra es perd."
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Aquesta consola no pot carregar alguns desats d'estat de l'emmagatzematge de sincronització. Mantenir-los esborra els d'aquesta consola."
+msgstr ""
+"Aquesta consola no pot carregar alguns desats d'estat de l'emmagatzematge de "
+"sincronització. Mantenir-los esborra els d'aquesta consola."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1126,7 +1147,9 @@ msgstr "Partida desada: sincronitzada"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Partides desades: no es poden sincronitzar. {game} ({system}) té el mateix nom, i RetroArch guarda les partides de tots dos als mateixos fitxers."
+msgstr ""
+"Partides desades: no es poden sincronitzar. {game} ({system}) té el mateix "
+"nom, i RetroArch guarda les partides de tots dos als mateixos fitxers."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1179,14 +1202,20 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "La partida desada de {console} és més recent que el desat d'estat automàtic d'aquesta consola, que s'ha apartat. Carregar el desat d'estat sobreescriu aquella partida amb l'estat de joc més antic."
+msgstr ""
+"La partida desada de {console} és més recent que el desat d'estat automàtic "
+"d'aquesta consola, que s'ha apartat. Carregar el desat d'estat sobreescriu "
+"aquella partida amb l'estat de joc més antic."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "La partida desada d'una altra consola és més recent que el desat d'estat automàtic d'aquesta consola, que s'ha apartat. Carregar el desat d'estat sobreescriu aquella partida amb l'estat de joc més antic."
+msgstr ""
+"La partida desada d'una altra consola és més recent que el desat d'estat "
+"automàtic d'aquesta consola, que s'ha apartat. Carregar el desat d'estat "
+"sobreescriu aquella partida amb l'estat de joc més antic."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1196,13 +1225,17 @@ msgstr "Això no és un URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "L'emmagatzematge de sincronització ha de ser un URL webdav://, webdavs://, smb://, ftp://, ftps:// o sftp://"
+msgstr ""
+"L'emmagatzematge de sincronització ha de ser un URL webdav://, webdavs://, "
+"smb://, ftp://, ftps:// o sftp://"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "L'emmagatzematge de sincronització ha de ser un URL webdav://, webdavs://, smb://, ftp:// o ftps://"
+msgstr ""
+"L'emmagatzematge de sincronització ha de ser un URL webdav://, webdavs://, "
+"smb://, ftp:// o ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1295,6 +1328,10 @@ msgstr "Tema"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Color d'accent"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Mida del text"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -1981,7 +2018,9 @@ msgstr "de tercers"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "No hi ha cap còpia en aquesta consola per mantenir. Trieu la còpia de l'emmagatzematge de sincronització."
+msgstr ""
+"No hi ha cap còpia en aquesta consola per mantenir. Trieu la còpia de "
+"l'emmagatzematge de sincronització."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2102,6 +2141,18 @@ msgstr "Rosa"
 #: src/settings.rs
 msgid "Red"
 msgstr "Vermell"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Petit"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Normal"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Gran"
 
 #: src/systems/folders.rs
 msgid ""

@@ -816,7 +816,9 @@ msgstr "Laikrodis rodo neteisingai"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "Šios konsolės laikrodis rodo metus prieš 2026. Nustatyti jį iš tinklo prieš sinchronizuojant šio žaidimo išsaugojimus?"
+msgstr ""
+"Šios konsolės laikrodis rodo metus prieš 2026. Nustatyti jį iš tinklo prieš "
+"sinchronizuojant šio žaidimo išsaugojimus?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -886,9 +888,14 @@ msgstr "Palikti viską iš šios konsolės?"
 msgid "The copy on the Sync storage of the game in conflict is lost."
 msgid_plural ""
 "The copies on the Sync storage of the {n} games in conflict are lost."
-msgstr[0] "Konfliktuojančio žaidimo kopija sinchronizavimo saugykloje bus prarasta."
-msgstr[1] "Konfliktuojančių {n} žaidimų kopijos sinchronizavimo saugykloje bus prarastos."
-msgstr[2] "Konfliktuojančių {n} žaidimų kopijos sinchronizavimo saugykloje bus prarastos."
+msgstr[0] ""
+"Konfliktuojančio žaidimo kopija sinchronizavimo saugykloje bus prarasta."
+msgstr[1] ""
+"Konfliktuojančių {n} žaidimų kopijos sinchronizavimo saugykloje bus "
+"prarastos."
+msgstr[2] ""
+"Konfliktuojančių {n} žaidimų kopijos sinchronizavimo saugykloje bus "
+"prarastos."
 
 #: src/app/sync.rs
 msgid "Keep all from the Sync storage?"
@@ -916,9 +923,12 @@ msgstr "Ištrinti žaidimo {label} būsenos įrašai"
 #: src/app/sync.rs
 msgid "Saves synchronised. A game is in conflict: see Settings."
 msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
-msgstr[0] "Išsaugojimai sinchronizuoti. Vieno žaidimo konfliktas: žr. nustatymus."
-msgstr[1] "Išsaugojimai sinchronizuoti. {n} žaidimų konfliktas: žr. nustatymus."
-msgstr[2] "Išsaugojimai sinchronizuoti. {n} žaidimų konfliktas: žr. nustatymus."
+msgstr[0] ""
+"Išsaugojimai sinchronizuoti. Vieno žaidimo konfliktas: žr. nustatymus."
+msgstr[1] ""
+"Išsaugojimai sinchronizuoti. {n} žaidimų konfliktas: žr. nustatymus."
+msgstr[2] ""
+"Išsaugojimai sinchronizuoti. {n} žaidimų konfliktas: žr. nustatymus."
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -984,7 +994,9 @@ msgstr "Ištrinti čia ir sinchronizavimo saugykloje"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Ištrina šio žaidimo {core} būsenos įrašus. Likę sinchronizavimo saugykloje į šią konsolę negrįš."
+msgstr ""
+"Ištrina šio žaidimo {core} būsenos įrašus. Likę sinchronizavimo saugykloje į "
+"šią konsolę negrįš."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -1046,19 +1058,25 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "Šio žaidimo išsaugojimas ir būsenos įrašai pakeisti šioje konsolėje ir sinchronizavimo saugykloje nuo paskutinio sinchronizavimo:"
+msgstr ""
+"Šio žaidimo išsaugojimas ir būsenos įrašai pakeisti šioje konsolėje ir "
+"sinchronizavimo saugykloje nuo paskutinio sinchronizavimo:"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "Šio žaidimo išsaugojimas pakeistas šioje konsolėje ir sinchronizavimo saugykloje nuo paskutinio sinchronizavimo:"
+msgstr ""
+"Šio žaidimo išsaugojimas pakeistas šioje konsolėje ir sinchronizavimo "
+"saugykloje nuo paskutinio sinchronizavimo:"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "Šio žaidimo būsenos įrašai pakeisti šioje konsolėje ir sinchronizavimo saugykloje nuo paskutinio sinchronizavimo:"
+msgstr ""
+"Šio žaidimo būsenos įrašai pakeisti šioje konsolėje ir sinchronizavimo "
+"saugykloje nuo paskutinio sinchronizavimo:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1075,7 +1093,9 @@ msgstr "Palikti vieną kopiją. Kita bus prarasta."
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Ši konsolė negali įkelti kai kurių būsenos įrašų iš sinchronizavimo saugyklos. Jų palikimas ištrins šios konsolės būsenos įrašus."
+msgstr ""
+"Ši konsolė negali įkelti kai kurių būsenos įrašų iš sinchronizavimo "
+"saugyklos. Jų palikimas ištrins šios konsolės būsenos įrašus."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1157,7 +1177,9 @@ msgstr "Išsaugojimas: sinchronizuotas"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Išsaugojimai: negalima sinchronizuoti. {game} ({system}) turi tokį patį pavadinimą, o RetroArch abiejų išsaugojimus laiko tuose pačiuose failuose."
+msgstr ""
+"Išsaugojimai: negalima sinchronizuoti. {game} ({system}) turi tokį patį "
+"pavadinimą, o RetroArch abiejų išsaugojimus laiko tuose pačiuose failuose."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1213,14 +1235,20 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "Konsolės {console} išsaugojimas yra naujesnis nei šios konsolės atidėtas automatinis būsenos įrašas. Įkėlus būsenos įrašą, tas išsaugojimas bus perrašytas senesne žaidimo būsena."
+msgstr ""
+"Konsolės {console} išsaugojimas yra naujesnis nei šios konsolės atidėtas "
+"automatinis būsenos įrašas. Įkėlus būsenos įrašą, tas išsaugojimas bus "
+"perrašytas senesne žaidimo būsena."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "Kitos konsolės išsaugojimas yra naujesnis nei šios konsolės atidėtas automatinis būsenos įrašas. Įkėlus būsenos įrašą, tas išsaugojimas bus perrašytas senesne žaidimo būsena."
+msgstr ""
+"Kitos konsolės išsaugojimas yra naujesnis nei šios konsolės atidėtas "
+"automatinis būsenos įrašas. Įkėlus būsenos įrašą, tas išsaugojimas bus "
+"perrašytas senesne žaidimo būsena."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1230,13 +1258,17 @@ msgstr "Tai nėra URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "Sinchronizavimo saugykla turi būti webdav://, webdavs://, smb://, ftp://, ftps:// arba sftp:// URL"
+msgstr ""
+"Sinchronizavimo saugykla turi būti webdav://, webdavs://, smb://, ftp://, "
+"ftps:// arba sftp:// URL"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "Sinchronizavimo saugykla turi būti webdav://, webdavs://, smb://, ftp:// arba ftps:// URL"
+msgstr ""
+"Sinchronizavimo saugykla turi būti webdav://, webdavs://, smb://, ftp:// "
+"arba ftps:// URL"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1329,6 +1361,10 @@ msgstr "Tema"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Akcento spalva"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Teksto dydis"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -2021,7 +2057,9 @@ msgstr "trečiųjų šalių"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "Šioje konsolėje nėra kopijos, kurią būtų galima palikti. Pasirinkite kopiją sinchronizavimo saugykloje."
+msgstr ""
+"Šioje konsolėje nėra kopijos, kurią būtų galima palikti. Pasirinkite kopiją "
+"sinchronizavimo saugykloje."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2142,6 +2180,18 @@ msgstr "Rožinė"
 #: src/settings.rs
 msgid "Red"
 msgstr "Raudona"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Mažas"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Įprastas"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Didelis"
 
 #: src/systems/folders.rs
 msgid ""

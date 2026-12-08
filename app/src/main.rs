@@ -21,6 +21,7 @@ mod os;
 mod paths;
 mod settings;
 mod systems;
+mod ui_scale;
 
 use kiln_slintui::Screen;
 

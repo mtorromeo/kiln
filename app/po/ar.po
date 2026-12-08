@@ -877,7 +877,9 @@ msgstr "الساعة غير صحيحة"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "ساعة هذا الجهاز تشير إلى سنة قبل 2026. هل تريد ضبطها من الشبكة قبل مزامنة حفظ هذه اللعبة؟"
+msgstr ""
+"ساعة هذا الجهاز تشير إلى سنة قبل 2026. هل تريد ضبطها من الشبكة قبل مزامنة "
+"حفظ هذه اللعبة؟"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -1054,7 +1056,9 @@ msgstr "احذف هنا وفي مخزن المزامنة"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "يحذف حالات الحفظ لـ {core} لهذه اللعبة. ما يبقى في مخزن المزامنة لا يعود إلى هذا الجهاز."
+msgstr ""
+"يحذف حالات الحفظ لـ {core} لهذه اللعبة. ما يبقى في مخزن المزامنة لا يعود إلى "
+"هذا الجهاز."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -1116,7 +1120,9 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "تغيّر حفظ هذه اللعبة وحالات حفظها على هذا الجهاز وفي مخزن المزامنة منذ آخر مزامنة:"
+msgstr ""
+"تغيّر حفظ هذه اللعبة وحالات حفظها على هذا الجهاز وفي مخزن المزامنة منذ آخر "
+"مزامنة:"
 
 #: src/app/sync.rs
 msgid ""
@@ -1128,7 +1134,8 @@ msgstr "تغيّر حفظ هذه اللعبة على هذا الجهاز وفي 
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "تغيّرت حالات حفظ هذه اللعبة على هذا الجهاز وفي مخزن المزامنة منذ آخر مزامنة:"
+msgstr ""
+"تغيّرت حالات حفظ هذه اللعبة على هذا الجهاز وفي مخزن المزامنة منذ آخر مزامنة:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1148,7 +1155,9 @@ msgstr "احتفظ بنسخة واحدة. ستفقد الأخرى."
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "لا يستطيع هذا الجهاز تحميل بعض حالات الحفظ في مخزن المزامنة. الاحتفاظ بها يحذف حالات حفظ هذا الجهاز."
+msgstr ""
+"لا يستطيع هذا الجهاز تحميل بعض حالات الحفظ في مخزن المزامنة. الاحتفاظ بها "
+"يحذف حالات حفظ هذا الجهاز."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1230,7 +1239,9 @@ msgstr "الحفظ: متزامن"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "الحفظ: لا يمكن مزامنته. {game} ({system}) له الاسم نفسه، وRetroArch يحتفظ بحفظ اللعبتين في الملفات نفسها."
+msgstr ""
+"الحفظ: لا يمكن مزامنته. {game} ({system}) له الاسم نفسه، وRetroArch يحتفظ "
+"بحفظ اللعبتين في الملفات نفسها."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1295,14 +1306,18 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "الحفظ من {console} أحدث من حالة الحفظ التلقائية لهذا الجهاز، التي وُضعت جانبًا. تحميل حالة الحفظ يستبدل ذلك الحفظ بحالة لعب أقدم."
+msgstr ""
+"الحفظ من {console} أحدث من حالة الحفظ التلقائية لهذا الجهاز، التي وُضعت "
+"جانبًا. تحميل حالة الحفظ يستبدل ذلك الحفظ بحالة لعب أقدم."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "الحفظ من جهاز آخر أحدث من حالة الحفظ التلقائية لهذا الجهاز، التي وُضعت جانبًا. تحميل حالة الحفظ يستبدل ذلك الحفظ بحالة لعب أقدم."
+msgstr ""
+"الحفظ من جهاز آخر أحدث من حالة الحفظ التلقائية لهذا الجهاز، التي وُضعت جانبًا. "
+"تحميل حالة الحفظ يستبدل ذلك الحفظ بحالة لعب أقدم."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1312,13 +1327,17 @@ msgstr "هذا ليس عنوان URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "يجب أن يكون مخزن المزامنة عنوان URL من نوع webdav:// أو webdavs:// أو smb:// أو ftp:// أو ftps:// أو sftp://"
+msgstr ""
+"يجب أن يكون مخزن المزامنة عنوان URL من نوع webdav:// أو webdavs:// أو smb:// "
+"أو ftp:// أو ftps:// أو sftp://"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "يجب أن يكون مخزن المزامنة عنوان URL من نوع webdav:// أو webdavs:// أو smb:// أو ftp:// أو ftps://"
+msgstr ""
+"يجب أن يكون مخزن المزامنة عنوان URL من نوع webdav:// أو webdavs:// أو smb:// "
+"أو ftp:// أو ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1411,6 +1430,10 @@ msgstr "السمة"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "لون التمييز"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "حجم الخط"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -2111,7 +2134,9 @@ msgstr "طرف ثالث"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "لا توجد نسخة على هذا الجهاز للاحتفاظ بها. اختر النسخة الموجودة في مخزن المزامنة."
+msgstr ""
+"لا توجد نسخة على هذا الجهاز للاحتفاظ بها. اختر النسخة الموجودة في مخزن "
+"المزامنة."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2232,6 +2257,18 @@ msgstr "وردي"
 #: src/settings.rs
 msgid "Red"
 msgstr "أحمر"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "صغير"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "عادي"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "كبير"
 
 #: src/systems/folders.rs
 msgid ""

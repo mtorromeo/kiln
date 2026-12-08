@@ -789,7 +789,9 @@ msgstr "Kello on väärässä"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "Tämän konsolin kello näyttää vuotta ennen vuotta 2026. Asetetaanko se verkosta ennen tämän pelin tallennusten synkronointia?"
+msgstr ""
+"Tämän konsolin kello näyttää vuotta ennen vuotta 2026. Asetetaanko se "
+"verkosta ennen tämän pelin tallennusten synkronointia?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -859,8 +861,11 @@ msgstr "Säilytetäänkö kaikki tästä konsolista?"
 msgid "The copy on the Sync storage of the game in conflict is lost."
 msgid_plural ""
 "The copies on the Sync storage of the {n} games in conflict are lost."
-msgstr[0] "Ristiriidassa olevan pelin kopio synkronointitallennustilassa menetetään."
-msgstr[1] "Ristiriidassa olevien {n} pelin kopiot synkronointitallennustilassa menetetään."
+msgstr[0] ""
+"Ristiriidassa olevan pelin kopio synkronointitallennustilassa menetetään."
+msgstr[1] ""
+"Ristiriidassa olevien {n} pelin kopiot synkronointitallennustilassa "
+"menetetään."
 
 #: src/app/sync.rs
 msgid "Keep all from the Sync storage?"
@@ -870,7 +875,8 @@ msgstr "Säilytetäänkö kaikki synkronointitallennustilasta?"
 msgid "This console's copy of the game in conflict is lost."
 msgid_plural "This console's copies of the {n} games in conflict are lost."
 msgstr[0] "Tämän konsolin kopio ristiriidassa olevasta pelistä menetetään."
-msgstr[1] "Tämän konsolin kopiot ristiriidassa olevista {n} pelistä menetetään."
+msgstr[1] ""
+"Tämän konsolin kopiot ristiriidassa olevista {n} pelistä menetetään."
 
 #: src/app/sync.rs
 msgid "Keep all"
@@ -887,8 +893,10 @@ msgstr "Pelin {label} pikatallennukset poistettu"
 #: src/app/sync.rs
 msgid "Saves synchronised. A game is in conflict: see Settings."
 msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
-msgstr[0] "Tallennukset synkronoitu. Yksi peli on ristiriidassa: katso asetukset."
-msgstr[1] "Tallennukset synkronoitu. {n} peliä on ristiriidassa: katso asetukset."
+msgstr[0] ""
+"Tallennukset synkronoitu. Yksi peli on ristiriidassa: katso asetukset."
+msgstr[1] ""
+"Tallennukset synkronoitu. {n} peliä on ristiriidassa: katso asetukset."
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -954,7 +962,9 @@ msgstr "Poista täältä ja synkronointitallennustilasta"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Poistaa pelin pikatallennukset ytimelle {core}. Synkronointitallennustilaan jääneet eivät palaa tähän konsoliin."
+msgstr ""
+"Poistaa pelin pikatallennukset ytimelle {core}. Synkronointitallennustilaan "
+"jääneet eivät palaa tähän konsoliin."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -1016,19 +1026,25 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "Tämän pelin tallennus ja pikatallennukset ovat muuttuneet tässä konsolissa ja synkronointitallennustilassa edellisen synkronoinnin jälkeen:"
+msgstr ""
+"Tämän pelin tallennus ja pikatallennukset ovat muuttuneet tässä konsolissa "
+"ja synkronointitallennustilassa edellisen synkronoinnin jälkeen:"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "Tämän pelin tallennus on muuttunut tässä konsolissa ja synkronointitallennustilassa edellisen synkronoinnin jälkeen:"
+msgstr ""
+"Tämän pelin tallennus on muuttunut tässä konsolissa ja "
+"synkronointitallennustilassa edellisen synkronoinnin jälkeen:"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "Tämän pelin pikatallennukset ovat muuttuneet tässä konsolissa ja synkronointitallennustilassa edellisen synkronoinnin jälkeen:"
+msgstr ""
+"Tämän pelin pikatallennukset ovat muuttuneet tässä konsolissa ja "
+"synkronointitallennustilassa edellisen synkronoinnin jälkeen:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1044,7 +1060,10 @@ msgstr "Säilytä yksi kopio. Toinen menetetään."
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Tämä konsoli ei voi ladata joitakin pikatallennuksia synkronointitallennustilasta. Niiden säilyttäminen poistaa tämän konsolin pikatallennukset."
+msgstr ""
+"Tämä konsoli ei voi ladata joitakin pikatallennuksia "
+"synkronointitallennustilasta. Niiden säilyttäminen poistaa tämän konsolin "
+"pikatallennukset."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1126,7 +1145,9 @@ msgstr "Tallennus: synkronoitu"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Tallennuksia ei voi synkronoida. {game} ({system}) on samanniminen, ja RetroArch tallentaa molempien tallennukset samoihin tiedostoihin."
+msgstr ""
+"Tallennuksia ei voi synkronoida. {game} ({system}) on samanniminen, ja "
+"RetroArch tallentaa molempien tallennukset samoihin tiedostoihin."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1179,14 +1200,20 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "Konsolin {console} tallennus on uudempi kuin tämän konsolin syrjään siirretty automaattinen pikatallennus. Pikatallennuksen lataaminen korvaa tallennuksen vanhemmalla pelitilalla."
+msgstr ""
+"Konsolin {console} tallennus on uudempi kuin tämän konsolin syrjään "
+"siirretty automaattinen pikatallennus. Pikatallennuksen lataaminen korvaa "
+"tallennuksen vanhemmalla pelitilalla."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "Toisen konsolin tallennus on uudempi kuin tämän konsolin syrjään siirretty automaattinen pikatallennus. Pikatallennuksen lataaminen korvaa tallennuksen vanhemmalla pelitilalla."
+msgstr ""
+"Toisen konsolin tallennus on uudempi kuin tämän konsolin syrjään siirretty "
+"automaattinen pikatallennus. Pikatallennuksen lataaminen korvaa tallennuksen "
+"vanhemmalla pelitilalla."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1196,13 +1223,17 @@ msgstr "Tämä ei ole URL-osoite"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "Synkronointitallennustilan on oltava webdav://-, webdavs://, smb://, ftp://, ftps:// tai sftp://-URL"
+msgstr ""
+"Synkronointitallennustilan on oltava webdav://-, webdavs://, smb://, ftp://, "
+"ftps:// tai sftp://-URL"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "Synkronointitallennustilan on oltava webdav://-, webdavs://, smb://, ftp:// tai ftps://-URL"
+msgstr ""
+"Synkronointitallennustilan on oltava webdav://-, webdavs://, smb://, ftp:// "
+"tai ftps://-URL"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1295,6 +1326,10 @@ msgstr "Teema"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Korostusväri"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Tekstin koko"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -1983,7 +2018,9 @@ msgstr "kolmansien osapuolten"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "Tästä konsolista ei ole kopiota säilytettäväksi. Valitse kopio synkronointitallennustilasta."
+msgstr ""
+"Tästä konsolista ei ole kopiota säilytettäväksi. Valitse kopio "
+"synkronointitallennustilasta."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2104,6 +2141,18 @@ msgstr "Pinkki"
 #: src/settings.rs
 msgid "Red"
 msgstr "Punainen"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Pieni"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Normaali"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Suuri"
 
 #: src/systems/folders.rs
 msgid ""

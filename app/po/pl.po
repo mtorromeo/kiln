@@ -820,7 +820,9 @@ msgstr "Zegar jest źle ustawiony"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "Zegar tej konsoli wskazuje rok przed 2026. Ustawić go z sieci przed synchronizacją zapisów tej gry?"
+msgstr ""
+"Zegar tej konsoli wskazuje rok przed 2026. Ustawić go z sieci przed "
+"synchronizacją zapisów tej gry?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -890,9 +892,12 @@ msgstr "Zachować wszystko z tej konsoli?"
 msgid "The copy on the Sync storage of the game in conflict is lost."
 msgid_plural ""
 "The copies on the Sync storage of the {n} games in conflict are lost."
-msgstr[0] "Kopia gry w konflikcie w magazynie synchronizacji zostanie utracona."
-msgstr[1] "Kopie {n} gier w konflikcie w magazynie synchronizacji zostaną utracone."
-msgstr[2] "Kopie {n} gier w konflikcie w magazynie synchronizacji zostaną utracone."
+msgstr[0] ""
+"Kopia gry w konflikcie w magazynie synchronizacji zostanie utracona."
+msgstr[1] ""
+"Kopie {n} gier w konflikcie w magazynie synchronizacji zostaną utracone."
+msgstr[2] ""
+"Kopie {n} gier w konflikcie w magazynie synchronizacji zostaną utracone."
 
 #: src/app/sync.rs
 msgid "Keep all from the Sync storage?"
@@ -920,9 +925,12 @@ msgstr "Usunięto zapisy stanu: {label}"
 #: src/app/sync.rs
 msgid "Saves synchronised. A game is in conflict: see Settings."
 msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
-msgstr[0] "Zapisy zsynchronizowane. Jedna gra jest w konflikcie: zobacz ustawienia."
-msgstr[1] "Zapisy zsynchronizowane. {n} gry są w konflikcie: zobacz ustawienia."
-msgstr[2] "Zapisy zsynchronizowane. {n} gier jest w konflikcie: zobacz ustawienia."
+msgstr[0] ""
+"Zapisy zsynchronizowane. Jedna gra jest w konflikcie: zobacz ustawienia."
+msgstr[1] ""
+"Zapisy zsynchronizowane. {n} gry są w konflikcie: zobacz ustawienia."
+msgstr[2] ""
+"Zapisy zsynchronizowane. {n} gier jest w konflikcie: zobacz ustawienia."
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -988,7 +996,9 @@ msgstr "Usuń tutaj i w magazynie synchronizacji"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Usuwa zapisy stanu {core} dla tej gry. Te, które zostały w magazynie synchronizacji, nie wrócą na tę konsolę."
+msgstr ""
+"Usuwa zapisy stanu {core} dla tej gry. Te, które zostały w magazynie "
+"synchronizacji, nie wrócą na tę konsolę."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -1050,19 +1060,25 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "Zapis i zapisy stanu tej gry zmieniły się na tej konsoli i w magazynie synchronizacji od ostatniej synchronizacji:"
+msgstr ""
+"Zapis i zapisy stanu tej gry zmieniły się na tej konsoli i w magazynie "
+"synchronizacji od ostatniej synchronizacji:"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "Zapis tej gry zmienił się na tej konsoli i w magazynie synchronizacji od ostatniej synchronizacji:"
+msgstr ""
+"Zapis tej gry zmienił się na tej konsoli i w magazynie synchronizacji od "
+"ostatniej synchronizacji:"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "Zapisy stanu tej gry zmieniły się na tej konsoli i w magazynie synchronizacji od ostatniej synchronizacji:"
+msgstr ""
+"Zapisy stanu tej gry zmieniły się na tej konsoli i w magazynie "
+"synchronizacji od ostatniej synchronizacji:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1079,7 +1095,9 @@ msgstr "Zachowaj jedną kopię. Druga zostanie utracona."
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Ta konsola nie może wczytać niektórych zapisów stanu z magazynu synchronizacji. Zachowanie ich usunie zapisy tej konsoli."
+msgstr ""
+"Ta konsola nie może wczytać niektórych zapisów stanu z magazynu "
+"synchronizacji. Zachowanie ich usunie zapisy tej konsoli."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1161,7 +1179,9 @@ msgstr "Zapis: zsynchronizowany"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Zapisy: nie można ich zsynchronizować. {game} ({system}) ma tę samą nazwę, a RetroArch przechowuje zapisy obu gier w tych samych plikach."
+msgstr ""
+"Zapisy: nie można ich zsynchronizować. {game} ({system}) ma tę samą nazwę, a "
+"RetroArch przechowuje zapisy obu gier w tych samych plikach."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1217,14 +1237,18 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "Zapis z konsoli {console} jest nowszy niż odłożony automatyczny zapis stanu tej konsoli. Wczytanie zapisu stanu nadpisze ten zapis starszym stanem gry."
+msgstr ""
+"Zapis z konsoli {console} jest nowszy niż odłożony automatyczny zapis stanu "
+"tej konsoli. Wczytanie zapisu stanu nadpisze ten zapis starszym stanem gry."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "Zapis z innej konsoli jest nowszy niż odłożony automatyczny zapis stanu tej konsoli. Wczytanie zapisu stanu nadpisze ten zapis starszym stanem gry."
+msgstr ""
+"Zapis z innej konsoli jest nowszy niż odłożony automatyczny zapis stanu tej "
+"konsoli. Wczytanie zapisu stanu nadpisze ten zapis starszym stanem gry."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1234,13 +1258,17 @@ msgstr "To nie jest adres URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "Magazyn synchronizacji musi być adresem URL webdav://, webdavs://, smb://, ftp://, ftps:// lub sftp://"
+msgstr ""
+"Magazyn synchronizacji musi być adresem URL webdav://, webdavs://, smb://, "
+"ftp://, ftps:// lub sftp://"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "Magazyn synchronizacji musi być adresem URL webdav://, webdavs://, smb://, ftp:// lub ftps://"
+msgstr ""
+"Magazyn synchronizacji musi być adresem URL webdav://, webdavs://, smb://, "
+"ftp:// lub ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1333,6 +1361,10 @@ msgstr "Motyw"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Kolor akcentu"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Rozmiar tekstu"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -2023,7 +2055,9 @@ msgstr "firm trzecich"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "Na tej konsoli nie ma kopii do zachowania. Wybierz kopię z magazynu synchronizacji."
+msgstr ""
+"Na tej konsoli nie ma kopii do zachowania. Wybierz kopię z magazynu "
+"synchronizacji."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2144,6 +2178,18 @@ msgstr "Różowy"
 #: src/settings.rs
 msgid "Red"
 msgstr "Czerwony"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Mały"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Normalny"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Duży"
 
 #: src/systems/folders.rs
 msgid ""

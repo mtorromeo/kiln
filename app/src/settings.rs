@@ -189,6 +189,56 @@ impl Accent {
     }
 }
 
+/// The size of the text and of the rows that hold it, on top of the
+/// console's own density (`crate::ui_scale::device_scale`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum FontSize {
+    /// Slightly smaller than Normal, to fit more rows on a small panel.
+    Small,
+    /// The size of the console: the sizes of the first versions on the
+    /// 3.5-inch panels, larger on the 2.8-inch Flip.
+    #[default]
+    Normal,
+    /// Normal, plus 12 %.
+    Large,
+}
+
+impl FontSize {
+    pub const ALL: [FontSize; 3] = [FontSize::Small, FontSize::Normal, FontSize::Large];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            FontSize::Small => tr!("Small"),
+            FontSize::Normal => tr!("Normal"),
+            FontSize::Large => tr!("Large"),
+        }
+    }
+
+    /// The factor on the sizes Kiln is written with, for a console whose
+    /// density factor is `device`. Small never goes below 0.85, so the
+    /// smallest text of a 3.5-inch panel stays readable.
+    pub fn scale(self, device: f32) -> f32 {
+        match self {
+            FontSize::Small => (device * 0.8).max(0.85),
+            FontSize::Normal => device,
+            FontSize::Large => device * 1.12,
+        }
+    }
+
+    /// The next size in [`FontSize::ALL`], or the previous one, wrapping
+    /// around.
+    pub fn step(self, forward: bool) -> FontSize {
+        let all = FontSize::ALL;
+        let i = all.iter().position(|&f| f == self).unwrap_or(0);
+        let n = all.len();
+        all[if forward {
+            (i + 1) % n
+        } else {
+            (i + n - 1) % n
+        }]
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Settings {
     /// Games to download in the lists, the queue and the hacks. Off, the
@@ -222,6 +272,8 @@ pub struct Settings {
     theme: Theme,
     #[serde(default)]
     accent: Accent,
+    #[serde(default)]
+    font_size: FontSize,
     /// Kiln looks for a new release by itself, once a day while Wi-Fi is
     /// connected.
     #[serde(default = "yes")]
@@ -318,6 +370,7 @@ impl Default for Settings {
             battery: BatteryStyle::default(),
             theme: Theme::default(),
             accent: Accent::default(),
+            font_size: FontSize::default(),
             update_check: true,
             font: None,
             remote_art: true,
@@ -402,6 +455,9 @@ pub enum Change {
     Accent {
         forward: bool,
     },
+    FontSize {
+        forward: bool,
+    },
     UpdateCheck(bool),
     InfoPanel(bool),
     ScreenScraper {
@@ -449,6 +505,7 @@ impl Settings {
             Change::Battery { forward } => self.battery = self.battery.step(forward),
             Change::Theme => self.theme = self.theme.toggled(),
             Change::Accent { forward } => self.accent = self.accent.step(forward),
+            Change::FontSize { forward } => self.font_size = self.font_size.step(forward),
             Change::UpdateCheck(on) => self.update_check = on,
             Change::InfoPanel(open) => self.info_panel = open,
             Change::ScreenScraper { user, password } => {
@@ -519,6 +576,11 @@ impl Settings {
     /// The accent colour.
     pub fn current_accent(&self) -> Accent {
         self.accent
+    }
+
+    /// The text size the user chose.
+    pub fn current_font_size(&self) -> FontSize {
+        self.font_size
     }
 
     /// Whether the light theme is on rather than the dark one.
@@ -687,6 +749,22 @@ mod tests {
     }
 
     #[test]
+    fn font_sizes_wrap_around_and_scale_with_the_console() {
+        assert_eq!(FontSize::Small.step(false), FontSize::Large);
+        assert_eq!(FontSize::Large.step(true), FontSize::Small);
+        assert_eq!(FontSize::Normal.step(true), FontSize::Large);
+        // A 3.5-inch panel at 640×480: Normal keeps the sizes Kiln had.
+        assert_eq!(FontSize::Normal.scale(1.0), 1.0);
+        assert!((FontSize::Small.scale(1.0) - 0.85).abs() < 1e-6);
+        assert!((FontSize::Large.scale(1.0) - 1.12).abs() < 1e-6);
+        // The Flip's density: Small keeps the old sizes, Large is the largest.
+        assert!((FontSize::Small.scale(1.25) - 1.0).abs() < 1e-6);
+        assert!((FontSize::Large.scale(1.25) - 1.4).abs() < 1e-6);
+        assert!(FontSize::Small.scale(1.0) < FontSize::Normal.scale(1.0));
+        assert!(FontSize::Normal.scale(1.0) < FontSize::Large.scale(1.0));
+    }
+
+    #[test]
     fn image_choices_wrap_around_and_name_the_types_to_fetch() {
         assert_eq!(ImageChoice::None.step(false), ImageChoice::Title);
         assert_eq!(ImageChoice::Title.step(true), ImageChoice::None);
@@ -790,6 +868,7 @@ mod tests {
             games_first: false,
             battery: BatteryStyle::PercentInIcon,
             accent: Accent::Teal,
+            font_size: FontSize::Large,
             theme: Theme::Light,
             ..Default::default()
         };
@@ -831,6 +910,11 @@ mod tests {
         );
         assert_eq!(s.battery, BatteryStyle::PercentAndIcon);
         assert_eq!(s.accent, Accent::Orange, "orange when the file predates it");
+        assert_eq!(
+            s.font_size,
+            FontSize::Normal,
+            "normal size when the file predates it"
+        );
         assert_eq!(s.theme, Theme::Dark, "dark when the file predates it");
         assert!(s.downloads, "downloads are on when the file predates it");
         assert_eq!(

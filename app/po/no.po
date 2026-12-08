@@ -785,7 +785,9 @@ msgstr "Klokken er feil"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "Klokken på denne konsollen viser et år før 2026. Stille den fra nettverket før lagringene til dette spillet synkroniseres?"
+msgstr ""
+"Klokken på denne konsollen viser et år før 2026. Stille den fra nettverket "
+"før lagringene til dette spillet synkroniseres?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -856,7 +858,8 @@ msgid "The copy on the Sync storage of the game in conflict is lost."
 msgid_plural ""
 "The copies on the Sync storage of the {n} games in conflict are lost."
 msgstr[0] "Kopien på synkroniseringslageret av spillet i konflikt går tapt."
-msgstr[1] "Kopiene på synkroniseringslageret av de {n} spillene i konflikt går tapt."
+msgstr[1] ""
+"Kopiene på synkroniseringslageret av de {n} spillene i konflikt går tapt."
 
 #: src/app/sync.rs
 msgid "Keep all from the Sync storage?"
@@ -950,7 +953,9 @@ msgstr "Slett her og på synkroniseringslageret"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Sletter de lagrede tilstandene til {core} for dette spillet. De som er igjen på synkroniseringslageret kommer ikke tilbake til denne konsollen."
+msgstr ""
+"Sletter de lagrede tilstandene til {core} for dette spillet. De som er igjen "
+"på synkroniseringslageret kommer ikke tilbake til denne konsollen."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -1012,19 +1017,25 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "Lagringen og de lagrede tilstandene til dette spillet har endret seg på denne konsollen og på synkroniseringslageret siden forrige synkronisering:"
+msgstr ""
+"Lagringen og de lagrede tilstandene til dette spillet har endret seg på "
+"denne konsollen og på synkroniseringslageret siden forrige synkronisering:"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "Lagringen til dette spillet har endret seg på denne konsollen og på synkroniseringslageret siden forrige synkronisering:"
+msgstr ""
+"Lagringen til dette spillet har endret seg på denne konsollen og på "
+"synkroniseringslageret siden forrige synkronisering:"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "De lagrede tilstandene til dette spillet har endret seg på denne konsollen og på synkroniseringslageret siden forrige synkronisering:"
+msgstr ""
+"De lagrede tilstandene til dette spillet har endret seg på denne konsollen "
+"og på synkroniseringslageret siden forrige synkronisering:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1040,7 +1051,9 @@ msgstr "Behold én kopi. Den andre går tapt."
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Denne konsollen kan ikke laste noen lagrede tilstander på synkroniseringslageret. Å beholde dem sletter denne konsollens."
+msgstr ""
+"Denne konsollen kan ikke laste noen lagrede tilstander på "
+"synkroniseringslageret. Å beholde dem sletter denne konsollens."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1122,7 +1135,9 @@ msgstr "Lagring: synkronisert"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Lagringer: kan ikke synkroniseres. {game} ({system}) har samme navn, og RetroArch lagrer begges lagringer i samme filer."
+msgstr ""
+"Lagringer: kan ikke synkroniseres. {game} ({system}) har samme navn, og "
+"RetroArch lagrer begges lagringer i samme filer."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1175,14 +1190,20 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "Lagringen fra {console} er nyere enn den automatisk lagrede tilstanden på denne konsollen, som ble lagt til side. Å laste den lagrede tilstanden overskriver lagringen med den eldre spilltilstanden."
+msgstr ""
+"Lagringen fra {console} er nyere enn den automatisk lagrede tilstanden på "
+"denne konsollen, som ble lagt til side. Å laste den lagrede tilstanden "
+"overskriver lagringen med den eldre spilltilstanden."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "Lagringen fra en annen konsoll er nyere enn den automatisk lagrede tilstanden på denne konsollen, som ble lagt til side. Å laste den lagrede tilstanden overskriver lagringen med den eldre spilltilstanden."
+msgstr ""
+"Lagringen fra en annen konsoll er nyere enn den automatisk lagrede "
+"tilstanden på denne konsollen, som ble lagt til side. Å laste den lagrede "
+"tilstanden overskriver lagringen med den eldre spilltilstanden."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1192,13 +1213,17 @@ msgstr "Dette er ikke en URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "Synkroniseringslageret må være en URL på formen webdav://, webdavs://, smb://, ftp://, ftps:// eller sftp://"
+msgstr ""
+"Synkroniseringslageret må være en URL på formen webdav://, webdavs://, "
+"smb://, ftp://, ftps:// eller sftp://"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "Synkroniseringslageret må være en URL på formen webdav://, webdavs://, smb://, ftp:// eller ftps://"
+msgstr ""
+"Synkroniseringslageret må være en URL på formen webdav://, webdavs://, "
+"smb://, ftp:// eller ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1291,6 +1316,10 @@ msgstr "Tema"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Aksentfarge"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Tekststørrelse"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -1977,7 +2006,9 @@ msgstr "tredjeparts"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "Det finnes ingen kopi på denne konsollen å beholde. Velg kopien på synkroniseringslageret."
+msgstr ""
+"Det finnes ingen kopi på denne konsollen å beholde. Velg kopien på "
+"synkroniseringslageret."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2098,6 +2129,18 @@ msgstr "Rosa"
 #: src/settings.rs
 msgid "Red"
 msgstr "Rød"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Liten"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Normal"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Stor"
 
 #: src/systems/folders.rs
 msgid ""

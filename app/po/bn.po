@@ -776,7 +776,9 @@ msgstr "ঘড়ি ভুল সময় দেখাচ্ছে"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "এই কনসোলের ঘড়ি ২০২৬ সালের এক বছর আগের সময় দেখাচ্ছে। এই গেমের সেভ সিঙ্ক করার আগে নেটওয়ার্ক থেকে ঠিক করবেন?"
+msgstr ""
+"এই কনসোলের ঘড়ি ২০২৬ সালের এক বছর আগের সময় দেখাচ্ছে। এই গেমের সেভ সিঙ্ক করার "
+"আগে নেটওয়ার্ক থেকে ঠিক করবেন?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -941,7 +943,8 @@ msgstr "এখানে ও সিঙ্ক স্টোরেজে মুছ�
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "এই গেমের {core} সেভস্টেট মুছে দেয়। সিঙ্ক স্টোরেজে যা থাকবে তা এই কনসোলে ফিরবে না।"
+msgstr ""
+"এই গেমের {core} সেভস্টেট মুছে দেয়। সিঙ্ক স্টোরেজে যা থাকবে তা এই কনসোলে ফিরবে না।"
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -1003,7 +1006,8 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "শেষ সিঙ্কের পর থেকে এই গেমের সেভ ও সেভস্টেট এই কনসোলে এবং সিঙ্ক স্টোরেজে বদলেছে:"
+msgstr ""
+"শেষ সিঙ্কের পর থেকে এই গেমের সেভ ও সেভস্টেট এই কনসোলে এবং সিঙ্ক স্টোরেজে বদলেছে:"
 
 #: src/app/sync.rs
 msgid ""
@@ -1031,7 +1035,9 @@ msgstr "একটি কপি রাখুন। অন্যটি হার�
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "এই কনসোল সিঙ্ক স্টোরেজের কিছু সেভস্টেট লোড করতে পারে না। সেগুলো রাখলে এই কনসোলের সেভস্টেট মুছে যাবে।"
+msgstr ""
+"এই কনসোল সিঙ্ক স্টোরেজের কিছু সেভস্টেট লোড করতে পারে না। সেগুলো রাখলে এই কনসোলের "
+"সেভস্টেট মুছে যাবে।"
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1113,7 +1119,9 @@ msgstr "সেভ: সিঙ্ক হয়েছে"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "সেভ: সিঙ্ক করা যাবে না। {game} ({system})-এর নাম একই, এবং RetroArch দুটোর সেভ একই ফাইলে রাখে।"
+msgstr ""
+"সেভ: সিঙ্ক করা যাবে না। {game} ({system})-এর নাম একই, এবং RetroArch দুটোর সেভ "
+"একই ফাইলে রাখে।"
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1166,14 +1174,18 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "{console}-এর সেভটি এই কনসোলের সরিয়ে রাখা স্বয়ংক্রিয় সেভস্টেটের চেয়ে নতুন। সেভস্টেট লোড করলে সেই সেভ পুরনো গেম অবস্থা দিয়ে ওভাররাইট হবে।"
+msgstr ""
+"{console}-এর সেভটি এই কনসোলের সরিয়ে রাখা স্বয়ংক্রিয় সেভস্টেটের চেয়ে নতুন। "
+"সেভস্টেট লোড করলে সেই সেভ পুরনো গেম অবস্থা দিয়ে ওভাররাইট হবে।"
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "অন্য কনসোলের সেভটি এই কনসোলের সরিয়ে রাখা স্বয়ংক্রিয় সেভস্টেটের চেয়ে নতুন। সেভস্টেট লোড করলে সেই সেভ পুরনো গেম অবস্থা দিয়ে ওভাররাইট হবে।"
+msgstr ""
+"অন্য কনসোলের সেভটি এই কনসোলের সরিয়ে রাখা স্বয়ংক্রিয় সেভস্টেটের চেয়ে নতুন। সেভস্টেট "
+"লোড করলে সেই সেভ পুরনো গেম অবস্থা দিয়ে ওভাররাইট হবে।"
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1183,13 +1195,17 @@ msgstr "এটি একটি URL নয়"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "সিঙ্ক স্টোরেজ অবশ্যই webdav://, webdavs://, smb://, ftp://, ftps:// বা sftp:// URL হতে হবে"
+msgstr ""
+"সিঙ্ক স্টোরেজ অবশ্যই webdav://, webdavs://, smb://, ftp://, ftps:// বা sftp:// "
+"URL হতে হবে"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "সিঙ্ক স্টোরেজ অবশ্যই webdav://, webdavs://, smb://, ftp:// বা ftps:// URL হতে হবে"
+msgstr ""
+"সিঙ্ক স্টোরেজ অবশ্যই webdav://, webdavs://, smb://, ftp:// বা ftps:// URL হতে "
+"হবে"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1282,6 +1298,10 @@ msgstr "থিম"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "অ্যাকসেন্ট রং"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "লেখার আকার"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -2087,6 +2107,18 @@ msgstr "গোলাপি"
 #: src/settings.rs
 msgid "Red"
 msgstr "লাল"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "ছোট"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "স্বাভাবিক"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "বড়"
 
 #: src/systems/folders.rs
 msgid ""

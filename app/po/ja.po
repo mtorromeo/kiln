@@ -760,7 +760,9 @@ msgstr "時計が正しくありません"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "この本体の時計は2026年より前の年を示しています。このゲームのセーブデータを同期する前に、ネットワークから設定しますか？"
+msgstr ""
+"この本体の時計は2026年より前の年を示しています。このゲームのセーブデータを同"
+"期する前に、ネットワークから設定しますか？"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -856,7 +858,9 @@ msgstr "{label}のステートを削除しました"
 #: src/app/sync.rs
 msgid "Saves synchronised. A game is in conflict: see Settings."
 msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
-msgstr[0] "セーブデータを同期しました。競合しているゲームが1本あります：設定を確認してください。"
+msgstr[0] ""
+"セーブデータを同期しました。競合しているゲームが1本あります：設定を確認してく"
+"ださい。"
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -922,7 +926,9 @@ msgstr "ここと同期ストレージから削除"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "このゲームの{core}のステートを削除します。同期ストレージに残ったものはこの本体には戻りません。"
+msgstr ""
+"このゲームの{core}のステートを削除します。同期ストレージに残ったものはこの本"
+"体には戻りません。"
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -984,19 +990,25 @@ msgstr "{console}（{date}）"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "前回の同期以降、このゲームのセーブデータとステートがこの本体と同期ストレージの両方で変更されました："
+msgstr ""
+"前回の同期以降、このゲームのセーブデータとステートがこの本体と同期ストレージ"
+"の両方で変更されました："
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "前回の同期以降、このゲームのセーブデータがこの本体と同期ストレージの両方で変更されました："
+msgstr ""
+"前回の同期以降、このゲームのセーブデータがこの本体と同期ストレージの両方で変"
+"更されました："
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "前回の同期以降、このゲームのステートがこの本体と同期ストレージの両方で変更されました："
+msgstr ""
+"前回の同期以降、このゲームのステートがこの本体と同期ストレージの両方で変更さ"
+"れました："
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1011,7 +1023,9 @@ msgstr "片方を保持します。もう片方は失われます。"
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "この本体は同期ストレージの一部のステートを読み込めません。それらを保持するとこの本体のステートが削除されます。"
+msgstr ""
+"この本体は同期ストレージの一部のステートを読み込めません。それらを保持すると"
+"この本体のステートが削除されます。"
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1093,7 +1107,9 @@ msgstr "セーブデータ：同期済み"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "セーブデータ：同期できません。{game}（{system}）と同じ名前で、RetroArchは両方のセーブデータを同じファイルに保存します。"
+msgstr ""
+"セーブデータ：同期できません。{game}（{system}）と同じ名前で、RetroArchは両方"
+"のセーブデータを同じファイルに保存します。"
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1143,14 +1159,18 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "{console}のセーブデータは、退避されたこの本体の自動ステートより新しいです。ステートを読み込むと、そのセーブデータが古いゲーム状態で上書きされます。"
+msgstr ""
+"{console}のセーブデータは、退避されたこの本体の自動ステートより新しいです。ス"
+"テートを読み込むと、そのセーブデータが古いゲーム状態で上書きされます。"
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "別の本体のセーブデータは、退避されたこの本体の自動ステートより新しいです。ステートを読み込むと、そのセーブデータが古いゲーム状態で上書きされます。"
+msgstr ""
+"別の本体のセーブデータは、退避されたこの本体の自動ステートより新しいです。ス"
+"テートを読み込むと、そのセーブデータが古いゲーム状態で上書きされます。"
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1160,13 +1180,17 @@ msgstr "URLではありません"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "同期ストレージはwebdav://、webdavs://、smb://、ftp://、ftps://、sftp://のURLにしてください"
+msgstr ""
+"同期ストレージはwebdav://、webdavs://、smb://、ftp://、ftps://、sftp://のURL"
+"にしてください"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "同期ストレージはwebdav://、webdavs://、smb://、ftp://、ftps://のURLにしてください"
+msgstr ""
+"同期ストレージはwebdav://、webdavs://、smb://、ftp://、ftps://のURLにしてくだ"
+"さい"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1259,6 +1283,10 @@ msgstr "テーマ"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "アクセントカラー"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "文字サイズ"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -1942,7 +1970,9 @@ msgstr "アフターマーケット"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "この本体に保持するコピーがありません。同期ストレージのコピーを選んでください。"
+msgstr ""
+"この本体に保持するコピーがありません。同期ストレージのコピーを選んでくださ"
+"い。"
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2063,6 +2093,18 @@ msgstr "ピンク"
 #: src/settings.rs
 msgid "Red"
 msgstr "赤"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "小"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "標準"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "大"
 
 #: src/systems/folders.rs
 msgid ""

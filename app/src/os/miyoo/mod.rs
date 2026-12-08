@@ -148,6 +148,15 @@ pub fn model() -> &'static str {
     }
 }
 
+/// The Mini Flip's panel is 2.8 inches, the Mini Plus's 3.5.
+pub fn panel_inches() -> f32 {
+    if model() == "Miyoo Mini Flip" {
+        2.8
+    } else {
+        3.5
+    }
+}
+
 /// MainUI starts every game and app with this preload. Onion's MainUI
 /// runs from `miyoo/app`. The stock one has `libpadsp.so` in flash.
 pub fn preload() -> &'static str {

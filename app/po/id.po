@@ -761,7 +761,9 @@ msgstr "Jam tidak tepat"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "Jam konsol ini menunjukkan tahun sebelum 2026. Atur dari jaringan sebelum menyinkronkan save game ini?"
+msgstr ""
+"Jam konsol ini menunjukkan tahun sebelum 2026. Atur dari jaringan sebelum "
+"menyinkronkan save game ini?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -831,7 +833,8 @@ msgstr "Simpan semua dari konsol ini?"
 msgid "The copy on the Sync storage of the game in conflict is lost."
 msgid_plural ""
 "The copies on the Sync storage of the {n} games in conflict are lost."
-msgstr[0] "Salinan game yang berkonflik di penyimpanan sinkronisasi akan hilang."
+msgstr[0] ""
+"Salinan game yang berkonflik di penyimpanan sinkronisasi akan hilang."
 
 #: src/app/sync.rs
 msgid "Keep all from the Sync storage?"
@@ -923,7 +926,9 @@ msgstr "Hapus di sini dan di penyimpanan sinkronisasi"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Menghapus savestate {core} untuk game ini. Yang tersisa di penyimpanan sinkronisasi tidak akan kembali ke konsol ini."
+msgstr ""
+"Menghapus savestate {core} untuk game ini. Yang tersisa di penyimpanan "
+"sinkronisasi tidak akan kembali ke konsol ini."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -985,19 +990,25 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "Save dan savestate game ini berubah di konsol ini dan di penyimpanan sinkronisasi sejak sinkronisasi terakhir:"
+msgstr ""
+"Save dan savestate game ini berubah di konsol ini dan di penyimpanan "
+"sinkronisasi sejak sinkronisasi terakhir:"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "Save game ini berubah di konsol ini dan di penyimpanan sinkronisasi sejak sinkronisasi terakhir:"
+msgstr ""
+"Save game ini berubah di konsol ini dan di penyimpanan sinkronisasi sejak "
+"sinkronisasi terakhir:"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "Savestate game ini berubah di konsol ini dan di penyimpanan sinkronisasi sejak sinkronisasi terakhir:"
+msgstr ""
+"Savestate game ini berubah di konsol ini dan di penyimpanan sinkronisasi "
+"sejak sinkronisasi terakhir:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1012,7 +1023,9 @@ msgstr "Simpan satu salinan. Yang lain akan hilang."
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Konsol ini tidak dapat memuat sebagian savestate dari penyimpanan sinkronisasi. Menyimpannya akan menghapus savestate konsol ini."
+msgstr ""
+"Konsol ini tidak dapat memuat sebagian savestate dari penyimpanan "
+"sinkronisasi. Menyimpannya akan menghapus savestate konsol ini."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1094,7 +1107,9 @@ msgstr "Save: tersinkron"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Save: tidak dapat disinkronkan. {game} ({system}) memiliki nama yang sama, dan RetroArch menyimpan save keduanya di berkas yang sama."
+msgstr ""
+"Save: tidak dapat disinkronkan. {game} ({system}) memiliki nama yang sama, "
+"dan RetroArch menyimpan save keduanya di berkas yang sama."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1144,14 +1159,20 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "Save dari {console} lebih baru daripada savestate otomatis konsol ini, yang telah disisihkan. Memuat savestate akan menimpa save tersebut dengan kondisi game yang lebih lama."
+msgstr ""
+"Save dari {console} lebih baru daripada savestate otomatis konsol ini, yang "
+"telah disisihkan. Memuat savestate akan menimpa save tersebut dengan kondisi "
+"game yang lebih lama."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "Save dari konsol lain lebih baru daripada savestate otomatis konsol ini, yang telah disisihkan. Memuat savestate akan menimpa save tersebut dengan kondisi game yang lebih lama."
+msgstr ""
+"Save dari konsol lain lebih baru daripada savestate otomatis konsol ini, "
+"yang telah disisihkan. Memuat savestate akan menimpa save tersebut dengan "
+"kondisi game yang lebih lama."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1161,13 +1182,17 @@ msgstr "Ini bukan URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "Penyimpanan sinkronisasi harus berupa URL webdav://, webdavs://, smb://, ftp://, ftps:// atau sftp://"
+msgstr ""
+"Penyimpanan sinkronisasi harus berupa URL webdav://, webdavs://, smb://, "
+"ftp://, ftps:// atau sftp://"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "Penyimpanan sinkronisasi harus berupa URL webdav://, webdavs://, smb://, ftp:// atau ftps://"
+msgstr ""
+"Penyimpanan sinkronisasi harus berupa URL webdav://, webdavs://, smb://, "
+"ftp:// atau ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1260,6 +1285,10 @@ msgstr "Tema"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Warna aksen"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Ukuran teks"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -1943,7 +1972,9 @@ msgstr "pihak ketiga"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "Tidak ada salinan di konsol ini untuk disimpan. Pilih salinan di penyimpanan sinkronisasi."
+msgstr ""
+"Tidak ada salinan di konsol ini untuk disimpan. Pilih salinan di penyimpanan "
+"sinkronisasi."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2064,6 +2095,18 @@ msgstr "Merah muda"
 #: src/settings.rs
 msgid "Red"
 msgstr "Merah"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Kecil"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Normal"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Besar"
 
 #: src/systems/folders.rs
 msgid ""

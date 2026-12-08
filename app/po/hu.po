@@ -790,7 +790,9 @@ msgstr "Rossz az óra"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "Ennek a konzolnak az órája 2026 előtti évet mutat. Beállítsuk a hálózatról, mielőtt a játék mentéseit szinkronizáljuk?"
+msgstr ""
+"Ennek a konzolnak az órája 2026 előtti évet mutat. Beállítsuk a hálózatról, "
+"mielőtt a játék mentéseit szinkronizáljuk?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -861,7 +863,8 @@ msgid "The copy on the Sync storage of the game in conflict is lost."
 msgid_plural ""
 "The copies on the Sync storage of the {n} games in conflict are lost."
 msgstr[0] "Az ütköző játék példánya a szinkronizálási tárhelyen elvész."
-msgstr[1] "Az {n} ütköző játék példányai a szinkronizálási tárhelyen elvesznek."
+msgstr[1] ""
+"Az {n} ütköző játék példányai a szinkronizálási tárhelyen elvesznek."
 
 #: src/app/sync.rs
 msgid "Keep all from the Sync storage?"
@@ -871,7 +874,8 @@ msgstr "Mindent megtartja a szinkronizálási tárhelyről?"
 msgid "This console's copy of the game in conflict is lost."
 msgid_plural "This console's copies of the {n} games in conflict are lost."
 msgstr[0] "Ennek a konzolnak az ütköző játékról készült példánya elvész."
-msgstr[1] "Ennek a konzolnak az {n} ütköző játékról készült példányai elvesznek."
+msgstr[1] ""
+"Ennek a konzolnak az {n} ütköző játékról készült példányai elvesznek."
 
 #: src/app/sync.rs
 msgid "Keep all"
@@ -955,7 +959,9 @@ msgstr "Törlés itt és a szinkronizálási tárhelyen"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Törli a játék {core} mentésállapotait. A szinkronizálási tárhelyen maradtak nem kerülnek vissza erre a konzolra."
+msgstr ""
+"Törli a játék {core} mentésállapotait. A szinkronizálási tárhelyen maradtak "
+"nem kerülnek vissza erre a konzolra."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -1017,19 +1023,25 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "Ennek a játéknak a mentése és mentésállapotai megváltoztak ezen a konzolon és a szinkronizálási tárhelyen az utolsó szinkronizálás óta:"
+msgstr ""
+"Ennek a játéknak a mentése és mentésállapotai megváltoztak ezen a konzolon "
+"és a szinkronizálási tárhelyen az utolsó szinkronizálás óta:"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "Ennek a játéknak a mentése megváltozott ezen a konzolon és a szinkronizálási tárhelyen az utolsó szinkronizálás óta:"
+msgstr ""
+"Ennek a játéknak a mentése megváltozott ezen a konzolon és a szinkronizálási "
+"tárhelyen az utolsó szinkronizálás óta:"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "Ennek a játéknak a mentésállapotai megváltoztak ezen a konzolon és a szinkronizálási tárhelyen az utolsó szinkronizálás óta:"
+msgstr ""
+"Ennek a játéknak a mentésállapotai megváltoztak ezen a konzolon és a "
+"szinkronizálási tárhelyen az utolsó szinkronizálás óta:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1045,7 +1057,9 @@ msgstr "Egy példány megmarad. A másik elveszik."
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Ez a konzol nem tud betölteni néhány mentésállapotot a szinkronizálási tárhelyről. Ezek megtartása törli ennek a konzolnak a mentésállapotait."
+msgstr ""
+"Ez a konzol nem tud betölteni néhány mentésállapotot a szinkronizálási "
+"tárhelyről. Ezek megtartása törli ennek a konzolnak a mentésállapotait."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1127,7 +1141,9 @@ msgstr "Mentés: szinkronizálva"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Mentések: nem szinkronizálhatók. A(z) {game} ({system}) neve ugyanaz, és a RetroArch mindkettő mentését ugyanabban a fájlban tárolja."
+msgstr ""
+"Mentések: nem szinkronizálhatók. A(z) {game} ({system}) neve ugyanaz, és a "
+"RetroArch mindkettő mentését ugyanabban a fájlban tárolja."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1180,14 +1196,20 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "A(z) {console} mentése újabb, mint ennek a konzolnak a félretett automatikus mentésállapota. A mentésállapot betöltése felülírja azt a mentést a régebbi játékállással."
+msgstr ""
+"A(z) {console} mentése újabb, mint ennek a konzolnak a félretett automatikus "
+"mentésállapota. A mentésállapot betöltése felülírja azt a mentést a régebbi "
+"játékállással."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "Egy másik konzol mentése újabb, mint ennek a konzolnak a félretett automatikus mentésállapota. A mentésállapot betöltése felülírja azt a mentést a régebbi játékállással."
+msgstr ""
+"Egy másik konzol mentése újabb, mint ennek a konzolnak a félretett "
+"automatikus mentésállapota. A mentésállapot betöltése felülírja azt a "
+"mentést a régebbi játékállással."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1197,13 +1219,17 @@ msgstr "Ez nem URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "A szinkronizálási tárhelynek webdav://, webdavs://, smb://, ftp://, ftps:// vagy sftp:// URL-nek kell lennie"
+msgstr ""
+"A szinkronizálási tárhelynek webdav://, webdavs://, smb://, ftp://, ftps:// "
+"vagy sftp:// URL-nek kell lennie"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "A szinkronizálási tárhelynek webdav://, webdavs://, smb://, ftp:// vagy ftps:// URL-nek kell lennie"
+msgstr ""
+"A szinkronizálási tárhelynek webdav://, webdavs://, smb://, ftp:// vagy "
+"ftps:// URL-nek kell lennie"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1296,6 +1322,10 @@ msgstr "Téma"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Kiemelőszín"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Szövegméret"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -1982,7 +2012,9 @@ msgstr "harmadik felek"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "Ezen a konzolon nincs megtartandó példány. Válaszd a szinkronizálási tárhelyen lévő példányt."
+msgstr ""
+"Ezen a konzolon nincs megtartandó példány. Válaszd a szinkronizálási "
+"tárhelyen lévő példányt."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2103,6 +2135,18 @@ msgstr "Rózsaszín"
 #: src/settings.rs
 msgid "Red"
 msgstr "Piros"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Kicsi"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Normál"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Nagy"
 
 #: src/systems/folders.rs
 msgid ""

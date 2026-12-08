@@ -1229,6 +1229,10 @@ msgid "Accent colour"
 msgstr ""
 
 #: src/app/tabs.rs
+msgid "Font size"
+msgstr ""
+
+#: src/app/tabs.rs
 msgid "Kiln as main interface"
 msgstr ""
 
@@ -2007,6 +2011,18 @@ msgstr ""
 
 #: src/settings.rs
 msgid "Red"
+msgstr ""
+
+#: src/settings.rs
+msgid "Small"
+msgstr ""
+
+#: src/settings.rs
+msgid "Normal"
+msgstr ""
+
+#: src/settings.rs
+msgid "Large"
 msgstr ""
 
 #: src/systems/folders.rs

@@ -243,6 +243,8 @@ pub enum Action {
     Theme,
     /// The colour of the selection, the pills and the icons.
     Accent,
+    /// The size of the text, Small, Normal or Large.
+    FontSize,
     /// Games to download, on or off.
     Downloads,
     /// A network service, on or off.
@@ -1653,7 +1655,8 @@ impl App {
             | Action::ImageBackground
             | Action::BatteryStyle
             | Action::Theme
-            | Action::Accent => self.change_interface_setting(&action, delta > 0),
+            | Action::Accent
+            | Action::FontSize => self.change_interface_setting(&action, delta > 0),
             Action::VncFps => {
                 if self.value("wifi") == 0 {
                     self.toast(tr!("Turn on Wi-Fi first"));
@@ -1858,7 +1861,8 @@ impl App {
             | Action::GamesFirst
             | Action::BatteryStyle
             | Action::Theme
-            | Action::Accent => self.change_interface_setting(&action, true),
+            | Action::Accent
+            | Action::FontSize => self.change_interface_setting(&action, true),
             Action::GroupVariants
             | Action::HideCategory(_)
             | Action::RemoteArt
@@ -1949,7 +1953,8 @@ impl App {
     }
 
     /// A or LEFT/RIGHT on an Interface setting. `forward` picks the next
-    /// image type, battery style or accent colour, or the previous one.
+    /// image type, battery style, accent colour or text size, or the
+    /// previous one.
     fn change_interface_setting(&mut self, action: &Action, forward: bool) {
         let saved = match action {
             Action::ImageBeside | Action::ImageBackground => {
@@ -1970,6 +1975,7 @@ impl App {
             Action::BatteryStyle => self.change_setting(Change::Battery { forward }),
             Action::Theme => self.change_setting(Change::Theme),
             Action::Accent => self.change_setting(Change::Accent { forward }),
+            Action::FontSize => self.change_setting(Change::FontSize { forward }),
             _ => return,
         };
         if !saved {
@@ -3218,6 +3224,10 @@ impl App {
             BatteryStyle::PercentAndIcon => 1,
             BatteryStyle::PercentInIcon => 2,
         });
+        let win = ui.window().size();
+        let device = crate::ui_scale::device_scale(win.width, win.height, *crate::os::PANEL_INCHES);
+        ui.global::<crate::Metrics>()
+            .set_scale(self.settings().current_font_size().scale(device));
         let palette = ui.global::<crate::Palette>();
         palette.set_light(self.settings().light_theme());
         palette.set_accent(slint::Color::from_argb_encoded(

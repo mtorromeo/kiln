@@ -1083,7 +1083,9 @@ msgstr "存档：已同步"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "存档：无法同步。{game}（{system}）与另一游戏同名，RetroArch 把两者的存档保存在同一个文件中。"
+msgstr ""
+"存档：无法同步。{game}（{system}）与另一游戏同名，RetroArch 把两者的存档保存"
+"在同一个文件中。"
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1133,14 +1135,18 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "{console} 的存档比本机被搁置的自动即时存档更新。读取即时存档会用较旧的游戏状态覆盖该存档。"
+msgstr ""
+"{console} 的存档比本机被搁置的自动即时存档更新。读取即时存档会用较旧的游戏状"
+"态覆盖该存档。"
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "另一台主机的存档比本机被搁置的自动即时存档更新。读取即时存档会用较旧的游戏状态覆盖该存档。"
+msgstr ""
+"另一台主机的存档比本机被搁置的自动即时存档更新。读取即时存档会用较旧的游戏状"
+"态覆盖该存档。"
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1150,7 +1156,8 @@ msgstr "这不是 URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "同步存储必须是 webdav://、webdavs://、smb://、ftp://、ftps:// 或 sftp:// 地址"
+msgstr ""
+"同步存储必须是 webdav://、webdavs://、smb://、ftp://、ftps:// 或 sftp:// 地址"
 
 #: src/app/sync.rs
 msgid ""
@@ -1249,6 +1256,10 @@ msgstr "主题"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "强调色"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "字体大小"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -2046,6 +2057,18 @@ msgstr "粉色"
 #: src/settings.rs
 msgid "Red"
 msgstr "红色"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "小"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "标准"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "大"
 
 #: src/systems/folders.rs
 msgid ""

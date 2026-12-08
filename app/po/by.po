@@ -816,7 +816,9 @@ msgstr "Гадзіннік паказвае няправільны час"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "Гадзіннік гэтай кансолі паказвае год да 2026. Усталяваць яго з сеткі перад сінхранізацыяй захаванняў гэтай гульні?"
+msgstr ""
+"Гадзіннік гэтай кансолі паказвае год да 2026. Усталяваць яго з сеткі перад "
+"сінхранізацыяй захаванняў гэтай гульні?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -887,8 +889,10 @@ msgid "The copy on the Sync storage of the game in conflict is lost."
 msgid_plural ""
 "The copies on the Sync storage of the {n} games in conflict are lost."
 msgstr[0] "Копія гульні з канфліктам у сховішчы сінхранізацыі будзе страчана."
-msgstr[1] "Копіі {n} гульняў з канфліктам у сховішчы сінхранізацыі будуць страчаны."
-msgstr[2] "Копіі {n} гульняў з канфліктам у сховішчы сінхранізацыі будуць страчаны."
+msgstr[1] ""
+"Копіі {n} гульняў з канфліктам у сховішчы сінхранізацыі будуць страчаны."
+msgstr[2] ""
+"Копіі {n} гульняў з канфліктам у сховішчы сінхранізацыі будуць страчаны."
 
 #: src/app/sync.rs
 msgid "Keep all from the Sync storage?"
@@ -984,7 +988,9 @@ msgstr "Выдаліць тут і ў сховішчы сінхранізацы�
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Выдаляе захаваныя стану {core} для гэтай гульні. Тыя, што засталіся ў сховішчы сінхранізацыі, не вернуцца на гэтую кансоль."
+msgstr ""
+"Выдаляе захаваныя стану {core} для гэтай гульні. Тыя, што засталіся ў "
+"сховішчы сінхранізацыі, не вернуцца на гэтую кансоль."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -1046,19 +1052,25 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "Захаванне і захаваныя стану гэтай гульні змяніліся на гэтай кансолі і ў сховішчы сінхранізацыі пасля апошняй сінхранізацыі:"
+msgstr ""
+"Захаванне і захаваныя стану гэтай гульні змяніліся на гэтай кансолі і ў "
+"сховішчы сінхранізацыі пасля апошняй сінхранізацыі:"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "Захаванне гэтай гульні змянілася на гэтай кансолі і ў сховішчы сінхранізацыі пасля апошняй сінхранізацыі:"
+msgstr ""
+"Захаванне гэтай гульні змянілася на гэтай кансолі і ў сховішчы сінхранізацыі "
+"пасля апошняй сінхранізацыі:"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "Захаваныя стану гэтай гульні змяніліся на гэтай кансолі і ў сховішчы сінхранізацыі пасля апошняй сінхранізацыі:"
+msgstr ""
+"Захаваныя стану гэтай гульні змяніліся на гэтай кансолі і ў сховішчы "
+"сінхранізацыі пасля апошняй сінхранізацыі:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1075,7 +1087,10 @@ msgstr "Пакінуць адну копію. Другая будзе страч
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Гэта кансоль не можа загрузіць некаторыя захаваныя стану са сховішча сінхранізацыі. Калі іх захаваць, захаваныя стану гэтай кансолі будуць выдалены."
+msgstr ""
+"Гэта кансоль не можа загрузіць некаторыя захаваныя стану са сховішча "
+"сінхранізацыі. Калі іх захаваць, захаваныя стану гэтай кансолі будуць "
+"выдалены."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1157,7 +1172,9 @@ msgstr "Захаванне: сінхранізавана"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Захаванні: немагчыма сінхранізаваць. {game} ({system}) мае тую ж назву, і RetroArch захоўвае захаванні абодвух у тых жа файлах."
+msgstr ""
+"Захаванні: немагчыма сінхранізаваць. {game} ({system}) мае тую ж назву, і "
+"RetroArch захоўвае захаванні абодвух у тых жа файлах."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1213,14 +1230,20 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "Захаванне з кансолі {console} навейшае за аўтаматычны захаваны стан гэтай кансолі, які быў адкладзены. Загрузка захаванага стану перапіша гэтае захаванне старэйшым станам гульні."
+msgstr ""
+"Захаванне з кансолі {console} навейшае за аўтаматычны захаваны стан гэтай "
+"кансолі, які быў адкладзены. Загрузка захаванага стану перапіша гэтае "
+"захаванне старэйшым станам гульні."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "Захаванне з іншай кансолі навейшае за аўтаматычны захаваны стан гэтай кансолі, які быў адкладзены. Загрузка захаванага стану перапіша гэтае захаванне старэйшым станам гульні."
+msgstr ""
+"Захаванне з іншай кансолі навейшае за аўтаматычны захаваны стан гэтай "
+"кансолі, які быў адкладзены. Загрузка захаванага стану перапіша гэтае "
+"захаванне старэйшым станам гульні."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1230,13 +1253,17 @@ msgstr "Гэта не URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "Сховішча сінхранізацыі павінна быць URL webdav://, webdavs://, smb://, ftp://, ftps:// або sftp://"
+msgstr ""
+"Сховішча сінхранізацыі павінна быць URL webdav://, webdavs://, smb://, "
+"ftp://, ftps:// або sftp://"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "Сховішча сінхранізацыі павінна быць URL webdav://, webdavs://, smb://, ftp:// або ftps://"
+msgstr ""
+"Сховішча сінхранізацыі павінна быць URL webdav://, webdavs://, smb://, "
+"ftp:// або ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1329,6 +1356,10 @@ msgstr "Тэма"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Акцэнтны колер"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Памер тэксту"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -2019,7 +2050,9 @@ msgstr "стронні"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "На гэтай кансолі няма копіі, якую можна захаваць. Выберыце копію са сховішча сінхранізацыі."
+msgstr ""
+"На гэтай кансолі няма копіі, якую можна захаваць. Выберыце копію са сховішча "
+"сінхранізацыі."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2140,6 +2173,18 @@ msgstr "Ружовы"
 #: src/settings.rs
 msgid "Red"
 msgstr "Чырвоны"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Малы"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Звычайны"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Вялікі"
 
 #: src/systems/folders.rs
 msgid ""

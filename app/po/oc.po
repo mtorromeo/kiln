@@ -794,7 +794,9 @@ msgstr "L'orlòtge es faus"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "L'orlòtge d'aquesta consòla indica un an abans 2026. O reglar sus la ret abans de sincronizar las salvagardas d'aqueste jòc ?"
+msgstr ""
+"L'orlòtge d'aquesta consòla indica un an abans 2026. O reglar sus la ret "
+"abans de sincronizar las salvagardas d'aqueste jòc ?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -864,8 +866,11 @@ msgstr "Tot gardar d'aquesta consòla ?"
 msgid "The copy on the Sync storage of the game in conflict is lost."
 msgid_plural ""
 "The copies on the Sync storage of the {n} games in conflict are lost."
-msgstr[0] "La còpia sul magasin de sincronizacion del jòc en conflicte se pèrd."
-msgstr[1] "Las còpias sul magasin de sincronizacion dels {n} jòcs en conflicte se perdon."
+msgstr[0] ""
+"La còpia sul magasin de sincronizacion del jòc en conflicte se pèrd."
+msgstr[1] ""
+"Las còpias sul magasin de sincronizacion dels {n} jòcs en conflicte se "
+"perdon."
 
 #: src/app/sync.rs
 msgid "Keep all from the Sync storage?"
@@ -892,8 +897,10 @@ msgstr "Estats salvats de {label} escafats"
 #: src/app/sync.rs
 msgid "Saves synchronised. A game is in conflict: see Settings."
 msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
-msgstr[0] "Salvagardas sincronizadas. Un jòc es en conflicte : vejatz los paramètres."
-msgstr[1] "Salvagardas sincronizadas. {n} jòcs son en conflicte : vejatz los paramètres."
+msgstr[0] ""
+"Salvagardas sincronizadas. Un jòc es en conflicte : vejatz los paramètres."
+msgstr[1] ""
+"Salvagardas sincronizadas. {n} jòcs son en conflicte : vejatz los paramètres."
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -959,7 +966,9 @@ msgstr "Escafar aquí e sul magasin de sincronizacion"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Escafa los estats salvats de {core} per aqueste jòc. Los que demoran sul magasin de sincronizacion tornan pas sus aquesta consòla."
+msgstr ""
+"Escafa los estats salvats de {core} per aqueste jòc. Los que demoran sul "
+"magasin de sincronizacion tornan pas sus aquesta consòla."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -983,7 +992,8 @@ msgstr "Escafadura dels estats salvats del magasin de sincronizacion…"
 
 #: src/app/sync.rs
 msgid "Folder on a file server, such as webdav://nas.local/saves/"
-msgstr "Dossièr sus un servidor de fichièrs, per exemple webdav://nas.local/saves/"
+msgstr ""
+"Dossièr sus un servidor de fichièrs, per exemple webdav://nas.local/saves/"
 
 #: src/app/sync.rs
 msgid "Password for {url}, empty for none"
@@ -1021,19 +1031,25 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "La salvagarda e los estats salvats d'aqueste jòc an cambiat sus aquesta consòla e sul magasin de sincronizacion dempuèi la darrièra sincronizacion :"
+msgstr ""
+"La salvagarda e los estats salvats d'aqueste jòc an cambiat sus aquesta "
+"consòla e sul magasin de sincronizacion dempuèi la darrièra sincronizacion :"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "La salvagarda d'aqueste jòc a cambiat sus aquesta consòla e sul magasin de sincronizacion dempuèi la darrièra sincronizacion :"
+msgstr ""
+"La salvagarda d'aqueste jòc a cambiat sus aquesta consòla e sul magasin de "
+"sincronizacion dempuèi la darrièra sincronizacion :"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "Los estats salvats d'aqueste jòc an cambiat sus aquesta consòla e sul magasin de sincronizacion dempuèi la darrièra sincronizacion :"
+msgstr ""
+"Los estats salvats d'aqueste jòc an cambiat sus aquesta consòla e sul "
+"magasin de sincronizacion dempuèi la darrièra sincronizacion :"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1049,7 +1065,9 @@ msgstr "Gardar una còpia. L'autra se pèrd."
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Aquesta consòla pòt pas cargar d'estats salvats del magasin de sincronizacion. Los gardar escafa los d'aquesta consòla."
+msgstr ""
+"Aquesta consòla pòt pas cargar d'estats salvats del magasin de "
+"sincronizacion. Los gardar escafa los d'aquesta consòla."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1131,7 +1149,9 @@ msgstr "Salvagarda : sincronizada"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Salvagardas : impossible de sincronizar. {game} ({system}) a lo meteis nom, e RetroArch garda las salvagardas de los dos dins los meteissi fichièrs."
+msgstr ""
+"Salvagardas : impossible de sincronizar. {game} ({system}) a lo meteis nom, "
+"e RetroArch garda las salvagardas de los dos dins los meteissi fichièrs."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1184,14 +1204,20 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "La salvagarda de {console} es mai recenta que l'estat salvat automatic d'aquesta consòla, metut a latz. Cargar l'estat salvat escrasa aquela salvagarda amb l'estat de jòc mai ancian."
+msgstr ""
+"La salvagarda de {console} es mai recenta que l'estat salvat automatic "
+"d'aquesta consòla, metut a latz. Cargar l'estat salvat escrasa aquela "
+"salvagarda amb l'estat de jòc mai ancian."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "La salvagarda d'una autra consòla es mai recenta que l'estat salvat automatic d'aquesta consòla, metut a latz. Cargar l'estat salvat escrasa aquela salvagarda amb l'estat de jòc mai ancian."
+msgstr ""
+"La salvagarda d'una autra consòla es mai recenta que l'estat salvat "
+"automatic d'aquesta consòla, metut a latz. Cargar l'estat salvat escrasa "
+"aquela salvagarda amb l'estat de jòc mai ancian."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1201,13 +1227,17 @@ msgstr "Aquò es pas un URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "Lo magasin de sincronizacion deu èsser un URL webdav://, webdavs://, smb://, ftp://, ftps:// o sftp://"
+msgstr ""
+"Lo magasin de sincronizacion deu èsser un URL webdav://, webdavs://, smb://, "
+"ftp://, ftps:// o sftp://"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "Lo magasin de sincronizacion deu èsser un URL webdav://, webdavs://, smb://, ftp:// o ftps://"
+msgstr ""
+"Lo magasin de sincronizacion deu èsser un URL webdav://, webdavs://, smb://, "
+"ftp:// o ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1300,6 +1330,10 @@ msgstr "Tèma"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Color d'accent"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Mida del tèxte"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -1988,7 +2022,9 @@ msgstr "de tèrç"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "I a pas de còpia sus aquesta consòla de gardar. Causissètz la còpia del magasin de sincronizacion."
+msgstr ""
+"I a pas de còpia sus aquesta consòla de gardar. Causissètz la còpia del "
+"magasin de sincronizacion."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2109,6 +2145,18 @@ msgstr "Ròse"
 #: src/settings.rs
 msgid "Red"
 msgstr "Roge"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Pichon"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Normal"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Grand"
 
 #: src/systems/folders.rs
 msgid ""

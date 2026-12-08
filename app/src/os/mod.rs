@@ -115,6 +115,11 @@ pub const SYSTEM: &str = active::SYSTEM;
 /// Kiln's folder in the release zip, which has the folders of the SD card.
 pub const APP_IN_ZIP: &str = active::APP_IN_ZIP;
 
+/// The diagonal of the console's screen, in inches, read once when Kiln
+/// first asks. The framebuffer has no physical size, so each console says
+/// it (see [`crate::ui_scale`]).
+pub static PANEL_INCHES: LazyLock<f32> = LazyLock::new(active::panel_inches);
+
 /// The console's model, the start of its default Console name.
 pub fn model() -> &'static str {
     #[cfg(feature = "miyoo")]

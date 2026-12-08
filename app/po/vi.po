@@ -759,7 +759,9 @@ msgstr "Đồng hồ không đúng"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "Đồng hồ của máy này đang hiển thị năm trước 2026. Đặt đồng hồ từ mạng trước khi đồng bộ bản lưu của trò chơi này?"
+msgstr ""
+"Đồng hồ của máy này đang hiển thị năm trước 2026. Đặt đồng hồ từ mạng trước "
+"khi đồng bộ bản lưu của trò chơi này?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -921,7 +923,9 @@ msgstr "Xóa ở đây và trong kho đồng bộ"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Xóa các trạng thái đã lưu {core} của trò chơi này. Những trạng thái còn trong kho đồng bộ sẽ không quay lại máy này."
+msgstr ""
+"Xóa các trạng thái đã lưu {core} của trò chơi này. Những trạng thái còn "
+"trong kho đồng bộ sẽ không quay lại máy này."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -983,19 +987,25 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "Bản lưu và trạng thái đã lưu của trò chơi này đã thay đổi trên máy này và trong kho đồng bộ từ lần đồng bộ trước:"
+msgstr ""
+"Bản lưu và trạng thái đã lưu của trò chơi này đã thay đổi trên máy này và "
+"trong kho đồng bộ từ lần đồng bộ trước:"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "Bản lưu của trò chơi này đã thay đổi trên máy này và trong kho đồng bộ từ lần đồng bộ trước:"
+msgstr ""
+"Bản lưu của trò chơi này đã thay đổi trên máy này và trong kho đồng bộ từ "
+"lần đồng bộ trước:"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "Trạng thái đã lưu của trò chơi này đã thay đổi trên máy này và trong kho đồng bộ từ lần đồng bộ trước:"
+msgstr ""
+"Trạng thái đã lưu của trò chơi này đã thay đổi trên máy này và trong kho "
+"đồng bộ từ lần đồng bộ trước:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1010,7 +1020,9 @@ msgstr "Giữ một bản sao. Bản còn lại sẽ mất."
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Máy này không tải được một số trạng thái đã lưu trong kho đồng bộ. Giữ chúng sẽ xóa trạng thái đã lưu của máy này."
+msgstr ""
+"Máy này không tải được một số trạng thái đã lưu trong kho đồng bộ. Giữ chúng "
+"sẽ xóa trạng thái đã lưu của máy này."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1092,7 +1104,9 @@ msgstr "Bản lưu: đã đồng bộ"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Bản lưu: không thể đồng bộ. {game} ({system}) có cùng tên, và RetroArch lưu bản lưu của cả hai trong cùng các tệp."
+msgstr ""
+"Bản lưu: không thể đồng bộ. {game} ({system}) có cùng tên, và RetroArch lưu "
+"bản lưu của cả hai trong cùng các tệp."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1142,14 +1156,20 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "Bản lưu từ {console} mới hơn trạng thái lưu tự động đã được để sang một bên của máy này. Tải trạng thái đã lưu sẽ ghi đè bản lưu đó bằng trạng thái trò chơi cũ hơn."
+msgstr ""
+"Bản lưu từ {console} mới hơn trạng thái lưu tự động đã được để sang một bên "
+"của máy này. Tải trạng thái đã lưu sẽ ghi đè bản lưu đó bằng trạng thái trò "
+"chơi cũ hơn."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "Bản lưu từ máy khác mới hơn trạng thái lưu tự động đã được để sang một bên của máy này. Tải trạng thái đã lưu sẽ ghi đè bản lưu đó bằng trạng thái trò chơi cũ hơn."
+msgstr ""
+"Bản lưu từ máy khác mới hơn trạng thái lưu tự động đã được để sang một bên "
+"của máy này. Tải trạng thái đã lưu sẽ ghi đè bản lưu đó bằng trạng thái trò "
+"chơi cũ hơn."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1159,13 +1179,16 @@ msgstr "Đây không phải là URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "Kho đồng bộ phải là URL webdav://, webdavs://, smb://, ftp://, ftps:// hoặc sftp://"
+msgstr ""
+"Kho đồng bộ phải là URL webdav://, webdavs://, smb://, ftp://, ftps:// hoặc "
+"sftp://"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "Kho đồng bộ phải là URL webdav://, webdavs://, smb://, ftp:// hoặc ftps://"
+msgstr ""
+"Kho đồng bộ phải là URL webdav://, webdavs://, smb://, ftp:// hoặc ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1258,6 +1281,10 @@ msgstr "Giao diện"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Màu nhấn"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Cỡ chữ"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -1942,7 +1969,8 @@ msgstr "bên thứ ba"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "Không có bản sao nào trên máy này để giữ. Hãy chọn bản sao trong kho đồng bộ."
+msgstr ""
+"Không có bản sao nào trên máy này để giữ. Hãy chọn bản sao trong kho đồng bộ."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2063,6 +2091,18 @@ msgstr "Hồng"
 #: src/settings.rs
 msgid "Red"
 msgstr "Đỏ"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Nhỏ"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Thường"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Lớn"
 
 #: src/systems/folders.rs
 msgid ""

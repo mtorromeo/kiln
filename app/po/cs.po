@@ -816,7 +816,9 @@ msgstr "Hodiny jsou špatně nastavené"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "Hodiny této konzole ukazují rok před 2026. Nastavit je ze sítě před synchronizací uložení této hry?"
+msgstr ""
+"Hodiny této konzole ukazují rok před 2026. Nastavit je ze sítě před "
+"synchronizací uložení této hry?"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -984,7 +986,9 @@ msgstr "Smazat zde i v úložišti synchronizace"
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Smaže uložené stavy {core} pro tuto hru. Ty, které zůstanou v úložišti synchronizace, se na tuto konzoli nevrátí."
+msgstr ""
+"Smaže uložené stavy {core} pro tuto hru. Ty, které zůstanou v úložišti "
+"synchronizace, se na tuto konzoli nevrátí."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -1046,19 +1050,25 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "Uložení a uložené stavy této hry se od poslední synchronizace změnily na této konzoli a v úložišti synchronizace:"
+msgstr ""
+"Uložení a uložené stavy této hry se od poslední synchronizace změnily na "
+"této konzoli a v úložišti synchronizace:"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "Uložení této hry se od poslední synchronizace změnilo na této konzoli a v úložišti synchronizace:"
+msgstr ""
+"Uložení této hry se od poslední synchronizace změnilo na této konzoli a v "
+"úložišti synchronizace:"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "Uložené stavy této hry se od poslední synchronizace změnily na této konzoli a v úložišti synchronizace:"
+msgstr ""
+"Uložené stavy této hry se od poslední synchronizace změnily na této konzoli "
+"a v úložišti synchronizace:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1075,7 +1085,9 @@ msgstr "Ponechat jednu kopii. Druhá se ztratí."
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Tato konzole nemůže načíst některé uložené stavy z úložiště synchronizace. Jejich ponechání smaže uložené stavy této konzole."
+msgstr ""
+"Tato konzole nemůže načíst některé uložené stavy z úložiště synchronizace. "
+"Jejich ponechání smaže uložené stavy této konzole."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1157,7 +1169,9 @@ msgstr "Uložení: synchronizováno"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Uložení: nelze synchronizovat. {game} ({system}) má stejný název a RetroArch ukládá uložení obou do stejných souborů."
+msgstr ""
+"Uložení: nelze synchronizovat. {game} ({system}) má stejný název a RetroArch "
+"ukládá uložení obou do stejných souborů."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1213,14 +1227,19 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "Uložení z konzole {console} je novější než odložený automatický uložený stav této konzole. Načtení uloženého stavu přepíše toto uložení starším stavem hry."
+msgstr ""
+"Uložení z konzole {console} je novější než odložený automatický uložený stav "
+"této konzole. Načtení uloženého stavu přepíše toto uložení starším stavem "
+"hry."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "Uložení z jiné konzole je novější než odložený automatický uložený stav této konzole. Načtení uloženého stavu přepíše toto uložení starším stavem hry."
+msgstr ""
+"Uložení z jiné konzole je novější než odložený automatický uložený stav této "
+"konzole. Načtení uloženého stavu přepíše toto uložení starším stavem hry."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1230,13 +1249,17 @@ msgstr "Toto není URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "Úložiště synchronizace musí být URL webdav://, webdavs://, smb://, ftp://, ftps:// nebo sftp://"
+msgstr ""
+"Úložiště synchronizace musí být URL webdav://, webdavs://, smb://, ftp://, "
+"ftps:// nebo sftp://"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "Úložiště synchronizace musí být URL webdav://, webdavs://, smb://, ftp:// nebo ftps://"
+msgstr ""
+"Úložiště synchronizace musí být URL webdav://, webdavs://, smb://, ftp:// "
+"nebo ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1329,6 +1352,10 @@ msgstr "Motiv"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Barva zvýraznění"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Velikost písma"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -2019,7 +2046,9 @@ msgstr "třetích stran"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "Na této konzoli není žádná kopie k ponechání. Vyberte kopii z úložiště synchronizace."
+msgstr ""
+"Na této konzoli není žádná kopie k ponechání. Vyberte kopii z úložiště "
+"synchronizace."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2140,6 +2169,18 @@ msgstr "Růžová"
 #: src/settings.rs
 msgid "Red"
 msgstr "Červená"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Malé"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Normální"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Velké"
 
 #: src/systems/folders.rs
 msgid ""

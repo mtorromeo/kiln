@@ -305,6 +305,8 @@ impl App {
             Item::new(Kind::Choice, tr!("Theme"), Action::Theme).value(s.current_theme().label()),
             Item::new(Kind::Choice, tr!("Accent colour"), Action::Accent)
                 .value(s.current_accent().label()),
+            Item::new(Kind::Choice, tr!("Font size"), Action::FontSize)
+                .value(s.current_font_size().label()),
         ];
         if CAPS.home_toggle {
             items.push(Item::toggle(

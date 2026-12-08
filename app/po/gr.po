@@ -796,7 +796,9 @@ msgstr "Το ρολόι είναι λάθος"
 msgid ""
 "This console's clock reads a year before 2026. Set it from the network "
 "before synchronising the saves of this game?"
-msgstr "Το ρολόι αυτής της κονσόλας δείχνει έτος πριν από το 2026. Να ρυθμιστεί από το δίκτυο πριν τον συγχρονισμό των αποθηκεύσεων αυτού του παιχνιδιού;"
+msgstr ""
+"Το ρολόι αυτής της κονσόλας δείχνει έτος πριν από το 2026. Να ρυθμιστεί από "
+"το δίκτυο πριν τον συγχρονισμό των αποθηκεύσεων αυτού του παιχνιδιού;"
 
 #: src/app/sync.rs
 msgid "Sync the clock"
@@ -866,8 +868,11 @@ msgstr "Διατήρηση όλων από αυτήν την κονσόλα;"
 msgid "The copy on the Sync storage of the game in conflict is lost."
 msgid_plural ""
 "The copies on the Sync storage of the {n} games in conflict are lost."
-msgstr[0] "Το αντίγραφο του παιχνιδιού σε σύγκρουση στον χώρο συγχρονισμού θα χαθεί."
-msgstr[1] "Τα αντίγραφα των {n} παιχνιδιών σε σύγκρουση στον χώρο συγχρονισμού θα χαθούν."
+msgstr[0] ""
+"Το αντίγραφο του παιχνιδιού σε σύγκρουση στον χώρο συγχρονισμού θα χαθεί."
+msgstr[1] ""
+"Τα αντίγραφα των {n} παιχνιδιών σε σύγκρουση στον χώρο συγχρονισμού θα "
+"χαθούν."
 
 #: src/app/sync.rs
 msgid "Keep all from the Sync storage?"
@@ -876,8 +881,10 @@ msgstr "Διατήρηση όλων από τον χώρο συγχρονισμ�
 #: src/app/sync.rs
 msgid "This console's copy of the game in conflict is lost."
 msgid_plural "This console's copies of the {n} games in conflict are lost."
-msgstr[0] "Το αντίγραφο αυτής της κονσόλας του παιχνιδιού σε σύγκρουση θα χαθεί."
-msgstr[1] "Τα αντίγραφα αυτής της κονσόλας των {n} παιχνιδιών σε σύγκρουση θα χαθούν."
+msgstr[0] ""
+"Το αντίγραφο αυτής της κονσόλας του παιχνιδιού σε σύγκρουση θα χαθεί."
+msgstr[1] ""
+"Τα αντίγραφα αυτής της κονσόλας των {n} παιχνιδιών σε σύγκρουση θα χαθούν."
 
 #: src/app/sync.rs
 msgid "Keep all"
@@ -894,8 +901,12 @@ msgstr "Οι αποθηκεύσεις κατάστασης του {label} δια
 #: src/app/sync.rs
 msgid "Saves synchronised. A game is in conflict: see Settings."
 msgid_plural "Saves synchronised. {n} games are in conflict: see Settings."
-msgstr[0] "Οι αποθηκεύσεις συγχρονίστηκαν. Ένα παιχνίδι είναι σε σύγκρουση: δείτε τις ρυθμίσεις."
-msgstr[1] "Οι αποθηκεύσεις συγχρονίστηκαν. {n} παιχνίδια είναι σε σύγκρουση: δείτε τις ρυθμίσεις."
+msgstr[0] ""
+"Οι αποθηκεύσεις συγχρονίστηκαν. Ένα παιχνίδι είναι σε σύγκρουση: δείτε τις "
+"ρυθμίσεις."
+msgstr[1] ""
+"Οι αποθηκεύσεις συγχρονίστηκαν. {n} παιχνίδια είναι σε σύγκρουση: δείτε τις "
+"ρυθμίσεις."
 
 #: src/app/sync.rs
 msgid "Saves synchronised"
@@ -961,7 +972,9 @@ msgstr "Διαγραφή εδώ και στον χώρο συγχρονισμο�
 msgid ""
 "Deletes the savestates of {core} for this game. Those left on the Sync "
 "storage do not come back to this console."
-msgstr "Διαγράφει τις αποθηκεύσεις κατάστασης του {core} για αυτό το παιχνίδι. Όσες μένουν στον χώρο συγχρονισμού δεν επιστρέφουν σε αυτήν την κονσόλα."
+msgstr ""
+"Διαγράφει τις αποθηκεύσεις κατάστασης του {core} για αυτό το παιχνίδι. Όσες "
+"μένουν στον χώρο συγχρονισμού δεν επιστρέφουν σε αυτήν την κονσόλα."
 
 #: src/app/sync.rs src/app.rs
 msgid "Delete"
@@ -985,7 +998,8 @@ msgstr "Διαγραφή των αποθηκεύσεων κατάστασης α
 
 #: src/app/sync.rs
 msgid "Folder on a file server, such as webdav://nas.local/saves/"
-msgstr "Φάκελος σε διακομιστή αρχείων, για παράδειγμα webdav://nas.local/saves/"
+msgstr ""
+"Φάκελος σε διακομιστή αρχείων, για παράδειγμα webdav://nas.local/saves/"
 
 #: src/app/sync.rs
 msgid "Password for {url}, empty for none"
@@ -1023,19 +1037,25 @@ msgstr "{console} ({date})"
 msgid ""
 "The save and the savestates of this game changed on this console and on the "
 "Sync storage since the last Sync:"
-msgstr "Η αποθήκευση και οι αποθηκεύσεις κατάστασης αυτού του παιχνιδιού άλλαξαν σε αυτήν την κονσόλα και στον χώρο συγχρονισμού από τον τελευταίο συγχρονισμό:"
+msgstr ""
+"Η αποθήκευση και οι αποθηκεύσεις κατάστασης αυτού του παιχνιδιού άλλαξαν σε "
+"αυτήν την κονσόλα και στον χώρο συγχρονισμού από τον τελευταίο συγχρονισμό:"
 
 #: src/app/sync.rs
 msgid ""
 "The save of this game changed on this console and on the Sync storage since "
 "the last Sync:"
-msgstr "Η αποθήκευση αυτού του παιχνιδιού άλλαξε σε αυτήν την κονσόλα και στον χώρο συγχρονισμού από τον τελευταίο συγχρονισμό:"
+msgstr ""
+"Η αποθήκευση αυτού του παιχνιδιού άλλαξε σε αυτήν την κονσόλα και στον χώρο "
+"συγχρονισμού από τον τελευταίο συγχρονισμό:"
 
 #: src/app/sync.rs
 msgid ""
 "The savestates of this game changed on this console and on the Sync storage "
 "since the last Sync:"
-msgstr "Οι αποθηκεύσεις κατάστασης αυτού του παιχνιδιού άλλαξαν σε αυτήν την κονσόλα και στον χώρο συγχρονισμού από τον τελευταίο συγχρονισμό:"
+msgstr ""
+"Οι αποθηκεύσεις κατάστασης αυτού του παιχνιδιού άλλαξαν σε αυτήν την κονσόλα "
+"και στον χώρο συγχρονισμού από τον τελευταίο συγχρονισμό:"
 
 #: src/app/sync.rs
 msgid "and {n} more file"
@@ -1051,7 +1071,10 @@ msgstr "Διατήρηση ενός αντιγράφου. Το άλλο θα χ�
 msgid ""
 "This console cannot load some savestates on the Sync storage. Keeping them "
 "deletes this console's."
-msgstr "Αυτή η κονσόλα δεν μπορεί να φορτώσει ορισμένες αποθηκεύσεις κατάστασης του χώρου συγχρονισμού. Η διατήρησή τους διαγράφει τις αποθηκεύσεις κατάστασης αυτής της κονσόλας."
+msgstr ""
+"Αυτή η κονσόλα δεν μπορεί να φορτώσει ορισμένες αποθηκεύσεις κατάστασης του "
+"χώρου συγχρονισμού. Η διατήρησή τους διαγράφει τις αποθηκεύσεις κατάστασης "
+"αυτής της κονσόλας."
 
 #: src/app/sync.rs
 msgid "B plays with this console's copy and keeps the conflict."
@@ -1133,7 +1156,10 @@ msgstr "Αποθήκευση: συγχρονίστηκε"
 msgid ""
 "Saves: cannot be synchronised. {game} ({system}) has the same name, and "
 "RetroArch keeps the saves of both in the same files."
-msgstr "Αποθηκεύσεις: δεν μπορούν να συγχρονιστούν. Το {game} ({system}) έχει το ίδιο όνομα, και το RetroArch κρατά τις αποθηκεύσεις και των δύο στα ίδια αρχεία."
+msgstr ""
+"Αποθηκεύσεις: δεν μπορούν να συγχρονιστούν. Το {game} ({system}) έχει το "
+"ίδιο όνομα, και το RetroArch κρατά τις αποθηκεύσεις και των δύο στα ίδια "
+"αρχεία."
 
 #: src/app/sync.rs
 msgid "Savestates: in conflict"
@@ -1186,14 +1212,22 @@ msgid ""
 "The save from {console} is newer than this console's automatic savestate, "
 "which was set aside. Loading the savestate overwrites that save with the "
 "older game state."
-msgstr "Η αποθήκευση από το {console} είναι νεότερη από την αυτόματη αποθήκευση κατάστασης αυτής της κονσόλας, που αποθηκεύτηκε στο πλάι. Η φόρτωση της αποθήκευσης κατάστασης αντικαθιστά εκείνη την αποθήκευση με την παλαιότερη κατάσταση παιχνιδιού."
+msgstr ""
+"Η αποθήκευση από το {console} είναι νεότερη από την αυτόματη αποθήκευση "
+"κατάστασης αυτής της κονσόλας, που αποθηκεύτηκε στο πλάι. Η φόρτωση της "
+"αποθήκευσης κατάστασης αντικαθιστά εκείνη την αποθήκευση με την παλαιότερη "
+"κατάσταση παιχνιδιού."
 
 #: src/app/sync.rs
 msgid ""
 "The save from another console is newer than this console's automatic "
 "savestate, which was set aside. Loading the savestate overwrites that save "
 "with the older game state."
-msgstr "Η αποθήκευση από άλλη κονσόλα είναι νεότερη από την αυτόματη αποθήκευση κατάστασης αυτής της κονσόλας, που αποθηκεύτηκε στο πλάι. Η φόρτωση της αποθήκευσης κατάστασης αντικαθιστά εκείνη την αποθήκευση με την παλαιότερη κατάσταση παιχνιδιού."
+msgstr ""
+"Η αποθήκευση από άλλη κονσόλα είναι νεότερη από την αυτόματη αποθήκευση "
+"κατάστασης αυτής της κονσόλας, που αποθηκεύτηκε στο πλάι. Η φόρτωση της "
+"αποθήκευσης κατάστασης αντικαθιστά εκείνη την αποθήκευση με την παλαιότερη "
+"κατάσταση παιχνιδιού."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
@@ -1203,13 +1237,17 @@ msgstr "Δεν είναι διεύθυνση URL"
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
 "sftp:// URL"
-msgstr "Ο χώρος συγχρονισμού πρέπει να είναι διεύθυνση webdav://, webdavs://, smb://, ftp://, ftps:// ή sftp://"
+msgstr ""
+"Ο χώρος συγχρονισμού πρέπει να είναι διεύθυνση webdav://, webdavs://, "
+"smb://, ftp://, ftps:// ή sftp://"
 
 #: src/app/sync.rs
 msgid ""
 "The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
 "URL"
-msgstr "Ο χώρος συγχρονισμού πρέπει να είναι διεύθυνση webdav://, webdavs://, smb://, ftp:// ή ftps://"
+msgstr ""
+"Ο χώρος συγχρονισμού πρέπει να είναι διεύθυνση webdav://, webdavs://, "
+"smb://, ftp:// ή ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
@@ -1302,6 +1340,10 @@ msgstr "Θέμα"
 #: src/app/tabs.rs
 msgid "Accent colour"
 msgstr "Χρώμα έμφασης"
+
+#: src/app/tabs.rs
+msgid "Font size"
+msgstr "Μέγεθος γραμματοσειράς"
 
 #: src/app/tabs.rs
 msgid "Kiln as main interface"
@@ -1990,7 +2032,9 @@ msgstr "τρίτων"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "Δεν υπάρχει αντίγραφο σε αυτήν την κονσόλα για διατήρηση. Επιλέξτε το αντίγραφο στον χώρο συγχρονισμού."
+msgstr ""
+"Δεν υπάρχει αντίγραφο σε αυτήν την κονσόλα για διατήρηση. Επιλέξτε το "
+"αντίγραφο στον χώρο συγχρονισμού."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2111,6 +2155,18 @@ msgstr "Ροζ"
 #: src/settings.rs
 msgid "Red"
 msgstr "Κόκκινο"
+
+#: src/settings.rs
+msgid "Small"
+msgstr "Μικρό"
+
+#: src/settings.rs
+msgid "Normal"
+msgstr "Κανονικό"
+
+#: src/settings.rs
+msgid "Large"
+msgstr "Μεγάλο"
 
 #: src/systems/folders.rs
 msgid ""

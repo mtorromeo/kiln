@@ -1,7 +1,8 @@
 // Kiln UI. It is a passive view. Rust owns all state and navigation (the
 // console has only buttons) and pushes the visible rows and overlays here.
-// Every Text sets its font-size explicitly. Only three sizes exist (22, 17,
-// 14). Slint draws the glyphs at run time from the fonts that src/main.rs
+// Every Text sets its font-size explicitly, from Metrics. Three sizes exist
+// (title, body, small), and the rows and bars that hold text are scaled with
+// them. Slint draws the glyphs at run time from the fonts that src/main.rs
 // loads.
 
 export struct Row {
@@ -75,16 +76,42 @@ export global Palette {
     out property <color> track: light ? #cfd3da : #3a3d45;
 }
 
+// The sizes of the text and of the rows and bars that hold it. Rust sets the
+// scale (src/ui_scale.rs, src/settings.rs `FontSize::scale`): 1 is the sizes
+// of the 3.5-inch panels, and the others follow the user's choice and the
+// panel's density. The icons and the switches keep their sizes.
+export global Metrics {
+    in property <float> scale: 1;
+    out property <length> fs-title: round(22 * scale) * 1px;
+    out property <length> fs-body: round(17 * scale) * 1px;
+    out property <length> fs-small: round(14 * scale) * 1px;
+    // A row of a list or of a dialog.
+    out property <length> row-height: round(38 * scale) * 1px;
+    // The title bar.
+    out property <length> title-height: round(44 * scale) * 1px;
+    // The tab strip and the status bar.
+    out property <length> bar-height: round(34 * scale) * 1px;
+    // The badges, the key pills and the rows of the info panel.
+    out property <length> chip-height: round(20 * scale) * 1px;
+    // One line of the info panel's text.
+    out property <length> info-line: round(19 * scale) * 1px;
+    // The toasts and the on-screen keyboard.
+    out property <length> toast-height: round(36 * scale) * 1px;
+    out property <length> key-height: round(44 * scale) * 1px;
+    out property <length> field-height: round(72 * scale) * 1px;
+    out property <length> field-box-height: round(34 * scale) * 1px;
+}
+
 component Badge inherits Rectangle {
     in property <string> text;
     in property <int> kind;
     width: label.preferred-width + 12px;
-    height: 20px;
+    height: Metrics.chip-height;
     border-radius: 4px;
     background: kind == 1 ? Palette.good : kind == 2 ? Palette.info : kind == 3 ? Palette.warn : Palette.dim;
     label := Text {
         text: root.text;
-        font-size: 14px;
+        font-size: Metrics.fs-small;
         color: #101114;
         vertical-alignment: center;
         horizontal-alignment: center;
@@ -95,12 +122,12 @@ component Badge inherits Rectangle {
 component KeyPill inherits Rectangle {
     in property <string> text;
     width: max(20px, label.preferred-width + 12px);
-    height: 20px;
+    height: Metrics.chip-height;
     border-radius: 4px;
     background: Palette.track;
     label := Text {
         text: root.text;
-        font-size: 14px;
+        font-size: Metrics.fs-small;
         color: Palette.text;
         vertical-alignment: center;
         horizontal-alignment: center;
@@ -236,13 +263,13 @@ component RowView inherits Rectangle {
             clip: true;
             title := Text {
                 x: -root.offset;
-                // The first line of a wrapped title stays where a single
-                // line sits in a row of 38 px.
-                y: root.wrap ? 8px : 0;
+                // The first line of a wrapped title is moved down a little,
+                // to sit in the taller row.
+                y: root.wrap ? round(8 * Metrics.scale) * 1px : 0;
                 width: root.scrolling ? self.preferred-width : parent.width;
                 height: parent.height - self.y;
                 text: data.title;
-                font-size: data.kind == 5 ? 14px : 17px;
+                font-size: data.kind == 5 ? Metrics.fs-small : Metrics.fs-body;
                 // A dim row stays readable while selected.
                 color: data.kind == 5 ? Palette.accent : data.dim && !root.selected ? Palette.dim : Palette.text;
                 vertical-alignment: root.wrap ? top : data.kind == 5 ? bottom : center;
@@ -267,7 +294,7 @@ component RowView inherits Rectangle {
         }
         if data.value != "": Text {
             text: data.kind == 3 && root.selected ? "< " + data.value + " >" : data.value;
-            font-size: 14px;
+            font-size: Metrics.fs-small;
             color: selected ? Palette.text : Palette.dim;
             // A section header's count sits on its title's baseline.
             vertical-alignment: data.kind == 5 ? bottom : center;
@@ -280,7 +307,7 @@ component RowView inherits Rectangle {
         }
         if data.kind == 0: Text {
             text: ">";
-            font-size: 17px;
+            font-size: Metrics.fs-body;
             color: selected ? Palette.text : Palette.dim;
             vertical-alignment: center;
         }
@@ -379,7 +406,7 @@ component InfoMeta inherits VerticalLayout {
     in property <color> soft;
     if root.credit != "": Text {
         text: root.credit;
-        font-size: 14px;
+        font-size: Metrics.fs-small;
         color: root.ink;
         overflow: elide;
     }
@@ -388,17 +415,17 @@ component InfoMeta inherits VerticalLayout {
         spacing: 6px;
         if root.genre != "": Text {
             text: root.genre;
-            font-size: 14px;
+            font-size: Metrics.fs-small;
             color: root.soft;
             overflow: elide;
         }
         if root.players != "": HorizontalLayout {
             spacing: 3px;
             Rectangle {
-                width: 14px;
+                width: Metrics.fs-small;
                 // Two people.
                 IconPath {
-                    height: 14px;
+                    height: Metrics.fs-small;
                     y: (parent.height - self.height) / 2;
                     commands: "M 5.5 8 A 3.5 3.5 0 1 1 12.5 8 A 3.5 3.5 0 1 1 5.5 8 Z M 2.5 20 C 2.5 16.4 5.4 14 9 14 C 12.6 14 15.5 16.4 15.5 20 M 16 4.6 A 3.5 3.5 0 0 1 16 11.4 M 18 14.3 C 20.2 15 21.5 17.1 21.5 20";
                     stroke: root.soft;
@@ -406,7 +433,7 @@ component InfoMeta inherits VerticalLayout {
             }
             Text {
                 text: root.players;
-                font-size: 14px;
+                font-size: Metrics.fs-small;
                 color: root.soft;
             }
         }
@@ -425,9 +452,9 @@ component InfoChip inherits Rectangle {
         padding-right: 6px;
         spacing: 4px;
         Rectangle {
-            width: 14px;
+            width: Metrics.fs-small;
             if root.icon == 1: IconPath {
-                height: 14px;
+                height: Metrics.fs-small;
                 y: (parent.height - self.height) / 2;
                 commands: "M 12 3 L 14.8 8.7 L 21 9.6 L 16.5 14 L 17.6 20.2 L 12 17.3 L 6.4 20.2 L 7.5 14 L 3 9.6 L 9.2 8.7 Z";
                 fill: Palette.warn;
@@ -435,7 +462,7 @@ component InfoChip inherits Rectangle {
                 line: 1.5;
             }
             if root.icon == 2: IconPath {
-                height: 14px;
+                height: Metrics.fs-small;
                 y: (parent.height - self.height) / 2;
                 commands: "M 12 4 V 15 M 7 10 L 12 15 L 17 10 M 5 20 H 19";
                 stroke: root.ink;
@@ -443,7 +470,7 @@ component InfoChip inherits Rectangle {
         }
         Text {
             text: root.text;
-            font-size: 14px;
+            font-size: Metrics.fs-small;
             color: root.ink;
             vertical-alignment: center;
             overflow: elide;
@@ -852,7 +879,7 @@ component Card inherits Rectangle {
         width: parent.width - 24px;
         height: parent.height - 6px;
         text: root.data.title;
-        font-size: 14px;
+        font-size: Metrics.fs-small;
         color: Palette.accent;
         vertical-alignment: bottom;
         overflow: elide;
@@ -874,13 +901,13 @@ component Card inherits Rectangle {
             alignment: center;
             if root.data.subtitle != "": Text {
                 text: root.data.subtitle;
-                font-size: 14px;
+                font-size: Metrics.fs-small;
                 color: root.selected ? Palette.panel : Palette.dim;
                 overflow: elide;
             }
             Text {
                 text: root.data.title;
-                font-size: 17px;
+                font-size: Metrics.fs-body;
                 color: root.data.dim && !root.selected ? Palette.dim : Palette.text;
                 overflow: elide;
             }
@@ -892,13 +919,13 @@ component Card inherits Rectangle {
         }
         if root.data.value != "": Text {
             text: root.data.value;
-            font-size: 14px;
+            font-size: Metrics.fs-small;
             color: root.selected ? Palette.text : Palette.dim;
             vertical-alignment: center;
         }
         if root.data.kind == 0: Text {
             text: ">";
-            font-size: 17px;
+            font-size: Metrics.fs-body;
             color: root.selected ? Palette.text : Palette.dim;
             vertical-alignment: center;
         }
@@ -955,8 +982,8 @@ component Battery inherits Rectangle {
     // level is drawn in a darker colour so that the white digits stay
     // readable over it; in the light theme, a lighter one under dark digits.
     in property <bool> inside;
-    width: inside ? 44px : 30px;
-    height: inside ? 20px : 14px;
+    width: inside ? Metrics.chip-height * 2.2 : 30px;
+    height: inside ? Metrics.chip-height : Metrics.fs-small;
     Rectangle {
         x: 0;
         width: parent.width - 3px;
@@ -984,7 +1011,7 @@ component Battery inherits Rectangle {
             }
             Text {
                 text: root.percent;
-                font-size: 14px;
+                font-size: Metrics.fs-small;
                 color: Palette.light ? Palette.text : #ffffff;
                 vertical-alignment: center;
             }
@@ -1010,7 +1037,7 @@ export component AppWindow inherits Window {
     // the font key of settings.json.
     in property <string> font-family;
     default-font-family: root.font-family;
-    default-font-size: 17px;
+    default-font-size: Metrics.fs-body;
 
     in property <string> heading;
     // The tabs of the page under the title bar (Settings), changed with L1
@@ -1087,7 +1114,7 @@ export component AppWindow inherits Window {
     // Steps of the panel scrolled (LEFT/RIGHT), at most info-scroll-max.
     // A step is the visible lines but one.
     in property <int> info-scroll;
-    property <length> info-line: 19px;
+    property <length> info-line: Metrics.info-line;
     property <length> info-step: max(1, floor(info-view.height / info-line) - 1) * info-line;
     out property <int> info-scroll-max: max(0, ceil((info-content.preferred-height - info-view.height) / info-step));
     property <length> rows-width: root.info-open ? list-area.width * 0.55 : list-area.width;
@@ -1104,7 +1131,7 @@ export component AppWindow inherits Window {
     in property <[string]> dialog-options;
     in property <int> dialog-selected;
 
-    out property <length> row-height: 38px;
+    out property <length> row-height: Metrics.row-height;
     // Read by Rust to size the visible slice of the list.
     out property <int> visible-rows: max(1, floor(list-area.height / row-height));
 
@@ -1128,7 +1155,7 @@ export component AppWindow inherits Window {
     VerticalLayout {
         // Title bar: breadcrumb, then Wi-Fi and battery
         Rectangle {
-            height: 44px;
+            height: Metrics.title-height;
             background: root.art-behind ? Palette.bar-over-art : Palette.bar;
             HorizontalLayout {
                 padding-left: 16px;
@@ -1136,7 +1163,7 @@ export component AppWindow inherits Window {
                 spacing: 12px;
                 Text {
                     text: root.heading;
-                    font-size: 22px;
+                    font-size: Metrics.fs-title;
                     color: Palette.text;
                     vertical-alignment: center;
                     overflow: elide;
@@ -1144,7 +1171,7 @@ export component AppWindow inherits Window {
                 }
                 if root.network != "": Text {
                     text: root.network;
-                    font-size: 14px;
+                    font-size: Metrics.fs-small;
                     color: Palette.dim;
                     vertical-alignment: center;
                 }
@@ -1157,7 +1184,7 @@ export component AppWindow inherits Window {
                 }
                 if root.battery >= 0 && root.battery-style == 1: Text {
                     text: root.battery + "%";
-                    font-size: 14px;
+                    font-size: Metrics.fs-small;
                     color: Palette.text;
                     vertical-alignment: center;
                 }
@@ -1170,9 +1197,12 @@ export component AppWindow inherits Window {
             }
         }
 
-        // Tabs: L1, the labels sharing the width, R1.
+        // Tabs: L1, the labels in a strip between the two key pills, R1. The
+        // strip is clipped: a label that does not fit goes past its edge, and
+        // the strip scrolls to bring the selected one into view. The pills
+        // stay in place.
         if root.tabs.length > 0: Rectangle {
-            height: 34px;
+            height: Metrics.bar-height;
             background: root.art-behind ? Palette.bar-over-art : Palette.bar;
             HorizontalLayout {
                 // Fixed size, so that the tabs' widths do not feed back into it.
@@ -1186,24 +1216,46 @@ export component AppWindow inherits Window {
                     text: "L1";
                     y: (parent.height - parent.padding-bottom - self.height) / 2;
                 }
-                // Each tab is at least as wide as its label, so that a short
-                // one never shrinks; a label longer than a quarter of the bar
-                // is cut with an ellipsis. The tabs share what is left.
-                for tab[i] in root.tabs: Rectangle {
-                    min-width: min(label.preferred-width + 12px, (root.width - 100px) / 4);
+                tabs-view := Rectangle {
                     horizontal-stretch: 1;
-                    border-radius: 6px;
-                    background: i == root.tab-selected ? Palette.selected : transparent;
-                    HorizontalLayout {
-                        padding-left: 4px;
-                        padding-right: 4px;
-                        label := Text {
-                            text: tab;
-                            font-size: 14px;
-                            color: i == root.tab-selected ? Palette.text : Palette.dim;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
-                            overflow: elide;
+                    clip: true;
+                    // How far the labels are moved to the left.
+                    property <length> scroll: 0px;
+                    tabs-row := HorizontalLayout {
+                        x: -tabs-view.scroll;
+                        y: 0px;
+                        height: tabs-view.height;
+                        spacing: 4px;
+                        for tab[i] in root.tabs: Rectangle {
+                            property <bool> selected: i == root.tab-selected;
+                            // A label as wide as its text, but no more than
+                            // 60 % of the strip: a longer one is cut with an
+                            // ellipsis.
+                            width: min(label.preferred-width + 12px, tabs-view.width * 0.6);
+                            border-radius: 6px;
+                            background: selected ? Palette.selected : transparent;
+                            // Keeps the selected label in view.
+                            changed selected => {
+                                if self.selected {
+                                    if self.x < tabs-view.scroll {
+                                        tabs-view.scroll = self.x;
+                                    } else if self.x + self.width > tabs-view.scroll + tabs-view.width {
+                                        tabs-view.scroll = self.x + self.width - tabs-view.width;
+                                    }
+                                }
+                            }
+                            HorizontalLayout {
+                                padding-left: 4px;
+                                padding-right: 4px;
+                                label := Text {
+                                    text: tab;
+                                    font-size: Metrics.fs-small;
+                                    color: selected ? Palette.text : Palette.dim;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                    overflow: elide;
+                                }
+                            }
                         }
                     }
                 }
@@ -1254,7 +1306,7 @@ export component AppWindow inherits Window {
                     width: parent.width;
                     height: parent.height;
                     text: root.empty-text;
-                    font-size: 17px;
+                    font-size: Metrics.fs-body;
                     color: Palette.dim;
                     horizontal-alignment: center;
                     vertical-alignment: center;
@@ -1357,7 +1409,7 @@ export component AppWindow inherits Window {
                                     x: 6px;
                                     y: 6px;
                                     width: parent.width - 12px;
-                                    height: 20px;
+                                    height: Metrics.chip-height;
                                     alignment: end;
                                     spacing: 4px;
                                     if root.info-rating != "": InfoChip {
@@ -1384,7 +1436,7 @@ export component AppWindow inherits Window {
                             // Empty inside a system's folder.
                             if root.info-system != "": Text {
                                 text: root.info-system;
-                                font-size: 14px;
+                                font-size: Metrics.fs-small;
                                 color: Palette.accent;
                                 overflow: elide;
                             }
@@ -1397,7 +1449,7 @@ export component AppWindow inherits Window {
                                 soft: Palette.dim;
                             }
                             if !root.info-art-box && (root.info-rating != "" || root.info-size != ""): HorizontalLayout {
-                                height: 20px;
+                                height: Metrics.chip-height;
                                 alignment: start;
                                 spacing: 4px;
                                 if root.info-rating != "": InfoChip {
@@ -1415,19 +1467,19 @@ export component AppWindow inherits Window {
                             }
                             if root.info-sync != "": Text {
                                 text: root.info-sync;
-                                font-size: 14px;
+                                font-size: Metrics.fs-small;
                                 color: Palette.dim;
                                 wrap: word-wrap;
                             }
                             if root.info-description != "": Text {
                                 text: root.info-description;
-                                font-size: 14px;
+                                font-size: Metrics.fs-small;
                                 color: Palette.text;
                                 wrap: word-wrap;
                             }
                             if root.info-sources != "": Text {
                                 text: root.info-sources;
-                                font-size: 14px;
+                                font-size: Metrics.fs-small;
                                 color: Palette.dim;
                                 wrap: word-wrap;
                             }
@@ -1447,17 +1499,21 @@ export component AppWindow inherits Window {
 
         // Status bar: button hints, then the clock
         Rectangle {
-            height: 34px;
+            height: Metrics.bar-height;
             background: root.art-behind ? Palette.bar-over-art : Palette.bar;
             HorizontalLayout {
                 padding-left: 16px;
                 padding-right: 16px;
                 spacing: 12px;
-                // A layout cannot elide, so the hints are clipped.
+                // A layout cannot elide, so the hints are clipped. The strip
+                // takes no minimum width from them, so the clock keeps its place.
                 Rectangle {
                     horizontal-stretch: 1;
+                    min-width: 0px;
                     clip: true;
                     HorizontalLayout {
+                        x: 0px;
+                        width: max(parent.width, self.preferred-width);
                         spacing: 12px;
                         for hint in root.hints: HorizontalLayout {
                             spacing: 5px;
@@ -1467,7 +1523,7 @@ export component AppWindow inherits Window {
                             }
                             Text {
                                 text: hint.label;
-                                font-size: 14px;
+                                font-size: Metrics.fs-small;
                                 color: Palette.dim;
                                 vertical-alignment: center;
                             }
@@ -1479,7 +1535,7 @@ export component AppWindow inherits Window {
                 }
                 Text {
                     text: root.clock;
-                    font-size: 14px;
+                    font-size: Metrics.fs-small;
                     color: Palette.dim;
                     vertical-alignment: center;
                 }
@@ -1489,22 +1545,22 @@ export component AppWindow inherits Window {
 
     if root.toast != "": Rectangle {
         x: (parent.width - self.width) / 2;
-        y: parent.height - self.height - 46px;
+        y: parent.height - self.height - Metrics.bar-height - 12px;
         width: min(parent.width - 40px, toast-size.preferred-width + 32px);
-        height: 36px;
+        height: Metrics.toast-height;
         border-radius: 8px;
         background: Palette.toast;
         // Measures the text; the shown copy is cut to the box with an ellipsis.
         toast-size := Text {
             visible: false;
             text: root.toast;
-            font-size: 14px;
+            font-size: Metrics.fs-small;
         }
         Text {
             x: 16px;
             width: parent.width - 32px;
             text: root.toast;
-            font-size: 14px;
+            font-size: Metrics.fs-small;
             color: Palette.toast-text;
             vertical-alignment: center;
             horizontal-alignment: center;
@@ -1514,11 +1570,11 @@ export component AppWindow inherits Window {
 
     if root.osk-visible: Rectangle {
         property <length> unit: (parent.width - 24px) / 10;
-        property <length> key-h: 44px;
-        property <length> field-h: 72px;
+        property <length> key-h: Metrics.key-height;
+        property <length> field-h: Metrics.field-height;
         x: 0;
         // Above the status bar, which shows the keyboard's button hints.
-        y: parent.height - self.height - 34px;
+        y: parent.height - self.height - Metrics.bar-height;
         width: parent.width;
         height: field-h + 5 * key-h + 12px;
         background: Palette.sheet;
@@ -1526,14 +1582,14 @@ export component AppWindow inherits Window {
             x: 16px;
             y: 10px;
             text: root.osk-prompt;
-            font-size: 14px;
+            font-size: Metrics.fs-small;
             color: Palette.dim;
         }
         Rectangle {
             x: 12px;
-            y: 30px;
+            y: round(30 * Metrics.scale) * 1px;
             width: parent.width - 24px;
-            height: 34px;
+            height: Metrics.field-box-height;
             border-radius: 6px;
             background: Palette.panel;
             border-width: 2px;
@@ -1542,7 +1598,7 @@ export component AppWindow inherits Window {
                 x: 10px;
                 width: parent.width - 20px;
                 text: root.osk-text + "_";
-                font-size: 17px;
+                font-size: Metrics.fs-body;
                 color: Palette.text;
                 vertical-alignment: center;
                 overflow: elide;
@@ -1557,7 +1613,7 @@ export component AppWindow inherits Window {
             background: i == root.osk-selected ? Palette.accent : Palette.panel;
             Text {
                 text: key.label;
-                font-size: 17px;
+                font-size: Metrics.fs-body;
                 color: Palette.text;
                 horizontal-alignment: center;
                 vertical-alignment: center;
@@ -1579,23 +1635,23 @@ export component AppWindow inherits Window {
                 spacing: 10px;
                 Text {
                     text: root.dialog-title;
-                    font-size: 22px;
+                    font-size: Metrics.fs-title;
                     color: Palette.text;
                     wrap: word-wrap;
                 }
                 if root.dialog-text != "": Text {
                     text: root.dialog-text;
-                    font-size: 14px;
+                    font-size: Metrics.fs-small;
                     color: Palette.dim;
                     wrap: word-wrap;
                 }
                 for option[i] in root.dialog-options: Rectangle {
-                    height: 38px;
+                    height: Metrics.row-height;
                     border-radius: 6px;
                     background: i == root.dialog-selected ? Palette.selected : Palette.raised;
                     Text {
                         text: option;
-                        font-size: 17px;
+                        font-size: Metrics.fs-body;
                         color: Palette.text;
                         horizontal-alignment: center;
                         vertical-alignment: center;

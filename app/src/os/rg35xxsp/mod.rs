@@ -45,6 +45,11 @@ pub const CAPS: Caps = Caps {
     save_sync: true,
 };
 
+/// The RG35XXSP's panel is 3.5 inches.
+pub fn panel_inches() -> f32 {
+    3.5
+}
+
 pub fn caps() -> Caps {
     CAPS
 }
