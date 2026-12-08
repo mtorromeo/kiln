@@ -5,8 +5,8 @@
 Download the zip for your console from the
 [releases page](https://github.com/mtorromeo/kiln/releases/latest):
 
-- `kiln-miyoo-<version>.zip` for the Miyoo Mini Flip and the Miyoo Mini
-  Plus, with Onion OS or with the stock firmware.
+- `kiln-miyoo-<version>.zip` for the Miyoo Mini Flip, the Miyoo Mini Plus,
+  the Miyoo Mini and the Miyoo Flip, with Onion OS or with the stock firmware.
 - `kiln-rg35xxsp-<version>.zip` for the Anbernic RG35XXSP with its
   stock firmware.
 
@@ -20,7 +20,7 @@ Download the zip for your console from the
 3. The zip replaces the files of an earlier version of Kiln. Your games
    and saves are not in the zip, and it does not change them.
 
-### Miyoo Mini Flip and Miyoo Mini Plus
+### Miyoo consoles
 
 The zip creates the folder `App/Kiln`. Put the card back and turn the
 console on. Kiln is in the firmware's Apps menu.

@@ -13,8 +13,10 @@
 
 - Miyoo with Onion: delete `.tmp_update/startup/kiln-home.sh` from the SD
   card. MainUI then opens at every boot.
-- Miyoo with the stock firmware: open `miyoo285/app/` on the Flip's card,
-  or `miyoo354/app/` on the Mini Plus's card. If the folder has
+- Miyoo with the stock firmware: open the folder that `CUSTOMER_DIR` names in
+  `/customer/main` on the card: `miyoo285/app/` on the Mini Flip,
+  `miyoo354/app/` on the Mini Plus, `miyoo/app/` on the Mini and
+  `miyoo355/app/` on the Miyoo Flip. If the folder has
   `MainUI.stock`, delete `MainUI` and rename `MainUI.stock` to `MainUI`.
   If it does not, delete `MainUI`, and the console then starts the MainUI
   in its internal memory.

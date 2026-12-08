@@ -1,7 +1,8 @@
 # Kiln
 
 Kiln is a frontend for retro gaming handhelds. It replaces the main menu of
-the Miyoo Mini Flip, the Miyoo Mini Plus and the Anbernic RG35XXSP. Each
+the Miyoo Mini Flip, the Miyoo Mini Plus, the Miyoo Mini, the Miyoo Flip and
+the Anbernic RG35XXSP. Each
 system folder has a tab with the games on the SD card and a tab with the
 games to download. The console downloads the games, their hacks and
 translations, their box art and their descriptions by itself.
@@ -25,6 +26,11 @@ translations, their box art and their descriptions by itself.
 On the Miyoo consoles Kiln runs on the stock firmware and on Onion OS. On the
 RG35XXSP it runs on the stock firmware only.
 
+The four Miyoo consoles are the Mini Flip and the Miyoo Flip, which are
+clamshells, and the Mini Plus and the Mini, which are not. The Mini Flip and
+the Mini Plus were tested on the hardware. The Mini and the Miyoo Flip are
+supported from their firmware's files and are not tested yet.
+
 The project page, with screenshots, is <https://mtorromeo.github.io/kiln/>.
 
 ## Documentation
@@ -47,7 +53,7 @@ Download the zip for the console from the
 [releases](https://github.com/mtorromeo/kiln/releases), and extract it at the
 root of the SD card:
 
-- `kiln-miyoo-<version>.zip` for both Miyoo consoles, with either firmware;
+- `kiln-miyoo-<version>.zip` for the four Miyoo consoles, with either firmware;
 - `kiln-rg35xxsp-<version>.zip` for the RG35XXSP.
 
 ## Repository
@@ -104,7 +110,7 @@ feature, and `armv7-unknown-linux-musleabihf` is the default target in
 `.cargo/config.toml`.
 
 ```sh
-# Miyoo Mini Flip and Miyoo Mini Plus
+# Miyoo consoles
 cargo build --release -p kiln
 
 # Anbernic RG35XXSP

@@ -11,7 +11,7 @@
 | Battery | Icon, Percentage and icon, Percentage in icon | The battery indicator in the title bar. |
 | Theme | Dark, Light | The colours of the interface. |
 | Accent colour | Orange, Yellow, Green, Teal, Blue, Purple, Pink, Red | The colour of the selection, the icons and the badges. |
-| Font size | Small, Normal, Large | The size of the text and of the rows that hold it. Normal is the size of the console's density: larger on the Mini Flip, whose screen is 2.8 inches. Small and Large are relative to it. |
+| Font size | Small, Normal, Large | The size of the text and of the rows that hold it. Normal is the size of the console's density: larger on the Mini Flip and the Mini. Small and Large are relative to it. |
 | Kiln as main interface | on, off | Miyoo only. See [Kiln as the main interface](../main-interface.md). |
 
 ![The light theme with the blue accent](../img/theme-light.png)

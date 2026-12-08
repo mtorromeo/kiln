@@ -26,8 +26,14 @@ Kiln adds these features to a plain game list:
 | Console | Firmware | How Kiln runs |
 |---|---|---|
 | Miyoo Mini Flip | Onion OS or the stock Miyoo firmware | As an app in the Apps menu, or in place of MainUI |
-| Miyoo Mini Plus | the stock Miyoo firmware or Onion OS | The same, with the same release zip as the Flip |
+| Miyoo Mini Plus | the stock Miyoo firmware or Onion OS | The same, with the same release zip |
+| Miyoo Mini | the stock Miyoo firmware or Onion OS | The same, with the same release zip |
+| Miyoo Flip | the stock Miyoo firmware or Onion OS | The same, with the same release zip |
 | Anbernic RG35XXSP | the stock Anbernic firmware | In place of the stock frontend, with the games of both SD cards |
+
+The Mini Flip and the Mini Plus were tested on the hardware. The Mini and the
+Miyoo Flip are supported from their firmware's files; reports from their
+owners are welcome.
 
 On the Miyoo consoles Kiln detects the firmware at start, and sets volume,
 brightness and Wi-Fi the way that firmware expects. Some settings exist

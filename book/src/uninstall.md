@@ -1,6 +1,6 @@
 # Uninstall
 
-## Miyoo Mini Flip and Miyoo Mini Plus
+## Miyoo consoles
 
 1. If Kiln is the main interface, turn off Settings, Interface, "Kiln as
    main interface". MainUI then opens at boot again.

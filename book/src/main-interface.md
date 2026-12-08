@@ -1,6 +1,6 @@
 # Kiln as the main interface
 
-## Miyoo Mini Flip and Miyoo Mini Plus
+## Miyoo consoles
 
 Kiln first runs as an app from the firmware's Apps menu. To open Kiln at
 boot and after every game and app, turn on Settings, Interface, "Kiln as
