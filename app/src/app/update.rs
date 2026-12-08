@@ -3,11 +3,15 @@
 //! The work is in [`crate::net::update`].
 
 use std::path::PathBuf;
+use std::time::{Duration, Instant};
 
 use super::{Action, App, Confirm, Dialog, Item, opts};
 use crate::net::update::{Command, Event, Release, Updater, Version};
 use crate::settings::Change;
 use crate::{app::home, console::device, library::apps, library::games};
+
+/// How long a check by itself waits before it tries again after a failure.
+const AUTO_RETRY: Duration = Duration::from_secs(60);
 
 #[derive(Debug, Clone, Default)]
 pub(super) enum State {
@@ -27,8 +31,13 @@ pub(super) struct Updates {
     /// Started at the first check.
     updater: Option<Updater>,
     pub(super) state: State,
-    /// The check by itself runs at most once for each start of Kiln.
-    auto_tried: bool,
+    /// The check by itself is done once it has reached GitHub, or once it
+    /// found it was not due.
+    auto_done: bool,
+    /// After a check by itself failed, the next try is not before this.
+    /// On the first connection the link can be up before it has an
+    /// address or the clock is set, so the check fails and tries again.
+    auto_retry_at: Option<Instant>,
     /// `update.json`: the time of the last check.
     state_file: PathBuf,
 }
@@ -43,7 +52,8 @@ impl Updates {
         Self {
             updater: None,
             state,
-            auto_tried: false,
+            auto_done: false,
+            auto_retry_at: None,
             state_file,
         }
     }
@@ -157,17 +167,23 @@ impl App {
         }
     }
 
-    /// The check by itself: once per start of Kiln, with Wi-Fi connected,
-    /// a day after the last one.
+    /// The check by itself: once per start of Kiln with Wi-Fi connected, a
+    /// day after the last one. A failed try is repeated every
+    /// [`AUTO_RETRY`] until one reaches GitHub.
     pub(super) fn auto_check_update(&mut self) {
         let on = self.settings().update_check_on();
         let u = &mut self.updates;
-        if u.auto_tried || !on || !self.status.wifi.connected() || !matches!(u.state, State::Idle) {
+        if u.auto_done || !on || !self.status.wifi.connected() || !matches!(u.state, State::Idle) {
             return;
         }
-        u.auto_tried = true;
+        if u.auto_retry_at.is_some_and(|at| Instant::now() < at) {
+            return;
+        }
+        u.auto_retry_at = None;
         if crate::net::update::due(&u.state_file) {
             self.check_update(false);
+        } else {
+            u.auto_done = true;
         }
     }
 
@@ -216,6 +232,9 @@ impl App {
 
     fn on_update_event(&mut self, e: Event) {
         let manual = matches!(self.updates.state, State::Checking { manual: true });
+        if let Event::Checked(Ok(_)) = e {
+            self.updates.auto_done = true;
+        }
         match e {
             Event::Checked(Ok(Some(release))) => {
                 tracing::info!("Kiln {} is available", release.version);
@@ -238,6 +257,9 @@ impl App {
             Event::Checked(Err(e)) => {
                 tracing::warn!("update check: {e}");
                 self.updates.state = State::Idle;
+                if !manual {
+                    self.updates.auto_retry_at = Some(Instant::now() + AUTO_RETRY);
+                }
                 if manual {
                     self.toast(tr!("Could not check for updates"));
                 }
