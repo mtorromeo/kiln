@@ -1,0 +1,43 @@
+# Builds the user guide in book/ and publishes it in the docs/ folder of
+# the gh-pages branch, next to the project page, at
+# https://mtorromeo.github.io/kiln/docs/.
+name: book
+
+on:
+  push:
+    branches: [main]
+    paths: ["book/**", ".github/workflows/book.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: book
+  cancel-in-progress: true
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mdbook
+        env:
+          MDBOOK_VERSION: v0.5.4
+        run: |
+          curl -sSfL "https://github.com/rust-lang/mdBook/releases/download/${MDBOOK_VERSION}/mdbook-${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Build
+        run: mdbook build book
+
+      - name: Publish to gh-pages/docs
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: book/build
+          destination_dir: docs
+          commit_message: "Update the user guide from ${{ github.sha }}"
