@@ -1081,8 +1081,8 @@ msgid "B keeps the conflict for later."
 msgstr "B lasă conflictul pentru mai târziu."
 
 #: src/app/sync.rs
-msgid "this console {date}"
-msgstr "această consolă {date}"
+msgid "this console"
+msgstr "această consolă"
 
 #: src/app/sync.rs
 msgid "not on this console"
@@ -1097,8 +1097,8 @@ msgid "not loadable here"
 msgstr "nu se poate încărca aici"
 
 #: src/app/sync.rs
-msgid "{file}: {here}, {there}"
-msgstr "{file}: {here}, {there}"
+msgid "{file}: {here}; {there}"
+msgstr "{file}: {here}; {there}"
 
 #: src/app/sync.rs
 msgid "Save"

@@ -1000,8 +1000,8 @@ msgid "B keeps the conflict for later."
 msgstr "B 暂时保留冲突。"
 
 #: src/app/sync.rs
-msgid "this console {date}"
-msgstr "本机 {date}"
+msgid "this console"
+msgstr "本机"
 
 #: src/app/sync.rs
 msgid "not on this console"
@@ -1016,8 +1016,8 @@ msgid "not loadable here"
 msgstr "此处无法读取"
 
 #: src/app/sync.rs
-msgid "{file}: {here}, {there}"
-msgstr "{file}：{here}，{there}"
+msgid "{file}: {here}; {there}"
+msgstr "{file}：{here}；{there}"
 
 #: src/app/sync.rs
 msgid "Save"

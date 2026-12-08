@@ -1050,8 +1050,8 @@ msgid "B keeps the conflict for later."
 msgstr "Το B αφήνει τη σύγκρουση για αργότερα."
 
 #: src/app/sync.rs
-msgid "this console {date}"
-msgstr "αυτή η κονσόλα {date}"
+msgid "this console"
+msgstr "αυτή η κονσόλα"
 
 #: src/app/sync.rs
 msgid "not on this console"
@@ -1066,8 +1066,8 @@ msgid "not loadable here"
 msgstr "δεν μπορεί να φορτωθεί εδώ"
 
 #: src/app/sync.rs
-msgid "{file}: {here}, {there}"
-msgstr "{file}: {here}, {there}"
+msgid "{file}: {here}; {there}"
+msgstr "{file}: {here}; {there}"
 
 #: src/app/sync.rs
 msgid "Save"

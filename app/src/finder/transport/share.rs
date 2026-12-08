@@ -77,10 +77,24 @@ pub struct Changed;
 #[error("the folder does not exist")]
 pub struct MissingFolder;
 
+/// A file on a share: its version, and its size and modification time
+/// when the server gives them. The time is the server's, which may be
+/// another clock than the console's.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Stat {
+    pub version: String,
+    pub size: Option<u64>,
+    /// Seconds since 1970.
+    pub time: Option<u64>,
+}
+
 /// A transport that writes to its root folder.
 pub trait Share: Transport {
     /// The version of the file at `path`, or `None` when there is none.
     fn version<'a>(&'a self, path: &'a str) -> BoxFuture<'a, Result<Option<String>>>;
+
+    /// The file at `path`, or `None` when there is none.
+    fn stat<'a>(&'a self, path: &'a str) -> BoxFuture<'a, Result<Option<Stat>>>;
 
     /// Writes `data` as the file at `path`, when the file there is the one
     /// `expect` names, and gives the new file's version. Another file
@@ -132,8 +146,15 @@ fn temp_file(tmp: &Path) -> PathBuf {
 /// The operations on a share's server that [`Share`] is made of. Paths
 /// are relative to the root.
 pub trait FileOps: Send + Sync {
-    /// The version of the file at `path`, or `None` when there is none.
-    fn version(&self, path: &str) -> impl Future<Output = Result<Option<String>>> + Send;
+    /// The file at `path`, or `None` when there is none.
+    fn stat(&self, path: &str) -> impl Future<Output = Result<Option<Stat>>> + Send;
+
+    /// The version of the file at `path`, or `None` when there is none. A
+    /// server that reads the version with less than the whole [`Stat`]
+    /// overrides it.
+    fn version(&self, path: &str) -> impl Future<Output = Result<Option<String>>> + Send {
+        async move { Ok(self.stat(path).await?.map(|s| s.version)) }
+    }
 
     /// Writes `data` as the file at `path`, replacing any file there. A
     /// folder of the path that does not exist is the error
@@ -160,6 +181,10 @@ pub trait FileOps: Send + Sync {
 impl<T: FileOps + Transport> Share for T {
     fn version<'a>(&'a self, path: &'a str) -> BoxFuture<'a, Result<Option<String>>> {
         Box::pin(FileOps::version(self, path))
+    }
+
+    fn stat<'a>(&'a self, path: &'a str) -> BoxFuture<'a, Result<Option<Stat>>> {
+        Box::pin(FileOps::stat(self, path))
     }
 
     fn put<'a>(

@@ -3293,6 +3293,7 @@ dependencies = [
  "bytes",
  "crc32fast",
  "flate2",
+ "httpdate",
  "kiln-slintui",
  "libc",
  "librqbit",

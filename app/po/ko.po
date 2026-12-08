@@ -1010,8 +1010,8 @@ msgid "B keeps the conflict for later."
 msgstr "B는 충돌을 나중으로 미룹니다."
 
 #: src/app/sync.rs
-msgid "this console {date}"
-msgstr "이 본체 {date}"
+msgid "this console"
+msgstr "이 본체"
 
 #: src/app/sync.rs
 msgid "not on this console"
@@ -1026,8 +1026,8 @@ msgid "not loadable here"
 msgstr "여기서는 불러올 수 없음"
 
 #: src/app/sync.rs
-msgid "{file}: {here}, {there}"
-msgstr "{file}: {here}, {there}"
+msgid "{file}: {here}; {there}"
+msgstr "{file}: {here}; {there}"
 
 #: src/app/sync.rs
 msgid "Save"

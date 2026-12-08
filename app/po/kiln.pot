@@ -987,7 +987,7 @@ msgid "B keeps the conflict for later."
 msgstr ""
 
 #: src/app/sync.rs
-msgid "this console {date}"
+msgid "this console"
 msgstr ""
 
 #: src/app/sync.rs
@@ -1003,7 +1003,7 @@ msgid "not loadable here"
 msgstr ""
 
 #: src/app/sync.rs
-msgid "{file}: {here}, {there}"
+msgid "{file}: {here}; {there}"
 msgstr ""
 
 #: src/app/sync.rs

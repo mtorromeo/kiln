@@ -123,13 +123,25 @@ pub struct Conflict {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ConflictFile {
     pub file: GameFile,
-    /// When this console's copy was written, in seconds since 1970.
-    pub here: Option<u64>,
+    /// This console's copy, `None` when it is missing.
+    pub here: Option<FileCopy>,
+    /// The storage's copy, as the last Sync saw it. Its time is the
+    /// server's.
+    pub there: FileCopy,
     /// Who wrote the storage's copy, when the writer file says.
-    pub there: Option<Writer>,
+    pub writer: Option<Writer>,
     /// This console cannot load the storage's copy: a Savestate of
     /// another core, or of a writer Kiln does not know.
     pub unusable: bool,
+}
+
+/// One copy of a file: when it changed, in seconds since 1970, and its
+/// size, each when known. A Save's size is that of its bytes on the
+/// storage, uncompressed.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct FileCopy {
+    pub time: Option<u64>,
+    pub size: Option<u64>,
 }
 
 /// Which file of a game.
@@ -142,12 +154,12 @@ pub enum GameFile {
 impl Conflict {
     /// When the newest of this console's copies was written.
     pub fn here(&self) -> Option<u64> {
-        self.files.iter().filter_map(|f| f.here).max()
+        self.files.iter().filter_map(|f| f.here?.time).max()
     }
 
     /// Who wrote the storage's copy of the Save, else of a Savestate.
-    pub fn there(&self) -> Option<&Writer> {
-        self.files.iter().find_map(|f| f.there.as_ref())
+    pub fn writer(&self) -> Option<&Writer> {
+        self.files.iter().find_map(|f| f.writer.as_ref())
     }
 
     /// Whether this console cannot load a copy on the storage.
@@ -656,11 +668,11 @@ fn conflict_of(record: &Record, game: &Game, files: &GameFiles) -> Option<Confli
                 saves: &files.saves,
                 kind: placed.kind,
             };
-            (
-                placed.remote.as_str(),
-                GameFile::Save(placed.kind),
-                save.stamp(),
-            )
+            let here = save.stamp().ok().flatten().map(|stamp| FileCopy {
+                time: Some(stamp.mtime / 1_000_000_000),
+                size: save.read().ok().map(|data| data.len() as u64),
+            });
+            (placed.remote.as_str(), GameFile::Save(placed.kind), here)
         });
     let folder = &files.states_folder;
     let states = record.conflicts_under(&folder.dir).filter_map(|path| {
@@ -670,16 +682,24 @@ fn conflict_of(record: &Record, game: &Game, files: &GameFiles) -> Option<Confli
             states: &files.states,
             name,
         };
-        Some((path, part, state.stamp()))
+        let here = state.stamp().ok().flatten().map(|stamp| FileCopy {
+            time: Some(stamp.mtime / 1_000_000_000),
+            size: Some(stamp.size),
+        });
+        Some((path, part, here))
     });
     let found: Vec<ConflictFile> = saves
         .chain(states)
-        .filter_map(|(path, part, stamp)| {
+        .filter_map(|(path, part, here)| {
             let theirs = record.conflict(path)?;
             Some(ConflictFile {
                 file: part,
-                here: stamp.ok().flatten().map(|s| s.mtime / 1_000_000_000),
-                there: theirs.writer.clone(),
+                here,
+                there: FileCopy {
+                    time: theirs.time,
+                    size: theirs.size,
+                },
+                writer: theirs.writer.clone(),
                 unusable: theirs.unusable,
             })
         })
@@ -1425,7 +1445,7 @@ mod tests {
         let files: Vec<_> = conflict
             .files
             .iter()
-            .map(|f| (f.file, f.there.as_ref().map(|w| w.console.as_str())))
+            .map(|f| (f.file, f.writer.as_ref().map(|w| w.console.as_str())))
             .collect();
         let slot1 = crate::library::savestates::StateFile {
             slot: crate::library::savestates::Slot::Number(1),
@@ -1589,7 +1609,7 @@ mod tests {
         let report = b.sync(&share);
         assert_eq!(report.conflicts.len(), 1);
         let conflict = &report.conflicts[0];
-        let console = conflict.there().map(|w| w.console.clone());
+        let console = conflict.writer().map(|w| w.console.clone());
         assert_eq!(console, Some(format!("Console {name}a")));
         assert!(conflict.here().is_some() && !conflict.unusable());
         (share, a, b)

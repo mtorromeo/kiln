@@ -38,7 +38,7 @@ use tokio::io::{AsyncSeekExt, AsyncWriteExt};
 use tokio::sync::Mutex;
 use url::Url;
 
-use super::share::{Changed, FileOps, MissingFolder, Share};
+use super::share::{Changed, FileOps, MissingFolder, Share, Stat};
 use super::{BoxFuture, Context, Control, Downloaded, RemoteFile, Resume, Support, Transport};
 use crate::finder::transport::Progress;
 
@@ -464,10 +464,18 @@ impl Transport for SmbTransport {
 /// [`ErrorKind::NotFound`], and a name already taken
 /// [`ErrorKind::AlreadyExists`].
 impl FileOps for SmbTransport {
-    async fn version(&self, path: &str) -> Result<Option<String>> {
+    async fn stat(&self, path: &str) -> Result<Option<Stat>> {
         let path = self.join(path);
         self.with_session(async |s| match s.client.stat(&mut s.tree, &path).await {
-            Ok(info) => Ok(Some(info_version(&info))),
+            Ok(info) => Ok(Some(Stat {
+                version: info_version(&info),
+                size: Some(info.size),
+                time: info
+                    .modified
+                    .to_system_time()
+                    .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                    .map(|d| d.as_secs()),
+            })),
             Err(e) if e.kind() == ErrorKind::NotFound => Ok(None),
             Err(e) => Err(e),
         })

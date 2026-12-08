@@ -1061,8 +1061,8 @@ msgid "B keeps the conflict for later."
 msgstr "B lascia il conflitto per dopo."
 
 #: src/app/sync.rs
-msgid "this console {date}"
-msgstr "questa console {date}"
+msgid "this console"
+msgstr "questa console"
 
 #: src/app/sync.rs
 msgid "not on this console"
@@ -1077,8 +1077,8 @@ msgid "not loadable here"
 msgstr "non caricabile qui"
 
 #: src/app/sync.rs
-msgid "{file}: {here}, {there}"
-msgstr "{file}: {here}, {there}"
+msgid "{file}: {here}; {there}"
+msgstr "{file}: {here}; {there}"
 
 #: src/app/sync.rs
 msgid "Save"
@@ -1996,7 +1996,9 @@ msgstr "di terze parti"
 msgid ""
 "There is no copy on this console to keep. Choose the copy on the Sync "
 "storage."
-msgstr "Su questa console non c'è una copia da tenere. Scegli la copia dell'archivio di sincronizzazione."
+msgstr ""
+"Su questa console non c'è una copia da tenere. Scegli la copia "
+"dell'archivio di sincronizzazione."
 
 #: src/net/networkmanager.rs src/net.rs
 msgid "Forgot {ssid}"
@@ -2153,6 +2155,12 @@ msgstr ""
 #: src/systems/folders.rs
 msgid "Featured carts from the Lexaloffle BBS"
 msgstr "Cartucce in evidenza dal BBS di Lexaloffle"
+
+#~ msgid "this console {date}"
+#~ msgstr "questa console {date}"
+
+#~ msgid "{file}: {here}, {there}"
+#~ msgstr "{file}: {here}, {there}"
 
 #~ msgid "unknown console"
 #~ msgstr "console sconosciuta"

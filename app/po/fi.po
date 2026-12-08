@@ -1043,8 +1043,8 @@ msgid "B keeps the conflict for later."
 msgstr "B jättää ristiriidan myöhemmäksi."
 
 #: src/app/sync.rs
-msgid "this console {date}"
-msgstr "tämä konsoli {date}"
+msgid "this console"
+msgstr "tämä konsoli"
 
 #: src/app/sync.rs
 msgid "not on this console"
@@ -1059,8 +1059,8 @@ msgid "not loadable here"
 msgstr "ei voi ladata täällä"
 
 #: src/app/sync.rs
-msgid "{file}: {here}, {there}"
-msgstr "{file}: {here}, {there}"
+msgid "{file}: {here}; {there}"
+msgstr "{file}: {here}; {there}"
 
 #: src/app/sync.rs
 msgid "Save"

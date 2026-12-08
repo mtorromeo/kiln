@@ -7,7 +7,7 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 use anyhow::{Context as _, Result};
 
-use crate::finder::transport::share::{Changed, FileOps, MissingFolder};
+use crate::finder::transport::share::{Changed, FileOps, MissingFolder, Stat};
 use crate::finder::transport::{
     BoxFuture, Control, Downloaded, Progress, RemoteFile, Resume, Support, Transport,
 };
@@ -73,8 +73,13 @@ fn folder(path: &str) -> &str {
 }
 
 impl FileOps for Memory {
-    async fn version(&self, path: &str) -> Result<Option<String>> {
-        Ok(self.version_now(path))
+    async fn stat(&self, path: &str) -> Result<Option<Stat>> {
+        let files = self.files.lock().unwrap();
+        Ok(files.get(path).map(|(data, v)| Stat {
+            version: format!("v{v}"),
+            size: Some(data.len() as u64),
+            time: None,
+        }))
     }
 
     async fn write(&self, path: &str, data: &[u8]) -> Result<()> {

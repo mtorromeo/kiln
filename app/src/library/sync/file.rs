@@ -301,7 +301,7 @@ async fn attempt(
         }
         Plan::Conflict => {
             let version = version.context("no remote file in conflict")?;
-            record.mark_conflict(remote, &version, true);
+            mark_conflict(share, record, remote, &version, true).await;
             Ok(Outcome::Conflict)
         }
         Plan::Compare => {
@@ -315,7 +315,7 @@ async fn attempt(
                 Ok(Outcome::InStep)
             } else {
                 let unusable = remote_side == Remote::Unusable;
-                record.mark_conflict(remote, &version, unusable);
+                mark_conflict(share, record, remote, &version, unusable).await;
                 record.keep_remote_hash(remote, &version, their_hash);
                 Ok(Outcome::Conflict)
             }
@@ -328,6 +328,24 @@ fn entry(stamp: Stamp, hash: String, version: String, now: u64) -> Entry {
     Entry {
         racy: record::is_racy(stamp, now),
         ..Entry::now(stamp, hash, version)
+    }
+}
+
+/// Marks the file at `remote` in Conflict with the storage's copy at
+/// `version`, with the copy's size and time for the dialog. A server that
+/// does not give them leaves the dialog without them.
+async fn mark_conflict(
+    share: &dyn Share,
+    record: &mut Record,
+    remote: &str,
+    version: &str,
+    unusable: bool,
+) {
+    record.mark_conflict(remote, version, unusable);
+    match share.stat(remote).await {
+        Ok(Some(stat)) => record.describe_copy(remote, &stat.version, stat.size, stat.time),
+        Ok(None) => {}
+        Err(e) => tracing::debug!("{remote}: {e:#}"),
     }
 }
 
@@ -596,6 +614,12 @@ mod tests {
         s.share.add(PATH, b"theirs");
         assert_eq!(s.sync(&here), Outcome::Conflict);
         assert!(s.record.in_conflict(PATH));
+        let theirs = s.record.conflict(PATH).expect("conflict");
+        assert_eq!(
+            (theirs.size, theirs.time),
+            (Some(6), None),
+            "the storage's copy"
+        );
         assert_eq!(here.data().as_deref(), Some(&b"mine"[..]));
         assert_eq!(s.share.data(PATH).as_deref(), Some(&b"theirs"[..]));
         // A later change on one side does not end it.

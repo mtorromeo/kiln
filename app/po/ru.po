@@ -1071,8 +1071,8 @@ msgid "B keeps the conflict for later."
 msgstr "B откладывает конфликт на потом."
 
 #: src/app/sync.rs
-msgid "this console {date}"
-msgstr "эта консоль {date}"
+msgid "this console"
+msgstr "эта консоль"
 
 #: src/app/sync.rs
 msgid "not on this console"
@@ -1087,8 +1087,8 @@ msgid "not loadable here"
 msgstr "здесь не загружается"
 
 #: src/app/sync.rs
-msgid "{file}: {here}, {there}"
-msgstr "{file}: {here}, {there}"
+msgid "{file}: {here}; {there}"
+msgstr "{file}: {here}; {there}"
 
 #: src/app/sync.rs
 msgid "Save"

@@ -46,7 +46,7 @@ use crate::library::sync::file::Keep;
 use crate::library::sync::layout::Game;
 use crate::library::sync::status::{GameStatus, Part, Status};
 use crate::library::sync::thread::{
-    Conflict, ConflictFile, Event, GameFile, Options, Report, SetAside, SyncHandle,
+    Conflict, ConflictFile, Event, FileCopy, GameFile, Options, Report, SetAside, SyncHandle,
 };
 use crate::os::CAPS;
 use crate::settings::Change;
@@ -724,7 +724,7 @@ impl App {
         if url.is_some() && !self.sync.conflicts.is_empty() {
             items.push(Item::header(tr!("Conflicts")));
             for (i, c) in self.sync.conflicts.iter().enumerate() {
-                let there = c.there().map_or("", |w| w.console.as_str());
+                let there = c.writer().map_or("", |w| w.console.as_str());
                 items.push(Item::link(&c.game.label, Action::SyncConflict(i)).value(there));
             }
             items.push(Item::link(
@@ -1021,7 +1021,7 @@ fn conflict_dialog(conflict: &Conflict, launch: bool) -> Dialog {
         Some(date) => tr!("This console ({date})", date),
         None => tr!("This console").to_owned(),
     };
-    let writer = conflict.there();
+    let writer = conflict.writer();
     let console = writer.map_or(tr!("Sync storage"), |w| w.console.as_str());
     let there = match date(writer.and_then(|w| w.time)) {
         Some(date) => tr!("{console} ({date})", console, date),
@@ -1097,28 +1097,47 @@ fn conflict_lines(conflict: &Conflict) -> Vec<String> {
         .filter(|f| !matches!(f.file, GameFile::State(s) if s.thumbnail && has_state(s.slot)))
         .map(|f| {
             let here = match f.here {
-                Some(secs) => tr!("this console {date}", date = date_time(secs)),
+                Some(copy) => copy_text(tr!("this console"), copy),
                 None => tr!("not on this console").to_owned(),
             };
-            let mut there = match &f.there {
-                Some(w) => match w.time {
-                    Some(secs) => format!("{} {}", w.console, date_time(secs)),
-                    None => w.console.clone(),
-                },
-                None => tr!("unknown writer").to_owned(),
+            // The writer's clock gives the time of the upload. Without a
+            // writer, the server's clock gives the time of the file.
+            let mut there = match &f.writer {
+                Some(w) => copy_text(
+                    &w.console,
+                    FileCopy {
+                        time: w.time.or(f.there.time),
+                        size: f.there.size,
+                    },
+                ),
+                None => copy_text(tr!("unknown writer"), f.there),
             };
             if f.unusable {
                 there.push_str(", ");
                 there.push_str(tr!("not loadable here"));
             }
             tr!(
-                "{file}: {here}, {there}",
+                "{file}: {here}; {there}",
                 file = file_label(f.file),
                 here,
                 there
             )
         })
         .collect()
+}
+
+/// `who`, then the time and the size of the copy that are known.
+fn copy_text(who: &str, copy: FileCopy) -> String {
+    let mut text = who.to_owned();
+    if let Some(secs) = copy.time {
+        text.push(' ');
+        text.push_str(&date_time(secs));
+    }
+    if let Some(size) = copy.size {
+        text.push_str(", ");
+        text.push_str(&crate::finder::lists::human_size(size));
+    }
+    text
 }
 
 /// The name of a file of a game, as the conflict dialog shows it.

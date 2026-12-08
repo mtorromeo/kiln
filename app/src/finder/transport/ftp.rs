@@ -56,7 +56,7 @@ use suppaftp::{FtpError, Mode, Status};
 use tokio::io::{AsyncReadExt, AsyncSeekExt, AsyncWriteExt};
 use url::Url;
 
-use super::share::{Changed, FileOps, MissingFolder, Share};
+use super::share::{Changed, FileOps, MissingFolder, Share, Stat};
 use super::{BoxFuture, Context, Control, Downloaded, RemoteFile, Resume, Support, Transport, tls};
 use crate::finder::model::credentials::Login;
 use crate::finder::model::sources::Scheme;
@@ -177,6 +177,26 @@ fn version_of(text: &str) -> Option<String> {
     text.split(|c: char| !c.is_ascii_digit())
         .find(|run| run.len() >= 14)
         .map(|run| run[..14].to_owned())
+}
+
+/// The seconds since 1970 of a version `YYYYMMDDHHMMSS`, a time in UTC.
+fn seconds_of(version: &str) -> Option<u64> {
+    let digits = version
+        .get(..14)
+        .filter(|d| d.bytes().all(|b| b.is_ascii_digit()))?;
+    let n = |at: usize, len: usize| digits[at..at + len].parse::<libc::c_int>().ok();
+    // SAFETY: timegm reads and normalises the zeroed tm we own.
+    let secs = unsafe {
+        let mut tm: libc::tm = std::mem::zeroed();
+        tm.tm_year = n(0, 4)? - 1900;
+        tm.tm_mon = n(4, 2)? - 1;
+        tm.tm_mday = n(6, 2)?;
+        tm.tm_hour = n(8, 2)?;
+        tm.tm_min = n(10, 2)?;
+        tm.tm_sec = n(12, 2)?;
+        libc::timegm(&mut tm)
+    };
+    u64::try_from(secs).ok()
 }
 
 /// The last word of a reply, as a number: the size of a `SIZE` reply.
@@ -900,6 +920,24 @@ impl FtpTransport {
 }
 
 impl FileOps for FtpTransport {
+    async fn stat(&self, path: &str) -> Result<Option<Stat>> {
+        let path = format!("{}{path}", self.root);
+        self.with(async |ftp| {
+            let Some(version) = Self::version_on(ftp, &path).await? else {
+                return Ok(None);
+            };
+            let size = Self::size(ftp, &path).await;
+            let time = seconds_of(&version);
+            Ok(Some(Stat {
+                version,
+                size,
+                time,
+            }))
+        })
+        .await
+    }
+
+    /// `MDTM` alone, without the `SIZE` of [`FtpTransport::stat`].
     async fn version(&self, path: &str) -> Result<Option<String>> {
         let path = format!("{}{path}", self.root);
         self.with(async |ftp| Self::version_on(ftp, &path).await)
@@ -1554,6 +1592,8 @@ mod tests {
             Some("20261118103000")
         );
         assert_eq!(number_of("213 4294967296"), Some(4_294_967_296));
+        assert_eq!(seconds_of("20261203160718"), Some(1_796_314_038));
+        assert_eq!(seconds_of("2026"), None);
     }
 
     #[tokio::test]

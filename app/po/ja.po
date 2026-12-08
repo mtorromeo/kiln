@@ -1010,8 +1010,8 @@ msgid "B keeps the conflict for later."
 msgstr "Bは競合を保留します。"
 
 #: src/app/sync.rs
-msgid "this console {date}"
-msgstr "この本体 {date}"
+msgid "this console"
+msgstr "この本体"
 
 #: src/app/sync.rs
 msgid "not on this console"
@@ -1026,8 +1026,8 @@ msgid "not loadable here"
 msgstr "ここでは読み込めません"
 
 #: src/app/sync.rs
-msgid "{file}: {here}, {there}"
-msgstr "{file}：{here}、{there}"
+msgid "{file}: {here}; {there}"
+msgstr "{file}：{here}；{there}"
 
 #: src/app/sync.rs
 msgid "Save"

@@ -1030,8 +1030,8 @@ msgid "B keeps the conflict for later."
 msgstr "B সংঘর্ষটি পরে দেখার জন্য রাখে।"
 
 #: src/app/sync.rs
-msgid "this console {date}"
-msgstr "এই কনসোল {date}"
+msgid "this console"
+msgstr "এই কনসোল"
 
 #: src/app/sync.rs
 msgid "not on this console"
@@ -1046,8 +1046,8 @@ msgid "not loadable here"
 msgstr "এখানে লোড করা যায় না"
 
 #: src/app/sync.rs
-msgid "{file}: {here}, {there}"
-msgstr "{file}: {here}, {there}"
+msgid "{file}: {here}; {there}"
+msgstr "{file}: {here}; {there}"
 
 #: src/app/sync.rs
 msgid "Save"

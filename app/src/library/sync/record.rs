@@ -125,6 +125,13 @@ pub struct Theirs {
     /// Who wrote it, when the writer file says.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub writer: Option<Writer>,
+    /// Its size, when the server gives it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub size: Option<u64>,
+    /// When it changed on the storage, in seconds since 1970 by the
+    /// server's clock, when the server gives it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub time: Option<u64>,
 }
 
 /// The bytes of one version of a storage's copy.
@@ -307,12 +314,36 @@ impl Record {
                 version: version.to_owned(),
                 unusable,
                 writer: None,
+                size: None,
+                time: None,
             });
         if theirs.version != version {
-            theirs.version = version.to_owned();
-            theirs.writer = None;
+            *theirs = Theirs {
+                version: version.to_owned(),
+                unusable,
+                writer: None,
+                size: None,
+                time: None,
+            };
         }
         theirs.unusable = unusable;
+    }
+
+    /// Keeps the size and time of the storage's copy of a file in
+    /// Conflict, at `version`.
+    pub fn describe_copy(
+        &mut self,
+        path: &str,
+        version: &str,
+        size: Option<u64>,
+        time: Option<u64>,
+    ) {
+        if let Some(theirs) = self.data.conflicts.get_mut(path)
+            && theirs.version == version
+        {
+            theirs.size = size;
+            theirs.time = time;
+        }
     }
 
     /// Keeps the writer of the storage's copy of a file in Conflict.

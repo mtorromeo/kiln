@@ -21,6 +21,9 @@ png = "0.18"
 # rustls, listed with FTP below, and sha2. All of them are in the build
 # already through librqbit, reqwest and sevenz-rust2.
 quick-xml = { version = "0.41", default-features = false, optional = true }
+# The time of a file in a WebDAV answer, an HTTP date. In the build
+# already through hyper.
+httpdate = { version = "1", optional = true }
 # SMB 2 and 3 client in Rust, for smb:// sources (feature `smb`). Pinned
 # to an exact version, because it had seven releases in the week before
 # 0.43.0. From 0.43.4 a login with no user and no password is anonymous,
@@ -72,7 +75,7 @@ rg35xxsp = ["kiln-slintui/rg35xxsp", "dep:zbus", "http", "webdav", "ftp", "sftp"
 # always built (src/finder/transport/). Each device feature turns on the
 # ones its build has: the Miyoo leaves SFTP out, which is too large for it.
 http = ["dep:rustls"]
-webdav = ["dep:quick-xml", "dep:rustls"]
+webdav = ["dep:quick-xml", "dep:rustls", "dep:httpdate"]
 ftp = ["dep:suppaftp", "dep:rustls", "dep:rustls-platform-verifier", "dep:percent-encoding"]
 sftp = ["dep:russh", "dep:russh-sftp", "dep:percent-encoding"]
 smb = ["dep:smb2"]

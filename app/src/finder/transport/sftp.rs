@@ -50,7 +50,7 @@ use russh_sftp::protocol::{Packet, StatusCode};
 use tokio::io::{AsyncReadExt, AsyncSeekExt, AsyncWriteExt};
 use url::Url;
 
-use super::share::{Changed, FileOps, MissingFolder, Share};
+use super::share::{Changed, FileOps, MissingFolder, Share, Stat};
 use super::{BoxFuture, Context, Control, Downloaded, RemoteFile, Resume, Support, Transport};
 use crate::finder::model::credentials::Login;
 use crate::finder::transport::Progress;
@@ -491,13 +491,19 @@ impl SftpTransport {
 
 /// The writes of a share. Paths are relative to the root, a folder.
 impl FileOps for SftpTransport {
-    async fn version(&self, path: &str) -> Result<Option<String>> {
+    async fn stat(&self, path: &str) -> Result<Option<Stat>> {
         let path = self.remote(path);
         let conn = self.session().await?;
         match conn.sftp.metadata(path.as_str()).await {
-            Ok(meta) => version(&meta)
-                .map(Some)
-                .with_context(|| format!("{path}: the server gives no size or time")),
+            Ok(meta) => {
+                let version = version(&meta)
+                    .with_context(|| format!("{path}: the server gives no size or time"))?;
+                Ok(Some(Stat {
+                    version,
+                    size: meta.size,
+                    time: meta.mtime.map(u64::from),
+                }))
+            }
             Err(e) if no_such_file(&e) => Ok(None),
             Err(e) => Err(e).with_context(|| format!("reading {path}")),
         }

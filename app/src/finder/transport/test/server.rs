@@ -283,6 +283,20 @@ fn writes_renames_and_deletes(url: &str, credentials: &str) {
             .await
             .unwrap_err();
         assert!(err.is::<Changed>(), "{err:#}");
+        let stat = share.stat(&path).await.unwrap().expect("stat");
+        assert_eq!(
+            (stat.version.as_str(), stat.size),
+            (second.as_str(), Some(3))
+        );
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs();
+        let time = stat.time.expect("time");
+        assert!(
+            time.abs_diff(now) < 600,
+            "the file's time {time}, now {now}"
+        );
         let listed = share.list(&dir).await.unwrap();
         assert_eq!(listed.len(), 1, "a temporary file is left: {listed:?}");
         assert_eq!(share.version(&path).await.unwrap().as_ref(), Some(&second));

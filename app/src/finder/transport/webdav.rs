@@ -38,7 +38,7 @@ use reqwest::{Method, RequestBuilder, Response, StatusCode};
 use tokio::io::{AsyncSeekExt, AsyncWriteExt, BufWriter};
 use url::Url;
 
-use super::share::{Changed, FileOps, MissingFolder, Share};
+use super::share::{Changed, FileOps, MissingFolder, Share, Stat};
 use super::{BoxFuture, Context, Control, Downloaded, RemoteFile, Resume, Support, Transport, tls};
 use crate::finder::model::credentials::Login;
 use crate::finder::model::sources::Scheme;
@@ -810,12 +810,25 @@ impl Transport for WebdavTransport {
 /// names a folder that does not exist, and a `MOVE` answered with 412
 /// found a file at its destination.
 impl FileOps for WebdavTransport {
-    async fn version(&self, path: &str) -> Result<Option<String>> {
+    async fn stat(&self, path: &str) -> Result<Option<Stat>> {
         let entries = self.propfind_found(self.url_of(path)?, "0", path).await?;
         let Some(entry) = entries.and_then(|e| e.into_iter().next()) else {
             return Ok(None);
         };
-        Ok(entry.etag.or(entry.modified))
+        let time = entry
+            .modified
+            .as_deref()
+            .and_then(|m| httpdate::parse_http_date(m).ok())
+            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+            .map(|d| d.as_secs());
+        let Some(version) = entry.etag.or(entry.modified) else {
+            return Ok(None);
+        };
+        Ok(Some(Stat {
+            version,
+            size: entry.size,
+            time,
+        }))
     }
 
     async fn write(&self, path: &str, data: &[u8]) -> Result<()> {

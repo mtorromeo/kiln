@@ -1044,8 +1044,8 @@ msgid "B keeps the conflict for later."
 msgstr "B későbbre hagyja az ütközést."
 
 #: src/app/sync.rs
-msgid "this console {date}"
-msgstr "ez a konzol {date}"
+msgid "this console"
+msgstr "ez a konzol"
 
 #: src/app/sync.rs
 msgid "not on this console"
@@ -1060,8 +1060,8 @@ msgid "not loadable here"
 msgstr "itt nem tölthető be"
 
 #: src/app/sync.rs
-msgid "{file}: {here}, {there}"
-msgstr "{file}: {here}, {there}"
+msgid "{file}: {here}; {there}"
+msgstr "{file}: {here}; {there}"
 
 #: src/app/sync.rs
 msgid "Save"
