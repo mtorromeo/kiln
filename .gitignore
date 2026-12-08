@@ -13,3 +13,4 @@
 *.tar
 /target
 /app/onion/cacert.pem
+/book/build

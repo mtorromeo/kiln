@@ -17,6 +17,8 @@ Kiln adds these features to a plain game list:
 - Box art, screenshots and title screens for every game you install.
 - A panel with the year, developer, genre, players, rating and
   description of each game, in your language when ScreenScraper has it.
+- Save sync between your consoles, through a folder on a NAS, a Windows
+  share or an FTP server. See [Save sync](sync/overview.md).
 - A list of every Wi-Fi network you join. The console joins any of them
   that is in range.
 - Updates from Kiln's GitHub releases, installed from Settings.

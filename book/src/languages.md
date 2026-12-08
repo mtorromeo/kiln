@@ -11,8 +11,6 @@ pages.
 Kiln does not translate the names of systems, games and Wi-Fi networks,
 or file paths.
 
-![The home screen in Arabic](img/lang-ar.png)
-
 ## Fonts
 
 Kiln ships Noto Sans for the Latin, Greek and Cyrillic alphabets, and

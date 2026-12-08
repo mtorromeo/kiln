@@ -15,6 +15,8 @@ The panel shows:
 - for a game to download, its size and its number of versions and
   patches;
 - the system, outside the system's own folder;
+- the state of the game's saves and save states when Save sync is on: see
+  [Sync status](sync/overview.md#sync-status);
 - the description.
 
 LEFT and RIGHT scroll the panel when the text does not fit on the screen.

@@ -30,6 +30,11 @@
 - [Arcade, PICO-8 and other special cases](downloads/special.md)
 - [Folders outside Roms](downloads/content-folders.md)
 
+# Save sync
+
+- [Save sync](sync/overview.md)
+- [Conflicts](sync/conflicts.md)
+
 # Writing .kiln.toml
 
 - [Your first source file](sources/basics.md)
@@ -49,6 +54,7 @@
 - [Services](settings/services.md)
 - [System](settings/system.md)
 - [Downloads](settings/downloads.md)
+- [Save sync](settings/save-sync.md)
 
 # More
 
