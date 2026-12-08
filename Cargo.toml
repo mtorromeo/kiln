@@ -13,8 +13,8 @@ repository = "https://github.com/mtorromeo/kiln"
 anyhow = "1"
 libc = "0.2"
 thiserror = "2"
-slint = { git = "https://github.com/mtorromeo/slint.git", rev = "bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8", default-features = false, features = ["compat-1-2", "std", "renderer-software", "software-renderer-path", "software-renderer-systemfonts", "unstable-fontique-012"] }
-slint-build = { git = "https://github.com/mtorromeo/slint.git", rev = "bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8", features = ["renderer-software"] }
+slint = { git = "https://github.com/mtorromeo/slint.git", rev = "b8c890ccccb1dae8d64a39d60abbe192afe057e9", default-features = false, features = ["compat-1-2", "std", "renderer-software", "software-renderer-path", "software-renderer-systemfonts", "unstable-fontique-012"] }
+slint-build = { git = "https://github.com/mtorromeo/slint.git", rev = "b8c890ccccb1dae8d64a39d60abbe192afe057e9", features = ["renderer-software"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std", "ansi"] }
 

@@ -976,7 +976,7 @@ dependencies = [
 [[package]]
 name = "const-field-offset"
 version = "0.2.1"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "const-field-offset-macro",
  "field-offset",
@@ -985,7 +985,7 @@ dependencies = [
 [[package]]
 name = "const-field-offset-macro"
 version = "0.2.1"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2473,8 +2473,8 @@ dependencies = [
 
 [[package]]
 name = "i-slint-backend-linuxkms"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "bytemuck",
  "calloop 0.14.5",
@@ -2494,8 +2494,8 @@ dependencies = [
 
 [[package]]
 name = "i-slint-backend-selector"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "cfg_aliases",
  "i-slint-backend-linuxkms",
@@ -2508,8 +2508,8 @@ dependencies = [
 
 [[package]]
 name = "i-slint-backend-testing"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "cfg_aliases",
  "i-slint-common",
@@ -2520,8 +2520,8 @@ dependencies = [
 
 [[package]]
 name = "i-slint-backend-winit"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "arboard",
  "block2 0.6.2",
@@ -2560,8 +2560,8 @@ dependencies = [
 
 [[package]]
 name = "i-slint-common"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "derive_more",
  "euclid",
@@ -2578,8 +2578,8 @@ dependencies = [
 
 [[package]]
 name = "i-slint-compiler"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "annotate-snippets",
  "by_address",
@@ -2616,8 +2616,8 @@ dependencies = [
 
 [[package]]
 name = "i-slint-core"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "bitflags 2.13.2",
  "bytemuck",
@@ -2667,8 +2667,8 @@ dependencies = [
 
 [[package]]
 name = "i-slint-core-macros"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "quote",
  "serde_json",
@@ -2677,8 +2677,8 @@ dependencies = [
 
 [[package]]
 name = "i-slint-renderer-skia"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "bytemuck",
  "cfg_aliases",
@@ -2714,8 +2714,8 @@ dependencies = [
 
 [[package]]
 name = "i-slint-renderer-software"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "bytemuck",
  "clru",
@@ -6381,8 +6381,8 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "slint"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "const-field-offset",
  "i-slint-backend-linuxkms",
@@ -6399,8 +6399,8 @@ dependencies = [
 
 [[package]]
 name = "slint-build"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "derive_more",
  "fontique",
@@ -6411,8 +6411,8 @@ dependencies = [
 
 [[package]]
 name = "slint-macros"
-version = "1.20.0"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+version = "1.19.1"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "i-slint-compiler",
  "proc-macro2",
@@ -7388,7 +7388,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 [[package]]
 name = "vtable"
 version = "0.5.1"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "const-field-offset",
  "portable-atomic",
@@ -7399,7 +7399,7 @@ dependencies = [
 [[package]]
 name = "vtable-macro"
 version = "0.5.1"
-source = "git+https://github.com/mtorromeo/slint.git?rev=bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8#bae42989cccf80bcab4b8b0712d8dcdc7b37c4f8"
+source = "git+https://github.com/mtorromeo/slint.git?rev=b8c890ccccb1dae8d64a39d60abbe192afe057e9#b8c890ccccb1dae8d64a39d60abbe192afe057e9"
 dependencies = [
  "proc-macro2",
  "quote",
