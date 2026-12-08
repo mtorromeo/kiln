@@ -937,7 +937,7 @@ impl App {
         let prefs = self.settings();
         let (prompt, text, typing) = match action {
             Action::SyncStorage => (
-                tr!("WebDAV or SMB folder, such as webdav://nas.local/saves/").to_owned(),
+                tr!("Folder on a file server, such as webdav://nas.local/saves/").to_owned(),
                 prefs.sync_storage().unwrap_or("").to_owned(),
                 Typing::SyncUrl,
             ),
@@ -1237,13 +1237,19 @@ fn set_aside_text(aside: &SetAside) -> String {
     }
 }
 
-/// `text` as the URL of a Sync storage: a WebDAV or SMB folder, ending with
-/// `/`. A URL with a password is refused, because the password goes to
-/// `credentials.toml`.
+/// `text` as the URL of a Sync storage: a folder of a server that this
+/// build writes to, ending with `/`. A URL with a password is refused,
+/// because the password goes to `credentials.toml`.
 fn storage_url(text: &str) -> Result<String, String> {
     let mut url = url::Url::parse(text).map_err(|_| tr!("This is not a URL").to_owned())?;
-    if !matches!(url.scheme(), "webdav" | "webdavs" | "smb") {
-        return Err(tr!("The Sync storage must be a webdav://, webdavs:// or smb:// URL").into());
+    let sftp = cfg!(feature = "sftp") && url.scheme() == "sftp";
+    if !matches!(url.scheme(), "webdav" | "webdavs" | "smb" | "ftp" | "ftps") && !sftp {
+        return Err(if cfg!(feature = "sftp") {
+            tr!("The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or sftp:// URL")
+        } else {
+            tr!("The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// URL")
+        }
+        .into());
     }
     if url.password().is_some() {
         return Err(tr!("Type the password in its own row, not in the URL").into());
@@ -1313,7 +1319,15 @@ mod tests {
             Ok("smb://kiln@box/share/")
         );
         assert!(storage_url("webdav://kiln:secret@nas/saves/").is_err());
-        assert!(storage_url("ftp://nas/saves/").is_err());
+        assert_eq!(
+            storage_url("ftp://kiln@nas/saves").as_deref(),
+            Ok("ftp://kiln@nas/saves/")
+        );
+        assert_eq!(
+            storage_url("sftp://kiln@nas/saves/").is_ok(),
+            cfg!(feature = "sftp")
+        );
+        assert!(storage_url("https://nas/saves/").is_err());
         assert!(storage_url("nas/saves").is_err());
     }
 

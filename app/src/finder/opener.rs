@@ -13,7 +13,7 @@ use crate::finder::transport::ftp;
 use crate::finder::transport::http;
 #[cfg(feature = "sftp")]
 use crate::finder::transport::sftp;
-#[cfg(any(feature = "webdav", feature = "smb"))]
+#[cfg(any(feature = "webdav", feature = "smb", feature = "ftp", feature = "sftp"))]
 use crate::finder::transport::share::Share;
 #[cfg(feature = "smb")]
 use crate::finder::transport::smb;
@@ -72,9 +72,10 @@ pub fn open(url: &str, ctx: &Context) -> Result<Box<dyn Transport>> {
     }
 }
 
-/// Opens a [`Share`] on the folder `url`, for writing, over WebDAV or SMB.
+/// Opens a [`Share`] on the folder `url`, for writing, over WebDAV, SMB,
+/// FTP or SFTP.
 /// A URL without a final `/` names the folder all the same.
-#[cfg(any(feature = "webdav", feature = "smb"))]
+#[cfg(any(feature = "webdav", feature = "smb", feature = "ftp", feature = "sftp"))]
 pub fn open_share(url: &str, ctx: &Context) -> Result<Box<dyn Share>> {
     let folder = if url.ends_with('/') {
         url.to_owned()
@@ -87,10 +88,11 @@ pub fn open_share(url: &str, ctx: &Context) -> Result<Box<dyn Share>> {
         Scheme::Webdav | Scheme::Webdavs => webdav::open_share(&folder, ctx),
         #[cfg(feature = "smb")]
         Scheme::Smb => smb::open_share(&folder, ctx),
-        _ => anyhow::bail!(
-            "Kiln writes to WebDAV and SMB shares only, not to {}",
-            scheme.name()
-        ),
+        #[cfg(feature = "ftp")]
+        Scheme::Ftp | Scheme::Ftps => ftp::open_share(&folder, ctx),
+        #[cfg(feature = "sftp")]
+        Scheme::Sftp => sftp::open_share(&folder, ctx),
+        _ => anyhow::bail!("this build of Kiln does not write to {}", scheme.name()),
     }
 }
 

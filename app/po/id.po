@@ -934,8 +934,8 @@ msgid "Deleting the savestates from the Sync storage…"
 msgstr "Menghapus savestate dari penyimpanan sinkronisasi…"
 
 #: src/app/sync.rs
-msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
-msgstr "Folder WebDAV atau SMB, misalnya webdav://nas.local/saves/"
+msgid "Folder on a file server, such as webdav://nas.local/saves/"
+msgstr "Folder di server berkas, misalnya webdav://nas.local/saves/"
 
 #: src/app/sync.rs
 msgid "Password for {url}, empty for none"
@@ -1144,8 +1144,16 @@ msgid "This is not a URL"
 msgstr "Ini bukan URL"
 
 #: src/app/sync.rs
-msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
-msgstr "Penyimpanan sinkronisasi harus berupa URL webdav://, webdavs:// atau smb://"
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
+"sftp:// URL"
+msgstr "Penyimpanan sinkronisasi harus berupa URL webdav://, webdavs://, smb://, ftp://, ftps:// atau sftp://"
+
+#: src/app/sync.rs
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
+"URL"
+msgstr "Penyimpanan sinkronisasi harus berupa URL webdav://, webdavs://, smb://, ftp:// atau ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"

@@ -932,8 +932,8 @@ msgid "Deleting the savestates from the Sync storage…"
 msgstr "Đang xóa trạng thái đã lưu khỏi kho đồng bộ…"
 
 #: src/app/sync.rs
-msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
-msgstr "Thư mục WebDAV hoặc SMB, ví dụ webdav://nas.local/saves/"
+msgid "Folder on a file server, such as webdav://nas.local/saves/"
+msgstr "Thư mục trên máy chủ tệp, ví dụ webdav://nas.local/saves/"
 
 #: src/app/sync.rs
 msgid "Password for {url}, empty for none"
@@ -1142,8 +1142,16 @@ msgid "This is not a URL"
 msgstr "Đây không phải là URL"
 
 #: src/app/sync.rs
-msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
-msgstr "Kho đồng bộ phải là URL webdav://, webdavs:// hoặc smb://"
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
+"sftp:// URL"
+msgstr "Kho đồng bộ phải là URL webdav://, webdavs://, smb://, ftp://, ftps:// hoặc sftp://"
+
+#: src/app/sync.rs
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
+"URL"
+msgstr "Kho đồng bộ phải là URL webdav://, webdavs://, smb://, ftp:// hoặc ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"

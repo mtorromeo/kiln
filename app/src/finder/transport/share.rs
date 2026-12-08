@@ -16,7 +16,10 @@
 //! [`Expect`]:
 //! - [`Expect::Absent`] renames without replacing, so the server refuses
 //!   the rename when a file has come in the meantime. WebDAV sends
-//!   `Overwrite: F` and SMB leaves out `ReplaceIfExists`.
+//!   `Overwrite: F`, SMB leaves out `ReplaceIfExists`, and OpenSSH's SFTP
+//!   server refuses a plain rename over a file. FTP has no such rename.
+//!   `RNTO` replaces the file on most servers, so the FTP share reads the
+//!   version just before the rename, with the gap of [`Expect::Version`].
 //! - [`Expect::Version`] reads the file's version again just before the
 //!   rename, and renames over the file only when the version is the one
 //!   expected. A write by another client between that read and the rename
@@ -31,8 +34,17 @@
 //! compares equal for the same file, as [`RemoteFile::version`] in a
 //! listing gives it.
 //!
-//! WebDAV and SMB are shares. Each implements [`FileOps`], the few
-//! operations on its server, and [`Share::put`] is built on them.
+//! FTP and SFTP count a file's version in whole seconds: FTP's is the
+//! modification time, SFTP's the size and the modification time. Two
+//! writes of a file of the same size in one second would have the same
+//! version, and a Save keeps its size. So when a write gets the version
+//! it replaces, [`Share::put`] waits a second and writes the temporary
+//! file again. Not every server can set a file's time: rclone's FTP
+//! server cannot. Two clients that each write a file in the same second
+//! without reading the other's can still end up with the same version.
+//!
+//! WebDAV, SMB, FTP and SFTP are shares. Each implements [`FileOps`], the
+//! few operations on its server, and [`Share::put`] is built on them.
 //!
 //! [`RemoteFile::version`]: super::RemoteFile::version
 
@@ -197,6 +209,13 @@ fn folders(path: &str) -> impl Iterator<Item = &str> {
     path.match_indices('/').map(|(i, _)| &path[..i])
 }
 
+/// The version of the file that a write has just made at `path`.
+async fn written_version(ops: &impl FileOps, path: &str) -> Result<String> {
+    ops.version(path)
+        .await?
+        .with_context(|| format!("{path}: the server gives no version of the file"))
+}
+
 /// Writes `data` to `path` through a temporary file, as [`Share::put`]
 /// says.
 async fn put(ops: &impl FileOps, path: &str, data: &[u8], expect: Expect) -> Result<String> {
@@ -213,25 +232,15 @@ async fn put(ops: &impl FileOps, path: &str, data: &[u8], expect: Expect) -> Res
             }
             other => other?,
         }
-        let mut version = ops
-            .version(&temp)
-            .await?
-            .with_context(|| format!("{temp}: the server gives no version of the file"))?;
-        // FTP and SFTP count a file's version in whole seconds, and so does
-        // nginx's ETag. A write of a file of the same size in the same second
-        // would get the version it replaces, so it waits a second and writes
-        // the temporary file again. ProFTPD without AllowOverwrite refuses to
-        // write over a file, hence the delete.
+        let mut version = written_version(ops, &temp).await?;
         if let Expect::Version(old) = &expect
             && *old == version
         {
+            // ProFTPD without AllowOverwrite refuses to write over a file.
             tokio::time::sleep(Duration::from_secs(1)).await;
             ops.delete(&temp).await?;
             ops.write(&temp, data).await?;
-            version = ops
-                .version(&temp)
-                .await?
-                .with_context(|| format!("{temp}: the server gives no version of the file"))?;
+            version = written_version(ops, &temp).await?;
             if *old == version {
                 anyhow::bail!("{temp}: the server keeps the version {version}");
             }
@@ -335,6 +344,23 @@ mod tests {
         .unwrap();
         assert_ne!(new, old);
         assert_eq!(m.names(), ["Saves/Game.srm"]);
+        assert_eq!(m.data("Saves/Game.srm").unwrap(), b"new");
+        assert_eq!(m.version_now("Saves/Game.srm"), Some(new));
+    }
+
+    #[test]
+    fn a_write_that_gets_the_old_version_gets_a_newer_one() {
+        let m = with(&["Saves/Game.srm"]);
+        m.coarse.store(true, std::sync::atomic::Ordering::Relaxed);
+        let old = m.version_now("Saves/Game.srm").unwrap();
+        let new = run(put(
+            &m,
+            "Saves/Game.srm",
+            b"new",
+            Expect::Version(old.clone()),
+        ))
+        .unwrap();
+        assert_ne!(new, old);
         assert_eq!(m.data("Saves/Game.srm").unwrap(), b"new");
         assert_eq!(m.version_now("Saves/Game.srm"), Some(new));
     }

@@ -1,0 +1,6 @@
+FROM docker.io/library/alpine:3.22
+RUN apk add --no-cache rclone
+# rclone's FTP server answers 450, not 550, to MDTM for a file that is not
+# there, and its RNTO replaces a file. The passive ports come from the
+# command line: --passive-port=…
+ENTRYPOINT ["rclone", "serve", "ftp", "/srv/rw", "--addr", ":21", "--public-ip", "127.0.0.1", "--user", "rw", "--pass", "kilnpw", "--dir-cache-time", "0s"]

@@ -960,8 +960,8 @@ msgid "Deleting the savestates from the Sync storage…"
 msgstr "Kayıt durumları eşitleme depolamasından siliniyor…"
 
 #: src/app/sync.rs
-msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
-msgstr "WebDAV veya SMB klasörü, örneğin webdav://nas.local/saves/"
+msgid "Folder on a file server, such as webdav://nas.local/saves/"
+msgstr "Bir dosya sunucusundaki klasör, örneğin webdav://nas.local/saves/"
 
 #: src/app/sync.rs
 msgid "Password for {url}, empty for none"
@@ -1174,8 +1174,16 @@ msgid "This is not a URL"
 msgstr "Bu bir URL değil"
 
 #: src/app/sync.rs
-msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
-msgstr "Eşitleme depolaması bir webdav://, webdavs:// veya smb:// URL'si olmalı"
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
+"sftp:// URL"
+msgstr "Eşitleme depolaması bir webdav://, webdavs://, smb://, ftp://, ftps:// veya sftp:// URL'si olmalı"
+
+#: src/app/sync.rs
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
+"URL"
+msgstr "Eşitleme depolaması bir webdav://, webdavs://, smb://, ftp:// veya ftps:// URL'si olmalı"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"

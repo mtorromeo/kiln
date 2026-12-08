@@ -24,6 +24,14 @@
 //! The version of a file is its size and modification time. A download
 //! continues from the bytes already in the destination, unless the file
 //! has another version now or is shorter than those bytes.
+//!
+//! The writes of a share use SFTP's own rename, which OpenSSH's server
+//! refuses over a file that exists, and `posix-rename@openssh.com` to
+//! replace one. russh-sftp's session has no call for that extension, so
+//! it goes through a session of its own on a second channel of the
+//! connection, opened at the first rename that replaces a file. A server
+//! without the extension gets the file deleted before the rename, and for
+//! a moment there is no file.
 
 use std::io::SeekFrom;
 use std::path::{Path, PathBuf};
@@ -35,11 +43,14 @@ use anyhow::{Context as _, Result, bail};
 use percent_encoding::percent_decode_str;
 use russh::client;
 use russh::keys::{HashAlg, PrivateKeyWithHashAlg, PublicKey, PublicKeyOrCertificate};
-use russh_sftp::client::SftpSession;
+use russh_sftp::client::error::Error as SftpError;
 use russh_sftp::client::fs::Metadata;
+use russh_sftp::client::{RawSftpSession, SftpSession};
+use russh_sftp::protocol::{Packet, StatusCode};
 use tokio::io::{AsyncReadExt, AsyncSeekExt, AsyncWriteExt};
 use url::Url;
 
+use super::share::{Changed, FileOps, MissingFolder, Share};
 use super::{BoxFuture, Context, Control, Downloaded, RemoteFile, Resume, Support, Transport};
 use crate::finder::model::credentials::Login;
 use crate::finder::transport::Progress;
@@ -70,32 +81,82 @@ pub struct SftpTransport {
     conn: tokio::sync::Mutex<Option<Arc<Conn>>>,
 }
 
+/// The OpenSSH extension that renames over a file, as POSIX `rename`.
+const POSIX_RENAME: &str = "posix-rename@openssh.com";
+
 /// An open connection. The handle keeps the SSH session alive.
 struct Conn {
     handle: client::Handle<HostCheck>,
     sftp: SftpSession,
+    /// The session of the renames that replace a file.
+    raw: tokio::sync::OnceCell<Raw>,
+}
+
+/// An SFTP session that sends extended requests, and whether the server
+/// has `posix-rename@openssh.com`.
+struct Raw {
+    session: RawSftpSession,
+    posix_rename: bool,
+}
+
+impl Conn {
+    /// The session for extended requests, started on a second channel the
+    /// first time.
+    async fn raw(&self) -> Result<&Raw> {
+        self.raw
+            .get_or_try_init(|| async {
+                let channel = self.handle.channel_open_session().await?;
+                channel
+                    .request_subsystem(true, "sftp")
+                    .await
+                    .context("starting SFTP")?;
+                let session = RawSftpSession::new(channel.into_stream());
+                session.set_timeout(30);
+                let version = session.init().await.context("starting SFTP")?;
+                let posix_rename = version
+                    .extensions
+                    .get(POSIX_RENAME)
+                    .is_some_and(|v| v == "1");
+                Ok(Raw {
+                    session,
+                    posix_rename,
+                })
+            })
+            .await
+    }
 }
 
 /// Opens the transport on `url`, its root. It connects at its first
 /// operation.
 pub fn open(url: &str, ctx: &Context) -> Result<Box<dyn Transport>> {
-    let parsed = Url::parse(url).with_context(|| format!("reading {url:?}"))?;
-    if parsed.scheme() != "sftp" {
-        bail!("{url:?} is not an sftp:// URL");
+    Ok(Box::new(SftpTransport::new(url, ctx)?))
+}
+
+/// Opens a share on the folder `url`.
+pub fn open_share(url: &str, ctx: &Context) -> Result<Box<dyn Share>> {
+    Ok(Box::new(SftpTransport::new(url, ctx)?))
+}
+
+impl SftpTransport {
+    fn new(url: &str, ctx: &Context) -> Result<SftpTransport> {
+        let parsed = Url::parse(url).with_context(|| format!("reading {url:?}"))?;
+        if parsed.scheme() != "sftp" {
+            bail!("{url:?} is not an sftp:// URL");
+        }
+        let host = parsed
+            .host_str()
+            .with_context(|| format!("{url} names no host"))?
+            .to_ascii_lowercase();
+        Ok(SftpTransport {
+            host,
+            port: parsed.port().unwrap_or(22),
+            root: server_path(&parsed)?,
+            login: ctx.credentials.login(url)?,
+            app_dir: ctx.paths.app_dir.clone(),
+            known_hosts: ctx.paths.known_hosts.clone(),
+            conn: tokio::sync::Mutex::new(None),
+        })
     }
-    let host = parsed
-        .host_str()
-        .with_context(|| format!("{url} names no host"))?
-        .to_ascii_lowercase();
-    Ok(Box::new(SftpTransport {
-        host,
-        port: parsed.port().unwrap_or(22),
-        root: server_path(&parsed)?,
-        login: ctx.credentials.login(url)?,
-        app_dir: ctx.paths.app_dir.clone(),
-        known_hosts: ctx.paths.known_hosts.clone(),
-        conn: tokio::sync::Mutex::new(None),
-    }))
 }
 
 /// The decoded path of `url` on the server. A path that starts with
@@ -115,6 +176,17 @@ fn server_path(url: &Url) -> Result<String> {
 /// The version of a file, made of its size and modification time.
 fn version(meta: &Metadata) -> Option<String> {
     Some(format!("{}-{}", meta.size?, meta.mtime?))
+}
+
+/// Whether `e` is the server's answer that there is no such file.
+fn no_such_file(e: &SftpError) -> bool {
+    matches!(e, SftpError::Status(s) if s.status_code == StatusCode::NoSuchFile)
+}
+
+/// `s` as a string of the SSH protocol: its length, then its bytes.
+fn ssh_string(out: &mut Vec<u8>, s: &str) {
+    out.extend_from_slice(&(s.len() as u32).to_be_bytes());
+    out.extend_from_slice(s.as_bytes());
 }
 
 impl SftpTransport {
@@ -204,7 +276,11 @@ impl SftpTransport {
         let sftp = SftpSession::new_with_config(channel.into_stream(), sftp_config)
             .await
             .context("starting SFTP")?;
-        Ok(Conn { handle, sftp })
+        Ok(Conn {
+            handle,
+            sftp,
+            raw: tokio::sync::OnceCell::new(),
+        })
     }
 
     /// Logs in with the key, then with the password.
@@ -410,6 +486,109 @@ impl SftpTransport {
             restarted: from == 0,
             version: current,
         })
+    }
+}
+
+/// The writes of a share. Paths are relative to the root, a folder.
+impl FileOps for SftpTransport {
+    async fn version(&self, path: &str) -> Result<Option<String>> {
+        let path = self.remote(path);
+        let conn = self.session().await?;
+        match conn.sftp.metadata(path.as_str()).await {
+            Ok(meta) => version(&meta)
+                .map(Some)
+                .with_context(|| format!("{path}: the server gives no size or time")),
+            Err(e) if no_such_file(&e) => Ok(None),
+            Err(e) => Err(e).with_context(|| format!("reading {path}")),
+        }
+    }
+
+    async fn write(&self, path: &str, data: &[u8]) -> Result<()> {
+        let path = self.remote(path);
+        let conn = self.session().await?;
+        let mut file = match conn.sftp.create(path.as_str()).await {
+            Ok(file) => file,
+            Err(e) if no_such_file(&e) => return Err(MissingFolder.into()),
+            Err(e) => return Err(e).with_context(|| format!("writing {path}")),
+        };
+        let written = file.write_all(data).await;
+        let closed = file.close().await;
+        written
+            .and(closed)
+            .with_context(|| format!("writing {path}"))
+    }
+
+    async fn make_folder(&self, path: &str) -> Result<()> {
+        let path = self.remote(path);
+        let conn = self.session().await?;
+        match conn.sftp.create_dir(path.as_str()).await {
+            Ok(()) => Ok(()),
+            // The folder may be there already.
+            Err(_)
+                if conn
+                    .sftp
+                    .metadata(path.as_str())
+                    .await
+                    .is_ok_and(|m| m.is_dir()) =>
+            {
+                Ok(())
+            }
+            Err(e) => Err(e).with_context(|| format!("making the folder {path}")),
+        }
+    }
+
+    async fn rename(&self, from: &str, to: &str, replace: bool) -> Result<()> {
+        let (from, to) = (self.remote(from), self.remote(to));
+        let what = || format!("renaming {from} to {to}");
+        let conn = self.session().await?;
+        let exists = async || match conn.sftp.metadata(to.as_str()).await {
+            Ok(_) => Ok(true),
+            Err(e) if no_such_file(&e) => Ok(false),
+            Err(e) => Err(e).with_context(|| format!("reading {to}")),
+        };
+        if !replace {
+            // A server other than OpenSSH may rename over the file.
+            if exists().await? {
+                return Err(Changed.into());
+            }
+            return match conn.sftp.rename(from.as_str(), to.as_str()).await {
+                Ok(()) => Ok(()),
+                Err(_) if exists().await? => Err(Changed.into()),
+                Err(e) => Err(e).with_context(what),
+            };
+        }
+        let raw = conn.raw().await?;
+        if !raw.posix_rename {
+            match conn.sftp.remove_file(to.as_str()).await {
+                Err(e) if !no_such_file(&e) => {
+                    return Err(e).with_context(|| format!("deleting {to}"));
+                }
+                _ => {}
+            }
+            return conn
+                .sftp
+                .rename(from.as_str(), to.as_str())
+                .await
+                .with_context(what);
+        }
+        let mut data = Vec::new();
+        ssh_string(&mut data, &from);
+        ssh_string(&mut data, &to);
+        match raw.session.extended(POSIX_RENAME, data).await {
+            Ok(Packet::Status(s)) if s.status_code == StatusCode::Ok => Ok(()),
+            Ok(Packet::Status(s)) => bail!("{}: {}", what(), s.error_message),
+            Ok(_) => bail!("{}: an unexpected reply", what()),
+            Err(e) => Err(e).with_context(what),
+        }
+    }
+
+    async fn delete(&self, path: &str) -> Result<()> {
+        let path = self.remote(path);
+        let conn = self.session().await?;
+        match conn.sftp.remove_file(path.as_str()).await {
+            Err(e) if !no_such_file(&e) => Err(e).with_context(|| format!("deleting {path}")),
+            _ => Ok(()),
+        }
     }
 }
 

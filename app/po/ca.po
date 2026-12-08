@@ -965,8 +965,8 @@ msgid "Deleting the savestates from the Sync storage…"
 msgstr "S'esborren els desats d'estat de l'emmagatzematge de sincronització…"
 
 #: src/app/sync.rs
-msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
-msgstr "Carpeta WebDAV o SMB, per exemple webdav://nas.local/saves/"
+msgid "Folder on a file server, such as webdav://nas.local/saves/"
+msgstr "Carpeta en un servidor de fitxers, per exemple webdav://nas.local/saves/"
 
 #: src/app/sync.rs
 msgid "Password for {url}, empty for none"
@@ -1179,8 +1179,16 @@ msgid "This is not a URL"
 msgstr "Això no és un URL"
 
 #: src/app/sync.rs
-msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
-msgstr "L'emmagatzematge de sincronització ha de ser un URL webdav://, webdavs:// o smb://"
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
+"sftp:// URL"
+msgstr "L'emmagatzematge de sincronització ha de ser un URL webdav://, webdavs://, smb://, ftp://, ftps:// o sftp://"
+
+#: src/app/sync.rs
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
+"URL"
+msgstr "L'emmagatzematge de sincronització ha de ser un URL webdav://, webdavs://, smb://, ftp:// o ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"

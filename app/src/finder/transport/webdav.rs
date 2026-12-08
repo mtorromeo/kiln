@@ -1691,13 +1691,13 @@ mod tests {
     }
 
     #[test]
-    fn opens_a_webdav_url_without_a_slash_and_refuses_ftp() {
+    fn opens_a_webdav_url_without_a_slash_and_refuses_https() {
         let (ctx, dir) = ctx(Credentials::default());
         let opened = crate::finder::opener::open_share("webdav://nas.local/dav/index.tsv", &ctx);
         // A URL without a final `/` is a folder.
         assert!(opened.is_ok());
-        let err = crate::finder::opener::open_share("ftp://nas.local/saves/", &ctx).err();
-        assert!(format!("{:#}", err.unwrap()).contains("WebDAV and SMB"));
+        let err = crate::finder::opener::open_share("https://nas.local/saves/", &ctx).err();
+        assert!(format!("{:#}", err.unwrap()).contains("does not write to https"));
         std::fs::remove_dir_all(&dir).ok();
     }
 }

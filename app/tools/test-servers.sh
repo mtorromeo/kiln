@@ -24,7 +24,7 @@
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")/../testdata/servers" && pwd)
-all=(samba apache rclone nginx vsftpd proftpd openssh)
+all=(samba apache rclone rcloneftp nginx vsftpd proftpd openssh)
 
 keep=
 only=
@@ -65,6 +65,8 @@ vsftpd=${KILN_TEST_VSFTPD_PORT:-39021}
 vsftpd_pasv=${KILN_TEST_VSFTPD_PASV:-39100-39109}
 proftpd=${KILN_TEST_PROFTPD_PORT:-39022}
 proftpd_pasv=${KILN_TEST_PROFTPD_PASV:-39110-39119}
+rcloneftp=${KILN_TEST_RCLONEFTP_PORT:-39023}
+rcloneftp_pasv=${KILN_TEST_RCLONEFTP_PASV:-39120-39129}
 sftp=${KILN_TEST_SFTP_PORT:-39222}
 
 dir=$(mktemp -d "${TMPDIR:-/tmp}/kiln-servers.XXXXXX")
@@ -179,6 +181,12 @@ for s in "${servers[@]}"; do
         wait_http "http://127.0.0.1:$rclone/" rclone
         vars+=("KILN_TEST_RCLONE=webdav://127.0.0.1:$rclone")
         ;;
+    rcloneftp)
+        args=(); pub "$rcloneftp" 21; pub "$rcloneftp_pasv" "$rcloneftp_pasv"; rw rcloneftp
+        start rcloneftp "--passive-port=$rcloneftp_pasv"
+        wait_port "$rcloneftp" 220 rcloneftp
+        vars+=("KILN_TEST_RCLONEFTP=ftp://127.0.0.1:$rcloneftp")
+        ;;
     nginx)
         args=("${files[@]}"); pub "$http" 80; pub "$https" 443
         start nginx
@@ -186,20 +194,20 @@ for s in "${servers[@]}"; do
         vars+=("KILN_TEST_HTTP=http://127.0.0.1:$http" "KILN_TEST_HTTPS=https://127.0.0.1:$https")
         ;;
     vsftpd)
-        args=("${files[@]}"); pub "$vsftpd" 21; pub "$vsftpd_pasv" "$vsftpd_pasv"
+        args=("${files[@]}"); pub "$vsftpd" 21; pub "$vsftpd_pasv" "$vsftpd_pasv"; rw vsftpd
         start vsftpd "-opasv_min_port=${vsftpd_pasv%-*}" "-opasv_max_port=${vsftpd_pasv#*-}"
         wait_port "$vsftpd" 220 vsftpd
         vars+=("KILN_TEST_VSFTPD=ftp://127.0.0.1:$vsftpd")
         ;;
     proftpd)
         args=("${files[@]}" -e "PASV_MIN=${proftpd_pasv%-*}" -e "PASV_MAX=${proftpd_pasv#*-}")
-        pub "$proftpd" 21; pub "$proftpd_pasv" "$proftpd_pasv"
+        pub "$proftpd" 21; pub "$proftpd_pasv" "$proftpd_pasv"; rw proftpd
         start proftpd
         wait_port "$proftpd" 220 proftpd
         vars+=("KILN_TEST_PROFTPD=ftp://127.0.0.1:$proftpd")
         ;;
     openssh)
-        args=("${files[@]}"); pub "$sftp" 22
+        args=("${files[@]}"); pub "$sftp" 22; rw openssh
         start openssh
         wait_port "$sftp" SSH openssh
         vars+=("KILN_TEST_SFTP=sftp://127.0.0.1:$sftp")

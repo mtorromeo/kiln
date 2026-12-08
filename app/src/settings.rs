@@ -266,8 +266,8 @@ pub struct Settings {
     /// [`Settings::max_downloads`], which applies the console's limit.
     #[serde(default = "default_max_downloads")]
     max_downloads: u32,
-    /// The folder of the Sync storage, a WebDAV or SMB URL ending with
-    /// `/` and without a password. Empty: no Sync storage.
+    /// The folder of the Sync storage, a WebDAV, SMB, FTP or SFTP URL
+    /// ending with `/` and without a password. Empty: no Sync storage.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     sync_url: String,
     /// Whether save sync is on. Off keeps the Sync storage's URL.

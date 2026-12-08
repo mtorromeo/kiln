@@ -942,8 +942,8 @@ msgid "Deleting the savestates from the Sync storage…"
 msgstr "どうきストレージーからステートぬけしゆーん…"
 
 #: src/app/sync.rs
-msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
-msgstr "WebDAVまたはSMBぬふぉるだー（webdav://nas.local/saves/なー）"
+msgid "Folder on a file server, such as webdav://nas.local/saves/"
+msgstr "ふぁいるさーばーぬふぉるだー（webdav://nas.local/saves/なー）"
 
 #: src/app/sync.rs
 msgid "Password for {url}, empty for none"
@@ -1152,8 +1152,16 @@ msgid "This is not a URL"
 msgstr "URLやあらん"
 
 #: src/app/sync.rs
-msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
-msgstr "どうきストレージーや、webdav://、webdavs://、smb://ぬURLぬなーぬ"
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
+"sftp:// URL"
+msgstr "どうきストレージーや、webdav://、webdavs://、smb://、ftp://、ftps://、sftp://ぬURLぬなーぬ"
+
+#: src/app/sync.rs
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
+"URL"
+msgstr "どうきストレージーや、webdav://、webdavs://、smb://、ftp://、ftps://ぬURLぬなーぬ"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"

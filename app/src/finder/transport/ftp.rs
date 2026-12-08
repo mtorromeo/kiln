@@ -42,7 +42,7 @@ use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use anyhow::{Context as _, Result, anyhow, bail};
+use anyhow::{Context as _, Result, anyhow, bail, ensure};
 use percent_encoding::percent_decode_str;
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
 use rustls::crypto::WebPkiSupportedAlgorithms;
@@ -56,6 +56,7 @@ use suppaftp::{FtpError, Mode, Status};
 use tokio::io::{AsyncReadExt, AsyncSeekExt, AsyncWriteExt};
 use url::Url;
 
+use super::share::{Changed, FileOps, MissingFolder, Share};
 use super::{BoxFuture, Context, Control, Downloaded, RemoteFile, Resume, Support, Transport, tls};
 use crate::finder::model::credentials::Login;
 use crate::finder::model::sources::Scheme;
@@ -100,35 +101,46 @@ pub struct FtpTransport {
 /// Opens the transport on `url`, its root. Nothing connects until the
 /// first operation.
 pub fn open(url: &str, ctx: &Context) -> Result<Box<dyn Transport>> {
-    let scheme = Scheme::of(url)?;
-    if !matches!(scheme, Scheme::Ftp | Scheme::Ftps) {
-        bail!("{url:?} is not an FTP URL");
-    }
-    let parsed = Url::parse(url).with_context(|| format!("reading {url:?}"))?;
-    let host = parsed
-        .host_str()
-        .with_context(|| format!("{url:?} names no host"))?
-        .to_owned();
-    let path = url_path(&parsed);
-    let (root, file) = if path.is_empty() || path.ends_with('/') {
-        (path, None)
-    } else {
-        match path.rsplit_once('/') {
-            Some((dir, name)) => (format!("{dir}/"), Some(name.to_owned())),
-            None => (String::new(), Some(path)),
+    Ok(Box::new(FtpTransport::new(url, ctx)?))
+}
+
+/// Opens a share on the folder `url`, which ends with `/`.
+pub fn open_share(url: &str, ctx: &Context) -> Result<Box<dyn Share>> {
+    Ok(Box::new(FtpTransport::new(url, ctx)?))
+}
+
+impl FtpTransport {
+    fn new(url: &str, ctx: &Context) -> Result<FtpTransport> {
+        let scheme = Scheme::of(url)?;
+        if !matches!(scheme, Scheme::Ftp | Scheme::Ftps) {
+            bail!("{url:?} is not an FTP URL");
         }
-    };
-    Ok(Box::new(FtpTransport {
-        scheme,
-        host,
-        port: parsed.port().unwrap_or(21),
-        root,
-        file,
-        login: ctx.credentials.login(url)?,
-        features: Mutex::new(None),
-        tls: Mutex::new(None),
-        idle: tokio::sync::Mutex::new(None),
-    }))
+        let parsed = Url::parse(url).with_context(|| format!("reading {url:?}"))?;
+        let host = parsed
+            .host_str()
+            .with_context(|| format!("{url:?} names no host"))?
+            .to_owned();
+        let path = url_path(&parsed);
+        let (root, file) = if path.is_empty() || path.ends_with('/') {
+            (path, None)
+        } else {
+            match path.rsplit_once('/') {
+                Some((dir, name)) => (format!("{dir}/"), Some(name.to_owned())),
+                None => (String::new(), Some(path)),
+            }
+        };
+        Ok(FtpTransport {
+            scheme,
+            host,
+            port: parsed.port().unwrap_or(21),
+            root,
+            file,
+            login: ctx.credentials.login(url)?,
+            features: Mutex::new(None),
+            tls: Mutex::new(None),
+            idle: tokio::sync::Mutex::new(None),
+        })
+    }
 }
 
 /// The decoded path of `url` from the login folder: its path without the
@@ -424,7 +436,7 @@ impl FtpTransport {
     }
 
     /// Keeps `ftp` for the next operation.
-    async fn put(&self, ftp: Ftp) {
+    async fn keep(&self, ftp: Ftp) {
         let mut idle = self.idle.lock().await;
         if idle.is_none() {
             *idle = Some(ftp);
@@ -437,7 +449,7 @@ impl FtpTransport {
         }
         let mut ftp = self.take().await?;
         let f = self.features_of(&mut ftp).await?;
-        self.put(ftp).await;
+        self.keep(ftp).await;
         Ok(f)
     }
 
@@ -497,7 +509,7 @@ impl FtpTransport {
             let mut ftp = self.take().await?;
             let size = Self::size(&mut ftp, &path).await;
             let version = Self::mdtm(&mut ftp, &path).await;
-            self.put(ftp).await;
+            self.keep(ftp).await;
             return Ok(vec![RemoteFile {
                 size,
                 version,
@@ -528,7 +540,7 @@ impl FtpTransport {
         // The other commands use paths from the login folder, so a
         // connection left in another folder is dropped.
         if home {
-            self.put(ftp).await;
+            self.keep(ftp).await;
         }
         Ok(files)
     }
@@ -600,7 +612,7 @@ impl FtpTransport {
         // At the end of the file the transfer finishes on its own and the
         // connection stays usable; anywhere else it is dropped.
         if file.size == Some(offset + len) && control("RETR", stream.finish()).await.is_ok() {
-            self.put(ftp).await;
+            self.keep(ftp).await;
         }
         Ok(buf)
     }
@@ -651,7 +663,7 @@ impl FtpTransport {
             .with_context(|| format!("opening {}", dest.display()))?;
         if size == Some(from) && from > 0 {
             out.set_len(from).await?;
-            self.put(ftp).await;
+            self.keep(ftp).await;
             return Ok(Downloaded {
                 bytes: from,
                 restarted: false,
@@ -711,7 +723,7 @@ impl FtpTransport {
         out.flush().await?;
         drop(out);
         control(format!("downloading {path}"), stream.finish()).await?;
-        self.put(ftp).await;
+        self.keep(ftp).await;
         if let Some(s) = size
             && s != written
         {
@@ -758,6 +770,214 @@ impl Transport for FtpTransport {
         ctl: Control<'a>,
     ) -> BoxFuture<'a, Result<Downloaded>> {
         Box::pin(self.run_download(file, dest, resume, ctl))
+    }
+}
+
+/// A command that the server refused: its reply code and text.
+#[derive(Debug)]
+struct Refused {
+    status: Status,
+    text: String,
+}
+
+/// Waits at most [`CONTROL`] for a command, as [`control`] does, and gives
+/// the server's refusal back for the caller to read.
+async fn answer<T>(
+    what: impl Display,
+    fut: impl Future<Output = Result<T, FtpError>>,
+) -> Result<Result<T, Refused>> {
+    match tokio::time::timeout(CONTROL, fut).await {
+        Ok(Ok(v)) => Ok(Ok(v)),
+        Ok(Err(FtpError::UnexpectedResponse(r))) => Ok(Err(Refused {
+            status: r.status,
+            text: String::from_utf8_lossy(&r.body).trim().to_owned(),
+        })),
+        Ok(Err(e)) => Err(anyhow!("{what}: {e}")),
+        Err(_) => Err(anyhow!("{what}: no reply from the server")),
+    }
+}
+
+/// The error of a `STOR` that the server refused. A server refuses a file
+/// in a folder that does not exist with 550 or 553 when the transfer
+/// starts, and rclone's with 450 when it ends. Each of them is
+/// [`MissingFolder`], so the write makes the folders and tries once more,
+/// and a second refusal is the error.
+fn refused_write(what: &str, r: Refused) -> anyhow::Error {
+    let missing = matches!(
+        r.status,
+        Status::FileUnavailable | Status::BadFilename | Status::RequestFileActionIgnored
+    );
+    tracing::debug!("{what}: {}", r.text);
+    if missing {
+        MissingFolder.into()
+    } else {
+        anyhow!("{what}: {}", r.text)
+    }
+}
+
+/// The writes of a share, on one connection each, kept for the next
+/// operation when it ends without an error. Paths are relative to the
+/// root, a folder.
+///
+/// FTP answers 550 for a file or folder that is not there, and also for a
+/// refusal such as a missing permission. A 550 that may mean "not there"
+/// is checked with another command before Kiln takes it so.
+impl FtpTransport {
+    /// Runs `op` on a connection.
+    async fn with<T>(&self, op: impl AsyncFnOnce(&mut Ftp) -> Result<T>) -> Result<T> {
+        let mut ftp = self.take().await?;
+        let result = op(&mut ftp).await;
+        if result.is_ok() {
+            self.keep(ftp).await;
+        }
+        result
+    }
+
+    /// The version of the file at `path`, from `MDTM`, or `None` when the
+    /// server answers that there is no such file. A server without `MDTM`
+    /// is an error, because every file would look absent.
+    async fn version_on(ftp: &mut Ftp, path: &str) -> Result<Option<String>> {
+        let what = format!("MDTM {path}");
+        match answer(&what, ftp.custom_command(&what, &[Status::File])).await? {
+            Ok(r) => {
+                let body = String::from_utf8_lossy(&r.body);
+                let version = body.get(4..).and_then(version_of);
+                version
+                    .map(Some)
+                    .with_context(|| format!("{what}: the reply has no time: {}", body.trim()))
+            }
+            Err(r) if r.status == Status::FileUnavailable => Ok(None),
+            // rclone's server answers 450 for a file that is not there.
+            // RFC 959 gives 450 for a file that is busy, so the folder's
+            // listing tells which.
+            Err(r) if r.status == Status::RequestFileActionIgnored => {
+                if Self::listed(ftp, path).await? {
+                    bail!("{what}: {}", r.text);
+                }
+                Ok(None)
+            }
+            Err(r) => bail!("{what}: {}", r.text),
+        }
+    }
+
+    /// Whether the folder of `path` lists a file with `path`'s name. A
+    /// folder that is not there lists nothing.
+    async fn listed(ftp: &mut Ftp, path: &str) -> Result<bool> {
+        let (dir, name) = path.rsplit_once('/').unwrap_or(("", path));
+        let what = format!("listing {dir}/");
+        let lines = if dir.is_empty() {
+            control(&what, ftp.list(None)).await?
+        } else {
+            if !Self::is_folder(ftp, dir).await? {
+                return Ok(false);
+            }
+            let (lines, back) = Self::list_inside(ftp, dir, &what).await?;
+            ensure!(back, "{what}: the connection did not go back to its folder");
+            lines
+        };
+        Ok(lines
+            .iter()
+            .filter_map(|l| parse_list("", l))
+            .any(|f| f.path == name))
+    }
+
+    /// Whether `path` is a folder: a `CWD` into it, and back to the folder
+    /// the connection was in. A connection that cannot go back is an error,
+    /// so it is not kept.
+    async fn is_folder(ftp: &mut Ftp, path: &str) -> Result<bool> {
+        let start = control("PWD", ftp.pwd()).await?;
+        if answer("CWD", ftp.cwd(path)).await?.is_err() {
+            return Ok(false);
+        }
+        // `PWD` doubles each `"` in the folder's name.
+        control("CWD", ftp.cwd(start.replace("\"\"", "\""))).await?;
+        Ok(true)
+    }
+
+    async fn rename_on(ftp: &mut Ftp, from: &str, to: &str) -> Result<Result<(), Refused>> {
+        answer(format!("renaming {from} to {to}"), ftp.rename(from, to)).await
+    }
+}
+
+impl FileOps for FtpTransport {
+    async fn version(&self, path: &str) -> Result<Option<String>> {
+        let path = format!("{}{path}", self.root);
+        self.with(async |ftp| Self::version_on(ftp, &path).await)
+            .await
+    }
+
+    async fn write(&self, path: &str, data: &[u8]) -> Result<()> {
+        let path = format!("{}{path}", self.root);
+        let what = format!("writing {path} to {}", self.what());
+        self.with(async |ftp| {
+            let mut stream = match answer(&what, ftp.put_with_stream(&path)).await? {
+                Ok(stream) => stream,
+                Err(r) => return Err(refused_write(&what, r)),
+            };
+            for chunk in data.chunks(CHUNK) {
+                tokio::time::timeout(IDLE, stream.write_all(chunk))
+                    .await
+                    .map_err(|_| anyhow!("{what}: no progress for {} s", IDLE.as_secs()))?
+                    .with_context(|| what.clone())?;
+            }
+            match answer(&what, stream.finish()).await? {
+                Ok(()) => Ok(()),
+                Err(r) => Err(refused_write(&what, r)),
+            }
+        })
+        .await
+    }
+
+    async fn make_folder(&self, path: &str) -> Result<()> {
+        let path = format!("{}{path}", self.root);
+        self.with(async |ftp| {
+            match answer("MKD", ftp.mkdir(&path)).await? {
+                Ok(()) => Ok(()),
+                // The folder may be there already.
+                Err(_) if Self::is_folder(ftp, &path).await? => Ok(()),
+                Err(r) => bail!("making the folder {path}: {}", r.text),
+            }
+        })
+        .await
+    }
+
+    /// `RNTO` replaces a file on most servers, so a rename that must not
+    /// replace one looks for it first. A server that refuses to rename
+    /// over a file, as ProFTPD does without `AllowOverwrite`, gets the file
+    /// deleted first. For a moment there is then no file at `to`.
+    async fn rename(&self, from: &str, to: &str, replace: bool) -> Result<()> {
+        let (from, to) = (format!("{}{from}", self.root), format!("{}{to}", self.root));
+        self.with(async |ftp| {
+            if !replace && Self::version_on(ftp, &to).await?.is_some() {
+                return Err(Changed.into());
+            }
+            let refused = match Self::rename_on(ftp, &from, &to).await? {
+                Ok(()) => return Ok(()),
+                Err(r) => r,
+            };
+            if Self::version_on(ftp, &to).await?.is_none() {
+                bail!("renaming {from} to {to}: {}", refused.text);
+            }
+            if !replace {
+                return Err(Changed.into());
+            }
+            control(format!("deleting {to}"), ftp.rm(&to)).await?;
+            match Self::rename_on(ftp, &from, &to).await? {
+                Ok(()) => Ok(()),
+                Err(r) => bail!("renaming {from} to {to}: {}", r.text),
+            }
+        })
+        .await
+    }
+
+    async fn delete(&self, path: &str) -> Result<()> {
+        let path = format!("{}{path}", self.root);
+        self.with(async |ftp| match answer("DELE", ftp.rm(&path)).await? {
+            Ok(()) => Ok(()),
+            Err(_) if Self::version_on(ftp, &path).await?.is_none() => Ok(()),
+            Err(r) => bail!("deleting {path}: {}", r.text),
+        })
+        .await
     }
 }
 

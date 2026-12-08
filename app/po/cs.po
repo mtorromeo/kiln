@@ -995,8 +995,8 @@ msgid "Deleting the savestates from the Sync storage…"
 msgstr "Mazání uložených stavů z úložiště synchronizace…"
 
 #: src/app/sync.rs
-msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
-msgstr "Složka WebDAV nebo SMB, například webdav://nas.local/saves/"
+msgid "Folder on a file server, such as webdav://nas.local/saves/"
+msgstr "Složka na souborovém serveru, například webdav://nas.local/saves/"
 
 #: src/app/sync.rs
 msgid "Password for {url}, empty for none"
@@ -1213,8 +1213,16 @@ msgid "This is not a URL"
 msgstr "Toto není URL"
 
 #: src/app/sync.rs
-msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
-msgstr "Úložiště synchronizace musí být URL webdav://, webdavs:// nebo smb://"
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
+"sftp:// URL"
+msgstr "Úložiště synchronizace musí být URL webdav://, webdavs://, smb://, ftp://, ftps:// nebo sftp://"
+
+#: src/app/sync.rs
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
+"URL"
+msgstr "Úložiště synchronizace musí být URL webdav://, webdavs://, smb://, ftp:// nebo ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"

@@ -923,8 +923,8 @@ msgid "Deleting the savestates from the Sync storage…"
 msgstr "正在从同步存储删除即时存档…"
 
 #: src/app/sync.rs
-msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
-msgstr "WebDAV 或 SMB 文件夹，例如 webdav://nas.local/saves/"
+msgid "Folder on a file server, such as webdav://nas.local/saves/"
+msgstr "文件服务器上的文件夹，例如 webdav://nas.local/saves/"
 
 #: src/app/sync.rs
 msgid "Password for {url}, empty for none"
@@ -1133,8 +1133,16 @@ msgid "This is not a URL"
 msgstr "这不是 URL"
 
 #: src/app/sync.rs
-msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
-msgstr "同步存储必须是 webdav://、webdavs:// 或 smb:// 地址"
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
+"sftp:// URL"
+msgstr "同步存储必须是 webdav://、webdavs://、smb://、ftp://、ftps:// 或 sftp:// 地址"
+
+#: src/app/sync.rs
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
+"URL"
+msgstr "同步存储必须是 webdav://、webdavs://、smb://、ftp:// 或 ftps:// 地址"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"

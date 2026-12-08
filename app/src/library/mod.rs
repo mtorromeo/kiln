@@ -9,5 +9,5 @@ pub mod removal;
 pub mod retroarch;
 pub mod saves;
 pub mod savestates;
-#[cfg(any(feature = "webdav", feature = "smb"))]
+#[cfg(any(feature = "webdav", feature = "smb", feature = "ftp", feature = "sftp"))]
 pub mod sync;

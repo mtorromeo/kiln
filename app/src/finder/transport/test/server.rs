@@ -1,8 +1,8 @@
 //! The transports against real servers, which `app/tools/test-servers.sh`
-//! starts in containers: Samba, Apache's WebDAV, rclone's WebDAV, nginx,
-//! vsftpd, ProFTPD and OpenSSH. The tests of each transport's own module
-//! talk to servers written for the test, which answer as the client
-//! expects; these find what real servers do otherwise.
+//! starts in containers: Samba, Apache's WebDAV, rclone's WebDAV and FTP,
+//! nginx, vsftpd, ProFTPD and OpenSSH. The tests of each transport's own
+//! module talk to servers written for the test, which answer as the
+//! client expects; these find what real servers do otherwise.
 //!
 //! Every test is ignored, and fails when the variables of the script are
 //! missing. From `kiln/`:
@@ -13,7 +13,8 @@
 //! ```
 //!
 //! The servers serve `testdata/servers/files/`, plus `sub/big.bin`, under
-//! `$KILN_TEST_DIR/files/`. The login is `kiln`, password `kilnpw`.
+//! `$KILN_TEST_DIR/files/`. The login is `kiln`, password `kilnpw`. The
+//! FTP servers write as `rw`, with the same password.
 
 use std::future::Future;
 use std::path::PathBuf;
@@ -249,7 +250,7 @@ fn reads_the_tree(url: &str, credentials: &str, versions: bool) {
 /// Writes a new file in folders that do not exist yet on the share `url`,
 /// replaces it at its version, refuses a write at an old version or over a
 /// file expected to be absent, and deletes the file twice.
-#[cfg(any(feature = "webdav", feature = "smb"))]
+#[cfg(any(feature = "webdav", feature = "smb", feature = "ftp", feature = "sftp"))]
 fn writes_renames_and_deletes(url: &str, credentials: &str) {
     use crate::finder::transport::share::{Changed, Expect};
 
@@ -263,7 +264,10 @@ fn writes_renames_and_deletes(url: &str, credentials: &str) {
         assert_eq!(share.version(&path).await.unwrap().as_ref(), Some(&first));
         let listed = share.list(&dir).await.unwrap();
         assert_eq!(listed.len(), 1, "{listed:?}");
-        assert_eq!(listed[0].version.as_ref(), Some(&first));
+        // vsftpd's listing has no versions.
+        if listed[0].version.is_some() {
+            assert_eq!(listed[0].version.as_ref(), Some(&first));
+        }
 
         let err = share.put(&path, b"two", Expect::Absent).await.unwrap_err();
         assert!(err.is::<Changed>(), "{err:#}");
@@ -271,7 +275,8 @@ fn writes_renames_and_deletes(url: &str, credentials: &str) {
             .put(&path, b"two", Expect::Version(first.clone()))
             .await
             .unwrap();
-        // A file of the same size has a version of its own.
+        // A file of the same size has a version of its own, also in the
+        // same second.
         assert_ne!(second, first);
         let err = share
             .put(&path, b"third", Expect::Version(first))
@@ -280,7 +285,7 @@ fn writes_renames_and_deletes(url: &str, credentials: &str) {
         assert!(err.is::<Changed>(), "{err:#}");
         let listed = share.list(&dir).await.unwrap();
         assert_eq!(listed.len(), 1, "a temporary file is left: {listed:?}");
-        assert_eq!(listed[0].version.as_ref(), Some(&second));
+        assert_eq!(share.version(&path).await.unwrap().as_ref(), Some(&second));
         let progress = Progress::default();
         let data = share.read_range(&listed[0], 0, 3, &progress).await.unwrap();
         assert_eq!(data, b"two");
@@ -524,6 +529,33 @@ mod ftp {
         }
     }
 
+    /// The login of the user that writes, in its home.
+    fn writer(base: &str) -> String {
+        format!("[\"{base}\"]\nuser = \"rw\"\npassword = \"kilnpw\"\n")
+    }
+
+    /// vsftpd's `RNTO` replaces a file, and `MDTM` sets a time.
+    #[test]
+    #[ignore = "needs the servers of app/tools/test-servers.sh"]
+    fn writes_renames_and_deletes_on_vsftpd() {
+        super::writes_renames_and_deletes(&format!("{}/", vsftpd()), &writer(&vsftpd()));
+    }
+
+    /// ProFTPD's `RNTO` does not replace a file, and `MFMT` sets a time.
+    #[test]
+    #[ignore = "needs the servers of app/tools/test-servers.sh"]
+    fn writes_renames_and_deletes_on_proftpd() {
+        super::writes_renames_and_deletes(&format!("{}/", proftpd()), &writer(&proftpd()));
+    }
+
+    /// rclone's server answers 450 to `MDTM` for a file that is not there.
+    #[test]
+    #[ignore = "needs the servers of app/tools/test-servers.sh"]
+    fn writes_renames_and_deletes_on_rclone() {
+        let base = var("KILN_TEST_RCLONEFTP");
+        super::writes_renames_and_deletes(&format!("{base}/"), &writer(&base));
+    }
+
     /// ProFTPD takes `AUTH TLS` on the same port.
     #[test]
     #[ignore = "needs the servers of app/tools/test-servers.sh"]
@@ -581,6 +613,12 @@ mod openssh {
             key.display()
         );
         reads_the_tree(&url(), &credentials, true);
+    }
+
+    #[test]
+    #[ignore = "needs the servers of app/tools/test-servers.sh"]
+    fn writes_renames_and_deletes() {
+        super::writes_renames_and_deletes(&format!("{}/srv/rw/", base()), &login(&base(), ""));
     }
 
     #[test]

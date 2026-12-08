@@ -4,7 +4,6 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
-use std::time::{SystemTime, UNIX_EPOCH};
 
 use anyhow::{Context as _, Result};
 
@@ -13,29 +12,25 @@ use crate::finder::transport::{
     BoxFuture, Control, Downloaded, Progress, RemoteFile, Resume, Support, Transport,
 };
 
-/// Files and folders in memory, with a version that grows at each write, or
-/// with `coarse` the time of the write in whole seconds, as nginx gives it.
+/// Files and folders in memory, with a version that grows at each write.
 #[derive(Default)]
 pub struct Memory {
     files: Mutex<BTreeMap<String, (Vec<u8>, u32)>>,
     folders: Mutex<BTreeSet<String>>,
     next: AtomicU32,
+    /// A file another client writes when the next rename comes.
+    pub race: Mutex<Option<(String, Vec<u8>)>>,
+    /// Versions in whole seconds: the next write is in the same second as
+    /// the write before it, and gets its version.
     pub coarse: AtomicBool,
     /// How many downloads ran.
     pub reads: AtomicU32,
-    /// A file another client writes when the next rename comes.
-    pub race: Mutex<Option<(String, Vec<u8>)>>,
 }
 
 impl Memory {
     /// Writes `data` at `path` as another client would, with its folders.
     pub fn add(&self, path: &str, data: &[u8]) {
-        let v = if self.coarse.load(Ordering::Relaxed) {
-            let secs = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
-            u32::try_from(secs.as_secs()).unwrap()
-        } else {
-            self.next.fetch_add(1, Ordering::Relaxed)
-        };
+        let v = self.next.fetch_add(1, Ordering::Relaxed);
         let mut folders = self.folders.lock().unwrap();
         for dir in parents(path) {
             folders.insert(dir.to_owned());
@@ -87,7 +82,15 @@ impl FileOps for Memory {
         if !dir.is_empty() && !self.folders.lock().unwrap().contains(dir) {
             return Err(MissingFolder.into());
         }
-        self.add(path, data);
+        if self.coarse.swap(false, Ordering::Relaxed) {
+            let v = self.next.load(Ordering::Relaxed).saturating_sub(1);
+            self.files
+                .lock()
+                .unwrap()
+                .insert(path.to_owned(), (data.to_vec(), v));
+        } else {
+            self.add(path, data);
+        }
         Ok(())
     }
 

@@ -32,7 +32,7 @@
 //! the same way: it lists its files and downloads them, and reads no
 //! ranges.
 //!
-//! WebDAV and SMB also write, through [`share::Share`].
+//! WebDAV, SMB, FTP and SFTP also write, through [`share::Share`].
 //!
 //! BitTorrent ([`crate::finder::torrent::transport`]) and the provider ([`bbs`]) are always built.
 //! The others are behind cargo features: `http`, `webdav`, `ftp`, `sftp`
@@ -47,7 +47,7 @@ pub mod ftp;
 pub mod http;
 #[cfg(feature = "sftp")]
 pub mod sftp;
-#[cfg(any(feature = "webdav", feature = "smb"))]
+#[cfg(any(feature = "webdav", feature = "smb", feature = "ftp", feature = "sftp"))]
 pub mod share;
 #[cfg(feature = "smb")]
 pub mod smb;

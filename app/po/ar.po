@@ -1065,8 +1065,8 @@ msgid "Deleting the savestates from the Sync storage…"
 msgstr "جارٍ حذف حالات الحفظ من مخزن المزامنة…"
 
 #: src/app/sync.rs
-msgid "WebDAV or SMB folder, such as webdav://nas.local/saves/"
-msgstr "مجلد WebDAV أو SMB، مثل webdav://nas.local/saves/"
+msgid "Folder on a file server, such as webdav://nas.local/saves/"
+msgstr "مجلد على خادم ملفات، مثل webdav://nas.local/saves/"
 
 #: src/app/sync.rs
 msgid "Password for {url}, empty for none"
@@ -1295,8 +1295,16 @@ msgid "This is not a URL"
 msgstr "هذا ليس عنوان URL"
 
 #: src/app/sync.rs
-msgid "The Sync storage must be a webdav://, webdavs:// or smb:// URL"
-msgstr "يجب أن يكون مخزن المزامنة عنوان URL من نوع webdav:// أو webdavs:// أو smb://"
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp://, ftps:// or "
+"sftp:// URL"
+msgstr "يجب أن يكون مخزن المزامنة عنوان URL من نوع webdav:// أو webdavs:// أو smb:// أو ftp:// أو ftps:// أو sftp://"
+
+#: src/app/sync.rs
+msgid ""
+"The Sync storage must be a webdav://, webdavs://, smb://, ftp:// or ftps:// "
+"URL"
+msgstr "يجب أن يكون مخزن المزامنة عنوان URL من نوع webdav:// أو webdavs:// أو smb:// أو ftp:// أو ftps://"
 
 #: src/app/sync.rs
 msgid "Type the password in its own row, not in the URL"
