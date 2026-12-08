@@ -747,7 +747,7 @@ impl App {
     }
 
     pub(super) fn online(&self) -> bool {
-        self.wifi_on() && self.status.wifi.connected()
+        self.wifi_on() && self.status.wifi.ready
     }
 
     /// The search's games on the SD card, then the header of the games to

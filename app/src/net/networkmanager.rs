@@ -205,6 +205,7 @@ impl Worker {
                 ssid: link.ssid,
                 ip: d.ip.clone(),
                 rssi: link.rssi,
+                ready: d.ready(),
             };
         }
         if status.wifi.up && std::mem::take(&mut self.nm.scan_waiting) {
@@ -304,6 +305,7 @@ fn parse_iw_link(text: &str) -> Wifi {
         rssi: field("signal:")
             .and_then(|v| v.split_whitespace().next())
             .and_then(|v| v.parse().ok()),
+        ready: false,
     }
 }
 

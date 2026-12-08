@@ -99,6 +99,13 @@ impl Device {
     pub fn available(&self) -> bool {
         self.state >= STATE_DISCONNECTED
     }
+
+    /// The network can carry requests. NetworkManager reports the device
+    /// activated only after its IP configuration, and it sets the DNS with
+    /// that configuration, so nothing else needs checking.
+    pub fn ready(&self) -> bool {
+        self.state == STATE_ACTIVATED
+    }
 }
 
 /// A saved Wi-Fi network.
@@ -554,6 +561,13 @@ mod tests {
             state,
             ip: String::new(),
         }
+    }
+
+    #[test]
+    fn only_an_activated_device_is_ready() {
+        assert!(device(100).ready());
+        assert!(!device(90).ready(), "still configuring");
+        assert!(!device(120).ready(), "failed");
     }
 
     #[test]

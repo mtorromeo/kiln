@@ -24,6 +24,8 @@ use crate::paths::Paths;
 #[cfg(feature = "rg35xxsp")]
 mod networkmanager;
 pub mod update;
+#[cfg(feature = "miyoo")]
+mod wpa_ready;
 
 const POLL_EVERY: Duration = Duration::from_secs(5);
 /// Status polling while a connection attempt is in progress.
@@ -116,9 +118,17 @@ pub struct Wifi {
     pub ssid: String,
     pub ip: String,
     pub rssi: Option<i32>,
+    /// The network can carry requests. The backend sets it: NetworkManager
+    /// when the device is activated, wpa_supplicant once the console has an
+    /// address and names resolve (`wpa_ready`, in the Miyoo build). The
+    /// automatic tasks wait for this, not for [`Wifi::connected`], which is
+    /// true before DHCP has finished.
+    pub ready: bool,
 }
 
 impl Wifi {
+    /// The link is up (wpa_supplicant reports COMPLETED or NetworkManager
+    /// reports the device connected). It can still lack an address.
     pub fn connected(&self) -> bool {
         self.up && self.state == "COMPLETED"
     }
@@ -199,6 +209,8 @@ pub fn spawn(paths: Paths) -> anyhow::Result<NetHandle> {
                 scan_due: None,
                 clock_tried: false,
                 #[cfg(feature = "miyoo")]
+                wpa_ready: wpa_ready::Probe::default(),
+                #[cfg(feature = "miyoo")]
                 wifi_wanted: false,
                 #[cfg(feature = "miyoo")]
                 wpa_down_since: None,
@@ -240,6 +252,9 @@ struct Worker {
     scan_due: Option<Instant>,
     /// The clock was checked against NTP once Wi-Fi connected.
     clock_tried: bool,
+    /// Readiness of the wpa_supplicant link (see `wpa_ready`).
+    #[cfg(feature = "miyoo")]
+    wpa_ready: wpa_ready::Probe,
     /// Wi-Fi should be on: the last [`Command::SetWifi`]. Kiln sends one at
     /// start when the stock firmware's `wifi` key is on.
     #[cfg(feature = "miyoo")]
@@ -532,6 +547,7 @@ impl Worker {
                 ssid: wpa::decode(&get("ssid")),
                 ip: get("ip_address"),
                 rssi,
+                ready: false,
             };
             self.refresh_saved();
             self.check_pending(&status.wifi, s.get("id").cloned());
@@ -544,6 +560,8 @@ impl Worker {
         // Before the status: the Game sync that a connection starts must
         // not upload with a clock that still reads a year before 2026. The
         // query costs at most a few seconds, once per boot.
+        #[cfg(feature = "miyoo")]
+        self.wpa_ready.check(&mut status.wifi);
         self.check_clock(&status.wifi);
         if self.status.as_ref() != Some(&status) {
             self.status = Some(status.clone());
@@ -662,10 +680,10 @@ impl Worker {
         }
     }
 
-    /// Sets the clock from NTP the first time Wi-Fi is connected after
+    /// Sets the clock from NTP the first time the network is ready after
     /// the console booted (see [`crate::console::clock`]).
     fn check_clock(&mut self, wifi: &Wifi) {
-        if !wifi.connected() || self.clock_tried || crate::console::clock::set_this_boot() {
+        if !wifi.ready || self.clock_tried || crate::console::clock::set_this_boot() {
             return;
         }
         self.clock_tried = true;

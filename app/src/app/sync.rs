@@ -216,7 +216,7 @@ impl App {
     /// the games of the scan at start, and Wi-Fi that connects later a new
     /// scan.
     pub(super) fn on_sync_status(&mut self) {
-        let connected = self.status.wifi.connected();
+        let connected = self.status.wifi.ready;
         let connects = connected && !self.sync.connected;
         self.sync.connected = connected;
         if !self.sync.status_seen {
@@ -231,7 +231,7 @@ impl App {
     /// The scan's games get their Game sync if Wi-Fi is connected. While a
     /// dialog or the keyboard is open, they wait.
     fn sync_found(&mut self, games: Vec<Game>) {
-        if games.is_empty() || !self.status.wifi.connected() {
+        if games.is_empty() || !self.status.wifi.ready {
             return;
         }
         if self.sync.window.is_some() || self.dialog.is_some() || self.osk.is_some() {
@@ -254,7 +254,7 @@ impl App {
     /// to set a wrong clock first. False when there is none to do, and the
     /// game can start now.
     pub(super) fn sync_before_launch(&mut self, rom: &Rom) -> bool {
-        if !self.status.wifi.connected() || self.sync_options().is_none() {
+        if !self.status.wifi.ready || self.sync_options().is_none() {
             return false;
         }
         if crate::console::clock::wrong() {
@@ -327,7 +327,7 @@ impl App {
     }
 
     fn bulk_sync(&mut self, folder: Option<crate::library::games::Emulator>) {
-        if !self.status.wifi.connected() {
+        if !self.status.wifi.ready {
             self.toast(tr!("Connect to Wi-Fi first"));
             return;
         }
@@ -466,7 +466,7 @@ impl App {
         let Some(Window::Ask(ask)) = self.sync.window.take() else {
             return None;
         };
-        match ask.step(self.status.wifi.connected()) {
+        match ask.step(self.status.wifi.ready) {
             Step::Dialog(ask) => {
                 if let Some(conflict) = ask.front() {
                     self.dialog = Some(conflict_dialog(conflict, ask.launch.is_some()));
@@ -488,7 +488,7 @@ impl App {
     /// game to start now.
     fn resolve(&mut self, choices: Vec<(Game, Keep)>, launch: Option<Launch>) -> Option<Rom> {
         let options = self.sync_options();
-        let Some(options) = options.filter(|_| self.status.wifi.connected()) else {
+        let Some(options) = options.filter(|_| self.status.wifi.ready) else {
             self.toast(tr!("Connect to Wi-Fi first"));
             return launch.and_then(|l| self.play_after_sync(l));
         };
@@ -571,7 +571,7 @@ impl App {
 
     /// Asks before keeping every copy of one side.
     pub(super) fn ask_keep_all(&mut self, keep: Keep) {
-        if !self.status.wifi.connected() {
+        if !self.status.wifi.ready {
             self.toast(tr!("Connect to Wi-Fi first"));
             return;
         }
@@ -937,7 +937,7 @@ impl App {
             }
             return;
         };
-        if remote && !self.status.wifi.connected() {
+        if remote && !self.status.wifi.ready {
             self.toast(tr!("Connect to Wi-Fi first"));
             return;
         }

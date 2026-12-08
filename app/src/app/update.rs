@@ -121,7 +121,7 @@ impl App {
             State::Checking { .. } | State::Downloading(..) => {}
             State::Available(r) => self.ask_update(r),
             State::Idle | State::UpToDate => {
-                if !self.status.wifi.connected() {
+                if !self.status.wifi.ready {
                     self.toast(tr!("Connect to Wi-Fi first"));
                     return;
                 }
@@ -173,7 +173,7 @@ impl App {
     pub(super) fn auto_check_update(&mut self) {
         let on = self.settings().update_check_on();
         let u = &mut self.updates;
-        if u.auto_done || !on || !self.status.wifi.connected() || !matches!(u.state, State::Idle) {
+        if u.auto_done || !on || !self.status.wifi.ready || !matches!(u.state, State::Idle) {
             return;
         }
         if u.auto_retry_at.is_some_and(|at| Instant::now() < at) {
@@ -201,7 +201,7 @@ impl App {
     }
 
     pub(super) fn install_update(&mut self, release: Release) {
-        if !self.status.wifi.connected() {
+        if !self.status.wifi.ready {
             self.toast(tr!("Connect to Wi-Fi first"));
             return;
         }
