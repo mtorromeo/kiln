@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "coal";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-9ddc6015.js";
+            window.path_to_searchindex_js = "searchindex-b986bf27.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-18700e6c.js"></script>
+        <script src="toc-239e298d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -207,11 +207,16 @@ that is in range.</li>
 </thead>
 <tbody>
 <tr><td>Miyoo Mini Flip</td><td>Onion OS or the stock Miyoo firmware</td><td>As an app in the Apps menu, or in place of MainUI</td></tr>
-<tr><td>Miyoo Mini Plus</td><td>the stock Miyoo firmware or Onion OS</td><td>The same, with the same release zip as the Flip</td></tr>
+<tr><td>Miyoo Mini Plus</td><td>the stock Miyoo firmware or Onion OS</td><td>The same, with the same release zip</td></tr>
+<tr><td>Miyoo Mini</td><td>the stock Miyoo firmware or Onion OS</td><td>The same, with the same release zip</td></tr>
+<tr><td>Miyoo Flip</td><td>the stock Miyoo firmware or Onion OS</td><td>The same, with the same release zip</td></tr>
 <tr><td>Anbernic RG35XXSP</td><td>the stock Anbernic firmware</td><td>In place of the stock frontend, with the games of both SD cards</td></tr>
 </tbody>
 </table>
 </div>
+<p>The Mini Flip and the Mini Plus were tested on the hardware. The Mini and the
+Miyoo Flip are supported from their firmware’s files; reports from their
+owners are welcome.</p>
 <p>On the Miyoo consoles Kiln detects the firmware at start, and sets volume,
 brightness and Wi-Fi the way that firmware expects. Some settings exist
 only on one console or firmware, and this guide names them.</p>
@@ -237,8 +242,8 @@ code is at <a href="https://github.com/mtorromeo/kiln">github.com/mtorromeo/kiln
 <p>Download the zip for your console from the
 <a href="https://github.com/mtorromeo/kiln/releases/latest">releases page</a>:</p>
 <ul>
-<li><code>kiln-miyoo-&lt;version&gt;.zip</code> for the Miyoo Mini Flip and the Miyoo Mini
-Plus, with Onion OS or with the stock firmware.</li>
+<li><code>kiln-miyoo-&lt;version&gt;.zip</code> for the Miyoo Mini Flip, the Miyoo Mini Plus,
+the Miyoo Mini and the Miyoo Flip, with Onion OS or with the stock firmware.</li>
 <li><code>kiln-rg35xxsp-&lt;version&gt;.zip</code> for the Anbernic RG35XXSP with its
 stock firmware.</li>
 </ul>
@@ -252,7 +257,7 @@ result matches the steps below.</li>
 <li>The zip replaces the files of an earlier version of Kiln. Your games
 and saves are not in the zip, and it does not change them.</li>
 </ol>
-<h3 id="miyoo-mini-flip-and-miyoo-mini-plus"><a class="header" href="#miyoo-mini-flip-and-miyoo-mini-plus">Miyoo Mini Flip and Miyoo Mini Plus</a></h3>
+<h3 id="miyoo-consoles"><a class="header" href="#miyoo-consoles">Miyoo consoles</a></h3>
 <p>The zip creates the folder <code>App/Kiln</code>. Put the card back and turn the
 console on. Kiln is in the firmware’s Apps menu.</p>
 <p>Kiln works as an app from there. To open Kiln at boot and after every
@@ -265,7 +270,7 @@ stock frontend reads. The zip creates the folder <code>Kiln</code> and the file
 in place of its own frontend, so Kiln opens at the next boot.</p>
 <h2 id="next-steps"><a class="header" href="#next-steps">Next steps</a></h2>
 <ul>
-<li>Turn on Wi-Fi in Settings, Network, Wi-Fi. Kiln needs it for downloads,
+<li>Turn on Wi-Fi in Settings, Device, Network, Wi-Fi. Kiln needs it for downloads,
 images, game information and updates.</li>
 <li>To download games, add a <code>.kiln.toml</code> file to each folder you want to
 download into. <a href="#your-first-source-file">Your first source file</a> shows how.</li>
@@ -292,7 +297,7 @@ that time.</p>
 <a href="#install">Install</a>. Kiln keeps your settings and your download queue.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="uninstall"><a class="header" href="#uninstall">Uninstall</a></h1>
-<h2 id="miyoo-mini-flip-and-miyoo-mini-plus-1"><a class="header" href="#miyoo-mini-flip-and-miyoo-mini-plus-1">Miyoo Mini Flip and Miyoo Mini Plus</a></h2>
+<h2 id="miyoo-consoles-1"><a class="header" href="#miyoo-consoles-1">Miyoo consoles</a></h2>
 <ol>
 <li>If Kiln is the main interface, turn off Settings, Interface, “Kiln as
 main interface”. MainUI then opens at boot again.</li>
@@ -323,8 +328,10 @@ you out of the console.</li>
 <ul>
 <li>Miyoo with Onion: delete <code>.tmp_update/startup/kiln-home.sh</code> from the SD
 card. MainUI then opens at every boot.</li>
-<li>Miyoo with the stock firmware: open <code>miyoo285/app/</code> on the Flip’s card,
-or <code>miyoo354/app/</code> on the Mini Plus’s card. If the folder has
+<li>Miyoo with the stock firmware: open the folder that <code>CUSTOMER_DIR</code> names in
+<code>/customer/main</code> on the card: <code>miyoo285/app/</code> on the Mini Flip,
+<code>miyoo354/app/</code> on the Mini Plus, <code>miyoo/app/</code> on the Mini and
+<code>miyoo355/app/</code> on the Miyoo Flip. If the folder has
 <code>MainUI.stock</code>, delete <code>MainUI</code> and rename <code>MainUI.stock</code> to <code>MainUI</code>.
 If it does not, delete <code>MainUI</code>, and the console then starts the MainUI
 in its internal memory.</li>
@@ -638,7 +645,7 @@ such as “Game.v2” next to “Game”.</p>
 <p>Neither entry changes the play time in Onion’s Activity Tracker.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="kiln-as-the-main-interface"><a class="header" href="#kiln-as-the-main-interface">Kiln as the main interface</a></h1>
-<h2 id="miyoo-mini-flip-and-miyoo-mini-plus-2"><a class="header" href="#miyoo-mini-flip-and-miyoo-mini-plus-2">Miyoo Mini Flip and Miyoo Mini Plus</a></h2>
+<h2 id="miyoo-consoles-2"><a class="header" href="#miyoo-consoles-2">Miyoo consoles</a></h2>
 <p>Kiln first runs as an app from the firmware’s Apps menu. To open Kiln at
 boot and after every game and app, turn on Settings, Interface, “Kiln as
 main interface”. A dialog asks for confirmation, and Kiln then starts
@@ -671,7 +678,7 @@ boots. See <a href="#if-kiln-does-not-start">If Kiln does not start</a>.</li>
 sources that each folder’s <code>.kiln.toml</code> file lists. Kiln has no sources
 of its own. A folder without that file offers no downloads, and Kiln
 shows its games as usual. Download only what you have the right to.</p>
-<p>Downloads need Wi-Fi. Turn it on in Settings, Network, Wi-Fi.</p>
+<p>Downloads need Wi-Fi. Turn it on in Settings, Device, Network, Wi-Fi.</p>
 <h2 id="the-queue"><a class="header" href="#the-queue">The queue</a></h2>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/folder-download.png" alt="The games to download of a folder"><span class="img-wrapper"><img src="img/folder-download.png" alt="The games to download of a folder"></span></label></p>
 <p>Download adds the game to the end of the queue. Home, Downloads lists
@@ -1573,15 +1580,16 @@ the other emulators. “Automatic” restores Kiln’s choice.</p>
 only the lines before the first <code>[[source]]</code> or <code>[[patches]]</code> table, and
 keeps your sources and the comments below them unchanged.</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="sound-and-display"><a class="header" href="#sound-and-display">Sound and Display</a></h1>
-<p>Settings has one tab per section, and L1 and R1 switch between the tabs.
-Kiln omits a tab that has no settings on your console. On a slider or a
-choice, LEFT and RIGHT change the value. On a switch, A turns it on or
-off.</p>
+<h1 id="device"><a class="header" href="#device">Device</a></h1>
+<p>Settings has one tab per area, and L1 and R1 switch between the tabs.
+The Device tab holds the audio, the display and the network, each under
+its own header. Kiln omits a tab that has no settings on your console.
+On a slider or a choice, LEFT and RIGHT change the value. On a switch, A
+turns it on or off.</p>
 <p>Kiln saves its settings in <code>settings.json</code> in its folder. On the Miyoo it
 also writes the sound and display values to the firmware’s settings, so
 the volume and brightness keys start from the value you set.</p>
-<h2 id="sound"><a class="header" href="#sound">Sound</a></h2>
+<h2 id="audio"><a class="header" href="#audio">Audio</a></h2>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -1589,8 +1597,6 @@ the volume and brightness keys start from the value you set.</p>
 </thead>
 <tbody>
 <tr><td>Volume</td><td>all</td><td>The volume, from 0 to 20 on the Miyoo.</td></tr>
-<tr><td>Mute</td><td>Miyoo with Onion</td><td>Turns the sound off.</td></tr>
-<tr><td>Background music volume</td><td>Miyoo</td><td>The volume of the theme’s music in MainUI. Kiln plays no music.</td></tr>
 <tr><td>Audio fix</td><td>Miyoo</td><td>The firmware’s audio fix setting. Kiln writes it to the firmware’s settings.</td></tr>
 </tbody>
 </table>
@@ -1607,6 +1613,19 @@ the volume and brightness keys start from the value you set.</p>
 </tbody>
 </table>
 </div>
+<h2 id="network"><a class="header" href="#network">Network</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Consoles</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Wi-Fi</td><td>all with Wi-Fi</td><td>The network the console is connected to. A opens the Wi-Fi page.</td></tr>
+<tr><td>Hotspot</td><td>Miyoo with Onion</td><td>Turns the hotspot on or off. See <a href="#wi-fi-and-hotspot">Wi-Fi and hotspot</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The network services of Onion are on their own tab, <a href="#services">Services</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="interface"><a class="header" href="#interface">Interface</a></h1>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/settings-interface.png" alt="Settings, Interface"><span class="img-wrapper"><img src="img/settings-interface.png" alt="Settings, Interface"></span></label></p>
@@ -1623,14 +1642,14 @@ the volume and brightness keys start from the value you set.</p>
 <tr><td>Battery</td><td>Icon, Percentage and icon, Percentage in icon</td><td>The battery indicator in the title bar.</td></tr>
 <tr><td>Theme</td><td>Dark, Light</td><td>The colours of the interface.</td></tr>
 <tr><td>Accent colour</td><td>Orange, Yellow, Green, Teal, Blue, Purple, Pink, Red</td><td>The colour of the selection, the icons and the badges.</td></tr>
+<tr><td>Font size</td><td>Small, Normal, Large</td><td>The size of the text and of the rows that hold it. Normal is the size of the console’s density: larger on the Mini Flip and the Mini. Small and Large are relative to it.</td></tr>
 <tr><td>Kiln as main interface</td><td>on, off</td><td>Miyoo only. See <a href="#kiln-as-the-main-interface">Kiln as the main interface</a>.</td></tr>
 </tbody>
 </table>
 </div>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/theme-light.png" alt="The light theme with the blue accent"><span class="img-wrapper"><img src="img/theme-light.png" alt="The light theme with the blue accent"></span></label></p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="network"><a class="header" href="#network">Network</a></h1>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/network.png" alt="Settings, Network"><span class="img-wrapper"><img src="img/network.png" alt="Settings, Network"></span></label></p>
+<h1 id="wi-fi-and-hotspot"><a class="header" href="#wi-fi-and-hotspot">Wi-Fi and hotspot</a></h1>
 <h2 id="wi-fi"><a class="header" href="#wi-fi">Wi-Fi</a></h2>
 <p>The Wi-Fi row shows the network the console is connected to. A opens the
 Wi-Fi page, with the switch that turns Wi-Fi on and off, the saved
@@ -1649,9 +1668,10 @@ WPA-Enterprise, Kiln shows “This network’s security is not supported”.</p>
 <h2 id="hotspot"><a class="header" href="#hotspot">Hotspot</a></h2>
 <p>Onion only. The hotspot turns the console into a Wi-Fi access point, as
 in Onion’s Tweaks. It needs Wi-Fi on.</p>
-<h2 id="network-services"><a class="header" href="#network-services">Network services</a></h2>
-<p>Onion only. These are the services of Tweaks, Network, and Kiln and
-Tweaks share their values.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="services"><a class="header" href="#services">Services</a></h1>
+<p>Onion only. The Services tab holds the network services of Tweaks, and
+Kiln and Tweaks share their values.</p>
 <div class="table-wrapper">
 <table>
 <thead>
