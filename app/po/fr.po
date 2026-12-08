@@ -842,6 +842,18 @@ msgid "Save sync failed: {error}"
 msgstr "Échec de la synchronisation : {error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "Jouer depuis la sauvegarde"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "Charger quand même la sauvegarde d'état"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "Impossible de restaurer la sauvegarde d'état"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Échec de la synchronisation"
 
@@ -893,6 +905,10 @@ msgid "Saves synchronised"
 msgstr "Sauvegardes synchronisées"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Synchroniser les sauvegardes des jeux"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "Stockage de synchronisation"
 
@@ -913,12 +929,8 @@ msgid "Console name"
 msgstr "Nom de la console"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "Synchroniser les sauvegardes des jeux"
-
 msgid "Sync emulator savestates"
 msgstr "Synchroniser les sauvegardes d'état de l'émulateur"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1174,15 +1186,17 @@ msgstr[1] "il y a {n} jours"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "La sauvegarde d'état automatique de cette console est plus ancienne que la sauvegarde de {console} : démarrage depuis la sauvegarde"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "La sauvegarde de {console} est plus récente que la sauvegarde d'état automatique de cette console, mise de côté. Charger la sauvegarde d'état écrase cette sauvegarde avec l'état de jeu plus ancien."
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "La sauvegarde d'état automatique de cette console est plus ancienne que la sauvegarde d'une autre console : démarrage depuis la sauvegarde"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "La sauvegarde d'une autre console est plus récente que la sauvegarde d'état automatique de cette console, mise de côté. Charger la sauvegarde d'état écrase cette sauvegarde avec l'état de jeu plus ancien."
 
 #: src/app/sync.rs
 msgid "This is not a URL"

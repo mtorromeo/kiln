@@ -479,6 +479,9 @@ enum Confirm {
     StopSync,
     /// Stops the Game sync of this game and starts it.
     PlayUnsynced(Rom),
+    /// Puts back the auto state that a Sync set aside, then starts the game
+    /// from it.
+    PlayWithState(Rom),
     /// Asks before deleting the Savestates of this game.
     AskDeleteStates(Rom),
     /// Deletes the Savestates of this game; `true` on the Sync storage

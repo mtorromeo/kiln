@@ -1688,6 +1688,12 @@ impl App {
                 self.stop_sync();
                 self.hand_over_game(&rom);
             }
+            Confirm::PlayWithState(rom) => {
+                self.stop_sync();
+                if self.restore_auto_state(&rom) {
+                    self.hand_over_game(&rom);
+                }
+            }
             Confirm::StartApp(app) => self.launch_app(&app),
             Confirm::ChooseApp(app) => self.start_app(app),
             Confirm::Exit => self.exit(),

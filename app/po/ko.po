@@ -803,6 +803,18 @@ msgid "Save sync failed: {error}"
 msgstr "동기화에 실패했습니다: {error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "세이브 데이터에서 시작"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "그래도 세이브 스테이트 불러오기"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "세이브 스테이트를 복원할 수 없습니다"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "동기화에 실패했습니다"
 
@@ -851,6 +863,10 @@ msgid "Saves synchronised"
 msgstr "세이브 데이터를 동기화했습니다"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "게임 세이브 데이터 동기화"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "동기화 저장소"
 
@@ -871,12 +887,8 @@ msgid "Console name"
 msgstr "본체 이름"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "게임 세이브 데이터 동기화"
-
 msgid "Sync emulator savestates"
 msgstr "에뮬레이터 세이브 스테이트 동기화"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1128,15 +1140,17 @@ msgstr[0] "{n}일 전"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "이 본체의 자동 세이브 스테이트가 {console}의 세이브 데이터보다 오래되어 세이브 데이터에서 시작합니다"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "{console}의 세이브 데이터가 따로 보관된 이 본체의 자동 세이브 스테이트보다 최신입니다. 세이브 스테이트를 불러오면 그 세이브 데이터가 더 오래된 게임 상태로 덮어써집니다."
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "이 본체의 자동 세이브 스테이트가 다른 본체의 세이브 데이터보다 오래되어 세이브 데이터에서 시작합니다"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "다른 본체의 세이브 데이터가 따로 보관된 이 본체의 자동 세이브 스테이트보다 최신입니다. 세이브 스테이트를 불러오면 그 세이브 데이터가 더 오래된 게임 상태로 덮어써집니다."
 
 #: src/app/sync.rs
 msgid "This is not a URL"

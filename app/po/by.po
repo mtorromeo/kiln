@@ -859,6 +859,18 @@ msgid "Save sync failed: {error}"
 msgstr "Памылка сінхранізацыі: {error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "Гуляць з захавання"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "Усё роўна загрузіць захаваны стан"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "Не ўдалося аднавіць захаваны стан"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Памылка сінхранізацыі"
 
@@ -913,6 +925,10 @@ msgid "Saves synchronised"
 msgstr "Захаванні сінхранізаваны"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Сінхранізаваць захаванні гульняў"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "Сховішча сінхранізацыі"
 
@@ -933,12 +949,8 @@ msgid "Console name"
 msgstr "Назва кансолі"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "Сінхранізаваць захаванні гульняў"
-
 msgid "Sync emulator savestates"
 msgstr "Сінхранізаваць захаваныя стану эмулятара"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1198,15 +1210,17 @@ msgstr[2] "{n} дзён таму"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "Аўтаматычны захаваны стан гэтай кансолі старэйшы за захаванне з кансолі {console}: запуск з захавання"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "Захаванне з кансолі {console} навейшае за аўтаматычны захаваны стан гэтай кансолі, які быў адкладзены. Загрузка захаванага стану перапіша гэтае захаванне старэйшым станам гульні."
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "Аўтаматычны захаваны стан гэтай кансолі старэйшы за захаванне з іншай кансолі: запуск з захавання"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "Захаванне з іншай кансолі навейшае за аўтаматычны захаваны стан гэтай кансолі, які быў адкладзены. Загрузка захаванага стану перапіша гэтае захаванне старэйшым станам гульні."
 
 #: src/app/sync.rs
 msgid "This is not a URL"

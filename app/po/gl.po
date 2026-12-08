@@ -831,6 +831,18 @@ msgid "Save sync failed: {error}"
 msgstr "Fallou a sincronización: {error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "Xogar desde o gardado"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "Cargar o estado gardado igualmente"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "Non se puido restaurar o estado gardado"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Fallou a sincronización"
 
@@ -882,6 +894,10 @@ msgid "Saves synchronised"
 msgstr "Gardados sincronizados"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Sincronizar os gardados dos xogos"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "Almacenamento de sincronización"
 
@@ -902,12 +918,8 @@ msgid "Console name"
 msgstr "Nome da consola"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "Sincronizar os gardados dos xogos"
-
 msgid "Sync emulator savestates"
 msgstr "Sincronizar os estados gardados do emulador"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1163,15 +1175,17 @@ msgstr[1] "hai {n} días"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "O estado gardado automático desta consola é máis antigo que o gardado de {console}: iníciase desde o gardado"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "O gardado de {console} é máis recente que o estado gardado automático desta consola, que se apartou. Cargar o estado gardado sobrescribe ese gardado co estado de xogo máis antigo."
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "O estado gardado automático desta consola é máis antigo que o gardado doutra consola: iníciase desde o gardado"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "O gardado doutra consola é máis recente que o estado gardado automático desta consola, que se apartou. Cargar o estado gardado sobrescribe ese gardado co estado de xogo máis antigo."
 
 #: src/app/sync.rs
 msgid "This is not a URL"

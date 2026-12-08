@@ -825,6 +825,18 @@ msgid "Save sync failed: {error}"
 msgstr "Synkroniseringen misslyckades: {error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "Spela från sparfilen"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "Ladda det sparade tillståndet ändå"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "Kunde inte återställa det sparade tillståndet"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Synkroniseringen misslyckades"
 
@@ -876,6 +888,10 @@ msgid "Saves synchronised"
 msgstr "Sparfiler synkroniserade"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Synkronisera spelens sparfiler"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "Synkroniseringslagring"
 
@@ -896,12 +912,8 @@ msgid "Console name"
 msgstr "Konsolens namn"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "Synkronisera spelens sparfiler"
-
 msgid "Sync emulator savestates"
 msgstr "Synkronisera emulatorns sparade tillstånd"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1157,15 +1169,17 @@ msgstr[1] "{n} dagar sedan"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "Denna konsols automatiska sparade tillstånd är äldre än sparfilen från {console}: startar från sparfilen"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "Sparfilen från {console} är nyare än denna konsols automatiska sparade tillstånd, som lades åt sidan. Att ladda det sparade tillståndet skriver över sparfilen med det äldre spelläget."
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "Denna konsols automatiska sparade tillstånd är äldre än sparfilen från en annan konsol: startar från sparfilen"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "Sparfilen från en annan konsol är nyare än denna konsols automatiska sparade tillstånd, som lades åt sidan. Att ladda det sparade tillståndet skriver över sparfilen med det äldre spelläget."
 
 #: src/app/sync.rs
 msgid "This is not a URL"

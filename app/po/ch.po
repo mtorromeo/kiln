@@ -793,6 +793,18 @@ msgid "Save sync failed: {error}"
 msgstr "存档同步失败：{error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "从存档开始游戏"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "仍然读取即时存档"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "无法恢复即时存档"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "存档同步失败"
 
@@ -841,6 +853,10 @@ msgid "Saves synchronised"
 msgstr "存档已同步"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "同步游戏存档"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "同步存储"
 
@@ -861,12 +877,8 @@ msgid "Console name"
 msgstr "主机名称"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "同步游戏存档"
-
 msgid "Sync emulator savestates"
 msgstr "同步模拟器即时存档"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1118,15 +1130,17 @@ msgstr[0] "{n} 天前"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "本机的自动即时存档比 {console} 的存档旧：从存档开始"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "{console} 的存档比本机被搁置的自动即时存档更新。读取即时存档会用较旧的游戏状态覆盖该存档。"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "本机的自动即时存档比另一台主机的存档旧：从存档开始"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "另一台主机的存档比本机被搁置的自动即时存档更新。读取即时存档会用较旧的游戏状态覆盖该存档。"
 
 #: src/app/sync.rs
 msgid "This is not a URL"

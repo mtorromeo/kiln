@@ -833,6 +833,18 @@ msgid "Save sync failed: {error}"
 msgstr "A szinkronizálás sikertelen: {error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "Játék a mentésből"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "Mentésállapot betöltése mindenképp"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "A mentésállapotot nem sikerült visszaállítani"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "A szinkronizálás sikertelen"
 
@@ -884,6 +896,10 @@ msgid "Saves synchronised"
 msgstr "Mentések szinkronizálva"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Játékmentések szinkronizálása"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "Szinkronizálási tárhely"
 
@@ -904,12 +920,8 @@ msgid "Console name"
 msgstr "Konzol neve"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "Játékmentések szinkronizálása"
-
 msgid "Sync emulator savestates"
 msgstr "Emulátor mentésállapotainak szinkronizálása"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1165,15 +1177,17 @@ msgstr[1] "{n} napja"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "Ennek a konzolnak az automatikus mentésállapota régebbi, mint a(z) {console} mentése: indítás a mentésből"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "A(z) {console} mentése újabb, mint ennek a konzolnak a félretett automatikus mentésállapota. A mentésállapot betöltése felülírja azt a mentést a régebbi játékállással."
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "Ennek a konzolnak az automatikus mentésállapota régebbi, mint egy másik konzol mentése: indítás a mentésből"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "Egy másik konzol mentése újabb, mint ennek a konzolnak a félretett automatikus mentésállapota. A mentésállapot betöltése felülírja azt a mentést a régebbi játékállással."
 
 #: src/app/sync.rs
 msgid "This is not a URL"

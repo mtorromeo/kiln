@@ -819,6 +819,18 @@ msgid "Save sync failed: {error}"
 msgstr "সেভ সিঙ্ক ব্যর্থ হয়েছে: {error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "সেভ থেকে খেলুন"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "তবুও সেভস্টেট লোড করুন"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "সেভস্টেট ফিরিয়ে আনা যায়নি"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "সেভ সিঙ্ক ব্যর্থ হয়েছে"
 
@@ -870,6 +882,10 @@ msgid "Saves synchronised"
 msgstr "সেভ সিঙ্ক হয়েছে"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "গেমের সেভ সিঙ্ক করুন"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "সিঙ্ক স্টোরেজ"
 
@@ -890,12 +906,8 @@ msgid "Console name"
 msgstr "কনসোলের নাম"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "গেমের সেভ সিঙ্ক করুন"
-
 msgid "Sync emulator savestates"
 msgstr "এমুলেটরের সেভস্টেট সিঙ্ক করুন"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1151,15 +1163,17 @@ msgstr[1] "{n} দিন আগে"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "এই কনসোলের স্বয়ংক্রিয় সেভস্টেট {console}-এর সেভের চেয়ে পুরনো: সেভ থেকে শুরু হচ্ছে"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "{console}-এর সেভটি এই কনসোলের সরিয়ে রাখা স্বয়ংক্রিয় সেভস্টেটের চেয়ে নতুন। সেভস্টেট লোড করলে সেই সেভ পুরনো গেম অবস্থা দিয়ে ওভাররাইট হবে।"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "এই কনসোলের স্বয়ংক্রিয় সেভস্টেট অন্য কনসোলের সেভের চেয়ে পুরনো: সেভ থেকে শুরু হচ্ছে"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "অন্য কনসোলের সেভটি এই কনসোলের সরিয়ে রাখা স্বয়ংক্রিয় সেভস্টেটের চেয়ে নতুন। সেভস্টেট লোড করলে সেই সেভ পুরনো গেম অবস্থা দিয়ে ওভাররাইট হবে।"
 
 #: src/app/sync.rs
 msgid "This is not a URL"

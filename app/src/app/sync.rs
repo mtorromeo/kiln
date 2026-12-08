@@ -502,19 +502,41 @@ impl App {
         None
     }
 
-    /// The game of `launch`, or the dialog that tells first why it starts
-    /// from its Save.
+    /// The game of `launch`, or the dialog that tells first that its auto
+    /// state was set aside, and lets the user load it anyway.
     fn play_after_sync(&mut self, launch: Launch) -> Option<Rom> {
         let Some(aside) = launch.set_aside.first() else {
             return Some(launch.rom);
         };
+        let play = Some(Confirm::PlayUnsynced(launch.rom.clone()));
+        let load = Some(Confirm::PlayWithState(launch.rom.clone()));
         self.dialog = Some(Dialog {
             title: launch.rom.label.clone(),
             text: set_aside_text(aside),
-            options: vec![(tr!("Play").into(), Some(Confirm::PlayUnsynced(launch.rom)))],
+            options: vec![
+                (tr!("Play from the save").into(), play),
+                (tr!("Load the savestate anyway").into(), load),
+                (tr!("Cancel").into(), None),
+            ],
             selected: 0,
         });
         None
+    }
+
+    /// Puts back the auto state that a Sync set aside for `rom`. False, with
+    /// a toast, when it could not be: the game then does not start.
+    pub(super) fn restore_auto_state(&mut self, rom: &Rom) -> bool {
+        let Some(states) = savestates::of(&self.paths, rom) else {
+            return true;
+        };
+        match states.restore_auto() {
+            Ok(_) => true,
+            Err(e) => {
+                tracing::warn!("{}: restoring the auto state: {e}", rom.label);
+                self.toast(tr!("Could not restore the savestate"));
+                false
+            }
+        }
     }
 
     /// The dialog after a failed Sync before `rom` starts.
@@ -1244,13 +1266,15 @@ fn age(then: Option<u64>, now: u64) -> Option<String> {
 fn set_aside_text(aside: &SetAside) -> String {
     match &aside.console {
         Some(console) => tr!(
-            "This console's automatic savestate is older than the save from {console}: \
-             starting from the save",
+            "The save from {console} is newer than this console's automatic savestate, \
+             which was set aside. Loading the savestate overwrites that save with the \
+             older game state.",
             console = console.as_str()
         ),
         None => tr!(
-            "This console's automatic savestate is older than the save from another \
-             console: starting from the save"
+            "The save from another console is newer than this console's automatic \
+             savestate, which was set aside. Loading the savestate overwrites that save \
+             with the older game state."
         )
         .to_owned(),
     }

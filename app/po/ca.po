@@ -832,6 +832,18 @@ msgid "Save sync failed: {error}"
 msgstr "La sincronització ha fallat: {error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "Juga des de la partida desada"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "Carrega el desat d'estat igualment"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "No s'ha pogut restaurar el desat d'estat"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "La sincronització ha fallat"
 
@@ -883,6 +895,10 @@ msgid "Saves synchronised"
 msgstr "Partides desades sincronitzades"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Sincronitza les partides desades dels jocs"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "Emmagatzematge de sincronització"
 
@@ -903,12 +919,8 @@ msgid "Console name"
 msgstr "Nom de la consola"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "Sincronitza les partides desades dels jocs"
-
 msgid "Sync emulator savestates"
 msgstr "Sincronitza els desats d'estat de l'emulador"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1164,15 +1176,17 @@ msgstr[1] "fa {n} dies"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "El desat d'estat automàtic d'aquesta consola és més antic que la partida desada de {console}: s'inicia des de la partida desada"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "La partida desada de {console} és més recent que el desat d'estat automàtic d'aquesta consola, que s'ha apartat. Carregar el desat d'estat sobreescriu aquella partida amb l'estat de joc més antic."
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "El desat d'estat automàtic d'aquesta consola és més antic que la partida desada d'una altra consola: s'inicia des de la partida desada"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "La partida desada d'una altra consola és més recent que el desat d'estat automàtic d'aquesta consola, que s'ha apartat. Carregar el desat d'estat sobreescriu aquella partida amb l'estat de joc més antic."
 
 #: src/app/sync.rs
 msgid "This is not a URL"

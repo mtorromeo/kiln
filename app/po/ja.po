@@ -803,6 +803,18 @@ msgid "Save sync failed: {error}"
 msgstr "同期に失敗しました：{error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "セーブデータから再開"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "それでもステートを読み込む"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "ステートを復元できませんでした"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "同期に失敗しました"
 
@@ -851,6 +863,10 @@ msgid "Saves synchronised"
 msgstr "セーブデータを同期しました"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "ゲームのセーブデータを同期"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "同期ストレージ"
 
@@ -871,12 +887,8 @@ msgid "Console name"
 msgstr "本体の名前"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "ゲームのセーブデータを同期"
-
 msgid "Sync emulator savestates"
 msgstr "エミュレーターのステートを同期"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1128,15 +1140,17 @@ msgstr[0] "{n}日前"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "この本体の自動ステートは{console}のセーブデータより古いため、セーブデータから開始します"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "{console}のセーブデータは、退避されたこの本体の自動ステートより新しいです。ステートを読み込むと、そのセーブデータが古いゲーム状態で上書きされます。"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "この本体の自動ステートは別の本体のセーブデータより古いため、セーブデータから開始します"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "別の本体のセーブデータは、退避されたこの本体の自動ステートより新しいです。ステートを読み込むと、そのセーブデータが古いゲーム状態で上書きされます。"
 
 #: src/app/sync.rs
 msgid "This is not a URL"

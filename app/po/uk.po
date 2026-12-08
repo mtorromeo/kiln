@@ -864,6 +864,18 @@ msgid "Save sync failed: {error}"
 msgstr "Помилка синхронізації: {error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "Грати із збереження"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "Все одно завантажити збереження стану"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "Не вдалося відновити збереження стану"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Помилка синхронізації"
 
@@ -918,6 +930,10 @@ msgid "Saves synchronised"
 msgstr "Збереження синхронізовано"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Синхронізувати збереження ігор"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "Сховище синхронізації"
 
@@ -938,12 +954,8 @@ msgid "Console name"
 msgstr "Назва консолі"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "Синхронізувати збереження ігор"
-
 msgid "Sync emulator savestates"
 msgstr "Синхронізувати збереження стану емулятора"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1203,15 +1215,17 @@ msgstr[2] "{n} днів тому"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "Автоматичне збереження стану цієї консолі старіше за збереження з консолі {console}: запуск зі збереження"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "Збереження з консолі {console} новіше за автоматичне збереження стану цієї консолі, яке було відкладено. Завантаження збереження стану перезапише це збереження старішим станом гри."
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "Автоматичне збереження стану цієї консолі старіше за збереження з іншої консолі: запуск зі збереження"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "Збереження з іншої консолі новіше за автоматичне збереження стану цієї консолі, яке було відкладено. Завантаження збереження стану перезапише це збереження старішим станом гри."
 
 #: src/app/sync.rs
 msgid "This is not a URL"

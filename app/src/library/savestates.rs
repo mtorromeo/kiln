@@ -114,12 +114,24 @@ impl GameStates {
     /// Renames the auto state to `<name>.bak`, so RetroArch does not load
     /// it. False when there is none.
     pub fn set_aside_auto(&self) -> io::Result<bool> {
+        let auto = self.path(&self.auto_name());
+        let bak = self.path(&format!("{}.bak", self.auto_name()));
+        self.rename_if_there(&auto, &bak)
+    }
+
+    /// Renames `<name>.bak` back to the auto state, the inverse of
+    /// [`GameStates::set_aside_auto`]. False when there is none.
+    pub fn restore_auto(&self) -> io::Result<bool> {
+        let auto = self.path(&self.auto_name());
+        let bak = self.path(&format!("{}.bak", self.auto_name()));
+        self.rename_if_there(&bak, &auto)
+    }
+
+    fn rename_if_there(&self, from: &Path, to: &Path) -> io::Result<bool> {
         if self.dir.is_none() {
             return Ok(false);
         }
-        let auto = self.path(&self.auto_name());
-        let bak = self.path(&format!("{}.bak", self.auto_name()));
-        match fs::rename(&auto, bak) {
+        match fs::rename(from, to) {
             Ok(()) => Ok(true),
             Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(false),
             Err(e) => Err(e),
@@ -229,6 +241,25 @@ mod tests {
         assert_eq!(s.delete_all().expect("delete"), ["Game.state1"]);
         assert!(s.names().expect("names").is_empty());
         assert!(dir.join("states/Other.state1").is_file(), "another game's");
+        fs::remove_dir_all(&dir).expect("clean up");
+    }
+
+    #[test]
+    fn a_set_aside_auto_state_is_restored() {
+        let dir = std::env::temp_dir().join(format!("kiln-test-restore-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        let s = states(&dir);
+        assert!(!s.restore_auto().expect("restore"), "nothing set aside yet");
+        s.write("Game.state.auto", b"old ram").expect("write");
+        assert!(s.set_aside_auto().expect("set aside"));
+        assert!(
+            !s.names()
+                .expect("names")
+                .contains(&"Game.state.auto".to_owned())
+        );
+        assert!(s.restore_auto().expect("restore"));
+        assert_eq!(s.read("Game.state.auto").expect("read"), b"old ram");
+        assert!(!s.restore_auto().expect("restore"), "already done");
         fs::remove_dir_all(&dir).expect("clean up");
     }
 }

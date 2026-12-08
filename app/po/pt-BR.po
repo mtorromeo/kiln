@@ -827,6 +827,18 @@ msgid "Save sync failed: {error}"
 msgstr "Falha na sincronização: {error}"
 
 #: src/app/sync.rs
+msgid "Play from the save"
+msgstr "Jogar a partir do save"
+
+#: src/app/sync.rs
+msgid "Load the savestate anyway"
+msgstr "Carregar o savestate mesmo assim"
+
+#: src/app/sync.rs
+msgid "Could not restore the savestate"
+msgstr "Não foi possível restaurar o savestate"
+
+#: src/app/sync.rs
 msgid "Save sync failed"
 msgstr "Falha na sincronização"
 
@@ -878,6 +890,10 @@ msgid "Saves synchronised"
 msgstr "Saves sincronizados"
 
 #: src/app/sync.rs
+msgid "Sync game saves"
+msgstr "Sincronizar saves dos jogos"
+
+#: src/app/sync.rs
 msgid "Sync storage"
 msgstr "Armazenamento de sincronização"
 
@@ -898,12 +914,8 @@ msgid "Console name"
 msgstr "Nome do console"
 
 #: src/app/sync.rs
-msgid "Sync game saves"
-msgstr "Sincronizar saves dos jogos"
-
 msgid "Sync emulator savestates"
 msgstr "Sincronizar savestates do emulador"
-
 
 #: src/app/sync.rs
 msgid "Sync all"
@@ -1159,15 +1171,17 @@ msgstr[1] "há {n} dias"
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from {console}: "
-"starting from the save"
-msgstr "O savestate automático deste console é mais antigo que o save de {console}: começando pelo save"
+"The save from {console} is newer than this console's automatic savestate, "
+"which was set aside. Loading the savestate overwrites that save with the "
+"older game state."
+msgstr "O save de {console} é mais recente que o savestate automático deste console, que foi colocado de lado. Carregar o savestate sobrescreve esse save com o estado de jogo mais antigo."
 
 #: src/app/sync.rs
 msgid ""
-"This console's automatic savestate is older than the save from another "
-"console: starting from the save"
-msgstr "O savestate automático deste console é mais antigo que o save de outro console: começando pelo save"
+"The save from another console is newer than this console's automatic "
+"savestate, which was set aside. Loading the savestate overwrites that save "
+"with the older game state."
+msgstr "O save de outro console é mais recente que o savestate automático deste console, que foi colocado de lado. Carregar o savestate sobrescreve esse save com o estado de jogo mais antigo."
 
 #: src/app/sync.rs
 msgid "This is not a URL"
