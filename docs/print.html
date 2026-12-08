@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "coal";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-b986bf27.js";
+            window.path_to_searchindex_js = "searchindex-eeaec5b1.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-239e298d.js"></script>
+        <script src="toc-b65212b1.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -195,6 +195,8 @@ console.</li>
 <li>Box art, screenshots and title screens for every game you install.</li>
 <li>A panel with the year, developer, genre, players, rating and
 description of each game, in your language when ScreenScraper has it.</li>
+<li>Save sync between your consoles, through a folder on a NAS, a Windows
+share or an FTP server. See <a href="#save-sync">Save sync</a>.</li>
 <li>A list of every Wi-Fi network you join. The console joins any of them
 that is in range.</li>
 <li>Updates from Kiln’s GitHub releases, installed from Settings.</li>
@@ -499,11 +501,18 @@ game. See <a href="#hacks-and-translations">Hacks and translations</a>.</li>
 lacks and asks ScreenScraper about the game again. Its label is “Fetch
 missing images” or “Fetch game information” when only one of the two
 has something to download. It needs Wi-Fi.</li>
+<li>Delete savestates, when the game has save states on this console. Kiln
+asks whether to delete them from the Sync storage too. See
+<a href="#delete-savestates">Save sync</a>.</li>
 <li>Download SBI file, for a PlayStation game that needs one. See
 <a href="#sbi-files-for-playstation">SBI files for PlayStation</a>.</li>
 <li>Delete and Purge, in a system’s folder. See
 <a href="#delete-and-purge">Delete and Purge</a>.</li>
 </ul>
+<h2 id="systems"><a class="header" href="#systems">Systems</a></h2>
+<p>SELECT on a system on Games, when a Sync storage is set, has “Sync saves”.
+It syncs the saves of that system’s games. See
+<a href="#when-a-sync-runs">Save sync</a>.</p>
 <h2 id="games-to-download"><a class="header" href="#games-to-download">Games to download</a></h2>
 <ul>
 <li>Download, or Versions when the game has more than one version.</li>
@@ -525,6 +534,8 @@ a folder, Recent, Favourites, the search and the games to download.</p>
 <li>for a game to download, its size and its number of versions and
 patches;</li>
 <li>the system, outside the system’s own folder;</li>
+<li>the state of the game’s saves and save states when Save sync is on: see
+<a href="#sync-status">Sync status</a>;</li>
 <li>the description.</li>
 </ul>
 <p>LEFT and RIGHT scroll the panel when the text does not fit on the screen.</p>
@@ -869,6 +880,134 @@ there is a system’s folder.</p>
 <p>The <a href="#bios-folder">BIOS folder recipe</a> is an
 example.</p>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="save-sync"><a class="header" href="#save-sync">Save sync</a></h1>
+<p>Save sync keeps the saves and save states of your games the same on every
+console. Play a game on the Flip, save it, and the Mini Plus or the
+RG35XXSP has the same save when you start it there.</p>
+<p>Kiln keeps the copies on a Sync storage that you choose. Kiln does not
+run a server of its own. The Sync storage is a folder on a file server
+that Kiln can write to:</p>
+<ul>
+<li>WebDAV (<code>webdav://</code> or <code>webdavs://</code>), such as a NAS or Nextcloud;</li>
+<li>SMB (<code>smb://</code>), such as a Windows or Samba share;</li>
+<li>FTP (<code>ftp://</code> or <code>ftps://</code>);</li>
+<li>SFTP (<code>sftp://</code>), on the RG35XXSP only.</li>
+</ul>
+<h2 id="set-up"><a class="header" href="#set-up">Set up</a></h2>
+<ol>
+<li>Open Settings, Save sync.</li>
+<li>Turn on “Sync game saves” if it is off.</li>
+<li>Choose “Sync storage” and type the folder’s address, such as
+<code>webdav://nas.local/saves/</code>. The address must end with <code>/</code>.</li>
+<li>If the server asks for a login, choose “Password” and type it. Kiln
+keeps the password in <code>App/Kiln/credentials.toml</code>, not in the address.</li>
+<li>Check “Console name”. Kiln makes a name from the model and four hex
+digits, such as “Miyoo Mini Flip 3fa2”. The name tells the consoles
+apart on the Sync storage, and Kiln shows it in the conflict dialogs
+and in the info panel. Change it if you like.</li>
+<li>Choose “Run full sync” once on each console. It syncs every game that
+has a save.</li>
+</ol>
+<p>Turning “Sync game saves” off keeps the Sync storage’s address. Turn it
+on again to use the same storage.</p>
+<h2 id="what-is-synchronised"><a class="header" href="#what-is-synchronised">What is synchronised</a></h2>
+<ul>
+<li><strong>Saves</strong> of the games on the console. Kiln synchronises the save files
+of RetroArch cores, and the save files of DraStic (Nintendo DS),
+N64 (RG35XXSP) and <code>sms.elf</code> (Master System, stock Miyoo firmware).</li>
+<li><strong>Save states</strong>, unless you turn “Sync emulator savestates” off. Kiln
+syncs the numbered slots and the automatic save state of each game, with
+their thumbnails.</li>
+</ul>
+<p>Kiln does not yet synchronise the saves of PPSSPP, PICO-8, Dreamcast, Saturn,
+PSP, arcade games, and the other emulators that keep one file for every
+game in their own folder. Kiln also leaves out a game whose file name
+matches a game of another system. On the stock Miyoo firmware, two
+systems with a game of the same name share one save file, so neither
+game syncs.</p>
+<p>Kiln only reads and writes what belongs to the games on this console.
+Other files on the Sync storage stay as they are.</p>
+<h2 id="when-a-sync-runs"><a class="header" href="#when-a-sync-runs">When a sync runs</a></h2>
+<p>A sync runs only while Kiln is on the screen, and only with Wi-Fi
+connected. It never turns Wi-Fi on.</p>
+<ul>
+<li><strong>Game sync:</strong> Kiln syncs a game before it starts from Kiln. When Kiln
+starts, it also checks which games’ files changed since their last
+sync, however they were played, and syncs those. Without Wi-Fi, Kiln
+waits until Wi-Fi connects.</li>
+<li><strong>Bulk sync:</strong> “Run full sync” in Settings syncs every game. “Sync
+saves” in the SELECT menu of a system on Games syncs that system’s
+games. Both show a window with the game being synced and a Stop button.</li>
+</ul>
+<p>Kiln writes a file to the Sync storage under a temporary name, then renames
+it to the final name.</p>
+<p>Before a game starts, Kiln proposes “Sync the clock” when the console’s
+clock reads a year before 2026. The stock firmware has no time sync, and
+a wrong clock makes the server’s certificate look invalid. “Start without
+sync” starts the game without a sync.</p>
+<h2 id="sync-status"><a class="header" href="#sync-status">Sync status</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/sync-status.png" alt="Favourites with the sync status of each game"><span class="img-wrapper"><img src="img/sync-status.png" alt="Favourites with the sync status of each game"></span></label></p>
+<p>Kiln shows the state of a game’s saves in the game list and in the info
+panel, without asking the Sync storage:</p>
+<ul>
+<li>A floppy disk with a check mark: synced. This console’s copy is on the
+Sync storage. Another console may have a newer copy, and only the next
+sync can tell.</li>
+<li>A floppy disk with an up arrow: not synced. The save changed on this
+console, or Kiln has never synced it.</li>
+<li>A floppy disk with an exclamation mark: in conflict. See
+<a href="#conflicts">Conflicts</a>.</li>
+</ul>
+<p>The info panel (START) says it in words, for example “Save: synced 2 days
+ago (Miyoo Mini Flip 3fa2)” and “Savestates: not synced”. The time is
+when this console’s sync brought the file in step, by its own clock.</p>
+<h2 id="delete-savestates"><a class="header" href="#delete-savestates">Delete savestates</a></h2>
+<p>SELECT on a game with save states opens “Delete savestates”. Kiln asks
+whether to delete them from the Sync storage too:</p>
+<ul>
+<li><strong>Yes:</strong> Kiln deletes them on the Sync storage. A newer copy that
+another console wrote since stays there.</li>
+<li><strong>No:</strong> the save states stay on the Sync storage. This console does not
+download them again. A save state that another console writes later
+comes down as usual.</li>
+</ul>
+<p>The question needs Wi-Fi only when you answer Yes.</p>
+<h2 id="limits"><a class="header" href="#limits">Limits</a></h2>
+<ul>
+<li>Kiln shares a save state only between consoles whose emulator cores can
+load each other’s save states. A save state the console cannot load stays
+on the Sync storage and is not downloaded.</li>
+<li>A game is found by its file name. A renamed ROM counts as another game,
+so its save stays under the old name.</li>
+</ul>
+<p>See also <a href="#conflicts">Conflicts</a> and <a href="#save-sync-1">Settings: Save sync</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="conflicts"><a class="header" href="#conflicts">Conflicts</a></h1>
+<p>A conflict happens when a save or a save state changed on this console
+and on the Sync storage, both since the last sync that brought them in
+step. Kiln cannot tell which copy is newer, so it asks you.</p>
+<p>Kiln marks the game in the list with an exclamation mark. After a game
+sync, Kiln asks which copy to keep, one game at a time: when you start a
+game, or when Kiln checks the games at its start.</p>
+<p>The dialog shows the size and the time of both copies, and the name of
+the console that wrote the copy on the Sync storage. Choose a copy with A.
+The other copy is lost.</p>
+<p>B leaves the conflict open. When you start a game, B starts it with this
+console’s copy. A later sync asks again.</p>
+<h2 id="keep-all"><a class="header" href="#keep-all">Keep all</a></h2>
+<p>Settings, Save sync lists the open conflicts, one row for each game, with
+the console that wrote the other copy. The dialog for a row works as above.</p>
+<p>The last two rows keep all the conflicts at once:</p>
+<ul>
+<li>“Keep all from this console” keeps this console’s copies.</li>
+<li>“Keep all from the Sync storage” keeps the copies on the Sync storage.</li>
+</ul>
+<p>Kiln asks you to confirm first. Once every conflict has an answer, one sync
+applies the choices.</p>
+<p>A bulk sync, from “Run full sync” or “Sync saves”, does not show the
+conflict dialogs. Its conflicts go to the list in Settings and to the
+game rows, and you answer them there.</p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="your-first-source-file"><a class="header" href="#your-first-source-file">Your first source file</a></h1>
 <p>A source file lists what Kiln can download into one folder. It is a text
 file named <code>.kiln.toml</code> in that folder, written in
@@ -987,7 +1126,7 @@ url = "webdavs://cloud.example.org/patches/gamegear/"
 </tbody>
 </table>
 </div>
-<h3 id="systems"><a class="header" href="#systems">systems</a></h3>
+<h3 id="systems-1"><a class="header" href="#systems-1">systems</a></h3>
 <p><code>systems</code> is a list of ScreenScraper system ids. 21 is the Game Gear and
 2 is the Master System, so <code>systems = [21, 2]</code> describes a folder of Game
 Gear games that also has Master System games. The first system is the
@@ -1747,6 +1886,29 @@ internet after Wi-Fi connects.</p>
 first. Kiln keeps the jobs, and resumes them when you turn downloads back
 on.</p>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="save-sync-1"><a class="header" href="#save-sync-1">Save sync</a></h1>
+<p>Settings has the Save sync tab after Downloads. L1 and R1 switch to it.
+The rows are listed below in the order they appear. The rows after “Sync
+game saves” appear only while that switch is on, and “Run full sync” and
+the conflicts appear only while a Sync storage is set.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td>Sync game saves</td><td>Turns the save sync on or off. Off keeps the Sync storage’s address.</td></tr>
+<tr><td>Sync storage</td><td>The address of the folder on the server, such as <code>webdav://nas.local/saves/</code>. A opens the keyboard.</td></tr>
+<tr><td>Password</td><td>Whether a password is set for the Sync storage. A types it. Kiln keeps it in <code>App/Kiln/credentials.toml</code>.</td></tr>
+<tr><td>Console name</td><td>The name this console has on the Sync storage.</td></tr>
+<tr><td>Sync emulator savestates</td><td>Turns the sync of save states on or off. On by default.</td></tr>
+<tr><td>Run full sync</td><td>Syncs every game with a save on this console. It needs Wi-Fi.</td></tr>
+<tr><td>Conflicts</td><td>One row for each game in conflict, and the two “Keep all” rows. See <a href="#conflicts">Conflicts</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>See <a href="#save-sync">Save sync</a> for what a sync does.</p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="languages-and-fonts"><a class="header" href="#languages-and-fonts">Languages and fonts</a></h1>
 <p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/lang-ja.png" alt="The home screen in Japanese"><span class="img-wrapper"><img src="img/lang-ja.png" alt="The home screen in Japanese"></span></label></p>
 <p>Settings, System, Language sets the language of Kiln. Kiln has a
@@ -1756,7 +1918,6 @@ Arabic text from right to left, but does not mirror the layout of the
 pages.</p>
 <p>Kiln does not translate the names of systems, games and Wi-Fi networks,
 or file paths.</p>
-<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="img/lang-ar.png" alt="The home screen in Arabic"><span class="img-wrapper"><img src="img/lang-ar.png" alt="The home screen in Arabic"></span></label></p>
 <h2 id="fonts"><a class="header" href="#fonts">Fonts</a></h2>
 <p>Kiln ships Noto Sans for the Latin, Greek and Cyrillic alphabets, and
 small fonts for Arabic, Bengali and Korean. For Chinese and Japanese,
