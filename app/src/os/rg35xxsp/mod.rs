@@ -46,8 +46,12 @@ pub const CAPS: Caps = Caps {
 };
 
 /// The RG35XXSP's panel is 3.5 inches.
-pub fn panel_inches() -> f32 {
-    3.5
+pub fn panel() -> crate::ui_scale::Panel {
+    crate::ui_scale::Panel {
+        width: 640,
+        height: 480,
+        inches: 3.5,
+    }
 }
 
 pub fn caps() -> Caps {

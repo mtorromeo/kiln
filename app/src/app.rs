@@ -3224,8 +3224,7 @@ impl App {
             BatteryStyle::PercentAndIcon => 1,
             BatteryStyle::PercentInIcon => 2,
         });
-        let win = ui.window().size();
-        let device = crate::ui_scale::device_scale(win.width, win.height, *crate::os::PANEL_INCHES);
+        let device = crate::ui_scale::device_scale(&crate::os::PANEL);
         ui.global::<crate::Metrics>()
             .set_scale(self.settings().current_font_size().scale(device));
         let palette = ui.global::<crate::Palette>();

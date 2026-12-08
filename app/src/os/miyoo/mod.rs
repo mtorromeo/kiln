@@ -11,6 +11,7 @@
 
 pub mod cores;
 pub mod keymon;
+pub mod models;
 pub mod onion;
 pub mod power;
 pub mod procdata;
@@ -137,24 +138,20 @@ pub fn paths() -> Paths {
     }
 }
 
-/// The Mini Flip or the Mini Plus. Only the Flip has the lid's sensor, an
-/// input device named "hall wake key".
-pub fn model() -> &'static str {
-    let devices = fs::read_to_string("/proc/bus/input/devices").unwrap_or_default();
-    if devices.contains("hall wake key") {
-        "Miyoo Mini Flip"
-    } else {
-        "Miyoo Mini Plus"
-    }
+/// The model of this console, read once (see [`models::detect`]).
+pub fn model() -> models::Model {
+    static MODEL: LazyLock<models::Model> = LazyLock::new(|| {
+        let folder = stock::customer_dir()
+            .and_then(|dir| dir.file_name().map(|f| f.to_string_lossy().into_owned()));
+        let devices = fs::read_to_string("/proc/bus/input/devices").unwrap_or_default();
+        models::detect(folder.as_deref(), &devices)
+    });
+    *MODEL
 }
 
-/// The Mini Flip's panel is 2.8 inches, the Mini Plus's 3.5.
-pub fn panel_inches() -> f32 {
-    if model() == "Miyoo Mini Flip" {
-        2.8
-    } else {
-        3.5
-    }
+/// The panel of this console.
+pub fn panel() -> crate::ui_scale::Panel {
+    model().panel()
 }
 
 /// MainUI starts every game and app with this preload. Onion's MainUI
